@@ -1,0 +1,31 @@
+.footer {
+    background-color: #0d0d0d;
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+.footer h3 {
+    color: #ffb800;
+}
+.footer p, .footer a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin: 5px 0;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+.working-hours span {
+    color: #ffb800;
+}
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    background-color: #000;
+}

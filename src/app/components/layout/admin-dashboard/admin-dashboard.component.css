@@ -1,0 +1,16 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh; /* Ensure full height */
+}
+
+app-side-navbar {
+  width: 250px; /* Adjust as needed */
+  flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.dashboard-content {
+  flex-grow: 1; /* Ensures the content takes the remaining space */
+  padding: 20px; /* Adjust for spacing */
+  display: flex;
+  flex-direction: column;
+}

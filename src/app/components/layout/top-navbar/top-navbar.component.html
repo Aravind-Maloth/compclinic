@@ -1,0 +1,26 @@
+<nav class="navbar">
+    <!-- Left Side: Brand Name -->
+    <div class="logo">Comp<span style="color: orange;">clinic</span></div>
+
+    <!-- Center: Search Bar -->
+    <div class="search-container"></div>
+
+    <!-- Right Side: User Profile Icon -->
+    <div class="user-profile">
+        <span (click)="$event.stopPropagation()" [matMenuTriggerFor]="userMenu">{{ username }}</span>
+        <i class="fas fa-user-circle" [matMenuTriggerFor]="userMenu"></i>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="changePassword()">
+            <mat-icon>vpn_key</mat-icon> Change Password
+        </button>
+        <button mat-menu-item (click)="viewProfile()">
+            <mat-icon>person</mat-icon> My Profile
+        </button>
+        <button mat-menu-item (click)="logout()">
+            <mat-icon>exit_to_app</mat-icon> Logout
+        </button>
+    </mat-menu>
+</nav>

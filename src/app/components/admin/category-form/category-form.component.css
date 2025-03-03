@@ -1,0 +1,115 @@
+.mat-dialog-container {
+    overflow: hidden !important;
+    padding: 20px;
+}
+
+/* Style the SubCategory Card */
+.category-card {
+    width: 100%;
+    max-width: 500px; /* Set max width for better visibility */
+    padding: 24px;
+    background: white;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Title Styling */
+h2 {
+   
+    margin-bottom: 20px;
+    color: #6a8fb6; /* Blue color for heading */
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Form Fields */
+mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Buttons Container */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+/* Buttons Styling */
+button {
+    width: 48%;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 8px; /* Rounded buttons */
+    transition: all 0.3s ease-in-out;
+    border: none;
+}
+
+/* Primary Button (Add/Update) */
+button[color="primary"] {
+    background-color: #4CAF50;
+    color: white;
+}
+
+button[color="primary"]:hover {
+    background-color: #45a049;
+}
+
+/* Cancel Button */
+button[color="warn"] {
+    background-color:gray;
+    color: white;
+}
+
+button[color="warn"]:hover {
+    background-color: #cc9c9c;
+}
+
+/* Close Icon (Top-Right) */
+/* .close-icon {
+    position: absolute;
+    top: 9px;
+    right: 30px;
+    font-size: 24px;
+    color: gray;
+    cursor: pointer;
+    transition: color 0.3s ease;
+} */
+
+.close-icon:hover {
+    color: rgb(64, 0, 255);
+}
+
+/* Remove Scrolling */
+html, body {
+    overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .form-card {
+        width: 90%;
+    }
+}

@@ -1,0 +1,36 @@
+
+
+
+
+
+
+<mat-card class="subcategory-card">
+  <!-- Close Icon -->
+  
+
+  <h2 *ngIf="isAddMode; else editMode">Add SubCategory</h2>
+  <ng-template #editMode>
+    <h2>Edit SubCategory</h2>
+  </ng-template>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="categoryId" name="categoryId" [disabled]="!isAddMode" required>
+      <mat-option *ngFor="let category of categories" [value]="category.categoryId">
+        {{ category.categoryName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>  
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>SubCategory Name</mat-label>
+    <input matInput [(ngModel)]="subcategoryName" name="subcategoryName" required />
+  </mat-form-field>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="saveSubCategory()">
+      {{ isAddMode ? 'Add' : 'Update' }}
+    </button>
+    <button mat-raised-button color="warn" (click)="closeDialog()">Cancel</button>
+  </div>
+</mat-card>

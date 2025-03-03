@@ -1,0 +1,139 @@
+/* Ensure the dialog displays correctly without scrolling */
+.custom-dialog .mat-dialog-container {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Product card container */
+.product-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Center the heading */
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+/* Form fields */
+mat-form-field {
+    width: 100% !important;
+}
+
+/* File upload section */
+.upload-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px dashed #007bff;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.upload-container:hover {
+    background: #f1f1f1;
+}
+
+.upload-container input {
+    display: none;
+}
+
+.upload-container label {
+    cursor: pointer;
+    font-weight: bold;
+    color: #007bff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Upload icon */
+.upload-icon {
+    font-size: 20px;
+    color: #007bff;
+}
+
+/* Buttons */
+.button-group {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.button-group button {
+    width: 48%;
+    
+}
+
+.submit-btn {
+    width: 48%;
+    background-color: #4CAF50; /* Green */
+    color: white;
+}
+
+.cancel-btn {
+    width: 48%;
+    background-color:gray; /* Red */
+    color: white;
+}
+
+.submit-btn:hover{
+    background-color: #45a049;
+
+}
+
+.cancel-btn:hover{
+    background-color: #cc9c9c;
+
+}
+
+
+
+
+.mat-dialog-container {
+    overflow: hidden !important; /* Hide scrollbar */
+  }
+  
+  .form-card {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  mat-form-field {
+    width: 100%; /* Full width input fields */
+    margin-bottom: 16px;
+  }
+  
+  .button-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+  }
+  
+  button {
+    width: 48%;
+  }
+  
