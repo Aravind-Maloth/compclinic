@@ -1,0 +1,32 @@
+.sidenav-container {
+    height: 100vh;
+    display: flex;
+  }
+  
+  .side-navbar {
+    width: 250px;
+    background-color:orange;
+    color: white;
+    padding: 10px;
+  }
+  
+  mat-nav-list {
+    width: 100%;
+  }
+  
+  mat-list-item {
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s;
+  }
+  
+  mat-list-item:hover {
+    background-color: #424242;
+  }
+  
+  .active-link {
+    background-color: #faebdc;
+  }
+  

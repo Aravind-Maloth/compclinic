@@ -1,0 +1,10 @@
+.category-actions {
+    display: flex;
+    align-items: center; /* Ensures all elements align in a line */
+    gap: 20px; /* Adjust spacing between elements */
+  }
+  
+  .category-actions span {
+    flex-grow: 1; /* Ensures subcategory name takes up remaining space */
+  }
+  

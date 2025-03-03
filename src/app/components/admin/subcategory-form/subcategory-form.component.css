@@ -1,0 +1,100 @@
+/* Ensure the dialog does not have a scrollbar */
+.mat-dialog-container {
+    overflow: hidden !important;
+    padding: 20px;
+}
+
+/* Style the SubCategory Card */
+.subcategory-card {
+    width: 100%;
+    max-width: 500px; /* Set max width for better visibility */
+    padding: 24px;
+    background: white;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Style the Close Icon */
+.close-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.close-icon:hover {
+    color: red;
+}
+
+/* Center the Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Style Form Fields */
+mat-form-field {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Button Styling - Rounded with a clean look */
+button {
+    width: 48%;
+    border-radius: 8px; /* Rounded corners */
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Primary Button (Add/Save) */
+button[color="primary"] {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    border: none;
+}
+
+button[color="primary"]:hover {
+    background-color: #45a049;
+}
+
+/* Warning Button (Cancel) */
+button[color="warn"] {
+    background-color:gray; /* Red */
+    color: white;
+    border: none;
+}
+
+button[color="warn"]:hover {
+    background-color: #cc9c9c;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .subcategory-card {
+        width: 90%;
+    }
+    button {
+        width: 100%; /* Full width on small screens */
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,95 @@
+.about-container {
+    text-align: center;
+    padding: 20px;
+  
+    /* Hero Section */
+    .hero-section {
+      
+      color: white;
+      padding: 80px 20px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+  
+    .company-info {
+      max-width: 800px;
+      margin: 30px auto;
+      font-size: 1.2rem;
+    }
+  
+    /* Mission & Vision Section */
+    .mission-vision {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+  
+      .mission, .vision {
+        background: #f4f4f4;
+        padding: 20px;
+        border-radius: 8px;
+        width: 45%;
+        min-width: 280px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      }
+    }
+  
+    /* Team Section */
+    .team-title {
+      margin-top: 50px;
+    }
+  
+    .team-members {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+  
+      .team-card {
+        width: 250px;
+        text-align: center;
+        padding: 20px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+      }
+  
+      img {
+        width: 100%;
+        border-radius: 8px;
+      }
+  
+      h4 {
+        margin-top: 10px;
+      }
+    }
+  
+    /* Call to Action */
+    .cta-section {
+      margin-top: 50px;
+      font-size: 1.2rem;
+      background: #1976d2;
+      color: white;
+      padding: 30px;
+      border-radius: 8px;
+    }
+  
+    button {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+  }
+  
+  /* ✅ Mobile Responsive */
+  @media (max-width: 768px) {
+    .mission-vision {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .team-members {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
