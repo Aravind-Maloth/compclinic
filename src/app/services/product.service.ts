@@ -22,7 +22,7 @@ export interface Product {
 })
 export class ProductService {
 
-  private apiUrl = 'http://localhost:8080/api/admin/products'; // ✅ Replace with your actual backend URL
+  private apiUrl = 'http://comp-clinic-backend-qa.us-east-1.elasticbeanstalk.com:8080/api/admin/products'; // ✅ Replace with your actual backend URL
 
   constructor(private http: HttpClient) {}
 
