@@ -21,7 +21,7 @@ import { AdminLoginComponent } from '../admin-login/admin-login.component';
     MatIconModule, 
     MatSidenavModule, 
     RouterModule,
-    AdminLoginComponent,
+    // AdminLoginComponent,
     MatButtonModule  
   ],
   templateUrl: './navbar.component.html',

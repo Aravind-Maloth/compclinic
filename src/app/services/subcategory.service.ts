@@ -24,8 +24,9 @@ export class SubcategoryService {
   getSubcategories(): Observable<Subcategory[]> {
     return this.http.get<Subcategory[]>(this.apiUrl);
   }
-  addSubcategory(subcategory: Subcategory): Observable<Subcategory> {
-    return this.http.post<Subcategory>(this.apiUrl, subcategory);
+
+  addSubcategory(subcategory: Subcategory): Observable<string> {
+    return this.http.post<string>(this.apiUrl,  { responseType: 'text'i });
   }
 
   updateSubcategory(subcategory: Subcategory): Observable<string> {
