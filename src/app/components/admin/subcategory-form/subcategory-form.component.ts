@@ -81,10 +81,18 @@ export class SubCategoryFormComponent implements OnInit{
     if (this.isAddMode) {
       console.log("addmode...")
       const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0};
-      this.subCategoryService.addSubcategory(newCategory).subscribe(() => {
-        alert('Category added successfully!');
-        this.dialogRef.close(true);
-      });
+      this.subCategoryService.addSubcategory(newCategory).subscribe(
+        (data) => {
+          console.log("Data....")
+          alert('SubCategory added successfully!');
+          this.dialogRef.close(true);
+        },
+        (error) => {
+          console.log("Error....")
+          console.error('Error fetching categories', error);
+        }
+
+    );
     } else {
       console.log("not addmode...")
       const updatedCategory: Subcategory = { 

@@ -14,7 +14,7 @@ export interface Category {
 })
 export class CategoryService {
   
-  private baseUrl = 'http://comp-clinic-backend-qa.us-east-1.elasticbeanstalk.com:8080/api/categories';
+  private baseUrl = 'http://localhost:8080/api/categories';
 
   constructor(private http: HttpClient) {}
 

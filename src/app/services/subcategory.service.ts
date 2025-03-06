@@ -17,15 +17,16 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl = 'http://comp-clinic-backend-qa.us-east-1.elasticbeanstalk.com:8080/api/admin/subcategories';
+  private apiUrl = 'http://localhost:8080/api/admin/subcategories';
 
   constructor(private http: HttpClient) {}
 
   getSubcategories(): Observable<Subcategory[]> {
     return this.http.get<Subcategory[]>(this.apiUrl);
   }
-  addSubcategory(subcategory: Subcategory): Observable<Subcategory> {
-    return this.http.post<Subcategory>(this.apiUrl, subcategory);
+
+  addSubcategory(subcategory: Subcategory): Observable<string> {
+    return this.http.post<string>(this.apiUrl,  { responseType: 'text' });
   }
 
   updateSubcategory(subcategory: Subcategory): Observable<string> {

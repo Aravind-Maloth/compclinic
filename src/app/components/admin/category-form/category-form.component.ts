@@ -60,14 +60,6 @@ errorMessage:string="";
       return;
     }
 
-  //   const pattern = /^[A-Za-z\s]+$/; // Allows only letters and spaces
-  // if (!pattern.test(this.categoryName)) {
-  //   this.errorMessage = 'Only letters are allowed!';
-  //   this.dialogRef.close(false);
-  // } else {
-  //   this.errorMessage = ''; // Clear error message if valid
-  // }
-
     if (this.isAddMode) {
       console.log("isAdd"+this.isAddMode)
       const newCategory: Category = { categoryName: this.categoryName, createdBy: 1,status: 0};
