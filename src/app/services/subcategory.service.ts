@@ -26,7 +26,7 @@ export class SubcategoryService {
   }
 
   addSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.post<string>(this.apiUrl,  { responseType: 'text'i });
+    return this.http.post<string>(this.apiUrl,  { responseType: 'text' });
   }
 
   updateSubcategory(subcategory: Subcategory): Observable<string> {
