@@ -6,7 +6,7 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class AuthService {
   private userNameSubject = new BehaviorSubject<string | null>(null);
-  userName$ = this.userNameSubject.asObservable(); // Observable to share user name
+  userName$ = this.userNameSubject.asObservable();
 
   setUserName(name: string) {
     console.log("username:"+name);
