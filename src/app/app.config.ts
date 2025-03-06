@@ -1,12 +1,44 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Routes, withHashLocation } from '@angular/router';
 
-import { routes } from './app.routes';
+
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient } from '@angular/common/http';
+import { HomeComponent } from './components/home/home.component';
+import { AboutusComponent } from './components/aboutus/aboutus.component';
+import { ServicesComponent } from './components/services/services.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { AdminLoginComponent } from './components/admin-login/admin-login.component';
+import { AdminDashboardComponent } from './components/layout/admin-dashboard/admin-dashboard.component';
+import { CategoriesComponent } from './components/admin/categories/categories.component';
+import { CategoryFormComponent } from './components/admin/category-form/category-form.component';
+import { SubcategoriesComponent } from './components/admin/subcategories/subcategories.component';
+import { ProductsComponent } from './components/admin/products/products.component';
+import { ChangepasswordComponent } from './components/admin/changepassword/changepassword.component';
+
+
+const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'about-us', component: AboutusComponent },
+  { path: 'services', component: ServicesComponent },
+  { path: 'footer', component: FooterComponent },
+  { path: 'login', component: AdminLoginComponent },
+  {
+    path: 'admin',
+    component: AdminDashboardComponent,
+    children: [
+      { path: 'categories', component: CategoriesComponent },
+      { path: 'category-form', component: CategoryFormComponent },
+      { path: 'subcategories', component: SubcategoriesComponent },
+      { path: 'products', component: ProductsComponent },
+      { path: 'change-password', component: ChangepasswordComponent }
+    ]
+  },
+  { path: '**', redirectTo: '', pathMatch: 'full' } // Redirect unknown routes to home
+];
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes),
+  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes,withHashLocation()),
     provideHttpClient(), provideClientHydration(withEventReplay()), provideAnimationsAsync(), provideAnimationsAsync()]
 };

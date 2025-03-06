@@ -6,8 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "serve:ssr:comclinic-laptop-store": "node dist/comclinic-laptop-store/server/server.mjs"
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
@@ -25,7 +24,6 @@
     "@angular/ssr": "^19.0.6",
     "@paypal/paypal-js": "^8.2.0",
     "bootstrap": "^5.3.3",
-    "express": "^4.18.2",
     "ngx-owl-carousel-o": "^19.0.0",
     "ngx-toastr": "^19.0.0",
     "rxjs": "~7.8.0",
