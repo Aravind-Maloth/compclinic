@@ -45,7 +45,7 @@ export class SubcategoriesComponent implements OnInit{
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
         this.subcategories = data;
-        console.log(data);
+        console.log("subcategories Data:"+data);
       },
       (error) => {
         console.error('Error fetching subcategories', error);

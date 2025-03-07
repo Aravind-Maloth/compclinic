@@ -37,6 +37,7 @@ export class ProductsComponent implements OnInit{
   products: Product[] = [];
   displayedColumns: string[] = ['name', 'price', 'stock', 'productImage', 'actions'];
   dataSource = new MatTableDataSource<Product>();
+  filteredProducts: Product[] = [];
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
@@ -51,9 +52,9 @@ export class ProductsComponent implements OnInit{
   loadProducts() {
     this.productService.getProducts().subscribe(
       (data) => {
-
-        this.products = data;  
-        this.dataSource.data = data; // ✅ Assign data to dataSource
+        this.products = data;
+        this.filteredProducts = [...this.products]; // Maintain a copy for filtering
+        this.dataSource.data = this.filteredProducts;
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
         console.log('data of products:'+this.products);
@@ -66,10 +67,15 @@ export class ProductsComponent implements OnInit{
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.dataSource.filter = filterValue;
-
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage(); // ✅ Reset to first page after filtering
+    this.filteredProducts = this.products.filter(product =>
+      product.productName.toLowerCase().includes(filterValue) ||
+      product.price.toString().includes(filterValue) ||
+      product.stock.toString().includes(filterValue)
+    );
+ 
+    this.dataSource.data = this.filteredProducts;
+    if (this.paginator) {
+      this.paginator.firstPage();
     }
   }
 

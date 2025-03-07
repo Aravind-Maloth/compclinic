@@ -44,6 +44,7 @@ errorMessage:string="";
   }
   
   preventNumbers(event: KeyboardEvent) {
+    console.log("preventNumbers..")
     const inputChar = String.fromCharCode(event.charCode);
     const currentValue = (event.target as HTMLInputElement).value + inputChar;
     
@@ -56,7 +57,7 @@ errorMessage:string="";
   saveCategory() {
     console.log("save...")
     if (!this.categoryName.trim()) {
-      alert('Category name cannot be empty!');
+     this.errorMessage ="CategoryName Should not be empty";
       return;
     }
 
@@ -64,8 +65,10 @@ errorMessage:string="";
       console.log("isAdd"+this.isAddMode)
       const newCategory: Category = { categoryName: this.categoryName, createdBy: 1,status: 0};
       this.categoryService.addCategory(newCategory).subscribe((data) => {
-        if (data && data !== "Category Saved Successfully") {
+        
+        if (data && data !== "Category Saved Successfully..") {
           this.errorMessage = data;
+          return;
         } else {
           this.errorMessage = "";
         }
