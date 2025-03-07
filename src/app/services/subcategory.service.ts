@@ -22,18 +22,18 @@ export class SubcategoryService {
   constructor(private http: HttpClient) {}
 
   getSubcategories(): Observable<Subcategory[]> {
-    return this.http.get<Subcategory[]>(this.apiUrl);
+    return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories`);
   }
 
   addSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.post<string>(this.apiUrl,  { responseType: 'text' });
+    return this.http.post<string>(`${this.apiUrl}/api/admin/subcategories`,  { responseType: 'text' });
   }
 
   updateSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.put<string>(`${this.apiUrl}/update/${subcategory.subcategoryId}`, subcategory, { responseType: 'text' as 'json' });
+    return this.http.put<string>(`${this.apiUrl}/api/admin/subcategories/update/${subcategory.subcategoryId}`, subcategory, { responseType: 'text' as 'json' });
   }
 
   deleteSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.put<string>(`${this.apiUrl}/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`, { responseType: 'text' as 'json' });
+    return this.http.put<string>(`${this.apiUrl}/api/admin/subcategories/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`, { responseType: 'text' as 'json' });
   }
 }

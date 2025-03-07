@@ -19,19 +19,19 @@ export class CategoryService {
   constructor(private http: HttpClient) {}
 
   getCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>(this.baseUrl);
+    return this.http.get<Category[]>(`${this.baseUrl}/api/categories`);
   }
 
 
 addCategory(category: Category): Observable<string> {
-  return this.http.post<string>(`${this.baseUrl}`, category, { responseType: 'text' as 'json' });
+  return this.http.post<string>(`${this.baseUrl}/api/categories`, category, { responseType: 'text' as 'json' });
 }
 
 updateCategory(category: Category): Observable<string> {
-  return this.http.put<string>(`${this.baseUrl}/${category.categoryId}`, category, { responseType: 'text' as 'json' });
+  return this.http.put<string>(`${this.baseUrl}/api/categories/${category.categoryId}`, category, { responseType: 'text' as 'json' });
 }
 
 deleteCategory(category: Category): Observable<string> {
-  return this.http.delete<string>(`${this.baseUrl}/${category.categoryId}?status=${category.status}`, { responseType: 'text' as 'json' });
+  return this.http.delete<string>(`${this.baseUrl}/api/categories/${category.categoryId}?status=${category.status}`, { responseType: 'text' as 'json' });
 }
 }

@@ -16,7 +16,7 @@ export class LoginService {
 
   changePassword(currentPassword: string, newPassword: string, createdBy: number): Observable<{ message: string }> {
     const body = { currentPassword, newPassword, createdBy };
-    return this.http.post<{ message: string }>(`${this.apiUrl}/changePassword`, body);
+    return this.http.post<{ message: string }>(`${this.apiUrl}/api/admins/changePassword`, body);
   }
 
   logout() {

@@ -28,7 +28,7 @@ export class ProductService {
 
   
   addProduct(formData: FormData): Observable<Product> {
-    return this.http.post<Product>(`${this.apiUrl}/create`, formData);
+    return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
   }
 
   // addProduct(formData: FormData): Observable<HttpResponse<Product>> {
@@ -47,12 +47,12 @@ export class ProductService {
   
   /** Fetch all products */
   getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl);
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products`);
   }
 
   /** Fetch a single product by ID */
   getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+    return this.http.get<Product>(`${this.apiUrl}/api/admin/products/${id}`);
   }
 
   /** Add a new product */
@@ -60,13 +60,13 @@ export class ProductService {
 
   /** Update an existing product */
   updateProduct(id: number, formData: FormData): Observable<Product> {
-    return this.http.put<Product>(`${this.apiUrl}/update/${id}`, formData);
+    return this.http.put<Product>(`${this.apiUrl}/api/admin/products/update/${id}`, formData);
   }
 
 
   /** Delete a product */
   deleteProduct(id: number, status: number): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/updateProduct/${id}?status=${status}`, {}); // ✅ Pass an empty body
+    return this.http.put<void>(`${this.apiUrl}/api/admin/products/updateProduct/${id}?status=${status}`, {}); // ✅ Pass an empty body
 }
 
 }
