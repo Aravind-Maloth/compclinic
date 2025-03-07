@@ -146,6 +146,7 @@ for (let pair of formData.entries()) {
   
     if(this.isAddMode){
     this.productService.addProduct(formData).subscribe(() => {
+      alert("Product Added Successfully..");
       this.dialogRef.close(true);
     }, error => {
       console.error("Error:", error);

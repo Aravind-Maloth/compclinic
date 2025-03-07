@@ -35,7 +35,7 @@ export class SubCategoryFormComponent implements OnInit{
   categories: Category[] = [];
   isAddMode: boolean = true;
   status: number = 0; 
-
+  errorMessage :string= "";
   constructor(
     private subCategoryService: SubcategoryService,
     private categoryService: CategoryService,
@@ -58,6 +58,16 @@ export class SubCategoryFormComponent implements OnInit{
     this.loadCategories();
   }
 
+  preventNumbers(event: KeyboardEvent) {
+    const inputChar = String.fromCharCode(event.charCode);
+    const currentValue = (event.target as HTMLInputElement).value + inputChar;
+    
+    // If the current value is only numbers, prevent the input
+    if (/^\d+$/.test(currentValue)) {
+      event.preventDefault();
+    }
+  }
+
   loadCategories() {
     console.log("Entered into load categories")
     this.categoryService.getCategories().subscribe(
@@ -73,19 +83,37 @@ export class SubCategoryFormComponent implements OnInit{
   }
 
   saveSubCategory() {
+
+    console.log("subcategoryName..."+this.subcategoryName)
+    console.log("categoryId..."+this.categoryId)
+    
+    if(this.categoryId==0){
+      this.errorMessage = "Select Category";
+      return;
+    }
     if (!this.subcategoryName.trim()) {
-      alert('Category name cannot be empty!');
+      this.errorMessage ="Subcategory Name should not be empty"
       return;
     }
 
     if (this.isAddMode) {
       console.log("addmode...")
       const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0};
+      console.log("subcategory Input Data:"+newCategory);
       this.subCategoryService.addSubcategory(newCategory).subscribe(
+        
         (data) => {
-          console.log("Data....")
-          alert('SubCategory added successfully!');
+          console.log("data:"+data);
+          if(data && data !== "Subcategory Added Successfully..") {
+            console.log("exists");
+          this.errorMessage = data;
+          return;
+          this.dialogRef.close(false);
+        } else {
+          console.log("success");
+          alert(data);
           this.dialogRef.close(true);
+        }
         },
         (error) => {
           console.log("Error....")
