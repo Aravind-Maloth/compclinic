@@ -17,7 +17,7 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl = 'http://comp-clinic-backend-qa.us-east-1.elasticbeanstalk.com:8080';
+  private apiUrl = 'http://34.233.136.131:8080';
 
   constructor(private http: HttpClient) {}
 
