@@ -42,7 +42,7 @@ export class AdminLoginComponent {
       this.loginService.login(this.loginForm.value).subscribe(
         (response) => {
           // localStorage.setItem('adminToken', response.token); // Store token
-          this.router.navigate(['/admin/dashboard']); // Navigate after login
+          this.router.navigate(['/admin']); // Navigate after login
           console.log('Login Response:', response.name);
           this.service.setUserName(response.name);
         },
