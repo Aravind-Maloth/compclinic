@@ -48,45 +48,34 @@ export class ProductsComponent implements OnInit{
     
   }
 
-  ngAfterViewInit() {
-    if (this.paginator) {
-      this.dataSource.paginator = this.paginator;
-    } else {
-      console.error("Paginator is not initialized yet!");
-    }
-  
-    if (this.sort) {
-      this.dataSource.sort = this.sort;
-    }
-  }
-  
+  /** Fetch all products */
   loadProducts() {
     this.productService.getProducts().subscribe(
       (data) => {
         this.products = data;
-        this.filteredProducts = [...this.products]; // Maintain filtered copy
-        this.dataSource = new MatTableDataSource(this.filteredProducts);
-        setTimeout(() => {  // 🔥 Ensure paginator is assigned after view initialization
-          if (this.paginator) {
-            this.dataSource.paginator = this.paginator;
-          }
-          if (this.sort) {
-            this.dataSource.sort = this.sort;
-          }
-        });
+        this.filteredProducts = [...this.products]; // Maintain a copy for filtering
+        this.dataSource.data = this.filteredProducts;
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        console.log('data of products:'+this.products);
       },
       (error) => {
-        console.error("Error fetching products", error);
+        console.error('Error fetching products', error);
       }
     );
   }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.dataSource.filter = filterValue;  // ✅ Use `MatTableDataSource` built-in filter
-  
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage(); // ✅ Reset to first page after filtering
+    this.filteredProducts = this.products.filter(product =>
+      product.productName.toLowerCase().includes(filterValue) ||
+      product.price.toString().includes(filterValue) ||
+      product.stock.toString().includes(filterValue)
+    );
+ 
+    this.dataSource.data = this.filteredProducts;
+    if (this.paginator) {
+      this.paginator.firstPage();
     }
   }
 
@@ -135,6 +124,8 @@ export class ProductsComponent implements OnInit{
   }
   
   onToggleStatus(product: Product) {
+    
+   
 
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
