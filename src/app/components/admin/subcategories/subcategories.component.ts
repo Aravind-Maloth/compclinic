@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,45 +7,64 @@ import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { SubCategoryFormComponent } from '../subcategory-form/subcategory-form.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-subcategories',
+  standalone: true,
   imports: [
     CommonModule,
-     MatButtonModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatListModule,
-        MatIconModule,
-        FormsModule,
-        MatTableModule,
-        MatSlideToggleModule
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatListModule,
+    MatIconModule,
+    FormsModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSlideToggleModule
   ],
   templateUrl: './subcategories.component.html',
   styleUrl: './subcategories.component.css'
 })
-export class SubcategoriesComponent implements OnInit{
-  subcategories: Subcategory[] = [];
+export class SubcategoriesComponent implements OnInit, AfterViewInit {
+  displayedColumns: string[] = ['categoryName', 'name']; // ✅ Fixed missing column
+  dataSource = new MatTableDataSource<Subcategory>();
 
-  constructor(private subcategoryService: SubcategoryService,
-     private dialog: MatDialog
-  ) {}
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+  constructor(private subcategoryService: SubcategoryService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
-    console.log('ngonInit..');
     this.loadSubcategories();
   }
 
-  loadSubcategories() {    
-    console.log('data..');
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.dataSource.paginator = this.paginator; // ✅ Ensure paginator is assigned after view loads
+    });
+  }
+
+  loadSubcategories() {
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
-        this.subcategories = data;
-        console.log("subcategories Data:"+data);
+        console.log('Subcategory data:', data); // ✅ Debug API response
+
+        if (data && data.length > 0) {
+          this.dataSource.data = data;
+          setTimeout(() => {
+            if (this.paginator) {
+              this.dataSource.paginator = this.paginator; // ✅ Assign paginator after data loads
+              this.paginator.length=data.length;
+            }
+          });
+        } else {
+          console.warn('No subcategories received');
+        }
       },
       (error) => {
         console.error('Error fetching subcategories', error);
@@ -54,50 +73,36 @@ export class SubcategoriesComponent implements OnInit{
   }
 
   openAddSubCategoryDialog() {
-      const dialogRef = this.dialog.open(SubCategoryFormComponent, { 
-        width: '500px',  // Ensure form fits properly
-    height: 'auto',
-    disableClose: true});
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadSubcategories();
+      }
+    });
+  }
+
+  openEditCategoryForm(subcategory: Subcategory) {
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true, data: subcategory });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadSubcategories();
+      }
+    });
+  }
+
+  onToggleStatus(subcategory: Subcategory) {
+    const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
+    subcategory.updateSubProductStatus = newStatus;
   
-      dialogRef.afterClosed().subscribe(result => {
-        if (result) {
-          this.loadSubcategories(); // Refresh category list
-        }
-      });
-    }
-
-    openEditCategoryForm(subcategory: Subcategory) {
-        console.log('Opening edit category form:', subcategory);
-      
-        const dialogRef = this.dialog.open(SubCategoryFormComponent, {
-          width: '500px',
-         height: 'auto',  // Let height adjust dynamically
-        
-        disableClose: true,
-
-          data: subcategory  
-        });
-      
-        dialogRef.afterClosed().subscribe(result => {
-          if (result) {
-            this.loadSubcategories(); // Refresh category list
-          }
-        });
-      }
-      
-      onToggleStatus(subcategory: Subcategory) {
-        const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
-        subcategory.updateSubProductStatus= newStatus;
-        console.log(`Updating category ${subcategory.subcategoryId} status to: ${newStatus}`);
-        
-        this.subcategoryService.deleteSubcategory(subcategory)
-          .subscribe(
-            () => {
-              subcategory.updateSubProductStatus = newStatus;  // ✅ Update UI after successful API call
-              console.log(`Category ${subcategory.categoryId} status updated successfully!`);
-            },
-            (error) => console.error('Error updating category status', error)
-          );
-      }
-      
+    this.subcategoryService.updatecategoryStatus(subcategory)
+      .subscribe(
+        (data) => {
+          alert(data);
+          this.loadSubcategories(); // ✅ Reload only the data after alert
+        },
+        (error) => console.error('Error updating subcategory status', error)
+      );
+  }
 }

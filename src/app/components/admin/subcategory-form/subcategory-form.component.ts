@@ -36,6 +36,7 @@ export class SubCategoryFormComponent implements OnInit{
   isAddMode: boolean = true;
   status: number = 0; 
   errorMessage :string= "";
+
   constructor(
     private subCategoryService: SubcategoryService,
     private categoryService: CategoryService,
@@ -70,7 +71,7 @@ export class SubCategoryFormComponent implements OnInit{
 
   loadCategories() {
     console.log("Entered into load categories")
-    this.categoryService.getCategories().subscribe(
+    this.categoryService.getActiveCategories().subscribe(
       (data) => {
         console.log("Response:"+data); 
         this.categories = data;
@@ -98,13 +99,13 @@ export class SubCategoryFormComponent implements OnInit{
 
     if (this.isAddMode) {
       console.log("addmode...")
-      const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0};
+      const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0,categoryName:""};
       console.log("subcategory Input Data:"+newCategory);
       this.subCategoryService.addSubcategory(newCategory).subscribe(
         
         (data) => {
           console.log("data:"+data);
-          if(data && data !== "Subcategory Added Successfully..") {
+          if(data && data !== "Subcategory Added Successfully") {
             console.log("exists");
           this.errorMessage = data;
           return;
@@ -128,8 +129,8 @@ export class SubCategoryFormComponent implements OnInit{
         categoryId:this.data?.categoryId,
         subcategoryName: this.subcategoryName, 
         createdBy: 1,
-        updateSubProductStatus: this.status
-
+        updateSubProductStatus: this.status,
+        categoryName:""
       };
       this.subCategoryService.updateSubcategory(updatedCategory).subscribe(() => {
         alert('Category updated successfully!');

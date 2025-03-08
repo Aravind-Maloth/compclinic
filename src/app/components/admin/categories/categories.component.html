@@ -4,7 +4,7 @@
 </button>
 
 <div class="table-container">
-  <table mat-table [dataSource]="categories" class="mat-elevation-z8 full-width-table">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table">
     
     <!-- ID Column -->
      <ng-container matColumnDef="id">
@@ -36,7 +36,10 @@
       </td>
     </ng-container>
 
-     <tr mat-header-row *matHeaderRowDef="['id', 'name', 'actions']"></tr> -->
-    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'actions'];"></tr>
-  </table>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
 </div>

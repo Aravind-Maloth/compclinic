@@ -1,0 +1,48 @@
+<h2>Subcategories</h2>
+<button mat-raised-button color="primary" (click)="openAddSubCategoryDialog()">
+  Add Subcategory
+</button>
+
+<div class="table-container">
+<table mat-table [dataSource]="subcategories" class="mat-elevation-z8">
+  
+  <!-- ID Column -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let subcategory"> {{ subcategory.subcategoryId }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="categoryId">
+    <th mat-header-cell *matHeaderCellDef> CategoryID </th>
+    <td mat-cell *matCellDef="let subcategory"> {{ subcategory.categoryId }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="categoryName">
+    <th mat-header-cell *matHeaderCellDef> CategoryName </th>
+    <td mat-cell *matCellDef="let subcategory"> {{ subcategory.categoryName }} </td>
+  </ng-container>
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Name </th>
+    <td mat-cell *matCellDef="let subcategory"> 
+      <div class="category-actions">
+        <span>{{ subcategory.subcategoryName }}</span>
+
+        <!-- Edit Button -->
+        <button mat-icon-button color="accent" (click)="openEditCategoryForm(subcategory)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <!-- Toggle Switch -->
+        <mat-slide-toggle 
+          [checked]="subcategory.updateSubProductStatus === 1" 
+          (change)="onToggleStatus(subcategory)">
+        </mat-slide-toggle>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['id', 'name','categoryName']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['id', 'name','categoryName'];"></tr>
+
+</table>
