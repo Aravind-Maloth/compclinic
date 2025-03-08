@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';  // ✅ Import MatIconModule
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Category, CategoryService } from '../../../services/category.service';
 import { CategoryFormComponent } from '../category-form/category-form.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-categories',
@@ -16,6 +17,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
     MatButtonModule,
     MatIconModule,   // ✅ Add MatIconModule here
     MatTableModule,
+    MatPaginatorModule,
     MatSlideToggleModule
   ],
   templateUrl: './categories.component.html',
@@ -23,6 +25,10 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 })
 export class CategoriesComponent implements OnInit {
   categories: Category[] = [];
+  displayedColumns: string[] = ['id', 'name', 'actions'];
+  dataSource = new MatTableDataSource<Category>();
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
   constructor(private categoryService: CategoryService,
     private dialog: MatDialog
   ) {}
@@ -31,11 +37,19 @@ export class CategoriesComponent implements OnInit {
     this.loadCategories();
   }
 
+  ngAfterViewInit(): void {
+    this.dataSource.paginator = this.paginator;
+  }
+
   loadCategories() {
     this.categoryService.getCategories().subscribe(
       (data) => {
-        this.categories = data;
-        console.log("categoriesdata"+this.categories);
+        this.dataSource.data = data;
+        setTimeout(() => {
+          if (this.paginator) {
+            this.dataSource.paginator = this.paginator;
+          }
+        });
       },
       (error) => {
         console.error('Error fetching categories', error);

@@ -10,6 +10,7 @@ export interface Subcategory {
   categoryId?: number;
   createdBy:number;
   updateSubProductStatus:number;
+  categoryName:string;
 }
 
 @Injectable({
@@ -17,7 +18,7 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl = 'http://34.233.136.131:8080';
+  private apiUrl =  'http://comp-clinic-backend-qa.us-east-1.elasticbeanstalk.com:8080';
 
   constructor(private http: HttpClient) {}
 
@@ -25,15 +26,27 @@ export class SubcategoryService {
     return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories`);
   }
 
+  getSubcategory(subcategoryId: number): Observable<Subcategory> {
+    return this.http.get<Subcategory>(`${this.apiUrl}/api/admin/subcategories/${subcategoryId}`);
+  }
+
+  getActiveSubCategories(num:number): Observable<Subcategory[]> {
+    return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/active/${num}`);
+  }
+
+  
   addSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.post<string>(`${this.apiUrl}/api/admin/subcategories`,  { responseType: 'text' });
+    return this.http.post<string>(`${this.apiUrl}/api/admin/subcategories`,subcategory, { responseType: 'text' as 'json' });
   }
 
   updateSubcategory(subcategory: Subcategory): Observable<string> {
     return this.http.put<string>(`${this.apiUrl}/api/admin/subcategories/update/${subcategory.subcategoryId}`, subcategory, { responseType: 'text' as 'json' });
   }
 
-  deleteSubcategory(subcategory: Subcategory): Observable<string> {
-    return this.http.put<string>(`${this.apiUrl}/api/admin/subcategories/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`, { responseType: 'text' as 'json' });
+  updatecategoryStatus(subcategory: Subcategory): Observable<string> {
+    return this.http.put(`${this.apiUrl}/api/admin/subcategories/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`, 
+      {}, 
+      { responseType: 'text' } 
+    );
   }
 }

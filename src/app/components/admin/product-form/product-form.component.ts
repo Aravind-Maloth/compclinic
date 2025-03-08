@@ -41,8 +41,9 @@ export class ProductFormComponent implements OnInit {
   selectedFile: File | null = null;
   isAddMode : boolean = true;
   productId: number=0;
-
+  errorMessage: string ="";
   selectedFileName: string = '';
+  categoryId: number=0;
 
   constructor(
     private fb: FormBuilder,
@@ -59,6 +60,8 @@ export class ProductFormComponent implements OnInit {
       this.selectedFileName = data?.imageName;
       this.isAddMode = false;
       this.productId = data?.productId
+      console.log("subcategoryId value:"+data?.subcategoryId);
+      this.getCategoryId(data?.subcategoryId);
     }
     console.log("No Data"+this.isAddMode);
 
@@ -68,6 +71,7 @@ export class ProductFormComponent implements OnInit {
       price: [data?.price || '', [Validators.required, Validators.min(0)]],
       stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
       subcategoryId: [data?.subcategoryId || '', Validators.required],
+      
       createdBy: [data?.createdBy || '', Validators.required],
       updatedBy: [data?.updatedBy || '', Validators.required],
       imageFile: [''],
@@ -75,22 +79,66 @@ export class ProductFormComponent implements OnInit {
     });
   }
 
-  
-// onFileSelected(event: any) {
-//   const file = event.target.files[0];
-//   if (file) {
-//     this.selectedFileName = file.name;
-//   }
-// }
-
   ngOnInit(): void {
     // Fetch categories
-    this.subcategoryService.getSubcategories().subscribe((data) => {
+    /*this.subcategoryService.getSubcategories().subscribe((data) => {
+      this.subcategories = data;
+    });*/
+   
+    this.loadCategories();
+    this.productForm.get('subcategoryId')?.disable();
+  }
+
+  onCategoryChange(categoryId: number) {
+    this.categoryId = categoryId;
+  
+    if (categoryId) {
+      this.productForm.get('subcategoryId')?.enable(); // Enable subcategory dropdown
+      this.loadSubcategories(categoryId);
+    } else {
+      this.productForm.get('subcategoryId')?.disable(); // Keep it disabled if no category selected
+      this.subcategories = []; // Clear subcategories
+    }
+  }
+
+  loadCategories() {
+    console.log("Entered into load categories")
+    this.categoryService.getActiveCategories().subscribe(
+      (data) => {
+        console.log("Response:"+data); 
+        this.categories = data;
+        console.log("Categories Data:"+this.categories);
+      },
+      (error) => {
+        console.error('Error fetching categories', error);
+      }
+    );
+  }
+
+  getCategoryId(subcategoryId: number) {
+    this.subcategoryService.getSubcategory(subcategoryId).subscribe(
+      (data) => {
+        console.log("categoryId value:", data.categoryId);
+        this.categoryId = data.categoryId ?? 0;
+        
+        // ✅ Update the form with the correct categoryId
+        this.productForm.patchValue({ categoryId: this.categoryId });
+  
+        // ✅ Find the categoryName based on the selected categoryId
+        const selectedCategory = this.categories.find(category => category.categoryId === this.categoryId);
+        console.log("Category Name:", selectedCategory?.categoryName);
+      },
+      (error) => {
+        console.error("Error fetching categoryId:", error);
+      }
+    );
+  }
+  
+
+  loadSubcategories(categoryId: number){
+    this.subcategoryService.getActiveSubCategories(categoryId).subscribe((data) => {
       this.subcategories = data;
     });
-
-    // Fetch subcategories
-   
   }
 
   onFileSelected(event: any) {
@@ -101,16 +149,36 @@ export class ProductFormComponent implements OnInit {
       console.log('Selected File:', file);
     }
   }
-  
-
-  // onFileSelected(event: any) {
-  //   this.selectedFile = event.target.files[0];
-  // }
 
   saveProduct() {
     console.log("entered into saveProduct() method...");
   
-    // Convert DTO into a JSON Blob
+    if(this.productForm.value.productName==""){
+      this.errorMessage = "Product Name should not be Empty";
+      return;
+    }
+
+    if(this.productForm.value.description==""){
+      this.errorMessage = "Product Description should not be Empty";
+      return;
+    }
+
+    if(this.productForm.value.price==""){
+      this.errorMessage = "Price should not be Empty";
+      return;
+    }
+
+    if(this.productForm.value.stock==""){
+      this.errorMessage = "stock should not be Empty";
+      return;
+    }
+    
+    if(this.productForm.value.subcategoryId==""){
+      this.errorMessage = "Select SubCategory";
+      return;
+    }
+
+    this.errorMessage="";
     const product : Product= {
       productId:0,
       productName: this.productForm.value.productName,

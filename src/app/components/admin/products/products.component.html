@@ -57,4 +57,4 @@
 </table>
  
  
-<mat-paginator *ngIf="filteredProducts.length > 0" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+<mat-paginator *ngIf="filteredProducts.length > 0"  [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
