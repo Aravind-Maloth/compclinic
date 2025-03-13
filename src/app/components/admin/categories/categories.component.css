@@ -39,3 +39,16 @@
   background-color: rgb(120, 213, 120) !important;
   margin-bottom: 20px;
 }
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  width: 50%;
+}
+
+.search{
+  margin-bottom: 0;
+}

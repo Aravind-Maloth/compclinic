@@ -1,4 +1,12 @@
 <h2>Subcategories</h2>
+<div class="search-container search">
+  <mat-form-field appearance="outline" class="search-bar">
+    <mat-label>Search Sub-Category</mat-label>
+    <input matInput (change)="applyFilter($event)" placeholder="Search by Name">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</div>
+
 <button mat-raised-button class="addSub" (click)="openAddSubCategoryDialog()">
   Add Subcategory
 </button>

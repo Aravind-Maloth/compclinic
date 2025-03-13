@@ -255,14 +255,14 @@ for (let pair of formData.entries()) {
   }
 
   async getProductByName(name:any){
-  this.productService.getProducts().subscribe((result)=>{
-    if(result){
-      this.productData = result.filter((x) =>
-        x.productName.toLowerCase().includes(name)
-      );
-    }
-  })
-}
+    this.productService.getProducts().subscribe((result)=>{
+      if(result){
+        this.productData = result.filter((x) =>
+          x.productName.toLowerCase().includes(name)
+        );
+      }
+    });
+  }
 }
 
 
