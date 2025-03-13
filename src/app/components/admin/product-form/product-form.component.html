@@ -39,7 +39,7 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-     
+
 
 <!-- Subcategory Selection -->
 <mat-form-field appearance="fill">
@@ -56,10 +56,10 @@
 
 <div class="upload-container">
   <mat-icon class="upload-icon">cloud_upload</mat-icon>
-  
+
   <!-- Display Selected File Name -->
   <div *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</div>
-  
+
   <label for="file-upload">Upload Image</label>
   <input type="file" id="file-upload" (change)="onFileSelected($event)" />
 </div>
@@ -68,7 +68,7 @@
     <!-- Buttons -->
     <div class="button-group">
       <button class="submit-btn" mat-raised-button color="primary" type="submit">
-        {{ isAddMode ? 'Add Product' : 'Update Product' }}
+        {{ isAddMode ? 'Save Product' : 'Update Product' }}
       </button>
       <button class="cancel-btn" mat-button (click)="closeDialog()">Cancel</button>
     </div>

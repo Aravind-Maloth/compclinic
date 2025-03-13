@@ -35,3 +35,7 @@
   align-items: center;
   gap: 50px; /* Adds spacing between the edit button and toggle */
 }
+.addCat{
+  background-color: rgb(120, 213, 120) !important;
+  margin-bottom: 20px;
+}
