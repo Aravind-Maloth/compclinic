@@ -45,7 +45,7 @@ export class ProductsComponent implements OnInit{
 
   ngOnInit(): void {
     this.loadProducts();
-    
+
   }
 
   /** Fetch all products */
@@ -72,7 +72,7 @@ export class ProductsComponent implements OnInit{
       product.price.toString().includes(filterValue) ||
       product.stock.toString().includes(filterValue)
     );
- 
+
     this.dataSource.data = this.filteredProducts;
     if (this.paginator) {
       this.paginator.firstPage();
@@ -81,7 +81,10 @@ export class ProductsComponent implements OnInit{
 
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '400px'
+      width: '400px',
+      height : '500px',
+      panelClass: 'custom-dialog-container' // Add custom class for styling
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -100,32 +103,26 @@ export class ProductsComponent implements OnInit{
     }
     return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
   }
-  
-  
 
   openEditProductForm(product: Product) {
-    
     console.log('Opening edit product form:', product);
-  
+
     const dialogRef = this.dialog.open(ProductFormComponent, {
       width: '500px',
-     height: 'auto',  // Let height adjust dynamically
-    
+      height: 'auto',  // Let height adjust dynamically
       disableClose: true,
-
-      data: product  // ✅ Pass the category object as data
+      data: product  // ✅ Pass the product object as data
     });
-  
+
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadProducts(); // Refresh category list
+        this.loadProducts(); // Refresh product list
+        alert('Product updated successfully!'); // ✅ Show success message
       }
     });
   }
-  
+
   onToggleStatus(product: Product) {
-    
-   
 
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;

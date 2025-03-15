@@ -22,11 +22,11 @@ export interface Product {
 })
 export class ProductService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 
-  
+
   addProduct(formData: FormData): Observable<Product> {
     return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
   }
@@ -42,9 +42,9 @@ export class ProductService {
   //     })
   //   );
   // }
-  
-  
-  
+
+
+
   /** Fetch all products */
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products`);
@@ -56,7 +56,7 @@ export class ProductService {
   }
 
   /** Add a new product */
- 
+
 
   /** Update an existing product */
   updateProduct(id: number, formData: FormData): Observable<Product> {

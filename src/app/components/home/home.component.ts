@@ -36,5 +36,5 @@ export class HomeComponent {
     { name: "Product 11", description: "Top seller.", price: 55, image: "assets/imges/img_11.png" },
     { name: "Product 12", description: "Excellent choice.", price: 60, image: "assets/imges/img_12.png" }
   ];
-  
+
 }

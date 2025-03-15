@@ -28,6 +28,8 @@
       <input matInput type="number" formControlName="stock" required />
     </mat-form-field>
 
+
+
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Category</mat-label>
       <mat-select formControlName="categoryId" (selectionChange)="onCategoryChange($event.value)" required>
@@ -39,7 +41,7 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-     
+
 
 <!-- Subcategory Selection -->
 <mat-form-field appearance="fill">
@@ -56,10 +58,10 @@
 
 <div class="upload-container">
   <mat-icon class="upload-icon">cloud_upload</mat-icon>
-  
+
   <!-- Display Selected File Name -->
   <div *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</div>
-  
+
   <label for="file-upload">Upload Image</label>
   <input type="file" id="file-upload" (change)="onFileSelected($event)" />
 </div>

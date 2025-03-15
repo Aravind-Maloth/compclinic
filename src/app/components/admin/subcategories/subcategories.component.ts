@@ -32,8 +32,9 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
   styleUrl: './subcategories.component.css'
 })
 export class SubcategoriesComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = ['categoryName', 'name']; // ✅ Fixed missing column
+  displayedColumns: string[] = ['categoryName', 'name','actions']; // ✅ Fixed missing column
   dataSource = new MatTableDataSource<Subcategory>();
+  originalSubcategoryName: string = '';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -95,7 +96,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   onToggleStatus(subcategory: Subcategory) {
     const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
     subcategory.updateSubProductStatus = newStatus;
-  
+
     this.subcategoryService.updatecategoryStatus(subcategory)
       .subscribe(
         (data) => {
