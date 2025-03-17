@@ -25,12 +25,12 @@
             </div>
           </td>
           <td>
-            <button >-</button>
-            <span> item.quantity </span>
-            <button >+</button>
+            <button (click)="productDecrement()">-</button>
+            <span> {{qantityCount}} </span>
+            <button (click)="productIncrement()" >+</button>
           </td>
-          <td>$ item.price.toFixed(2) </td>
-          <td><strong> (item.price * item.quantity).toFixed(2) </strong></td>
+          <td>${{product.price}} </td>
+          <td><strong> {{productPrice}} </strong></td>
           <button  class="delete-btn">🗑️</button>
         </tr>
       </tbody>
@@ -39,11 +39,11 @@
 
   <div class="order-summary">
     <h3>Order Summary</h3>
-    <p>Subtotal: <span> subtotal.toFixed(2)</span></p>
-    <p>Estimated Tax: <span> tax.toFixed(2) </span></p>
-    <p>Estimated Shipping & Handling: <span> shipping.toFixed(2) </span></p>
+    <p>Subtotal: <span> {{productPrice}} </span></p>
+    <p>Estimated Tax: <span> {{tax}} </span></p>
+    <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p>
     <hr />
-    <h4>Total: <span>total.toFixed(2) </span></h4>
+    <h4>Total: <span>{{totalPrice}} </span></h4>
     <button class="checkout-btn">Checkout</button>
   </div>
 </div>

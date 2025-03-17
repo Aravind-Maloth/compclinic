@@ -58,11 +58,11 @@ export class ProductFormComponent implements OnInit {
   errorMessage: string = '';
   selectedFileName: string = '';
   categoryId: number = 0;
-  categoryName :string ="";
+  categoryName: string = '';
   productData: Product[] = [];
   filename: string = '';
-  subcategoryid:number = 0;
-  subcategoryName :string ='';
+  subcategoryid: number = 0;
+  subcategoryName: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -89,7 +89,7 @@ export class ProductFormComponent implements OnInit {
       price: [data?.price || '', [Validators.required, Validators.min(0)]],
       stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
       subcategoryId: [data?.subcategoryId, Validators.required],
-      categoryId:[[0], Validators.required],
+      categoryId: [[0], Validators.required],
       createdBy: [data?.createdBy || ''],
       updatedBy: [data?.updatedBy || ''],
       imageFile: [''],
@@ -104,10 +104,8 @@ export class ProductFormComponent implements OnInit {
     this.productForm.get('subcategoryId')?.disable();
   }
 
-  onCategoryChange(event:any) {
-    let categoryId = parseInt(
-      (event.value ?? '') == '' ? '0' : event.value
-    );
+  onCategoryChange(event: any) {
+    let categoryId = parseInt((event.value ?? '') == '' ? '0' : event.value);
     console.log(categoryId);
 
     this.categoryId = categoryId;
@@ -146,12 +144,12 @@ export class ProductFormComponent implements OnInit {
         this.subcategoryid = data.subcategoryId;
         this.subcategoryName = data.subcategoryName;
 
-        console.log("subcategoryid value: "+this.subcategoryid);
-        console.log("subcategoryName value: "+this.subcategoryName);
+        console.log('subcategoryid value: ' + this.subcategoryid);
+        console.log('subcategoryName value: ' + this.subcategoryName);
 
         // ✅ Update the form with the correct categoryId
-        this.productForm.patchValue({ categoryId: this.categoryId});
-        this.productForm.patchValue({ subcategoryId: this.subcategoryid});
+        this.productForm.patchValue({ categoryId: this.categoryId });
+        this.productForm.patchValue({ subcategoryId: this.subcategoryid });
 
         // ✅ Find the categoryName based on the selected categoryId
         const selectedCategory = this.categories.find(
@@ -192,59 +190,70 @@ export class ProductFormComponent implements OnInit {
 
     // Validate category name (should not be empty)
     if (!productName) {
-        this.errorMessage = "Product Name should not be empty";
-        return;
+      this.errorMessage = 'Product Name should not be empty';
+      return;
     }
 
     // Ensure category name does not start with a special character
     if (/^[^a-zA-Z0-9]/.test(productName)) {
-        this.errorMessage = "Product Name should not start with a special character";
-        return;
+      this.errorMessage =
+        'Product Name should not start with a special character';
+      return;
     }
 
     if (/^\d/.test(productName)) {
-      this.errorMessage = "Product Name should not start with a number";
+      this.errorMessage = 'Product Name should not start with a number';
       return;
-  }
+    }
     // Ensure category name does not contain only numbers
     if (/^\d+$/.test(productName)) {
-        this.errorMessage = "Product Name should not contain only numbers";
-        return;
+      this.errorMessage = 'Product Name should not contain only numbers';
+      return;
     }
 
     // Ensure category name does not contain special characters
     if (!/^[a-zA-Z0-9 ]+$/.test(productName)) {
-        this.errorMessage = "Product Name should not contain special characters";
-        return;
+      this.errorMessage = 'Product Name should not contain special characters';
+      return;
     }
 
+    // Check if description starts with a special character
+    if (/^[^a-zA-Z0-9]/.test(description)) {
+      this.errorMessage =
+        'Product Description should not start with a special character';
+      return;
+    }
 
-   // Check if description starts with a special character
-   if (/^[^a-zA-Z0-9]/.test(description)) {
-    this.errorMessage = "Product Description should not start with a special character";
-    return;
-  }
+    // Check if description contains only numbers and symbols
+    if (/^[^a-zA-Z]*$/.test(description)) {
+      this.errorMessage =
+        'Product Description should contain at least one letter';
+      return;
+    }
 
-  // Check if description contains only numbers and symbols
-  if (/^[^a-zA-Z]*$/.test(description)) {
-    this.errorMessage = "Product Description should contain at least one letter";
-    return;
-  }
+    if (
+      this.productForm.value.price === '' ||
+      this.productForm.value.price == null
+    ) {
+      this.errorMessage = 'Price should not be empty';
+      return;
+    }
 
-  if (this.productForm.value.price === "" || this.productForm.value.price == null) {
-    this.errorMessage = "Price should not be empty";
-    return;
-}
-
-if (this.productForm.value.stock === "" || this.productForm.value.stock == null) {
-    this.errorMessage = "Stock should not be empty";
-    return;
-}
+    if (
+      this.productForm.value.stock === '' ||
+      this.productForm.value.stock == null
+    ) {
+      this.errorMessage = 'Stock should not be empty';
+      return;
+    }
 
     // Ensure price is a positive number
-    if (!/^\d+(\.\d+)?$/.test(this.productForm.value.price) || this.productForm.value.price <= 0) {
-        this.errorMessage = "Price should be a positive number";
-        return;
+    if (
+      !/^\d+(\.\d+)?$/.test(this.productForm.value.price) ||
+      this.productForm.value.price <= 0
+    ) {
+      this.errorMessage = 'Price should be a positive number';
+      return;
     }
 
     // Convert stock to an integer for proper comparison
@@ -256,21 +265,20 @@ if (this.productForm.value.stock === "" || this.productForm.value.stock == null)
     //     return;
     // }
 
-      // Ensure stock is a non-negative integer (zero or positive)
-      if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
-        this.errorMessage = "Stock should be zero or a positive integer";
-        return;
+    // Ensure stock is a non-negative integer (zero or positive)
+    if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
+      this.errorMessage = 'Stock should be zero or a positive integer';
+      return;
     }
 
-
-
-
-
-
-
-
-
-
+    if (this.productForm.value.price < 0) {
+      this.errorMessage = 'Price should not be less than 0';
+      return;
+    }
+    if (this.productForm.value.stock < 0) {
+      this.errorMessage = 'stock should not be less than 0';
+      return;
+    }
 
     if (this.productForm.value.subcategoryId == '') {
       this.errorMessage = 'Select SubCategory';
@@ -285,11 +293,11 @@ if (this.productForm.value.stock === "" || this.productForm.value.stock == null)
       price: this.productForm.value.price,
       stock: this.productForm.value.stock,
       subcategoryId: this.productForm.value.subcategoryId,
-      categoryId:this.productForm.value.categoryId,
+      categoryId: this.productForm.value.categoryId,
       adminId: 1,
       updateProductStatus: 0,
       productImage: this.selectedFile?.name ? this.selectedFile.name : '',
-      imageName:this.selectedFile?.name ? this.selectedFile.name : '',
+      imageName: this.selectedFile?.name ? this.selectedFile.name : '',
     };
     console.log('subcategory Value:' + this.productForm.value.subcategoryId);
 
@@ -326,24 +334,24 @@ if (this.productForm.value.stock === "" || this.productForm.value.stock == null)
       const searchTerm = this.productForm
         .get('productName')
         ?.value.toLowerCase();
-      this.getProductByName(searchTerm).subscribe((prds) => {
-        console.log('Products:', prds);
-        if (prds == null || prds.length === 0) {
-          this.productService.addProduct(formData).subscribe(
-            () => {
-              alert('Product Added Successfully..');
-              this.dialogRef.close(true);
-            },
-            (error) => {
-              console.error('Error:', error);
-            }
-          );
-        } else {
-          // Product already exists
-          alert('Product Already Existing..');
-          this.dialogRef.close(true);
-        }
-      });
+      console.log(searchTerm);
+      let prds = this.getProductByName(searchTerm);
+      console.log(prds);
+
+      if (prds == null) {
+        this.productService.addProduct(formData).subscribe(
+          () => {
+            alert('Product Added Successfully..');
+            this.dialogRef.close(true);
+          },
+          (error) => {
+            console.error('Error:', error);
+          }
+        );
+      } else {
+        alert('Product Already Existing..');
+        this.dialogRef.close(true);
+      }
     } else {
       this.productService.updateProduct(this.productId, formData).subscribe(
         () => {
@@ -360,13 +368,13 @@ if (this.productForm.value.stock === "" || this.productForm.value.stock == null)
     this.dialogRef.close();
   }
 
-  getProductByName(pname: string): Observable<Product[]> {
-    return this.productService.getProducts().pipe(
-      map((result) => {
-        return result.filter((x) =>
-          x.productName.toLowerCase().includes(pname.toLowerCase())
+  async getProductByName(name: any) {
+    this.productService.getProducts().subscribe((result) => {
+      if (result) {
+        this.productData = result.filter((x) =>
+          x.productName.toLowerCase().includes(name)
         );
-      })
-    );
+      }
+    });
   }
 }

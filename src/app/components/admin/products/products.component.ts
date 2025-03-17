@@ -68,9 +68,7 @@ export class ProductsComponent implements OnInit{
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
     this.filteredProducts = this.products.filter(product =>
-      product.productName.toLowerCase().includes(filterValue) ||
-      product.price.toString().includes(filterValue) ||
-      product.stock.toString().includes(filterValue)
+      product.productName && product.productName.toLowerCase().includes(filterValue)
     );
 
     this.dataSource.data = this.filteredProducts;
