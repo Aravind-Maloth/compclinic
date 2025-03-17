@@ -1,0 +1,54 @@
+.full-width-table {
+  width: 100%;
+  border-collapse: collapse; /* Ensures table spacing is uniform */
+  table-layout: fixed; /* Ensures all columns have equal width */
+}
+
+/* Ensure headers and cells have equal width and alignment */
+.mat-header-cell, .mat-cell {
+  text-align: center;
+  padding: 12px 8px;
+  font-size: 14px;
+  white-space: nowrap; /* Prevents text wrapping */
+}
+
+/* Define equal width for each column */
+.mat-column-id {
+  width: 15%;
+  text-align: center;
+}
+
+.mat-column-name {
+  width: 50%;
+  text-align: center;
+}
+
+.mat-column-actions {
+  width: 35%;
+  text-align: center;
+}
+
+/* Fix alignment for buttons and toggle */
+.category-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px; /* Adds spacing between the edit button and toggle */
+}
+.addCat{
+  background-color: rgb(120, 213, 120) !important;
+  margin-bottom: 20px;
+}
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  width: 50%;
+}
+
+.search{
+  margin-bottom: 0;
+}

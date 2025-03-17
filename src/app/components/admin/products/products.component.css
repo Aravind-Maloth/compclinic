@@ -1,3 +1,5 @@
+
+
 .title {
     text-align: center;
     font-size: 24px;
@@ -31,13 +33,4 @@
 
   button {
     margin-right: 8px;
-  }
-
-  .addProd{
-    background-color: rgb(120, 213, 120) !important;
-    margin-bottom: 20px;
-  }
-
-  .search{
-    margin-bottom: 0;
   }

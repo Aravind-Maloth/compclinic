@@ -3,25 +3,8 @@
     align-items: center; /* Ensures all elements align in a line */
     gap: 20px; /* Adjust spacing between elements */
   }
-
+  
   .category-actions span {
     flex-grow: 1; /* Ensures subcategory name takes up remaining space */
   }
-  .addSub{
-    background-color: rgb(120, 213, 120) !important;
-    margin-bottom: 20px;
-  }
-
-  .search-container {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .search-bar {
-    width: 50%;
-  }
-
-  .search{
-    margin-bottom: 0;
-  }
+  
