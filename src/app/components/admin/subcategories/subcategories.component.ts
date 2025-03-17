@@ -53,14 +53,16 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   loadSubcategories() {
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
-        console.log('Subcategory data:', data); // ✅ Debug API response
+        console.log('Subcategory data received:', data);
 
         if (data && data.length > 0) {
-          this.dataSource.data = data;
+          // ✅ Sorting: Enabled items (1) come first, Disabled items (0) come later
+          this.dataSource.data = data.sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
+
           setTimeout(() => {
             if (this.paginator) {
-              this.dataSource.paginator = this.paginator; // ✅ Assign paginator after data loads
-              this.paginator.length=data.length;
+              this.dataSource.paginator = this.paginator;
+              this.paginator.length = data.length;
             }
           });
         } else {
@@ -72,6 +74,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
       }
     );
   }
+
 
   openAddSubCategoryDialog() {
     const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
@@ -94,16 +97,24 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   }
 
   onToggleStatus(subcategory: Subcategory) {
-    const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
-    subcategory.updateSubProductStatus = newStatus;
+    // Toggle the status
+    subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
 
+    // Send the entire subcategory object to the backend
     this.subcategoryService.updatecategoryStatus(subcategory)
       .subscribe(
-        (data) => {
-          alert(data);
-          this.loadSubcategories(); // ✅ Reload only the data after alert
+        (response) => {
+          console.log('Status updated successfully:', response);
+
+          // ✅ Re-sort the table after toggling
+          this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
         },
-        (error) => console.error('Error updating subcategory status', error)
+        (error) => {
+          console.error('Error updating subcategory status:', error);
+          alert('Failed to update status. Please try again.');
+        }
       );
   }
+
+
 }

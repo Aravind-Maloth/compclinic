@@ -16,14 +16,25 @@ import { CategoryFormComponent } from './components/admin/category-form/category
 import { SubcategoriesComponent } from './components/admin/subcategories/subcategories.component';
 import { ProductsComponent } from './components/admin/products/products.component';
 import { ChangepasswordComponent } from './components/admin/changepassword/changepassword.component';
-
+import { DataRecoveryServicesComponent } from './data-recovery-services/data-recovery-services.component';
+import { DesktopLaptopRepComponent } from './desktop-laptop-rep/desktop-laptop-rep.component';
+import { NetworkserviceComponent } from './networkservice/networkservice.component';
+import { IpadRepComponent } from './ipad-rep/ipad-rep.component';
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { PartnerComponent } from './partner/partner.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'about-us', component: AboutusComponent },
   { path: 'services', component: ServicesComponent },
+  { path:'contact-us',component:ContactUsComponent},
   { path: 'footer', component: FooterComponent },
   { path: 'login', component: AdminLoginComponent },
+   { path:'datarecovery',component:DataRecoveryServicesComponent},
+    {path:'desktoprep',component:DesktopLaptopRepComponent},
+    {path:'ipadrep',component:IpadRepComponent},
+    {path:'networkservice',component:NetworkserviceComponent},
+    {path:'partner',component:PartnerComponent},
   {
     path: 'admin',
     component: AdminDashboardComponent,

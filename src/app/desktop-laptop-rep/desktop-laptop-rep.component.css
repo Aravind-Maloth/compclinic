@@ -1,0 +1,156 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+}
+
+.hero-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero Text */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+}
+
+.hero-text span {
+  color: orange;
+  padding-left: 14px;
+}
+
+/* Data Recovery Text */
+.data-recvory-text {
+  text-align: center;
+  font-size: 1.5rem;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 50px;
+}
+
+/* Our Service Title */
+.our-service {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: orange;
+  margin-top: 70px;
+}
+
+/* Services Section */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.services-card {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 400px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.services-card img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: cover;
+}
+
+.services-card div {
+  padding: 10px;
+  max-width: 180px;
+  height: auto;
+}
+
+.services-card div h3 {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 25px;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.services-card div p {
+  font-size: 14px;
+  line-height: 22px;
+  text-align: start;
+  padding: 10px 0px 0 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero-text {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text {
+    font-size: 1.5rem;
+  }
+
+  .services {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .services-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-card img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .services-card div {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .services-card div p {
+    padding: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text {
+    font-size: 0.8rem;
+  }
+
+  .data-recovery-text {
+    font-size: 1.2rem;
+    padding: 20px;
+  }
+
+  .our-service {
+    font-size: 1.7rem;
+  }
+
+  .services {
+    padding: 20px;
+  }
+}

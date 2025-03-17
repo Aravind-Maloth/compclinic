@@ -1,0 +1,134 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+}
+
+.hero-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero Text */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 2.2rem;
+  font-weight: bold;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+}
+
+.hero-text span {
+  color: orange;
+  padding-left: 14px;
+}
+
+
+.container {
+  display: flex;
+  justify-content: space-between; /* Space between info and form */
+  align-items: flex-start; /* Align content at the top */
+  flex-wrap: nowrap; /* Prevent wrapping */
+  gap: 30px; /* Space between elements */
+}
+.info-container {
+  background-color: #f5a623;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  margin-top:  53px;
+  width: 100%;
+  max-width: 400px;
+  height: auto; /* Auto height based on content */
+}
+.section-1{
+  padding-right: 30px;
+}
+/* Make form take the remaining space */
+.form-container {
+  flex: 1; /* Take remaining space */
+  min-width: 300px; /* Prevent it from being too small */
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.form-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #f5a623;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.form-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #f5a623;
+}
+.btn-submit {
+  background-color: #f5a623;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  font-size: 1rem;
+  width: 100%;
+  border-radius: 5px;
+}
+.btn-submit:hover {
+  background-color: #d48b1c;
+}
+.map{
+  max-width: 1340px;
+  width: 100%;
+  height: 380px;
+  padding: 40px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero-text {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text {
+    font-size: 1.5rem;
+  }
+
+
+}
+
+@media (max-width: 576px) {
+  .hero-text {
+    font-size: 0.8rem;
+  }
+  .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+}

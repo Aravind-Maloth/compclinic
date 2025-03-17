@@ -11,25 +11,30 @@ import { CategoryFormComponent } from './components/admin/category-form/category
 import { AdminLoginComponent } from './components/admin-login/admin-login.component';
 import { ChangepasswordComponent } from './components/admin/changepassword/changepassword.component';
 
+
 export const routes: Routes = [
 
     { path: '', component: HomeComponent },
     { path: 'about-us', component: AboutusComponent },
-    { path: 'services', component: ServicesComponent }, 
+    { path: 'services', component: ServicesComponent },
     { path: 'footer', component: FooterComponent },
     { path: 'login', component:AdminLoginComponent },
-    
-    { 
-        path: 'admin', 
-        component: AdminDashboardComponent, 
+
+
+    {
+        path: 'admin',
+        component: AdminDashboardComponent,
         children: [
           { path: 'categories', component: CategoriesComponent },
           {path:'category-form',component:CategoryFormComponent},
           { path: 'subcategories', component: SubcategoriesComponent },
           { path: 'products', component: ProductsComponent },
           { path: 'change-password', component: ChangepasswordComponent }
+
         ]
       },
+      // { path:'datarecovery',component:DataRecoveryServicesComponent},
+      // {path:'example',component:DesktopLaptopRepComponent},
       { path: '**', redirectTo: 'admin', pathMatch: 'full' }
 
 
