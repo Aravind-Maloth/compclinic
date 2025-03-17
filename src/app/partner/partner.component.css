@@ -1,0 +1,70 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+}
+
+.hero-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero Text */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+}
+
+.hero-text span {
+  color: orange;
+  padding-left: 14px;
+}
+
+.partner-div {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically (if needed) */
+  width: 100%; /* Full width */
+  text-align: center; /* Fallback for inline elements */
+  padding: 20px; /* Add some spacing */
+}
+
+.partner-div img {
+  width: 100%;
+  max-width: 400px; /* Limit max size */
+  height: auto; /* Maintain aspect ratio */
+  padding: 50px 0 50px 0 ;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero-text {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text {
+    font-size: 1.5rem;
+  }
+
+}
+
+@media (max-width: 576px) {
+  .hero-text {
+    font-size: 0.8rem;
+  }
+
+
+}

@@ -11,7 +11,7 @@ export class LoginService {
   constructor(private http: HttpClient) {}
 
   login(credentials: { email: string; password: string }): Observable<any> {
-    return this.http.post<any>(this.apiUrl, credentials);
+    return this.http.post<any>(`${this.apiUrl}/api/admins` , credentials);
   }
 
   changePassword(currentPassword: string, newPassword: string, createdBy: number): Observable<{ message: string }> {

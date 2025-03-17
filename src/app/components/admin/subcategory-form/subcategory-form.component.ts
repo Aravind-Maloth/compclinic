@@ -108,36 +108,37 @@ export class SubCategoryFormComponent implements OnInit{
       console.log("addmode...")
       const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0,categoryName:""};
       console.log("subcategory Input Data:"+newCategory);
-      let trimmedName = this.subcategoryName.trim();
-      if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || trimmedName.startsWith(' ') || /^[0-9]/.test(trimmedName)) {
-        this.errorMessage = `Sub-Category Name should only contain alphabets, numbers, and spaces,
-        and cannot start with a space or number.`;
-        alert("Please enter a valid name");
-      }else{
-        this.subCategoryService.addSubcategory(newCategory).subscribe(
-          (data) => {
-            console.log("data:"+data);
-            if(data && data !== "Subcategory Added Successfully") {
-              console.log("exists");
-            this.errorMessage = data;
-            return;
-            this.dialogRef.close(false);
-          } else {
-            console.log("success");
-            alert(data);
-            this.dialogRef.close(true);
-          }
-          },
-          (error) => {
-            console.log("Error....")
-            console.error('Error fetching categories', error);
-          }
+      this.subCategoryService.addSubcategory(newCategory).subscribe(
 
-      );
-      }
+        (data) => {
+          console.log("data:"+data);
+          if(data && data !== "Subcategory Added Successfully") {
+            console.log("exists");
+          this.errorMessage = data;
+          return;
+          this.dialogRef.close(false);
+        } else {
+          console.log("success");
+          alert(data);
+          this.dialogRef.close(true);
+        }
+        },
+        (error) => {
+          console.log("Error....")
+          console.error('Error fetching categories', error);
+        }
 
+    );
     } else {
       console.log("not addmode...")
+
+      // Check if the subcategory name has changed before updating
+    if (this.subcategoryName.trim() === this.data?.subcategoryName?.trim()) {
+      console.log("No changes detected. Update not required.");
+      this.dialogRef.close(false);
+      return;
+    }
+
       const updatedCategory: Subcategory = {
         subcategoryId: this.data?.subcategoryId??0,
         categoryId:this.data?.categoryId,
@@ -146,19 +147,10 @@ export class SubCategoryFormComponent implements OnInit{
         updateSubProductStatus: this.status,
         categoryName:""
       };
-      let trimmedName = this.subcategoryName.trim();
-      console.log(`'${trimmedName}'`);
-      if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || trimmedName.startsWith(' ') || /^[0-9]/.test(trimmedName)) {
-        this.errorMessage = `Sub-Category Name should only contain alphabets, numbers, and spaces,
-        and cannot start with a space or number.`;
-        alert("Please enter a valid name");
-      }
-      else{
-        this.subCategoryService.updateSubcategory(updatedCategory).subscribe(() => {
-          alert('Sub-Category updated successfully!');
-          this.dialogRef.close(true);
-        });
-      }
+      this.subCategoryService.updateSubcategory(updatedCategory).subscribe(() => {
+        alert('Category updated successfully!');
+        this.dialogRef.close(true);
+      });
     }
   }
 

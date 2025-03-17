@@ -68,7 +68,9 @@ export class ProductsComponent implements OnInit{
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
     this.filteredProducts = this.products.filter(product =>
-      product.productName && product.productName.toLowerCase().includes(filterValue)
+      product.productName.toLowerCase().includes(filterValue) ||
+      product.price.toString().includes(filterValue) ||
+      product.stock.toString().includes(filterValue)
     );
 
     this.dataSource.data = this.filteredProducts;
@@ -79,7 +81,10 @@ export class ProductsComponent implements OnInit{
 
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '500px',height:'800px'
+      width: '400px',
+      height : '500px',
+      panelClass: 'custom-dialog-container' // Add custom class for styling
+
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -101,22 +106,24 @@ export class ProductsComponent implements OnInit{
 
   openEditProductForm(product: Product) {
     console.log('Opening edit product form:', product);
-    
+
     const dialogRef = this.dialog.open(ProductFormComponent, {
       width: '500px',
-      height: '800px',  // Let height adjust dynamically
-      data: product , // ✅ Pass the category object as data
-      disableClose: true
+      height: 'auto',  // Let height adjust dynamically
+      disableClose: true,
+      data: product  // ✅ Pass the product object as data
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadProducts(); // Refresh category list
+        this.loadProducts(); // Refresh product list
+        alert('Product updated successfully!'); // ✅ Show success message
       }
     });
   }
 
   onToggleStatus(product: Product) {
+
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
     console.log(`Updating product ${product.productId} status to: ${newStatus}`);

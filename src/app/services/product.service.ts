@@ -25,6 +25,11 @@ export class ProductService {
 
   constructor(private http: HttpClient) {}
 
+
+  addProduct(formData: FormData): Observable<Product> {
+    return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
+  }
+
   // addProduct(formData: FormData): Observable<HttpResponse<Product>> {
   //   return this.http.post<Product>(`${this.apiUrl}/create`, formData, {
   //     reportProgress: true,
@@ -37,6 +42,8 @@ export class ProductService {
   //   );
   // }
 
+
+
   /** Fetch all products */
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products`);
@@ -48,9 +55,7 @@ export class ProductService {
   }
 
   /** Add a new product */
-  addProduct(formData: FormData): Observable<Product> {
-    return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
-  }
+
 
   /** Update an existing product */
   updateProduct(id: number, formData: FormData): Observable<Product> {

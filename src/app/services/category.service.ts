@@ -13,7 +13,7 @@ export interface Category {
   providedIn: 'root'
 })
 export class CategoryService {
-  
+
   private baseUrl =  'http://34.233.136.131:8080';
 
   constructor(private http: HttpClient) {}

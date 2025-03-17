@@ -1,4 +1,3 @@
-import { Text } from './../../../../../node_modules/parse5-sax-parser/dist/index.d';
 import { Component, Inject, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -188,35 +187,90 @@ export class ProductFormComponent implements OnInit {
   saveProduct() {
     console.log('entered into saveProduct() method...');
 
-    if (this.productForm.value.productName == '') {
-      this.errorMessage = 'Product Name should not be Empty';
-      return;
+    const description = this.productForm.value.description.trim();
+    const productName = this.productForm.value.productName.trim();
+
+    // Validate category name (should not be empty)
+    if (!productName) {
+        this.errorMessage = "Product Name should not be empty";
+        return;
     }
 
-    if (this.productForm.value.description == '') {
-      this.errorMessage = 'Product Description should not be Empty';
-      return;
+    // Ensure category name does not start with a special character
+    if (/^[^a-zA-Z0-9]/.test(productName)) {
+        this.errorMessage = "Product Name should not start with a special character";
+        return;
     }
 
-    if (this.productForm.value.price == '') {
-      this.errorMessage = 'Price should not be Empty';
+    if (/^\d/.test(productName)) {
+      this.errorMessage = "Product Name should not start with a number";
       return;
+  }
+    // Ensure category name does not contain only numbers
+    if (/^\d+$/.test(productName)) {
+        this.errorMessage = "Product Name should not contain only numbers";
+        return;
     }
 
-    if (this.productForm.value.price < 0) {
-      this.errorMessage = 'Price should not be less than 0';
-      return;
+    // Ensure category name does not contain special characters
+    if (!/^[a-zA-Z0-9 ]+$/.test(productName)) {
+        this.errorMessage = "Product Name should not contain special characters";
+        return;
     }
 
-    if (this.productForm.value.stock == '') {
-      this.errorMessage = 'stock should not be Empty';
-      return;
+
+   // Check if description starts with a special character
+   if (/^[^a-zA-Z0-9]/.test(description)) {
+    this.errorMessage = "Product Description should not start with a special character";
+    return;
+  }
+
+  // Check if description contains only numbers and symbols
+  if (/^[^a-zA-Z]*$/.test(description)) {
+    this.errorMessage = "Product Description should contain at least one letter";
+    return;
+  }
+
+  if (this.productForm.value.price === "" || this.productForm.value.price == null) {
+    this.errorMessage = "Price should not be empty";
+    return;
+}
+
+if (this.productForm.value.stock === "" || this.productForm.value.stock == null) {
+    this.errorMessage = "Stock should not be empty";
+    return;
+}
+
+    // Ensure price is a positive number
+    if (!/^\d+(\.\d+)?$/.test(this.productForm.value.price) || this.productForm.value.price <= 0) {
+        this.errorMessage = "Price should be a positive number";
+        return;
     }
 
-    if (this.productForm.value.stock < 0) {
-      this.errorMessage = 'stock should not be less than 0';
-      return;
+    // Convert stock to an integer for proper comparison
+    const stockValue = parseInt(this.productForm.value.stock, 10);
+
+    // Ensure stock is a positive integer (whole number)
+    // if (!/^\d+$/.test(this.productForm.value.stock) || this.productForm.value.stock <= 0) {
+    //     this.errorMessage = "Stock should be a positive integer";
+    //     return;
+    // }
+
+      // Ensure stock is a non-negative integer (zero or positive)
+      if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
+        this.errorMessage = "Stock should be zero or a positive integer";
+        return;
     }
+
+
+
+
+
+
+
+
+
+
 
     if (this.productForm.value.subcategoryId == '') {
       this.errorMessage = 'Select SubCategory';
