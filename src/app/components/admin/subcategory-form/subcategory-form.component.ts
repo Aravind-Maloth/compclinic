@@ -69,7 +69,6 @@ export class SubCategoryFormComponent implements OnInit{
     }
 
     let trimmedName = this.subcategoryName.trim();
-    console.log(`'${trimmedName}'`);
 
     if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName)) {
       this.errorMessage = "Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
@@ -110,7 +109,6 @@ export class SubCategoryFormComponent implements OnInit{
       const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0,categoryName:""};
       console.log("subcategory Input Data:"+newCategory);
       let trimmedName = this.subcategoryName.trim();
-      console.log(`'${trimmedName}'`);
       if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || trimmedName.startsWith(' ') || /^[0-9]/.test(trimmedName)) {
         this.errorMessage = `Sub-Category Name should only contain alphabets, numbers, and spaces,
         and cannot start with a space or number.`;

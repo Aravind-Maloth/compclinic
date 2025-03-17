@@ -81,7 +81,7 @@ mat-form-field {
 
 .button-group button {
     width: 48%;
-    
+
 }
 
 .submit-btn {
@@ -106,13 +106,10 @@ mat-form-field {
 
 }
 
-
-
-
 .mat-dialog-container {
     overflow: hidden !important; /* Hide scrollbar */
   }
-  
+
   .form-card {
     width: 100%;
     padding: 20px;
@@ -120,20 +117,19 @@ mat-form-field {
     flex-direction: column;
     align-items: center;
   }
-  
+
   mat-form-field {
     width: 100%; /* Full width input fields */
     margin-bottom: 16px;
   }
-  
+
   .button-group {
     display: flex;
     justify-content: space-between;
     width: 100%;
     margin-top: 20px;
   }
-  
+
   button {
     width: 48%;
   }
-  

@@ -34,7 +34,7 @@ export class SubcategoryService {
     return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/active/${num}`);
   }
 
-  
+
   addSubcategory(subcategory: Subcategory): Observable<string> {
     return this.http.post<string>(`${this.apiUrl}/api/admin/subcategories`,subcategory, { responseType: 'text' as 'json' });
   }
@@ -44,9 +44,13 @@ export class SubcategoryService {
   }
 
   updatecategoryStatus(subcategory: Subcategory): Observable<string> {
-    return this.http.put(`${this.apiUrl}/api/admin/subcategories/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`, 
-      {}, 
-      { responseType: 'text' } 
+    return this.http.put(`${this.apiUrl}/api/admin/subcategories/updateStatus/${subcategory.subcategoryId}?status=${subcategory.updateSubProductStatus}`,
+      {},
+      { responseType: 'text' }
     );
+  }
+
+  getAllActiveSubcategory():Observable<Subcategory[]>{
+    return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/getAllActiveSubcategories`);
   }
 }
