@@ -1,0 +1,27 @@
+<header>
+  <nav class="navbar">
+      <div class="navbar-brand">Comp<span>clinic</span></div>
+      <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="🔍 Search">
+      <div class="nav-links">
+          <a routerLink="#">Home</a>
+          <a routerLink="#">About Us</a>
+          <a routerLink="#">Partners</a>
+          <a routerLink="#">Products</a>
+          <a routerLink="#">Services</a>
+          <a routerLink="#">Contact Us</a>
+          <button class="btn btn-primary" routerLink="/login">Admin</button>
+
+      </div>
+      <div class="icons">
+        <i class="far fa-heart" (click)="goToWishlist()"></i>
+        <i class="fa-solid fa-cart-shopping" (click)="goToCart()"></i>
+      </div>
+  </nav>
+  <div class="category-bar">
+      <a routerLink="#">💻 Laptop</a>
+      <a routerLink="#">🖥️ Desktop</a>
+      <a routerLink="#">📱 Tab</a>
+      <a routerLink="#">📲 Mobile</a>
+      <a routerLink="#">⚙️ CPU</a>
+  </div>
+</header>

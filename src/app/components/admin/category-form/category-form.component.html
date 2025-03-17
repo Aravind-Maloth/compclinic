@@ -1,26 +1,35 @@
 <mat-card class="category-card">
-<div class="form-container">
-  <div class="form-card">
-    
+  <div class="form-container">
+    <div class="form-card">
+      <h2 *ngIf="isAddMode; else editMode">Add Category</h2>
+      <ng-template #editMode>
+        <h2>Edit Category</h2>
+      </ng-template>
 
-    <h2 *ngIf="isAddMode; else editMode">Add Category</h2>
-    <ng-template #editMode>
-      <h2>Edit Category</h2>
-    </ng-template>
+      <p style="color: red;">{{ errorMessage }}</p>
 
-    <p style="color: red;">{{ errorMessage }}</p>
+      <mat-form-field appearance="outline">
+        <mat-label>Category Name</mat-label>
+        <input
+          matInput
+          [(ngModel)]="categoryName"
+          (ngModelChange)="checkChanges()"
+          (keypress)="preventNumbers($event)"
+          required
+        />
+      </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Category Name</mat-label>
-      <input matInput [(ngModel)]="categoryName" (keypress)="preventNumbers($event)" required />
-    </mat-form-field>
-    
-    <div class="actions">
-      <button mat-raised-button color="primary" (click)="saveCategory()">
-        {{ isAddMode ? 'Add' : 'Update' }}
-      </button>
-      <button mat-raised-button color="warn" (click)="closeDialog()">Cancel</button>
+      <div class="actions">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="saveCategory()"
+          [disabled]="isEditMode && !hasChanges"
+        >
+          {{ isAddMode ? 'Add' : 'Update' }}
+        </button>
+        <button mat-raised-button color="warn" (click)="closeDialog()">Cancel</button>
+      </div>
     </div>
   </div>
-</div>
 </mat-card>
