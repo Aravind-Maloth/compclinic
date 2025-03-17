@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SubCategoryFormComponent } from '../subcategory-form/subcategory-form.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-subcategories',
@@ -32,11 +33,13 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
   styleUrl: './subcategories.component.css'
 })
 export class SubcategoriesComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = ['categoryName', 'name','actions']; // ✅ Fixed missing column
+  displayedColumns: string[] = ['categoryName', 'name']; // ✅ Fixed missing column
   dataSource = new MatTableDataSource<Subcategory>();
-  originalSubcategoryName: string = '';
+  filterSubcat : Subcategory[] =[];
+  subCategory: Subcategory[]=[];
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+    @ViewChild(MatSort) sort!: MatSort;
 
   constructor(private subcategoryService: SubcategoryService, private dialog: MatDialog) {}
 
@@ -53,28 +56,29 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   loadSubcategories() {
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
-        console.log('Subcategory data received:', data);
-
-        if (data && data.length > 0) {
-          // ✅ Sorting: Enabled items (1) come first, Disabled items (0) come later
-          this.dataSource.data = data.sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
-
-          setTimeout(() => {
-            if (this.paginator) {
-              this.dataSource.paginator = this.paginator;
-              this.paginator.length = data.length;
-            }
-          });
-        } else {
-          console.warn('No subcategories received');
-        }
-      },
+        this.subCategory = data;
+        this.filterSubcat =[...this.subCategory];
+        this.dataSource.data = data;
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        },
       (error) => {
         console.error('Error fetching subcategories', error);
       }
     );
   }
+  
+  applyFilter(event:Event){
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.filterSubcat = this.subCategory.filter(subcCats=>
+      subcCats.subcategoryName && subcCats.subcategoryName.toLowerCase().includes(filterValue)
+    );
 
+    this.dataSource.data = this.filterSubcat;
+    if(this.paginator){
+      this.paginator.firstPage();
+    }
+  }
 
   openAddSubCategoryDialog() {
     const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
@@ -97,24 +101,16 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   }
 
   onToggleStatus(subcategory: Subcategory) {
-    // Toggle the status
-    subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
+    const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
+    subcategory.updateSubProductStatus = newStatus;
 
-    // Send the entire subcategory object to the backend
     this.subcategoryService.updatecategoryStatus(subcategory)
       .subscribe(
-        (response) => {
-          console.log('Status updated successfully:', response);
-
-          // ✅ Re-sort the table after toggling
-          this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
+        (data) => {
+          alert(data);
+          this.loadSubcategories(); // ✅ Reload only the data after alert
         },
-        (error) => {
-          console.error('Error updating subcategory status:', error);
-          alert('Failed to update status. Please try again.');
-        }
+        (error) => console.error('Error updating subcategory status', error)
       );
   }
-
-
 }

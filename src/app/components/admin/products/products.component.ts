@@ -14,6 +14,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Console } from 'console';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
+import { StorageService } from '../../../services/StorageService.service';
 @Component({
   selector: 'app-products',
   standalone:true,
@@ -41,11 +42,10 @@ export class ProductsComponent implements OnInit{
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private productService: ProductService,public dialog: MatDialog) {}
+  constructor(private productService: ProductService,public dialog: MatDialog,private storage: StorageService) {}
 
   ngOnInit(): void {
     this.loadProducts();
-
   }
 
   /** Fetch all products */
@@ -68,9 +68,7 @@ export class ProductsComponent implements OnInit{
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
     this.filteredProducts = this.products.filter(product =>
-      product.productName.toLowerCase().includes(filterValue) ||
-      product.price.toString().includes(filterValue) ||
-      product.stock.toString().includes(filterValue)
+      product.productName && product.productName.toLowerCase().includes(filterValue)
     );
 
     this.dataSource.data = this.filteredProducts;
@@ -81,10 +79,7 @@ export class ProductsComponent implements OnInit{
 
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '400px',
-      height : '500px',
-      panelClass: 'custom-dialog-container' // Add custom class for styling
-
+      width: '500px',height:'800px'
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -106,36 +101,34 @@ export class ProductsComponent implements OnInit{
 
   openEditProductForm(product: Product) {
     console.log('Opening edit product form:', product);
-
+    
     const dialogRef = this.dialog.open(ProductFormComponent, {
       width: '500px',
-      height: 'auto',  // Let height adjust dynamically
-      disableClose: true,
-      data: product  // ✅ Pass the product object as data
+      height: '800px',  // Let height adjust dynamically
+      data: product , // ✅ Pass the category object as data
+      disableClose: true
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadProducts(); // Refresh product list
-        alert('Product updated successfully!'); // ✅ Show success message
+        this.loadProducts(); // Refresh category list
       }
     });
   }
 
   onToggleStatus(product: Product) {
-
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
     console.log(`Updating product ${product.productId} status to: ${newStatus}`);
 
     this.productService.deleteProduct(product.productId, newStatus)
-        .subscribe(
-            () => {
-                product.updateProductStatus = newStatus;
-                console.log(`Product ${product.productId} status updated successfully!`);
-            },
-            (error) => console.error('Error updating product status', error)
-        );
-}
+      .subscribe(
+          () => {
+              product.updateProductStatus = newStatus;
+              console.log(`Product ${product.productId} status updated successfully!`);
+          },
+          (error) => console.error('Error updating product status', error)
+      );
+  }
 
 }
