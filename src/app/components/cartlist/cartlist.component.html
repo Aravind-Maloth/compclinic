@@ -1,0 +1,51 @@
+<!-- <p>cartlist works!</p> -->
+<app-navbar></app-navbar>
+
+<!-- shopping-cart.component.html -->
+<div class="cart-container">
+  <div class="cart-items">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>
+            <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
+            <div class="product-details">
+              <h4>{{product.productName }}</h4>
+              <p>{{ product.description }}</p>
+              <span class="product-id">#{{ product.productId }}</span>
+            </div>
+          </td>
+          <td>
+            <button >-</button>
+            <span> item.quantity </span>
+            <button >+</button>
+          </td>
+          <td>$ item.price.toFixed(2) </td>
+          <td><strong> (item.price * item.quantity).toFixed(2) </strong></td>
+          <button  class="delete-btn">🗑️</button>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="order-summary">
+    <h3>Order Summary</h3>
+    <p>Subtotal: <span> subtotal.toFixed(2)</span></p>
+    <p>Estimated Tax: <span> tax.toFixed(2) </span></p>
+    <p>Estimated Shipping & Handling: <span> shipping.toFixed(2) </span></p>
+    <hr />
+    <h4>Total: <span>total.toFixed(2) </span></h4>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+</div>
+
+<app-footer></app-footer>

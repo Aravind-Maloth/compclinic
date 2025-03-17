@@ -49,4 +49,8 @@ export class SubcategoryService {
       { responseType: 'text' }
     );
   }
+
+  getAllActiveSubcategory():Observable<Subcategory[]>{
+    return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/getAllActiveSubcategories`);
+  }
 }

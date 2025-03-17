@@ -3,19 +3,18 @@ import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 
 
-
-
-
-
 export interface Product {
   productId: number;
   productName: string;
   price: number;
   stock: number;
   subcategoryId: number;
+  categoryId:number;
   description:string;
   adminId: number;
   updateProductStatus: number;
+  productImage:string;
+  imageName:string;
 }
 @Injectable({
   providedIn: 'root'
@@ -63,10 +62,20 @@ export class ProductService {
     return this.http.put<Product>(`${this.apiUrl}/api/admin/products/update/${id}`, formData);
   }
 
-
   /** Delete a product */
   deleteProduct(id: number, status: number): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/api/admin/products/updateProduct/${id}?status=${status}`, {}); // ✅ Pass an empty body
-}
+  }
 
+  getActiveProducts():Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/activeProducts`);
+  }
+
+  getProductsByCategoryId(categoryid:number):Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/getProductsByCategory/${categoryid}`);
+  }
+
+  getActiveProductByName(productName:string):Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/getActiveProductByName/${productName}`);
+  }
 }

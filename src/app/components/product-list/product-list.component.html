@@ -1,0 +1,37 @@
+<app-navbar></app-navbar>
+<div class="productslistpage">
+  <!-- <div>Rajendra</div> -->
+  <app-filter-sidebar class="filter-sidebar"></app-filter-sidebar>
+
+  <!-- static produts cards -->
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <!-- Love Icon (Top Right) -->
+      <div class="love-icon">
+        <mat-icon>favorite_border</mat-icon>
+      </div>
+
+      <!-- Product Image -->
+      <div class="product-image">
+        <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+      </div>
+
+      <!-- Description -->
+      <div class="product-description">
+        <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
+        <p>{{ product.description }}</p>
+        <h4>${{ product.price }}</h4>
+      </div>
+
+      <!-- Buttons (Buy Now & Cart) -->
+      <div class="product-buttons">
+        <button mat-button class="buy-now">Buy Now</button>
+        <button mat-icon-button class="cart-button">
+          <mat-icon>shopping_cart</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

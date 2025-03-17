@@ -1,8 +1,10 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, Routes, withHashLocation } from '@angular/router';
 
-
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withEventReplay,
+} from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient } from '@angular/common/http';
 import { HomeComponent } from './components/home/home.component';
@@ -21,10 +23,17 @@ import { DesktopLaptopRepComponent } from './desktop-laptop-rep/desktop-laptop-r
 import { NetworkserviceComponent } from './networkservice/networkservice.component';
 import { IpadRepComponent } from './ipad-rep/ipad-rep.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
-import { PartnerComponent } from './partner/partner.component';
+import { PartnerComponent } from './partner/partner.component';import { ProductListComponent } from './components/product-list/product-list.component';
+import { ProductDetailsComponent } from './components/product-details/product-details.component';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
+import { CartlistComponent } from './components/cartlist/cartlist.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
+  { path: 'product-list', component: ProductListComponent },
+  { path: 'product-details', component: ProductDetailsComponent },
+  { path: 'wishlist', component: WishlistComponent },
+  { path: 'cartlist', component: CartlistComponent },
   { path: 'about-us', component: AboutusComponent },
   { path: 'services', component: ServicesComponent },
   { path:'contact-us',component:ContactUsComponent},
@@ -43,13 +52,19 @@ const routes: Routes = [
       { path: 'category-form', component: CategoryFormComponent },
       { path: 'subcategories', component: SubcategoriesComponent },
       { path: 'products', component: ProductsComponent },
-      { path: 'change-password', component: ChangepasswordComponent }
-    ]
+      { path: 'change-password', component: ChangepasswordComponent },
+    ],
   },
-  { path: '**', redirectTo: '', pathMatch: 'full' } // Redirect unknown routes to home
+  { path: '**', redirectTo: '', pathMatch: 'full' }, // Redirect unknown routes to home
 ];
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes,withHashLocation()),
-    provideHttpClient(), provideClientHydration(withEventReplay()), provideAnimationsAsync(), provideAnimationsAsync()]
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes, withHashLocation()),
+    provideHttpClient(),
+    provideClientHydration(withEventReplay()),
+    provideAnimationsAsync(),
+    provideAnimationsAsync(),
+  ],
 };

@@ -8,6 +8,7 @@ import { CategoryFormComponent } from '../category-form/category-form.component'
 import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-categories',
@@ -18,7 +19,8 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
     MatIconModule,   // ✅ Add MatIconModule here
     MatTableModule,
     MatPaginatorModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatInputModule,
   ],
   templateUrl: './categories.component.html',
   styleUrl: './categories.component.css'

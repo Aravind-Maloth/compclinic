@@ -67,6 +67,13 @@ export class SubCategoryFormComponent implements OnInit{
     if (/^\d+$/.test(currentValue)) {
       event.preventDefault();
     }
+
+    let trimmedName = this.subcategoryName.trim();
+
+    if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName)) {
+      this.errorMessage = "Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
+      return;
+    }
   }
 
   loadCategories() {
@@ -131,7 +138,7 @@ export class SubCategoryFormComponent implements OnInit{
       this.dialogRef.close(false);
       return;
     }
-    
+
       const updatedCategory: Subcategory = {
         subcategoryId: this.data?.subcategoryId??0,
         categoryId:this.data?.categoryId,

@@ -1,0 +1,61 @@
+<!-- <p>product-details works!</p> -->
+<app-navbar></app-navbar>
+
+<div class="product-container">
+
+  <!-- Left Side: Product Images -->
+  <div class="product-images">
+    <div class="thumbnail-list">
+    </div>
+    <div class="main-image">
+      <img  [src]="getImageSrc(product?.productImage!)" alt="Product Image" />
+      <div class="love-icon">
+        <mat-icon>favorite_border</mat-icon>
+      </div>
+  </div>
+ <!-- Buttons -->
+ <div class="actions">
+  <button class="add-to-cart">Add to Cart 🛒</button>
+  <button class="buy-now">Buy now →</button>
+</div>
+</div>
+  <!-- Right Side: Product Details -->
+  <div class="product-info">
+    <h1>{{ product?.productName }}</h1>
+    <h2 class="price">${{ product?.price }}</h2>
+    <p class="description">{{ product?.description }}</p>
+
+    <!-- Color Selection -->
+    <div class="color-options">
+      <label>Select color:</label>
+      <!-- <div class="color-circle"
+           *ngFor="let color of product?.colors"
+           [style.background]="color">
+      </div> -->
+    </div>
+
+    <!-- Storage Options -->
+    <div class="storage-options">
+      <!-- <button *ngFor="let option of product?.storageOptions"
+              [class.disabled]="option.disabled">
+        {{ option.size }}
+      </button> -->
+    </div>
+
+
+    <!-- Specifications -->
+    <div class="specifications">
+      <h3>Specifications</h3>
+      <!-- <table>
+        <tr *ngFor="let spec of product?.specifications">
+          <td><strong>{{ spec.name }}</strong></td>
+          <td>{{ spec.value }}</td>
+        </tr>
+      </table> -->
+    </div>
+  </div>
+</div>
+
+
+
+<app-footer></app-footer>

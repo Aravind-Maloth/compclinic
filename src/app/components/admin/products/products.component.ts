@@ -14,6 +14,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Console } from 'console';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
+import { StorageService } from '../../../services/StorageService.service';
 @Component({
   selector: 'app-products',
   standalone:true,
@@ -41,11 +42,10 @@ export class ProductsComponent implements OnInit{
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private productService: ProductService,public dialog: MatDialog) {}
+  constructor(private productService: ProductService,public dialog: MatDialog,private storage: StorageService) {}
 
   ngOnInit(): void {
     this.loadProducts();
-
   }
 
   /** Fetch all products */
@@ -129,13 +129,13 @@ export class ProductsComponent implements OnInit{
     console.log(`Updating product ${product.productId} status to: ${newStatus}`);
 
     this.productService.deleteProduct(product.productId, newStatus)
-        .subscribe(
-            () => {
-                product.updateProductStatus = newStatus;
-                console.log(`Product ${product.productId} status updated successfully!`);
-            },
-            (error) => console.error('Error updating product status', error)
-        );
-}
+      .subscribe(
+          () => {
+              product.updateProductStatus = newStatus;
+              console.log(`Product ${product.productId} status updated successfully!`);
+          },
+          (error) => console.error('Error updating product status', error)
+      );
+  }
 
 }
