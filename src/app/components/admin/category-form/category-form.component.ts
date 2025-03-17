@@ -26,115 +26,68 @@ import { MatCardModule } from '@angular/material/card';
 })
 export class CategoryFormComponent {
   categoryName: string = '';
-  originalCategoryName: string = '';
   isAddMode: boolean = true;
-  isEditMode: boolean = false;
-  hasChanges: boolean = false;  // ✅ Track changes
-  status: number = 0;
-  errorMessage: string = '';
-
+  status: number = 0; 
+errorMessage:string="";
   constructor(
     private categoryService: CategoryService,
     private dialogRef: MatDialogRef<CategoryFormComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: Category | null
+    @Inject(MAT_DIALOG_DATA) public data: Category | null  // ✅ Receive category data
   ) {
-    console.log("Received category data:", data);
-
+    console.log("Received category data:", data);  // ✅ Log received data
+  
     if (data?.categoryName) {
       this.isAddMode = false;
-      this.isEditMode = true;  // ✅ Fix: Initialize `isEditMode`
       this.categoryName = data.categoryName;
-      this.originalCategoryName = data.categoryName; // ✅ Store original name
       this.status = data.status;
     }
   }
-
+  
   preventNumbers(event: KeyboardEvent) {
-    console.log("Preventing numbers...");
+    console.log("preventNumbers..")
     const inputChar = String.fromCharCode(event.charCode);
-
-    if (/^\d+$/.test(inputChar)) {
+    const currentValue = (event.target as HTMLInputElement).value + inputChar;
+    
+    // If the current value is only numbers, prevent the input
+    if (/^\d+$/.test(currentValue)) {
       event.preventDefault();
     }
   }
 
-  checkChanges() {
-    this.hasChanges = this.categoryName.trim() !== this.originalCategoryName.trim();
-  }
-
   saveCategory() {
-    console.log("Saving category...");
-
-    this.categoryName = this.categoryName?.trim();
-
-    if (!this.categoryName) {
-      this.errorMessage = "Category Name should not be empty";
-      return;
-    }
-
-    if (/^[^a-zA-Z0-9]/.test(this.categoryName)) {
-      this.errorMessage = "Category Name should not start with a special character";
-      return;
-    }
-
-    if (/^\d+$/.test(this.categoryName)) {
-      this.errorMessage = "Category Name should not contain only numbers";
-      return;
-    }
-
-    if (!/^[a-zA-Z0-9 ]+$/.test(this.categoryName)) {
-      this.errorMessage = "Category Name should not contain special characters";
-      return;
-    }
-
-    if (/^[^a-zA-Z0-9]+$/.test(this.categoryName)) {
-      this.errorMessage = "Category Name should not contain only special characters";
-      return;
-    }
-
-    if (!this.isAddMode && !this.hasChanges) {
-      this.errorMessage = "No changes detected. Modify the name to update.";
+    console.log("save...")
+    if (!this.categoryName.trim()) {
+     this.errorMessage ="CategoryName Should not be empty";
       return;
     }
 
     if (this.isAddMode) {
-      console.log("Adding new category...");
-
-      const newCategory: Category = {
-        categoryName: this.categoryName,
-        createdBy: 1,
-        status: 0
-      };
-
+      console.log("isAdd"+this.isAddMode)
+      const newCategory: Category = { categoryName: this.categoryName, createdBy: 1,status: 0};
       this.categoryService.addCategory(newCategory).subscribe((data) => {
+        
         if (data && data !== "Category Saved Successfully..") {
           this.errorMessage = data;
           return;
+        } else {
+          this.errorMessage = "";
         }
-        this.errorMessage = "";
-        alert(data);
-        this.dialogRef.close(true);
-      }, error => {
-        console.error("Error saving category:", error);
-        this.errorMessage = "An error occurred while saving the category.";
+       
+       alert(data);
+       this.dialogRef.close(true);
+       
       });
-
     } else {
-      console.log("Updating category...");
-
-      const updatedCategory: Category = {
-        categoryId: this.data?.categoryId,
-        categoryName: this.categoryName,
+      const updatedCategory: Category = { 
+        categoryId: this.data?.categoryId, 
+        categoryName: this.categoryName, 
         createdBy: 1,
         status: this.status
-      };
 
+      };
       this.categoryService.updateCategory(updatedCategory).subscribe(() => {
         alert('Category updated successfully!');
         this.dialogRef.close(true);
-      }, error => {
-        console.error("Error updating category:", error);
-        this.errorMessage = "An error occurred while updating the category.";
       });
     }
   }

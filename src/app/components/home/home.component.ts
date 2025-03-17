@@ -5,36 +5,109 @@ import { MatIconModule } from '@angular/material/icon';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { FooterComponent } from '../footer/footer.component';
 import { NavbarComponent } from '../navbar/navbar.component';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { Product, ProductService } from '../../services/product.service';
+import { Category, CategoryService } from '../../services/category.service';
+import { StorageService } from '../../services/StorageService.service';
+
 @Component({
   selector: 'app-home',
   imports: [
     CommonModule,
     CarouselModule,
-     MatIconModule,
-     MatCardModule ,
-     FooterComponent,
-     NavbarComponent,
-      RouterModule,
-
-  ],
+    MatIconModule,
+    MatCardModule,
+    FooterComponent,
+    NavbarComponent,
+    RouterModule,
+],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.css',
 })
-export class HomeComponent {
-  products = [
-    { name: "Product 1", description: "High-quality product.", price: 25, image: "assets/imges/img_01.png" },
-    { name: "Product 2", description: "Stylish and durable.", price: 30, image: "assets/imges/img_02.png" },
-    { name: "Product 3", description: "Best in class.", price: 20, image: "assets/imges/img_03.png" },
-    { name: "Product 4", description: "Affordable luxury.", price: 40, image: "assets/imges/img_04.png" },
-    { name: "Product 5", description: "Latest model.", price: 50, image: "assets/imges/img_05.png" },
-    { name: "Product 6", description: "Great features.", price: 35, image: "assets/imges/img_06.png" },
-    { name: "Product 7", description: "Premium quality.", price: 45, image: "assets/imges/img_08.png" },
-    { name: "Product 8", description: "Best value.", price: 28, image: "assets/imges/img_09.png" },
-    { name: "Product 9", description: "Highly rated.", price: 22, image: "assets/imges/img_10.png" },
-    { name: "Product 10", description: "Durable and stylish.", price: 38, image: "assets/imges/img_11.png" },
-    { name: "Product 11", description: "Top seller.", price: 55, image: "assets/imges/img_11.png" },
-    { name: "Product 12", description: "Excellent choice.", price: 60, image: "assets/imges/img_12.png" }
-  ];
+export class HomeComponent implements OnInit {
+  products: Product[] = [];
+  categories: Category[] = [];
+  activeCategoryId: number = 0;
+  moreItem: boolean = false;
+
+  constructor(
+    private productService: ProductService,
+    private categoryService: CategoryService,
+    private router: Router,
+    private storageService: StorageService
+  ) {}
+
+  ngOnInit(): void {
+    this.getAllProductDetails();
+    this.getAllCategories();
+  }
+
+  getAllProductDetails() {
+    this.productService.getActiveProducts().subscribe((result) => {
+      if (result) {
+        result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
+        this.products = result.slice(0,8);
+        console.log(this.products);
+      } else {
+        this.products = [];
+        this.moreItem = false;
+      }
+    });
+  }
+
+  getAllCategories() {
+    this.categoryService.getActiveCategories().subscribe((result) => {
+      if (result) {
+        this.categories = result;
+        console.log(this.categories);
+      } else {
+        this.categories = [];
+      }
+    });
+  }
+
+  getImageSrc(image: string | null): string {
+    if (!image) {
+      return 'assets/default-image.png'; // ✅ Fallback image
+    }
+    if (image.startsWith('http')) {
+      return image; // ✅ If it's already a URL, return as is.
+    }
+    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+  }
+
+  setActiveCategory(categoryid: number) {
+    this.activeCategoryId = categoryid;
+    this.productService
+      .getProductsByCategoryId(categoryid)
+      .subscribe((result) => {
+        if (result) {
+          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
+          this.products = result;
+          console.log(this.products);
+        } else {
+          this.products = [];
+          this.moreItem = false;
+        }
+      });
+  }
+
+  goToProductPage() {
+    // Navigate to a new page, passing the product data or category ID to the next page
+    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
+    this.router.navigate(['product-list']);
+  }
+
+  goToProductDetails(productid:number){
+    this.storageService.set('productid',productid.toString());
+    this.router.navigate(['product-details']);
+  }
+
+  buyNowCart(productid:number){
+    console.log("Ffrom home "+productid);
+
+    this.storageService.set('productid',productid.toString());
+    this.router.navigate(['cartlist']);
+  }
 
 }

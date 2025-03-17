@@ -1,14 +1,14 @@
 <h2>Products</h2>
 
-<div class="search-container search">
+<div class="search-container">
   <mat-form-field appearance="outline" class="search-bar">
     <mat-label>Search Products</mat-label>
-    <input matInput (change)="applyFilter($event)" placeholder="Search by Name">
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search by Name, Price, or Stock">
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 </div>
 
-<button mat-raised-button class="addProd" color="primary" (click)="openAddProductDialog()">Add Product</button>
+<button mat-raised-button color="primary" (click)="openAddProductDialog()">Add Product</button>
 
 <!-- ✅ Use [dataSource]="dataSource" instead of products -->
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
@@ -56,9 +56,5 @@
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 </table>
 
-<mat-paginator
-    [pageSize]="10"
-    [length]="dataSource.data.length"
-    [pageSizeOptions]="[10, 20, 30]"
-    showFirstLastButtons>
-</mat-paginator>
+<!-- ✅ Use Paginator & Sorting -->
+<mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
