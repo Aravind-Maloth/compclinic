@@ -8,6 +8,7 @@ import { CategoryFormComponent } from '../category-form/category-form.component'
 import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-categories',
@@ -18,7 +19,8 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
     MatIconModule,   // ✅ Add MatIconModule here
     MatTableModule,
     MatPaginatorModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatInputModule,
   ],
   templateUrl: './categories.component.html',
   styleUrl: './categories.component.css'
@@ -59,12 +61,12 @@ export class CategoriesComponent implements OnInit {
 
   openAddCategoryForm() {
     console.log('Opening add category form');
-    const dialogRef = this.dialog.open(CategoryFormComponent, { 
-      width: '500px', 
+    const dialogRef = this.dialog.open(CategoryFormComponent, {
+      width: '350px',
       height: 'auto',
       disableClose: true,
      });
-      
+
           dialogRef.afterClosed().subscribe(result => {
             if (result) {
               this.loadCategories(); // Refresh category list
@@ -74,25 +76,25 @@ export class CategoriesComponent implements OnInit {
 
   openEditCategoryForm(category: Category) {
     console.log('Opening edit category form:', category);
-  
+
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '500px',
      height:"auto",
       data: category  // ✅ Pass the category object as data
     });
-  
+
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.loadCategories(); // Refresh category list
       }
     });
   }
-  
+
   onToggleStatus(category: Category) {
     const newStatus = category.status === 1 ? 0 : 1;
     category.status= newStatus;
     console.log(`Updating category ${category.categoryId} status to: ${newStatus}`);
-    
+
     this.categoryService.deleteCategory(category)
       .subscribe(
         () => {
@@ -102,5 +104,5 @@ export class CategoriesComponent implements OnInit {
         (error) => console.error('Error updating category status', error)
       );
   }
-  
+
 }

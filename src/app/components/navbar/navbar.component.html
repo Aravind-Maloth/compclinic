@@ -2,22 +2,40 @@
   <nav class="navbar">
       <div class="navbar-brand">Comp<span>clinic</span></div>
       <input type="text" class="search-bar" placeholder="🔍 Search">
-      <div class="nav-links">
-          <a routerLink="#">Home</a>
-          <a routerLink="#">About Us</a>
-          <a routerLink="#">Partners</a>
-          <a routerLink="#">Products</a>
-          <a routerLink="#">Services</a>
-          <a routerLink="#">Contact Us</a>
-          <button class="btn btn-primary" routerLink="/login">Admin</button>
+      <!-- Menu Icon for Mobile -->
+  <div class="menu-icon" (click)="toggleMenu()">&#9776;</div>
 
-      </div>
+  <!-- Navigation Links -->
+  <div class="nav-links" [ngClass]="{ 'show': isMenuOpen }">
+    <a routerLink="/">Home</a>
+    <a routerLink="/about-us">About Us</a>
+    <a routerLink="/partner">Partners</a>
+    <a routerLink="#">Products</a>
+
+    <!-- Dropdown for Services -->
+    <div class="btn-group">
+      <button type="button" class="btn btn-danger dropdown-toggle dropdown-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        Services
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" routerLink="/datarecovery">Data Recovery Service</a></li>
+        <li><a class="dropdown-item" routerLink="/desktoprep">Laptop/Desktop Service</a></li>
+        <li><a class="dropdown-item" routerLink="/ipadrep">iPad/iMac Service</a></li>
+        <li><a class="dropdown-item" routerLink="/networkservice">Networking Service</a></li>
+      </ul>
+    </div>
+
+    <a routerLink="/contact-us">Contact Us</a>
+    <button class="btn btn-primary" routerLink="/login">Admin</button>
+  </div>
       <div class="icons">
         <i class="far fa-heart"></i>
         <i class="fa-solid fa-cart-shopping"></i>
 
 
-        
+
+        <!-- <i class="far fa-heart" (click)="goToWishlist()"></i>
+        <i class="fa-solid fa-cart-shopping" (click)="goToCart()"></i> -->
       </div>
   </nav>
   <div class="category-bar">

@@ -1,0 +1,25 @@
+<!-- <p>filter-sidebar works!</p> -->
+<div class="filter-sidebar">
+  <h3>Filter</h3>
+
+  <h4>Price</h4>
+  <input type="range" min="500" max="3000"/>
+  <div>
+    <select name="" id="">
+      <option value="">Min</option>
+    </select>
+    <select name="" id="">
+      <option value="">max</option>
+    </select>
+  </div>
+
+  <h4>Brand</h4>
+  <div *ngFor="let subs of subCategories" >
+    <input type="checkbox" [value]="subs.subcategoryId" /> {{subs.subcategoryName}}
+  </div>
+
+  <!-- <h4>RAM Memory</h4>
+  <div>
+    <input type="checkbox" />
+  </div> -->
+</div>

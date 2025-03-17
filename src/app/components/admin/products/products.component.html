@@ -31,6 +31,7 @@
     <td mat-cell *matCellDef="let product"> {{ product.stock }} </td>
   </ng-container>
 
+
   <!-- Image Column -->
   <ng-container matColumnDef="productImage">
     <th mat-header-cell *matHeaderCellDef> Image </th>
@@ -55,6 +56,6 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 </table>
- 
- 
+
+
 <mat-paginator *ngIf="filteredProducts.length > 0"  [pageSize]="10" [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>

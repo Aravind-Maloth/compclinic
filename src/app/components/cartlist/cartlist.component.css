@@ -1,0 +1,60 @@
+/* shopping-cart.component.css */
+.cart-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.cart-items {
+  width: 60%;
+}
+
+.order-summary {
+  width: 30%;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-image {
+  width: 80px;
+  height: auto;
+  margin-right: 10px;
+}
+
+.product-details {
+  display: inline-block;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  color: red;
+  background: none;
+  border: none;
+  font-size: 18px;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}

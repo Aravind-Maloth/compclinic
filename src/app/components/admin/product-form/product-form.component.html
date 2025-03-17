@@ -1,13 +1,29 @@
-
 <mat-card class="product-card">
   <h2 *ngIf="isAddMode; else editMode">Add Product</h2>
   <ng-template #editMode>
     <h2>Edit Product</h2>
   </ng-template>
 
-
   <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
     <p style="color: red;">{{ errorMessage }}</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="categoryId" (selectionChange)="onCategoryChange($event)" required>
+        <mat-option *ngIf="categories.length === 0" disabled>No categories available</mat-option>
+        <mat-option *ngFor="let category of categories" [value]="category.categoryId">{{ category.categoryName }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Subcategory</mat-label>
+      <mat-select formControlName="subcategoryId" [disabled]="!categoryId || subcategories.length === 0">
+        <mat-option *ngIf="subcategories.length === 0" disabled>No subcategories available</mat-option>
+        <mat-option *ngFor="let subcategory of subcategories" [value]="subcategory.subcategoryId">
+          {{ subcategory.subcategoryName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
     <mat-form-field appearance="outline">
       <mat-label>Product Name</mat-label>
       <input matInput formControlName="productName" required />
@@ -28,6 +44,8 @@
       <input matInput type="number" formControlName="stock" required />
     </mat-form-field>
 
+
+
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Category</mat-label>
       <mat-select formControlName="categoryId" (selectionChange)="onCategoryChange($event.value)" required>
@@ -39,7 +57,7 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-     
+
 
 <!-- Subcategory Selection -->
 <mat-form-field appearance="fill">
@@ -54,25 +72,20 @@
   </mat-select>
 </mat-form-field>
 
-<div class="upload-container">
-  <mat-icon class="upload-icon">cloud_upload</mat-icon>
-  
-  <!-- Display Selected File Name -->
-  <div *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</div>
-  
-  <label for="file-upload">Upload Image</label>
-  <input type="file" id="file-upload" (change)="onFileSelected($event)" />
-</div>
+    <div class="upload-container">
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <div *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</div>
+      <label for="file-upload">Upload Image</label>
+      <input type="file" id="file-upload" (change)="onFileSelected($event)" />
+    </div>
 
-
-    <!-- Buttons -->
     <div class="button-group">
-      <button class="submit-btn" mat-raised-button color="primary" type="submit">
-        {{ isAddMode ? 'Add Product' : 'Update Product' }}
+      <button class="submit-btn" mat-raised-button type="submit">
+        {{ isAddMode ? 'Save Product' : 'Update Product' }}
       </button>
       <button class="cancel-btn" mat-button (click)="closeDialog()">Cancel</button>
     </div>
-
   </form>
 </mat-card>
+
 
