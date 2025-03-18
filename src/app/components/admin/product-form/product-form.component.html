@@ -10,7 +10,7 @@
       <mat-label>Category</mat-label>
       <mat-select
         formControlName="categoryId"
-        (selectionChange)="onCategoryChange($event)"
+        (change)="onCategoryChange($event)"
         required
       >
         <mat-option *ngIf="categories.length === 0" disabled
