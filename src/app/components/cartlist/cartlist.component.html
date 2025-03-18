@@ -25,13 +25,13 @@
             </div>
           </td>
           <td>
-            <button (click)="productDecrement()">-</button>
-            <span> {{qantityCount}} </span>
-            <button (click)="productIncrement()" >+</button>
+            <button (click)="productDecrement(product.productId)">-</button>
+            <span> {{ quantityMap[product.productId] || 1 }} </span>
+            <button (click)="productIncrement(product.productId)" >+</button>
           </td>
           <td>${{product.price}} </td>
-          <td><strong> {{productPrice}} </strong></td>
-          <button  class="delete-btn" (click)="deleteFromCart()">🗑️</button>
+          <td><strong> ${{ product.price * (quantityMap[product.productId] || 1) }} </strong></td>
+          <button  class="delete-btn" (click)="deleteFromCart(product.productId)">🗑️</button>
         </tr>
       </tbody>
     </table>
@@ -39,7 +39,7 @@
 
   <div class="order-summary">
     <h3>Order Summary</h3>
-    <p>Subtotal: <span> {{productPrice}} </span></p>
+    <p>Subtotal: <span> {{totalPrice }} </span></p>
     <!-- <p>Estimated Tax: <span> {{tax}} </span></p> -->
     <!-- <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p> -->
     <hr />
