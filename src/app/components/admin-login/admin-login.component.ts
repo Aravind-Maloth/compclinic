@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth.service';
+import { StorageService } from '../../services/StorageService.service';
 
 @Component({
   selector: 'app-admin-login',
@@ -29,7 +30,8 @@ export class AdminLoginComponent {
   constructor(private fb: FormBuilder,
               private loginService: LoginService,
               private router: Router,
-              private service: AuthService) {
+              private service: AuthService,
+              private storageService: StorageService) {
 
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -42,6 +44,7 @@ export class AdminLoginComponent {
       this.loginService.login(this.loginForm.value).subscribe(
         (response) => {
           // localStorage.setItem('adminToken', response.token); // Store token
+          
           this.router.navigate(['/admin']); // Navigate after login
           console.log('Login Response:', response.name);
           this.service.setUserName(response.name);
