@@ -38,7 +38,6 @@ export class CartlistComponent implements OnInit {
       if (productIds.length > 0) {
         productIds.forEach((id) => {
           this.loadProductsIntoCart(id);
-          this.quantityMap[id] = (this.quantityMap[id] || 0) + 1; // Initialize quantity
         });
       }
     }
