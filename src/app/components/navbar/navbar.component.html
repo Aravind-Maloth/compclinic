@@ -29,7 +29,7 @@
 <header>
   <nav class="navbar">
       <div class="navbar-brand">Comp<span>clinic</span></div>
-      <input type="text" class="search-bar" placeholder="🔍 Search">
+      <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="🔍 Search">
       <!-- Menu Icon for Mobile -->
   <div class="menu-icon" (click)="toggleMenu()">&#9776;</div>
 
