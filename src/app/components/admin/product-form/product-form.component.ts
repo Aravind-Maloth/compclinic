@@ -330,28 +330,60 @@ export class ProductFormComponent implements OnInit {
       console.log(pair[0], pair[1]);
     }
 
+    // if (this.isAddMode) {
+    //   const searchTerm = this.productForm
+    //     .get('productName')
+    //     ?.value.toLowerCase();
+    //   console.log(searchTerm);
+    //   let prds = this.getProductByName(searchTerm);
+    //   console.log(prds);
+
+    //   if (prds == null) {
+    //     this.productService.addProduct(formData).subscribe(
+    //       () => {
+    //         alert('Product Added Successfully..');
+    //         this.dialogRef.close(true);
+    //       },
+    //       (error) => {
+    //         console.error('Error:', error);
+    //       }
+    //     );
+    //   } else {
+    //     alert('Product Already Existing..');
+    //     this.dialogRef.close(true);
+    //   }
+    // } else {
+    //   this.productService.updateProduct(this.productId, formData).subscribe(
+    //     () => {
+    //       this.dialogRef.close(true);
+    //     },
+    //     (error) => {
+    //       console.error('Error:', error);
+    //     }
+    //   );
+    // }
     if (this.isAddMode) {
       const searchTerm = this.productForm
         .get('productName')
         ?.value.toLowerCase();
-      console.log(searchTerm);
-      let prds = this.getProductByName(searchTerm);
-      console.log(prds);
-
-      if (prds == null) {
-        this.productService.addProduct(formData).subscribe(
-          () => {
-            alert('Product Added Successfully..');
-            this.dialogRef.close(true);
-          },
-          (error) => {
-            console.error('Error:', error);
-          }
-        );
-      } else {
-        alert('Product Already Existing..');
-        this.dialogRef.close(true);
-      }
+      this.getProductByName(searchTerm).subscribe((prds) => {
+        console.log('Products:', prds);
+        if (prds == null || prds.length === 0) {
+          this.productService.addProduct(formData).subscribe(
+            () => {
+              alert('Product Added Successfully..');
+              this.dialogRef.close(true);
+            },
+            (error) => {
+              console.error('Error:', error);
+            }
+          );
+        } else {
+          // Product already exists
+          alert('Product Already Existing..');
+          this.dialogRef.close(true);
+        }
+      });
     } else {
       this.productService.updateProduct(this.productId, formData).subscribe(
         () => {
@@ -368,13 +400,13 @@ export class ProductFormComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  async getProductByName(name: any) {
-    this.productService.getProducts().subscribe((result) => {
-      if (result) {
-        this.productData = result.filter((x) =>
-          x.productName.toLowerCase().includes(name)
+  getProductByName(pname: string): Observable<Product[]> {
+    return this.productService.getProducts().pipe(
+      map((result) => {
+        return result.filter((x) =>
+          x.productName.toLowerCase().includes(pname.toLowerCase())
         );
-      }
-    });
+      })
+    );
   }
 }
