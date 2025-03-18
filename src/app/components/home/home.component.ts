@@ -106,8 +106,20 @@ export class HomeComponent implements OnInit {
   buyNowCart(productid:number){
     console.log("Ffrom home "+productid);
 
-    this.storageService.set('productid',productid.toString());
-    this.router.navigate(['cartlist']);
+    // Retrieve existing cart data
+  let cartProducts = this.storageService.get('productids');
+
+  // Parse it or create a new array if null
+  let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+
+  // Add the new product to the array
+  productIds.push(productid);
+
+  // Save the updated array back to local storage
+  this.storageService.set('productids', JSON.stringify(productIds));
+
+  // Navigate to cart page
+  this.router.navigate(['cartlist']);
   }
 
 }
