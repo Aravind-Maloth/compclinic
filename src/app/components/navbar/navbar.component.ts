@@ -16,7 +16,6 @@ import { StorageService } from '../../services/StorageService.service';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
   imports: [
     CommonModule,
     MatToolbarModule,
@@ -26,18 +25,45 @@ import { StorageService } from '../../services/StorageService.service';
     MatSidenavModule,
     RouterModule,
     // AdminLoginComponent,
-    MatButtonModule
+    MatButtonModule,
+    MatPaginatorModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
-export class NavbarComponent {
-  isMenuOpen=false;
+export class NavbarComponent implements OnInit {
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  dataSource = new MatTableDataSource<Product>();
+  constructor(private router: Router,private productService: ProductService,private storage: StorageService) {}
+  ngOnInit(): void {}
 
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
+  goToWishlist() {
+    this.router.navigate(['wishlist']);
   }
 
+  goToCart() {
+    this.router.navigate(['cartlist']);
+  }
+
+  goToSearch(event: Event){
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    console.log(filterValue);
+
+    this.storage.set('productName', filterValue.toString());
+    this.router.navigate(['product-list']);
+
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.filteredProducts = this.products.filter(product =>
+      product.productName && product.productName.toLowerCase().includes(filterValue)
+    );
+
+    this.dataSource.data = this.filteredProducts;
+
+  }
+
+
 }
-
-

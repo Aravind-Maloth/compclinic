@@ -16,11 +16,12 @@ export class CartlistComponent implements OnInit {
   products: Product[] = [];
   productId: number = 0;
   qantityCount: number = 0;
+  quantityMap: { [productId: number]: number } = {}; // Stores quantity per product
   totalPrice: number = 1;
   productPrice: number = 1;
   tax: number = 19;
   shipping: number = 29;
-  incPrice:number =1;
+  incPrice: number = 1;
 
   constructor(
     private productService: ProductService,
@@ -29,46 +30,64 @@ export class CartlistComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const selectedProductId = this.storageService.get('productid');
-    if (selectedProductId) {
-      this.productId = Number(selectedProductId);
-      if (this.productId != 0) {
-        this.qantityCount++;
-        this.loadProductsIntoCart(this.productId);
+    const storedProductIds = this.storageService.get('productids');
+
+    if (storedProductIds) {
+      const productIds: number[] = JSON.parse(storedProductIds);
+
+      if (productIds.length > 0) {
+        productIds.forEach((id) => {
+          this.loadProductsIntoCart(id);
+          this.quantityMap[id] = (this.quantityMap[id] || 0) + 1; // Initialize quantity
+        });
       }
-      console.log(selectedProductId);
-      console.log(this.productPrice);
     }
   }
 
   loadProductsIntoCart(prodId: number) {
     this.productService.getProductById(prodId).subscribe((result) => {
       if (result) {
-        this.products.push(result);
-        console.log(this.products);
-        this.productPrice = result.price * this.qantityCount;
-        this.incPrice = result.price;
-        // this.totalPrice = this.productPrice + this.tax + this.shipping;
-        this.totalPrice = this.productPrice;
+        let existingProduct = this.products.find(p => p.productId === prodId);
+
+        if (!existingProduct) {
+          this.products.push(result); // Add product only if it doesn't exist
+        }
+
+        this.quantityMap[prodId] = (this.quantityMap[prodId] || 0) + 1; // Increase quantity
+        this.calculateTotalPrice();
       }
     });
   }
 
-  productIncrement(){
-    this.qantityCount++;
-    this.productPrice = this.incPrice * this.qantityCount;
-    // this.totalPrice = this.productPrice + this.tax + this.shipping;
-    this.totalPrice = this.productPrice;
-  }
-  productDecrement(){
-    this.qantityCount--;
-    this.productPrice = this.incPrice * this.qantityCount;
-    // this.totalPrice = this.productPrice + this.tax + this.shipping;
-    this.totalPrice = this.productPrice;
+  productIncrement(productId: number) {
+    this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
+    this.calculateTotalPrice();
   }
 
-  deleteFromCart(){
-    this.products.pop();
+  calculateTotalPrice() {
+    this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
+  }
+
+  productDecrement(productId: number) {
+    if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
+      this.quantityMap[productId]--;
+    } else {
+      this.deleteFromCart(productId);
+    }
+    this.calculateTotalPrice();
+  }
+
+  deleteFromCart(productId: number) {
+    this.products = this.products.filter(p => p.productId !== productId);
+    delete this.quantityMap[productId];
+
+    // Update local storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+    productIds = productIds.filter(id => id !== productId);
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    this.calculateTotalPrice();
   }
 
   getImageSrc(image: string | null): string {
