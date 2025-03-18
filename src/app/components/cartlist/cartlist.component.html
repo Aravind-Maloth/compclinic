@@ -31,7 +31,7 @@
           </td>
           <td>${{product.price}} </td>
           <td><strong> {{productPrice}} </strong></td>
-          <button  class="delete-btn">🗑️</button>
+          <button  class="delete-btn" (click)="deleteFromCart()">🗑️</button>
         </tr>
       </tbody>
     </table>
@@ -40,8 +40,8 @@
   <div class="order-summary">
     <h3>Order Summary</h3>
     <p>Subtotal: <span> {{productPrice}} </span></p>
-    <p>Estimated Tax: <span> {{tax}} </span></p>
-    <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p>
+    <!-- <p>Estimated Tax: <span> {{tax}} </span></p> -->
+    <!-- <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p> -->
     <hr />
     <h4>Total: <span>{{totalPrice}} </span></h4>
     <button class="checkout-btn">Checkout</button>

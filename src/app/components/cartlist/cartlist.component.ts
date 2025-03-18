@@ -48,7 +48,8 @@ export class CartlistComponent implements OnInit {
         console.log(this.products);
         this.productPrice = result.price * this.qantityCount;
         this.incPrice = result.price;
-        this.totalPrice = this.productPrice + this.tax + this.shipping;
+        // this.totalPrice = this.productPrice + this.tax + this.shipping;
+        this.totalPrice = this.productPrice;
       }
     });
   }
@@ -56,16 +57,18 @@ export class CartlistComponent implements OnInit {
   productIncrement(){
     this.qantityCount++;
     this.productPrice = this.incPrice * this.qantityCount;
-    this.totalPrice = this.productPrice + this.tax + this.shipping;
+    // this.totalPrice = this.productPrice + this.tax + this.shipping;
+    this.totalPrice = this.productPrice;
   }
   productDecrement(){
     this.qantityCount--;
     this.productPrice = this.incPrice * this.qantityCount;
-    this.totalPrice = this.productPrice + this.tax + this.shipping;
+    // this.totalPrice = this.productPrice + this.tax + this.shipping;
+    this.totalPrice = this.productPrice;
   }
 
   deleteFromCart(){
-    
+    this.products.pop();
   }
 
   getImageSrc(image: string | null): string {

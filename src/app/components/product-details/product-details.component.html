@@ -46,12 +46,18 @@
     <!-- Specifications -->
     <div class="specifications">
       <h3>Specifications</h3>
-      <!-- <table>
-        <tr *ngFor="let spec of product?.specifications">
+      <table>
+        <!-- <tr *ngFor="let spec of product?.specifications">
           <td><strong>{{ spec.name }}</strong></td>
           <td>{{ spec.value }}</td>
+        </tr> -->
+        <tr>
+          <td>{{product?.description}}</td>
         </tr>
-      </table> -->
+        <tr>
+          <td>{{product?.stock}}</td>
+        </tr>
+      </table>
     </div>
   </div>
 </div>
