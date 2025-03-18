@@ -166,6 +166,8 @@ export class ProductFormComponent implements OnInit {
   }
 
   loadSubcategories(categoryId: any) {
+    console.log(categoryId);
+
     this.subcategoryService
       .getActiveSubCategories(categoryId)
       .subscribe((data) => {
