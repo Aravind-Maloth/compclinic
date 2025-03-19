@@ -157,7 +157,7 @@ export class ProductFormComponent implements OnInit {
         );
         console.log('Category Name:', selectedCategory?.categoryId);
         console.log('Category Name:', selectedCategory?.categoryName);
-        this.loadSubcategories(selectedCategory?.categoryId!);
+        this.loadSubcategories(selectedCategory?.categoryId);
       },
       (error) => {
         console.error('Error fetching categoryId:', error);
@@ -165,7 +165,9 @@ export class ProductFormComponent implements OnInit {
     );
   }
 
-  loadSubcategories(categoryId: number) {
+  loadSubcategories(categoryId: any) {
+    console.log(categoryId);
+
     this.subcategoryService
       .getActiveSubCategories(categoryId)
       .subscribe((data) => {
@@ -283,6 +285,10 @@ export class ProductFormComponent implements OnInit {
     if (this.productForm.value.subcategoryId == '') {
       this.errorMessage = 'Select SubCategory';
       return;
+    }
+
+    if(this.productForm.value.subCategory == ' '){
+      this.errorMessage = 'subcategory should not be empty'
     }
 
     this.errorMessage = '';

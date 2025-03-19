@@ -66,6 +66,13 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  isHovered = false;
+
+  toggleHeart(state: boolean) {
+    this.isHovered = state;
+  }
+
+
   getImageSrc(image: string | null): string {
     if (!image) {
       return 'assets/default-image.png'; // ✅ Fallback image

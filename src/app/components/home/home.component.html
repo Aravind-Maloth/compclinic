@@ -98,15 +98,15 @@
 <div class="product-grid">
   <div class="product-card" *ngFor="let product of products">
     <!-- Love Icon (Top Right) -->
-    <div class="love-icon">
-      <mat-icon>favorite_border</mat-icon>
+    <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
+      <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
     </div>
+
 
     <!-- Product Image -->
-    <div class="product-image">
+    <div class="product-image" (click)="setActiveCategory(product.categoryId)">
       <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
     </div>
-
     <!-- Description -->
     <div class="product-description">
       <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
@@ -125,17 +125,13 @@
 </div>
 
 <div class="more" *ngIf="moreItem">
-  <a (click)="goToProductPage()">more products→ </a>
+  <a (click)="goToProductPage()">More Products  → </a>
 </div>
 <!-- static products end -->
 
 <div class="cta-section">
   <p>
-    Computer Clinic is your local one-stop computer repair shop. Need new
-    software, or an entirely new system? Computer Clinic is your local one-stop
-    computer repair shop. How about data recovery or an Xbox repaired? We
-    specialize in building and repairing customized computers, Computer Clinic
-    is your local one-stop computer repair shop.
+    Computer Clinic is your local one-stop computer repair shop. Need new software, or an entirely new system? Computer Clinic is your local one-stop computer repair shop. How about data recovery or an Xbox repaired? We specialize in building and repairing customized computers, Computer Clinic is your local one-stop computer repair shop.
   </p>
 </div>
 
@@ -146,50 +142,75 @@
 
 <!-- Service Cards -->
 <div class="services-grid">
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="./assets/imges/img_14.jpg" alt="Laptop Repair" />
-      <h3>Data Recovery</h3>
-      <p style="color: black; background-color: rgb(215, 215, 20)">
-        We’ve recovered from all types of deleted, corrupt, missing, or
-        inaccessible data loss quickly and securely and will have you back up
-        and running in no time.
-      </p>
-    </mat-card-content>
-  </mat-card>
+   <div class="home-img-card-cont">
+       <div class="img-card">
+         <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
+       </div>
+       <div class="card-data">
+          <h2>Desktop/Laptops Repairs </h2>
+          <p >
+            Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
+          </p>
+          <p class="read-more">
+            <a [routerLink]="'/desktoprep'">read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+          </p>
 
-  <mat-card class="service-card">
-    <mat-card-content>
+       </div>
+   </div>
+
+   <div class="home-img-card-cont">
+    <div class="img-card">
       <img src="./assets/imges/img_15.jpg" alt="Desktop Services" />
-      <h3>IPAD/Mac Repair</h3>
-      <p style="color: black; background-color: rgb(215, 215, 20)">
+    </div>
+    <div class="card-data">
+       <h2>IPAD/Mac Repair</h2>
+       <p >
         Looking for a reliable and authentic Iphone service center in your Town?
         You have come to right place. Computer Clinic is the best service center
         for Iphone repairs located in New Jersey
-      </p>
-    </mat-card-content>
-  </mat-card>
+       </p>
+           <p class="read-more">
+            <a [routerLink]="'/ipadrep'">read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+       </div>
+  </div>
 
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="./assets/imges/img_16.jpg" alt="CPU Repairs" />
-      <h3>CPU Repairs</h3>
-      <p style="color: black; background-color: rgb(215, 215, 20)">
-        offers a comprehensive portfolio of LAN/WAN solutions to address all
-        facets of the network lifecycle including integration, operation and
-        ongoing management.
-      </p>
-    </mat-card-content>
-  </mat-card>
+  <div class="home-img-card-cont">
+    <div class="img-card">
+      <img src="./assets/imges/img_14.jpg" alt="Data Recovery" />
+    </div>
+    <div class="card-data">
+       <h2>Data Recovery</h2>
+       <p >
+         We’ve recovered from all types of deleted, corrupt, missing, or
+         inaccessible data loss quickly and securely and will have you back up
+         and running in no time.
+       </p>
+       <p class="read-more">
+         <a [routerLink]="'/datarecovery'">read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+       </p>
 
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
-      <h3>Desktop/Laptop Repair</h3>
-      <p style="color: black;background-color: rgb(215, 215, 20);">Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area.
-        Most important we guarantee our work!</p>
-    </mat-card-content>
-  </mat-card>
+    </div>
+</div>
+
+<div class="home-img-card-cont">
+  <div class="img-card">
+    <img src="./assets/imges/img_16.jpg" alt="Data Recovery" />
+  </div>
+  <div class="card-data">
+     <h2>Networking</h2>
+     <p >
+      offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.
+     </p>
+     <p class="read-more">
+      <a [routerLink]="'/networkservice'">read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+    </p>
+  </div>
+</div>
+
+
+
+
 </div>
 
 <app-footer></app-footer>

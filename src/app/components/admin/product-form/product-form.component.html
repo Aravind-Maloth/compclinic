@@ -10,7 +10,7 @@
       <mat-label>Category</mat-label>
       <mat-select
         formControlName="categoryId"
-        (selectionChange)="onCategoryChange($event)"
+        (change)="onCategoryChange($event)"
         required
       >
         <mat-option *ngIf="categories.length === 0" disabled
@@ -106,7 +106,7 @@
         {{ selectedFileName }}
       </div>
       <label for="file-upload">Upload Image</label>
-      <input type="file" id="file-upload" (change)="onFileSelected($event)" />
+      <input type="file" id="file-upload" (change)="onFileSelected($event)" required/>
     </div>
 
     <div class="button-group">
