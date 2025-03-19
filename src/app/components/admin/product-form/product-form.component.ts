@@ -287,6 +287,10 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
+    if(this.productForm.value.subCategory == ' '){
+      this.errorMessage = 'subcategory should not be empty'
+    }
+
     this.errorMessage = '';
     const product: Product = {
       productId: 0,
