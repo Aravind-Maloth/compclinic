@@ -106,8 +106,8 @@ export class ProductsComponent implements OnInit{
     console.log('Opening edit product form:', product);
 
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '500px',
-      height: 'auto',  // Let height adjust dynamically
+      width: '450px',
+      height: '600px',  // Let height adjust dynamically
       disableClose: true,
       data: product  // ✅ Pass the product object as data
     });

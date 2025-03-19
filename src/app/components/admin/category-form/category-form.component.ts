@@ -57,9 +57,9 @@ export class CategoryFormComponent {
       event.preventDefault();
     }
   }
-
   checkChanges() {
     this.hasChanges = this.categoryName.trim() !== this.originalCategoryName.trim();
+    this.errorMessage = ""; // ✅ Clear error message when input changes
   }
 
   saveCategory() {

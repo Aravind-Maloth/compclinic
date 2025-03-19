@@ -61,17 +61,17 @@ export class SubCategoryFormComponent implements OnInit{
 
   preventNumbers(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-    const currentValue = (event.target as HTMLInputElement).value + inputChar;
+//    const currentValue = (event.target as HTMLInputElement).value + inputChar;
 
-    // If the current value is only numbers, prevent the input
-    if (/^\d+$/.test(currentValue)) {
+    // Prevent special characters
+    if (!/^[a-zA-Z0-9 ]$/.test(inputChar)) {
       event.preventDefault();
+      return;
     }
 
-    let trimmedName = this.subcategoryName.trim();
-
-    if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName)) {
-      this.errorMessage = "Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
+    // Prevent spaces at the beginning
+    if (this.subcategoryName.length === 0 && inputChar === ' ') {
+      event.preventDefault();
       return;
     }
   }
@@ -89,79 +89,115 @@ export class SubCategoryFormComponent implements OnInit{
       }
     );
   }
+  clearErrorMessage() {
+    this.errorMessage = "";
+  }
 
-  saveSubCategory() {
+  
+saveSubCategory() {
+  this.errorMessage = ""; // Clear any previous error messages
+    console.log("subcategoryName:", this.subcategoryName);
+    console.log("categoryId:", this.categoryId);
 
-    console.log("subcategoryName..."+this.subcategoryName)
-    console.log("categoryId..."+this.categoryId)
+    this.errorMessage = ""; // Clear previous error messages
 
-    if(this.categoryId==0){
-      this.errorMessage = "Select Category";
-      return;
+    if (this.categoryId === 0) {
+        this.errorMessage = "Select a Category";
+        return;
     }
     if (!this.subcategoryName.trim()) {
-      this.errorMessage ="Subcategory Name should not be empty"
-      return;
+        this.errorMessage = "Subcategory Name should not be empty";
+        return;
     }
 
-    if (this.isAddMode) {
-      console.log("addmode...")
-      const newCategory: Subcategory = { subcategoryName: this.subcategoryName, categoryId: this.categoryId,createdBy: 1,updateSubProductStatus: 0,subcategoryId:0,categoryName:""};
-      console.log("subcategory Input Data:"+newCategory);
-      let trimmedName = this.subcategoryName.trim();
-      console.log(`'${trimmedName}'`);
-      if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || trimmedName.startsWith(' ') || /^[0-9]/.test(trimmedName)) {
-        this.errorMessage = `Sub-Category Name should only contain alphabets, numbers, and spaces,
-        and cannot start with a space or number.`;
-        alert("Please enter a valid name");
-      }else{
-        this.subCategoryService.addSubcategory(newCategory).subscribe(
-          (data) => {
-            console.log("data:"+data);
-            if(data && data !== "Subcategory Added Successfully") {
-              console.log("exists");
-            this.errorMessage = data;
-            return;
-            this.dialogRef.close(false);
-          } else {
-            console.log("success");
-            alert(data);
-            this.dialogRef.close(true);
-          }
-          },
-          (error) => {
-            console.log("Error....")
-            console.error('Error fetching categories', error);
-          }
+    let trimmedName = this.subcategoryName.trim().toLowerCase();
 
-      );
-      }
-
-    } else {
-      console.log("not addmode...")
-      const updatedCategory: Subcategory = {
-        subcategoryId: this.data?.subcategoryId??0,
-        categoryId:this.data?.categoryId,
-        subcategoryName: this.subcategoryName,
-        createdBy: 1,
-        updateSubProductStatus: this.status,
-        categoryName:""
-      };
-      let trimmedName = this.subcategoryName.trim();
-      console.log(`'${trimmedName}'`);
-      if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || trimmedName.startsWith(' ') || /^[0-9]/.test(trimmedName)) {
-        this.errorMessage = `Sub-Category Name should only contain alphabets, numbers, and spaces,
-        and cannot start with a space or number.`;
+    if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || /^[0-9]/.test(trimmedName)) {
+        this.errorMessage = "Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
         alert("Please enter a valid name");
-      }
-      else{
-        this.subCategoryService.updateSubcategory(updatedCategory).subscribe(() => {
-          alert('Sub-Category updated successfully!');
-          this.dialogRef.close(true);
-        });
-      }
+        return;
     }
-  }
+
+    // **Check if Subcategory Already Exists in the Selected Category**
+    this.subCategoryService.getSubcategoriesByCategoryId(this.categoryId).subscribe(
+        (subcategories: Subcategory[]) => {
+            const isDuplicate = subcategories.some(
+                sub => sub.subcategoryName.trim().toLowerCase() === trimmedName
+            );
+
+            if (isDuplicate) {
+                this.errorMessage = "This subcategory already exists under the selected category.";
+                return;
+            }
+
+            if (this.isAddMode) {
+                console.log("Adding new subcategory...");
+                const newCategory: Subcategory = {
+                    subcategoryName: this.subcategoryName,
+                    categoryId: this.categoryId,
+                    createdBy: 1,
+                    updateSubProductStatus: 0,
+                    subcategoryId: 0,
+                    categoryName: ""
+                };
+
+                this.subCategoryService.addSubcategory(newCategory).subscribe(
+                    (data) => {
+                        console.log("Response from API:", data);
+                        if (data && data !== "Subcategory Added Successfully") {
+                            console.log("Subcategory already exists.");
+                            this.errorMessage = data;
+                            return;
+                        }
+                        alert("Subcategory Added Successfully");
+                        this.dialogRef.close(true);
+                    },
+                    (error) => {
+                        console.error("Error adding subcategory:", error);
+                        alert("An error occurred while adding the subcategory.");
+                        this.dialogRef.close(false);
+                    }
+                );
+            } else {
+                console.log("Updating existing subcategory...");
+
+                if (
+                    this.subcategoryName.trim().toLowerCase() === this.data?.subcategoryName.trim().toLowerCase() &&
+                    this.categoryId === this.data?.categoryId
+                ) {
+                    this.errorMessage = "No changes detected. Please modify the subcategory before updating.";
+                    return;
+                }
+
+                const updatedCategory: Subcategory = {
+                    subcategoryId: this.data?.subcategoryId ?? 0,
+                    categoryId: this.categoryId,
+                    subcategoryName: this.subcategoryName,
+                    createdBy: 1,
+                    updateSubProductStatus: this.status,
+                    categoryName: ""
+                };
+
+                this.subCategoryService.updateSubcategory(updatedCategory).subscribe(
+                    () => {
+                        alert("Sub-Category updated successfully!");
+                        this.dialogRef.close(true);
+                    },
+                    (error) => {
+                        console.error("Error updating subcategory:", error);
+                        alert("An error occurred while updating the subcategory.");
+                        this.dialogRef.close(false);
+                    }
+                );
+            }
+        },
+        (error) => {
+            console.error("Error fetching subcategories", error);
+            this.errorMessage = "Error validating subcategory existence.";
+        }
+    );
+}
+
 
   closeDialog() {
     this.dialogRef.close();

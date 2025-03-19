@@ -5,16 +5,20 @@ import { NavbarComponent } from '../navbar/navbar.component';
 import { FooterComponent } from '../footer/footer.component';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table'
 
 @Component({
   selector: 'app-product-details',
-  imports: [NavbarComponent, FooterComponent, CommonModule, MatIconModule],
+  imports: [NavbarComponent, FooterComponent, CommonModule, MatIconModule,  MatCardModule,
+    MatTableModule ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
 })
 export class ProductDetailsComponent implements OnInit {
   product: Product | null = null;
   productid: number = 0;
+processorData: any;
 
   constructor(
     private productService: ProductService,
@@ -52,4 +56,26 @@ export class ProductDetailsComponent implements OnInit {
     }
     return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
   }
+
+
+  displayedColumns: string[] = ['property', 'value'];
+
+  generalData = [
+    { property: 'Sales Package', value: 'Laptop, Power Adaptor, User Guide, Warranty Documents' },
+    { property: 'Model Number', value: '15-fa1351TX' },
+    { property: 'Part Number', value: 'A18QBPA' },
+    { property: 'Model Name', value: '15-fa1351TX' },
+    { property: 'Series', value: 'Victus' },
+    { property: 'Color', value: 'Performance Blue' },
+    { property: 'Battery Backup', value: 'Up to 2 Hours and 30 Minutes' }
+  ];
+
+  processorinfo = [
+    { property: 'Graphic Memory Capacity', value: '4GB' },
+    { property: 'Processor Brand', value: 'Intel' },
+    { property: 'Processor Name', value: 'Core i5' },
+    { property: 'SSD Capacity', value: '512 GB' },
+    { property: 'RAM', value: '16 GB' }
+  ];
+
 }
