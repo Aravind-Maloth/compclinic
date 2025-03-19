@@ -56,6 +56,7 @@ export class ProductFormComponent implements OnInit {
   isAddMode: boolean = true;
   productId: number = 0;
   errorMessage: string = '';
+  imageErrorMessage: string = '';
   selectedFileName: string = '';
   categoryId: number = 0;
   categoryName: string = '';
@@ -63,6 +64,8 @@ export class ProductFormComponent implements OnInit {
   filename: string = '';
   subcategoryid: number = 0;
   subcategoryName: string = '';
+  selectedFiles: File[] = []; // Store multiple selected files
+ selectedFileNames: string[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -173,14 +176,54 @@ export class ProductFormComponent implements OnInit {
       });
   }
 
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      this.selectedFile = file;
-      this.selectedFileName = file.name;
-      console.log('Selected File:', file);
+  onFilesSelected(event: any) {
+    this.imageErrorMessage = "";
+    const files: FileList = event.target.files;
+    if (!files.length) return;
+  
+    // Convert FileList to array and filter valid files
+    const newFiles = Array.from(files).filter((file) => {
+      const fileSizeMB = file.size / (1024 * 1024); // Convert bytes to MB
+      const fileExtension = file.name.split('.').pop()?.toLowerCase();
+  
+      // Validate file type
+      if (fileExtension !== 'jpeg' && fileExtension !== 'png') {
+        this.imageErrorMessage = `Invalid file type: ${file.name}. Please upload JPEG or PNG files only.`;
+        return false;
+      }
+  
+      // Validate file size
+      if (fileSizeMB > 2) {
+        this.imageErrorMessage = `File ${file.name} exceeds the 2MB limit.`;
+        return false;
+      }
+  
+      return true;
+    });
+  
+    // Check total image limit (max 4 images)
+    if (this.selectedFiles.length + newFiles.length > 4) {
+      this.imageErrorMessage = `You can upload a maximum of 4 images.`;
+      return;
     }
+  
+    // Append new valid files
+    this.selectedFiles.push(...newFiles);
+    this.selectedFileNames = this.selectedFiles.map((file) => file.name);
+  
+    console.log('Selected Files:', this.selectedFiles);
+    console.log('Selected FileNames:', this.selectedFileNames);
+  
+    // Reset error message if everything is fine
+    this.errorMessage = '';
+
   }
+
+  removeFile(index: number) {
+    this.selectedFiles.splice(index, 1);
+  }
+  
+  
 
   saveProduct() {
     console.log('entered into saveProduct() method...');
@@ -188,13 +231,12 @@ export class ProductFormComponent implements OnInit {
     const description = this.productForm.value.description.trim();
     const productName = this.productForm.value.productName.trim();
 
-    // Validate category name (should not be empty)
+    
     if (!productName) {
       this.errorMessage = 'Product Name should not be empty';
       return;
     }
 
-    // Ensure category name does not start with a special character
     if (/^[^a-zA-Z0-9]/.test(productName)) {
       this.errorMessage =
         'Product Name should not start with a special character';
@@ -205,26 +247,23 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'Product Name should not start with a number';
       return;
     }
-    // Ensure category name does not contain only numbers
+    
     if (/^\d+$/.test(productName)) {
       this.errorMessage = 'Product Name should not contain only numbers';
       return;
     }
 
-    // Ensure category name does not contain special characters
     if (!/^[a-zA-Z0-9 ]+$/.test(productName)) {
       this.errorMessage = 'Product Name should not contain special characters';
       return;
     }
 
-    // Check if description starts with a special character
     if (/^[^a-zA-Z0-9]/.test(description)) {
       this.errorMessage =
         'Product Description should not start with a special character';
       return;
     }
 
-    // Check if description contains only numbers and symbols
     if (/^[^a-zA-Z]*$/.test(description)) {
       this.errorMessage =
         'Product Description should contain at least one letter';
@@ -247,7 +286,6 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    // Ensure price is a positive number
     if (
       !/^\d+(\.\d+)?$/.test(this.productForm.value.price) ||
       this.productForm.value.price <= 0
@@ -256,16 +294,8 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    // Convert stock to an integer for proper comparison
     const stockValue = parseInt(this.productForm.value.stock, 10);
 
-    // Ensure stock is a positive integer (whole number)
-    // if (!/^\d+$/.test(this.productForm.value.stock) || this.productForm.value.stock <= 0) {
-    //     this.errorMessage = "Stock should be a positive integer";
-    //     return;
-    // }
-
-    // Ensure stock is a non-negative integer (zero or positive)
     if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
       this.errorMessage = 'Stock should be zero or a positive integer';
       return;
@@ -307,61 +337,19 @@ export class ProductFormComponent implements OnInit {
       new Blob([JSON.stringify(product)], { type: 'application/json' })
     );
 
-    this.filename = this.selectedFile?.name ? this.selectedFile.name : '';
-    console.log(this.filename);
-
-    if (this.selectedFile) {
-      if (
-        this.filename.toLocaleLowerCase().includes('.jpeg') ||
-        this.filename.toLocaleLowerCase().includes('.png')
-      ) {
-        formData.append('imageFile', this.selectedFile);
-      } else {
-        this.errorMessage = 'please upload on JPEG or PNG file';
-        // alert('please upload on JPEG or PNG file');
+    this.selectedFiles.forEach((file, index) => {
+      const fileExtension = file.name.split('.').pop()?.toLowerCase();
+      if (fileExtension !== 'jpeg'  && fileExtension !== 'png') {
+        this.errorMessage = 'Please upload only JPEG or PNG files';
         return;
       }
-    } else {
-      console.warn('No file selected!'); // Debugging
-    }
-
-    // Log FormData keys and values
+      formData.append('imageFile', file); // Key should match backend expectation
+    });
+    
     for (let pair of formData.entries()) {
       console.log(pair[0], pair[1]);
     }
 
-    // if (this.isAddMode) {
-    //   const searchTerm = this.productForm
-    //     .get('productName')
-    //     ?.value.toLowerCase();
-    //   console.log(searchTerm);
-    //   let prds = this.getProductByName(searchTerm);
-    //   console.log(prds);
-
-    //   if (prds == null) {
-    //     this.productService.addProduct(formData).subscribe(
-    //       () => {
-    //         alert('Product Added Successfully..');
-    //         this.dialogRef.close(true);
-    //       },
-    //       (error) => {
-    //         console.error('Error:', error);
-    //       }
-    //     );
-    //   } else {
-    //     alert('Product Already Existing..');
-    //     this.dialogRef.close(true);
-    //   }
-    // } else {
-    //   this.productService.updateProduct(this.productId, formData).subscribe(
-    //     () => {
-    //       this.dialogRef.close(true);
-    //     },
-    //     (error) => {
-    //       console.error('Error:', error);
-    //     }
-    //   );
-    // }
     if (this.isAddMode) {
       const searchTerm = this.productForm
         .get('productName')
@@ -379,7 +367,6 @@ export class ProductFormComponent implements OnInit {
             }
           );
         } else {
-          // Product already exists
           alert('Product Already Existing..');
           this.dialogRef.close(true);
         }

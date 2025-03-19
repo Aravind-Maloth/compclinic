@@ -139,3 +139,30 @@ button {
   }
 }
 
+.remove-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  padding: 3px 6px;
+  font-size: 14px;
+  border-radius: 50%;
+}
+
+.remove-btn:hover {
+  background-color: darkred;
+}
+
+.custom-file-label {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#file-upload {
+  display: none; /* Hide default file input */
+}
