@@ -119,7 +119,7 @@ saveSubCategory() {
     }
 
     // **Check if Subcategory Already Exists in the Selected Category**
-    this.subCategoryService.getSubcategoriesByCategoryId(this.categoryId).subscribe(
+    this.subCategoryService.getActiveSubCategories(this.categoryId).subscribe(
         (subcategories: Subcategory[]) => {
             const isDuplicate = subcategories.some(
                 sub => sub.subcategoryName.trim().toLowerCase() === trimmedName
