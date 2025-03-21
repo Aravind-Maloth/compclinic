@@ -31,7 +31,7 @@
           </td>
           <td>${{product.price}} </td>
           <td><strong> ${{ product.price * (quantityMap[product.productId] || 1) }} </strong></td>
-          <button  class="delete-btn" (click)="deleteFromCart(product.productId)">🗑️</button>
+          <td><button  class="delete-btn" (click)="deleteFromCart(product.productId)">🗑️</button></td>
         </tr>
       </tbody>
     </table>
