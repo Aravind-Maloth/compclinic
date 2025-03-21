@@ -101,21 +101,45 @@ export class ProductFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCategories();
-    this.productForm.get('subcategoryId')?.disable();
+    if (this.data?.categoryId) {
+      this.productForm.patchValue({
+        categoryId: this.data.categoryId,
+      });
+      this.onCategoryChange(this.data.categoryId);
+    }
+
+    if (this.data?.subcategoryId) {
+      this.productForm.patchValue({
+        subcategoryId: this.data.subcategoryId,
+      });
+    }
+    // this.productForm.get('subcategoryId')?.disable();
   }
 
-  onCategoryChange(event: any) {
-    let categoryId = parseInt((event.value ?? '') == '' ? '0' : event.value);
-    console.log(categoryId);
+  onCategoryChange(categoryId: any) {
+    if (!categoryId || categoryId === '0') {
+      this.subcategories = []; // Clear subcategories if invalid category
+      this.productForm.get('subcategoryId')?.disable();
+      return;
+    }
 
     this.categoryId = categoryId;
-    if (categoryId) {
-      this.loadSubcategories(categoryId);
-      this.productForm.get('subcategoryId')?.enable(); // Enable subcategory dropdown
-    } else {
-      this.subcategories = []; // Clear subcategories
-      this.productForm.get('subcategoryId')?.disable(); // Keep it disabled if no category selected
-    }
+    this.loadSubcategories(categoryId);
+    this.productForm.get('subcategoryId')?.enable();
+    // console.log('enter onCategoryChange');
+
+    // let categoryId = parseInt(event || '0');
+    // console.log(categoryId);
+
+    // this.categoryId = categoryId;
+
+    // if (categoryId) {
+    //   this.loadSubcategories(categoryId);
+    //   this.productForm.get('subcategoryId')?.enable();
+    // } else {
+    //   this.subcategories = [];
+    //   this.productForm.get('subcategoryId')?.disable();
+    // }
   }
 
   loadCategories() {
@@ -287,8 +311,8 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    if(this.productForm.value.subCategory == ' '){
-      this.errorMessage = 'subcategory should not be empty'
+    if (this.productForm.value.subCategory == ' ') {
+      this.errorMessage = 'subcategory should not be empty';
     }
 
     this.errorMessage = '';

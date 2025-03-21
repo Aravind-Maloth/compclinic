@@ -1,13 +1,20 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { Category, CategoryService } from '../../../services/category.service';
-import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
+import {
+  Subcategory,
+  SubcategoryService,
+} from '../../../services/subcategory.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 
@@ -22,20 +29,20 @@ import { MatCardModule } from '@angular/material/card';
     MatInputModule,
     FormsModule,
     MatSelectModule,
-    MatOptionModule ,
+    MatOptionModule,
     MatIconModule,
     MatCardModule,
   ],
   templateUrl: './subcategory-form.component.html',
-  styleUrls: ['./subcategory-form.component.css']
+  styleUrls: ['./subcategory-form.component.css'],
 })
-export class SubCategoryFormComponent implements OnInit{
+export class SubCategoryFormComponent implements OnInit {
   subcategoryName: string = '';
   categoryId: number = 0;
   categories: Category[] = [];
   isAddMode: boolean = true;
   status: number = 0;
-  errorMessage :string= "";
+  errorMessage: string = '';
 
   constructor(
     private subCategoryService: SubcategoryService,
@@ -43,15 +50,13 @@ export class SubCategoryFormComponent implements OnInit{
     private dialogRef: MatDialogRef<SubCategoryFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Subcategory | null
   ) {
-    console.log("Received category data:", data);
+    console.log('Received category data:', data);
 
     if (data?.subcategoryName) {
-
       this.isAddMode = false;
       this.subcategoryName = data.subcategoryName;
-      this.categoryId = data.categoryId??0;
+      this.categoryId = data.categoryId ?? 0;
       this.status = data.updateSubProductStatus;
-
     }
   }
 
@@ -61,7 +66,7 @@ export class SubCategoryFormComponent implements OnInit{
 
   preventNumbers(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-//    const currentValue = (event.target as HTMLInputElement).value + inputChar;
+    //    const currentValue = (event.target as HTMLInputElement).value + inputChar;
 
     // Prevent special characters
     if (!/^[a-zA-Z0-9 ]$/.test(inputChar)) {
@@ -77,12 +82,12 @@ export class SubCategoryFormComponent implements OnInit{
   }
 
   loadCategories() {
-    console.log("Entered into load categories")
+    console.log('Entered into load categories');
     this.categoryService.getActiveCategories().subscribe(
       (data) => {
-        console.log("Response:"+data);
+        console.log('Response:' + data);
         this.categories = data;
-        console.log("Categories Data:"+this.categories);
+        console.log('Categories Data:' + this.categories);
       },
       (error) => {
         console.error('Error fetching categories', error);
@@ -90,114 +95,123 @@ export class SubCategoryFormComponent implements OnInit{
     );
   }
   clearErrorMessage() {
-    this.errorMessage = "";
+    this.errorMessage = '';
   }
 
-  
-saveSubCategory() {
-  this.errorMessage = ""; // Clear any previous error messages
-    console.log("subcategoryName:", this.subcategoryName);
-    console.log("categoryId:", this.categoryId);
+  saveSubCategory() {
+    this.errorMessage = ''; // Clear any previous error messages
+    console.log('subcategoryName:', this.subcategoryName);
+    console.log('categoryId:', this.categoryId);
 
-    this.errorMessage = ""; // Clear previous error messages
+    this.errorMessage = ''; // Clear previous error messages
 
     if (this.categoryId === 0) {
-        this.errorMessage = "Select a Category";
-        return;
+      this.errorMessage = 'Select a Category';
+      return;
     }
     if (!this.subcategoryName.trim()) {
-        this.errorMessage = "Subcategory Name should not be empty";
-        return;
+      this.errorMessage = 'Subcategory Name should not be empty';
+      return;
     }
 
     let trimmedName = this.subcategoryName.trim().toLowerCase();
 
-    if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || /^[0-9]/.test(trimmedName)) {
-        this.errorMessage = "Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
-        alert("Please enter a valid name");
-        return;
+    if (
+      !/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) ||
+      /^[0-9]/.test(trimmedName)
+    ) {
+      this.errorMessage =
+        'Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.';
+      alert('Please enter a valid name');
+      return;
     }
 
     // **Check if Subcategory Already Exists in the Selected Category**
     this.subCategoryService.getActiveSubCategories(this.categoryId).subscribe(
-        (subcategories: Subcategory[]) => {
-            const isDuplicate = subcategories.some(
-                sub => sub.subcategoryName.trim().toLowerCase() === trimmedName
-            );
+      (subcategories: Subcategory[]) => {
+        const isDuplicate = subcategories.some(
+          (sub) => sub.subcategoryName.trim().toLowerCase() === trimmedName
+        );
 
-            if (isDuplicate) {
-                this.errorMessage = "This subcategory already exists under the selected category.";
-                return;
-            }
-
-            if (this.isAddMode) {
-                console.log("Adding new subcategory...");
-                const newCategory: Subcategory = {
-                    subcategoryName: this.subcategoryName,
-                    categoryId: this.categoryId,
-                    createdBy: 1,
-                    updateSubProductStatus: 0,
-                    subcategoryId: 0,
-                    categoryName: ""
-                };
-
-                this.subCategoryService.addSubcategory(newCategory).subscribe(
-                    (data) => {
-                        console.log("Response from API:", data);
-                        if (data && data !== "Subcategory Added Successfully") {
-                            console.log("Subcategory already exists.");
-                            this.errorMessage = data;
-                            return;
-                        }
-                        alert("Subcategory Added Successfully");
-                        this.dialogRef.close(true);
-                    },
-                    (error) => {
-                        console.error("Error adding subcategory:", error);
-                        alert("An error occurred while adding the subcategory.");
-                        this.dialogRef.close(false);
-                    }
-                );
-            } else {
-                console.log("Updating existing subcategory...");
-
-                if (
-                    this.subcategoryName.trim().toLowerCase() === this.data?.subcategoryName.trim().toLowerCase() &&
-                    this.categoryId === this.data?.categoryId
-                ) {
-                    this.errorMessage = "No changes detected. Please modify the subcategory before updating.";
-                    return;
-                }
-
-                const updatedCategory: Subcategory = {
-                    subcategoryId: this.data?.subcategoryId ?? 0,
-                    categoryId: this.categoryId,
-                    subcategoryName: this.subcategoryName,
-                    createdBy: 1,
-                    updateSubProductStatus: this.status,
-                    categoryName: ""
-                };
-
-                this.subCategoryService.updateSubcategory(updatedCategory).subscribe(
-                    () => {
-                        alert("Sub-Category updated successfully!");
-                        this.dialogRef.close(true);
-                    },
-                    (error) => {
-                        console.error("Error updating subcategory:", error);
-                        alert("An error occurred while updating the subcategory.");
-                        this.dialogRef.close(false);
-                    }
-                );
-            }
-        },
-        (error) => {
-            console.error("Error fetching subcategories", error);
-            this.errorMessage = "Error validating subcategory existence.";
+        if (isDuplicate) {
+          this.errorMessage =
+            'This subcategory already exists under the selected category.';
+          return;
         }
-    );
-}
 
+        if (this.isAddMode) {
+          console.log('Adding new subcategory...');
+          const newCategory: Subcategory = {
+            subcategoryName: this.subcategoryName,
+            categoryId: this.categoryId,
+            createdBy: 1,
+            updateSubProductStatus: 0,
+            subcategoryId: 0,
+            categoryName: '',
+          };
+
+          this.subCategoryService.addSubcategory(newCategory).subscribe(
+            (data) => {
+              console.log('Response from API:', data);
+              if (data && data !== 'Subcategory Added Successfully') {
+                console.log('Subcategory already exists.');
+                this.errorMessage = data;
+                return;
+              }
+              alert('Subcategory Added Successfully');
+              this.dialogRef.close(true);
+            },
+            (error) => {
+              console.error('Error adding subcategory:', error);
+              alert('An error occurred while adding the subcategory.');
+              this.dialogRef.close(false);
+            }
+          );
+        } else {
+          console.log('Updating existing subcategory...');
+
+          if (
+            this.subcategoryName.trim().toLowerCase() ===
+              this.data?.subcategoryName.trim().toLowerCase() &&
+            this.categoryId === this.data?.categoryId
+          ) {
+            this.errorMessage =
+              'No changes detected. Please modify the subcategory before updating.';
+            return;
+          }
+
+          const updatedCategory: Subcategory = {
+            subcategoryId: this.data?.subcategoryId ?? 0,
+            categoryId: this.categoryId,
+            subcategoryName: this.subcategoryName,
+            createdBy: 1,
+            updateSubProductStatus: this.status,
+            categoryName: '',
+          };
+          this.subCategoryService.updateSubcategory(updatedCategory).subscribe(
+            (result) => {
+              if (result && result !== 'Subcategory updated successfully.') {
+                console.log('Subcategory already exists.');
+                this.errorMessage = result;
+                return;
+              }
+              alert('Sub-Category updated successfully!');
+              this.dialogRef.close(true);
+            },
+            (error) => {
+              console.error('Error updating subcategory:', error);
+              alert('An error occurred while updating the subcategory.');
+              this.dialogRef.close(false);
+            }
+          );
+        }
+      },
+      (error) => {
+        console.error('Error fetching subcategories', error);
+        this.errorMessage = 'Error validating subcategory existence.';
+      }
+    );
+  }
 
   closeDialog() {
     this.dialogRef.close();

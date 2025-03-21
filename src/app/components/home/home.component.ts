@@ -29,6 +29,8 @@ export class HomeComponent implements OnInit {
   categories: Category[] = [];
   activeCategoryId: number = 0;
   moreItem: boolean = false;
+  wishlist: number[] = [];
+  hoveredProductId: number=0;
 
   constructor(
     private productService: ProductService,
@@ -39,7 +41,9 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.getAllProductDetails();
-    this.getAllCategories();
+    this.updateWishlist();
+    window.addEventListener('storage', () => this.updateWishlist()); // Listen for updates
+    // this.getAllCategories();
   }
 
   getAllProductDetails() {
@@ -68,8 +72,8 @@ export class HomeComponent implements OnInit {
 
   isHovered = false;
 
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
   }
 
 
@@ -127,6 +131,42 @@ export class HomeComponent implements OnInit {
 
   // Navigate to cart page
   this.router.navigate(['cartlist']);
+  }
+
+  addToCart(productid: number) {
+    console.log("Adding to cart: " + productid);
+
+    // Retrieve existing cart data
+    let cartProducts = this.storageService.get('productids');
+
+    // Parse it or create a new array if null
+    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+
+    // Add the new product to the array
+    productIds.push(productid);
+
+    // Save the updated array back to local storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+}
+
+  addToWishList(productid:number){
+    let wishList = this.storageService.get('wishlist');
+    let productIds:number[] = wishList?JSON.parse(wishList):[];
+    if (!productIds.includes(productid)) {
+      productIds.push(productid);
+      this.storageService.set('wishlist', JSON.stringify(productIds));
+    }
+    // this.storageService.set('productids', JSON.stringify(productIds));
+    window.dispatchEvent(new Event('storage'));
+  }
+
+  updateWishlist() {
+    let wishList = this.storageService.get('wishlist');
+    this.wishlist = wishList ? JSON.parse(wishList) : [];
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlist.includes(productId);
   }
 
 }

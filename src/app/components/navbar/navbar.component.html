@@ -1,7 +1,7 @@
 <header>
   <nav class="navbar">
       <div class="navbar-brand">Comp<span>clinic</span></div>
-      <input type="text" class="search-bar" placeholder="Search ">
+      <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="Search ">
       <!-- Menu Icon for Mobile -->
   <div class="menu-icon" (click)="toggleMenu()">&#9776;</div>
 
@@ -29,11 +29,11 @@
     <button class="btn btn-primary" routerLink="/login">Admin</button>
   </div>
       <div class="icons">
-        <i class="far fa-heart"></i>
-        <i class="fa-solid fa-cart-shopping"></i>
+        <!-- <i class="far fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i> -->
 
-        <!-- <i class="far fa-heart" (click)="goToWishlist()"></i>
-        <i class="fa-solid fa-cart-shopping" (click)="goToCart()"></i> -->
+        <i class="far fa-heart" (click)="goToWishlist()"></i>
+        <i class="fa-solid fa-cart-shopping" (click)="goToCart()"></i>
       </div>
   </nav>
   <div class="category-bar">
