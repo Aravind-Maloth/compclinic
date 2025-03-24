@@ -20,6 +20,7 @@ export class SubcategoryService {
 
   private apiUrl =  'http://localhost:8081';
 
+
   constructor(private http: HttpClient) {}
 
   getSubcategories(): Observable<Subcategory[]> {

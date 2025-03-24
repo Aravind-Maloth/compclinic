@@ -80,9 +80,9 @@ export class ProductsComponent implements OnInit{
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
       width: '400px',
-      height : '500px',
+      height : 'auto',
+      maxHeight:'70vh',
       panelClass: 'custom-dialog-container' // Add custom class for styling
-
     });
 
     dialogRef.afterClosed().subscribe((result) => {

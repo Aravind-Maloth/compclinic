@@ -1,4 +1,9 @@
 
+.mat-mdc-dialog-surface {
+  height: auto !important;
+  max-height: none !important; /* Ensures no height restrictions */
+  min-height: unset !important; /* Removes inherited min-height */
+}
 
 .title {
     text-align: center;

@@ -95,8 +95,8 @@ export class CategoriesComponent implements OnInit {
     console.log('Opening edit category form:', category);
 
     const dialogRef = this.dialog.open(CategoryFormComponent, {
-      width: '500px',
-     height:"auto",
+      width: '350px',
+      height: 'auto',
       data: category  // ✅ Pass the category object as data
     });
 

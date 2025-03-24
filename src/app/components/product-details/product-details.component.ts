@@ -18,7 +18,9 @@ import { MatTableModule } from '@angular/material/table'
 export class ProductDetailsComponent implements OnInit {
   product: Product | null = null;
   productid: number = 0;
-processorData: any;
+  processorData: any;
+  similarProducts: Product[] = [];
+  isLoading: boolean = false;
 
   constructor(
     private productService: ProductService,
@@ -32,6 +34,9 @@ processorData: any;
     }
 
     this.getProductDetailsById(this.productid);
+
+    this.fetchSimilarProducts();
+
   }
 
   getProductDetailsById(productsId: number) {
@@ -57,6 +62,10 @@ processorData: any;
     return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
   }
 
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg"; // Set your default image path
+  }
+
 
   displayedColumns: string[] = ['property', 'value'];
 
@@ -77,5 +86,20 @@ processorData: any;
     { property: 'SSD Capacity', value: '512 GB' },
     { property: 'RAM', value: '16 GB' }
   ];
+
+  fetchSimilarProducts() {
+    this.isLoading = true; // Show loader
+
+    this.productService.getProducts().subscribe(
+      (products) => {
+        this.similarProducts = products;
+        this.isLoading = false; // Hide loader after fetching
+      },
+      (error) => {
+        console.error("Error fetching similar products:", error);
+        this.isLoading = false; // Hide loader on error
+      }
+    );
+  }
 
 }

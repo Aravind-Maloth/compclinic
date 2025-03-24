@@ -3,7 +3,7 @@
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: 20px 0;
+  padding: 25px 0 0 60px;
 }
 
 .footer-cont {
@@ -20,6 +20,7 @@
 .footer-column {
   display: flex;
   flex-direction: column;
+  gap:10px;
   flex: 1;
 
   margin: 20px;
@@ -33,9 +34,9 @@
 }
 
 .footer a, .footer p {
-  color: #ccc;
+  color:white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .footer a:hover {
@@ -57,7 +58,7 @@
   background-color: #000;
   text-align: center;
   padding: 10px;
-  font-size: 12px;
+  font-size: 15px;
   color: #ccc;
 }
 

@@ -2,50 +2,54 @@
 <app-navbar></app-navbar>
 
 <!-- shopping-cart.component.html -->
-<div class="cart-container">
-  <div class="cart-items">
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Quantity</th>
-          <th>Price</th>
-          <th>Subtotal</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let product of products">
-          <td>
-            <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
-            <div class="product-details">
-              <h4>{{product.productName }}</h4>
-              <p>{{ product.description }}</p>
-              <span class="product-id">#{{ product.productId }}</span>
-            </div>
-          </td>
-          <td>
-            <button (click)="productDecrement(product.productId)">-</button>
-            <span> {{ quantityMap[product.productId] || 1 }} </span>
-            <button (click)="productIncrement(product.productId)" >+</button>
-          </td>
-          <td>${{product.price}} </td>
-          <td><strong> ${{ product.price * (quantityMap[product.productId] || 1) }} </strong></td>
-          <button  class="delete-btn" (click)="deleteFromCart(product.productId)">🗑️</button>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<div class="cart-datals-container">
+   <div class="cart-container">
+      <div class="cart-items">
+        <table>
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody class="added-cart-data">
+            <tr *ngFor="let product of products">
+              <td  class="check-box"> <input type="checkbox"/></td>
+              <td class="cart-details-cont">
+                <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
+                <div class="product-details">
+                  <h5>{{product.productName }}</h5>
+                  <p>{{ product.description }}</p>
+                  <span class="product-id">#{{ product.productId }}</span>
+                </div>
+              </td>
+              <td class="product-quantity">
+                <button (click)="productDecrement(product.productId)"><mat-icon>remove</mat-icon></button>
+                <span> {{ quantityMap[product.productId] || 1 }} </span>
+                <button (click)="productIncrement(product.productId)" ><mat-icon>add</mat-icon></button>
+              </td>
+              <td>${{product.price}} </td>
+              <td><strong> ${{ product.price * (quantityMap[product.productId] || 1) }} </strong></td>
+              <button  class="delete-btn" (click)="deleteFromCart(product.productId)"><mat-icon>delete</mat-icon></button>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="order-summary">
-    <h3>Order Summary</h3>
-    <p>Subtotal: <span> {{totalPrice }} </span></p>
-    <!-- <p>Estimated Tax: <span> {{tax}} </span></p> -->
-    <!-- <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p> -->
-    <hr />
-    <h4>Total: <span>{{totalPrice}} </span></h4>
-    <button class="checkout-btn">Checkout</button>
-  </div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <p>Subtotal: <span> {{totalPrice }} </span></p>
+        <p>Estimated Tax: <span> {{tax}} </span></p>
+        <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p>
+        <hr />
+        <h4>Total: <span>{{totalPrice}} </span></h4>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+   </div>
 </div>
 
 <app-footer></app-footer>
