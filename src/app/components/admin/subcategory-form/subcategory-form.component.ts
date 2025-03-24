@@ -1,13 +1,20 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { Category, CategoryService } from '../../../services/category.service';
-import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
+import {
+  Subcategory,
+  SubcategoryService,
+} from '../../../services/subcategory.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 
@@ -22,20 +29,20 @@ import { MatCardModule } from '@angular/material/card';
     MatInputModule,
     FormsModule,
     MatSelectModule,
-    MatOptionModule ,
+    MatOptionModule,
     MatIconModule,
     MatCardModule,
   ],
   templateUrl: './subcategory-form.component.html',
-  styleUrls: ['./subcategory-form.component.css']
+  styleUrls: ['./subcategory-form.component.css'],
 })
-export class SubCategoryFormComponent implements OnInit{
+export class SubCategoryFormComponent implements OnInit {
   subcategoryName: string = '';
   categoryId: number = 0;
   categories: Category[] = [];
   isAddMode: boolean = true;
   status: number = 0;
-  errorMessage :string= "";
+  errorMessage: string = '';
 
   constructor(
     private subCategoryService: SubcategoryService,
@@ -43,15 +50,13 @@ export class SubCategoryFormComponent implements OnInit{
     private dialogRef: MatDialogRef<SubCategoryFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Subcategory | null
   ) {
-    console.log("Received category data:", data);
+    console.log('Received category data:', data);
 
     if (data?.subcategoryName) {
-
       this.isAddMode = false;
       this.subcategoryName = data.subcategoryName;
-      this.categoryId = data.categoryId??0;
+      this.categoryId = data.categoryId ?? 0;
       this.status = data.updateSubProductStatus;
-
     }
   }
 
@@ -61,7 +66,7 @@ export class SubCategoryFormComponent implements OnInit{
 
   preventNumbers(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-//    const currentValue = (event.target as HTMLInputElement).value + inputChar;
+    //    const currentValue = (event.target as HTMLInputElement).value + inputChar;
 
     // Prevent special characters
     if (!/^[a-zA-Z0-9 ]$/.test(inputChar)) {
@@ -82,12 +87,12 @@ export class SubCategoryFormComponent implements OnInit{
   }
 
   loadCategories() {
-    console.log("Entered into load categories")
+    console.log('Entered into load categories');
     this.categoryService.getActiveCategories().subscribe(
       (data) => {
-        console.log("Response:"+data);
+        console.log('Response:' + data);
         this.categories = data;
-        console.log("Categories Data:"+this.categories);
+        console.log('Categories Data:' + this.categories);
       },
       (error) => {
         console.error('Error fetching categories', error);
@@ -95,18 +100,20 @@ export class SubCategoryFormComponent implements OnInit{
     );
   }
   clearErrorMessage() {
-    this.errorMessage = "";
+    this.errorMessage = '';
   }
 
-  saveSubCategory() {
-    this.errorMessage = ""; // Clear previous errors
+
+saveSubCategory() {
+  this.errorMessage = ""; // Clear any previous error messages
     console.log("subcategoryName:", this.subcategoryName);
     console.log("categoryId:", this.categoryId);
 
-    // Check if Category is Selected
+    this.errorMessage = ''; // Clear previous error messages
+
     if (this.categoryId === 0) {
-        this.errorMessage = "Select a Category";
-        return;
+      this.errorMessage = 'Select a Category';
+      return;
     }
 
     // Trim the input
@@ -180,35 +187,38 @@ export class SubCategoryFormComponent implements OnInit{
                     return;
                 }
 
-                const updatedSubcategory: Subcategory = {
-                    subcategoryId: this.data?.subcategoryId ?? 0,
-                    categoryId: this.categoryId,
-                    subcategoryName: this.subcategoryName,
-                    createdBy: 1,
-                    updateSubProductStatus: this.status,
-                    categoryName: ""
-                };
-
-                this.subCategoryService.updateSubcategory(updatedSubcategory).subscribe(
-                    () => {
-                        alert("Sub-Category updated successfully!");
-                        this.dialogRef.close(true);
-                    },
-                    (error) => {
-                        console.error("Error updating subcategory:", error);
-                        alert("An error occurred while updating the subcategory.");
-                        this.dialogRef.close(false);
-                    }
-                );
+          const updatedSubcategory: Subcategory = {
+            subcategoryId: this.data?.subcategoryId ?? 0,
+            categoryId: this.categoryId,
+            subcategoryName: this.subcategoryName,
+            createdBy: 1,
+            updateSubProductStatus: this.status,
+            categoryName: '',
+          };
+          this.subCategoryService.updateSubcategory(updatedSubcategory).subscribe(
+            (result) => {
+              if (result && result !== 'Subcategory updated successfully.') {
+                console.log('Subcategory already exists.');
+                this.errorMessage = result;
+                return;
+              }
+              alert('Sub-Category updated successfully!');
+              this.dialogRef.close(true);
+            },
+            (error) => {
+              console.error('Error updating subcategory:', error);
+              alert('An error occurred while updating the subcategory.');
+              this.dialogRef.close(false);
             }
-        },
-        (error) => {
-            console.error("Error fetching subcategories", error);
-            this.errorMessage = "Error validating subcategory existence.";
+          );
         }
+      },
+      (error) => {
+        console.error('Error fetching subcategories', error);
+        this.errorMessage = 'Error validating subcategory existence.';
+      }
     );
-}
-
+  }
 
   closeDialog() {
     this.dialogRef.close();

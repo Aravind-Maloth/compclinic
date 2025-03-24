@@ -26,18 +26,45 @@ import { StorageService } from '../../services/StorageService.service';
     MatSidenavModule,
     RouterModule,
     // AdminLoginComponent,
-    MatButtonModule
+    MatButtonModule,
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent {
-  isMenuOpen=false;
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  dataSource = new MatTableDataSource<Product>();
+  constructor(private router: Router, private storageService: StorageService) {}
+  isMenuOpen = false;
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
+  goToCart() {
+    this.router.navigate(['cartlist']);
+  }
+  goToWishlist() {
+    this.router.navigate(['wishlist']);
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.filteredProducts = this.products.filter(product =>
+      product.productName && product.productName.toLowerCase().includes(filterValue)
+    );
+
+    this.dataSource.data = this.filteredProducts;
+
+  }
+
+  goToSearch(event: Event){
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    console.log(filterValue);
+
+    this.storageService.set('productName', filterValue.toString());
+    this.router.navigate(['product-list']);
+
+  }
 }
-
-
