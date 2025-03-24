@@ -103,57 +103,47 @@
     [class.underline]="category.categoryId === activeCategoryId"
   >
     {{ category.categoryName }}
-  </div> -->
+  </div>
+
 </div>
+
+  <!-- Loader -->
+    <div class="loader-container" *ngIf="isLoading">
+      <div class="loader"></div>
+    </div>
+
+
+<div *ngIf="!isLoading">
 <!-- static produts cards -->
 <div class="product-grid">
-  <div class="product-card" *ngFor="let product of products">
-    <!-- Love Icon (Top Right) -->
-    <div
-      class="love-icon"
-      (mouseenter)="toggleHeart(product.productId, true)"
-      (mouseleave)="toggleHeart(product.productId, false)"
-      (click)="addToWishList(product.productId)"
-    >
-      <mat-icon
-        [ngStyle]="{ color: isInWishlist(product.productId) ? 'red' : 'black' }"
-        >{{ isHovered ? "favorite" : "favorite_border" }}</mat-icon
-      >
-    </div>
 
-    <div (click)="goToProductDetails(product.productId)">
-      <!-- Product Image -->
-      <div
-        class="product-image"
-        (click)="setActiveCategory(product.categoryId)"
-      >
-        <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
-      </div>
-      <!-- Description -->
-      <div class="product-description">
-        <h3>{{ product.productName }}</h3>
-        <p>{{ product.description }}</p>
-        <h4>${{ product.price }}</h4>
-      </div>
-    </div>
 
-    <!-- Buttons (Buy Now & Cart) -->
-    <div class="product-buttons">
-      <button
-        mat-button
-        class="buy-now"
-        (click)="buyNowCart(product.productId)"
-      >
-        Buy Now
-      </button>
-      <button
-        mat-icon-button
-        class="cart-button"
-        (click)="addToCart(product.productId)"
-      >
-        <mat-icon>shopping_cart</mat-icon>
-      </button>
-    </div>
+        <div class="product-card" *ngFor="let product of products">
+        <!-- Love Icon (Top Right) -->
+        <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
+          <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image" (click)="goToProductDetails(product.productId)" >
+          <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+        </div>
+
+        <!-- Description -->
+        <div class="product-description">
+          <!-- <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3> -->
+          <p>{{ product.description }}</p>
+          <h4>${{ product.price }}</h4>
+        </div>
+
+          <!-- Buttons (Buy Now & Cart) -->
+            <div class="product-buttons">
+              <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+              <button mat-icon-button class="cart-button">
+                <mat-icon>shopping_cart</mat-icon>
+              </button>
+          </div>
+      </div>
   </div>
 </div>
 
@@ -179,24 +169,21 @@
 
 <!-- Service Cards -->
 <div class="services-grid">
-  <div class="home-img-card-cont">
-    <div class="img-card">
-      <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
-    </div>
-    <div class="card-data">
-      <h2>Desktop/Laptops Repairs</h2>
-      <p>
-        Our commitment to world class customer service has made us the most
-        respected on-site computer repair and support provider in our service
-        area. Most important we guarantee our work!
-      </p>
-      <p class="read-more">
-        <a [routerLink]="'/desktoprep'"
-          >read more<i class="arrow-icon fa-angle-double-right fas"></i
-        ></a>
-      </p>
-    </div>
-  </div>
+   <div class="home-img-card-cont">
+       <div class="img-card">
+         <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
+       </div>
+       <div class="card-data">
+          <h2>Desktop/Laptops Repairs </h2>
+          <p >
+            Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
+          </p>
+          <p class="read-more">
+            <a [routerLink]="'/desktoprep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+          </p>
+
+       </div>
+   </div>
 
   <div class="home-img-card-cont">
     <div class="img-card">
@@ -208,13 +195,11 @@
         Looking for a reliable and authentic Iphone service center in your Town?
         You have come to right place. Computer Clinic is the best service center
         for Iphone repairs located in New Jersey
-      </p>
-      <p class="read-more">
-        <a [routerLink]="'/ipadrep'"
-          >read more<i class="arrow-icon fa-angle-double-right fas"></i
-        ></a>
-      </p>
-    </div>
+       </p>
+           <p class="read-more">
+            <a [routerLink]="'/ipadrep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+       </div>
   </div>
 
   <div class="home-img-card-cont">
@@ -222,37 +207,31 @@
       <img src="./assets/imges/img_14.jpg" alt="Data Recovery" />
     </div>
     <div class="card-data">
-      <h2>Data Recovery</h2>
-      <p>
-        We’ve recovered from all types of deleted, corrupt, missing, or
-        inaccessible data loss quickly and securely and will have you back up
-        and running in no time.
-      </p>
-      <p class="read-more">
-        <a [routerLink]="'/datarecovery'"
-          >read more<i class="arrow-icon fa-angle-double-right fas"></i
-        ></a>
-      </p>
+       <h2>Data Recovery</h2>
+       <p >
+         We’ve recovered from all types of deleted, corrupt, missing, or
+         inaccessible data loss quickly and securely and will have you back up
+         and running in no time.
+       </p>
+       <p class="read-more">
+         <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+       </p>
+
     </div>
   </div>
 
-  <div class="home-img-card-cont">
-    <div class="img-card">
-      <img src="./assets/imges/img_16.jpg" alt="Data Recovery" />
-    </div>
-    <div class="card-data">
-      <h2>Networking</h2>
-      <p>
-        offers a comprehensive portfolio of LAN/WAN solutions to address all
-        facets of the network lifecycle including integration, operation and
-        ongoing management.
-      </p>
-      <p class="read-more">
-        <a [routerLink]="'/networkservice'"
-          >read more<i class="arrow-icon fa-angle-double-right fas"></i
-        ></a>
-      </p>
-    </div>
+<div class="home-img-card-cont">
+  <div class="img-card">
+    <img src="./assets/imges/img_16.jpg" alt="Data Recovery" />
+  </div>
+  <div class="card-data">
+     <h2>Networking</h2>
+     <p >
+      offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.
+     </p>
+     <p class="read-more">
+      <a [routerLink]="'/networkservice'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+    </p>
   </div>
 </div>
 

@@ -1,4 +1,13 @@
 
+.about-container p{
+  font-family: SF Pro Display;
+font-weight: 400;
+font-size: 20px;
+line-height: 30px;
+letter-spacing: 0%;
+text-align: center;
+
+}
 .hero-section {
   position: relative;
   width: 100%;
@@ -36,14 +45,16 @@
 .company-info {
   background-color: antiquewhite;
   text-align: center;
-  padding: 20px;
+  width: 100%;
+  padding: 10px;
   margin: 0;
 }
 
 
 .comlogos {
-  width: 60%;
-  max-width: 800px;
+  width: 100%;
+  /* max-width: 800px; */
+  padding: 20px;
   height: auto;
 }
 
@@ -85,7 +96,7 @@
 .mission-div p {
   max-width: 600px;
   width: 90%;
-  font-size: 1.1rem;
+  font-size: 20px;
   line-height: 1.9;
   padding: 20px;
   text-align: start;

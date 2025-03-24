@@ -26,7 +26,8 @@ export class ProductDetailsComponent implements OnInit {
   product: Product | null = null;
   productid: number = 0;
   processorData: any;
-  activeCategoryId: number = 0;
+  similarProducts: Product[] = [];
+  isLoading: boolean = false;
 
   constructor(
     private productService: ProductService,
@@ -41,6 +42,9 @@ export class ProductDetailsComponent implements OnInit {
     }
 
     this.getProductDetailsById(this.productid);
+
+    this.fetchSimilarProducts();
+
   }
 
   getProductDetailsById(productsId: number) {
@@ -65,6 +69,11 @@ export class ProductDetailsComponent implements OnInit {
     }
     return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
   }
+
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg"; // Set your default image path
+  }
+
 
   displayedColumns: string[] = ['property', 'value'];
 
@@ -132,4 +141,19 @@ export class ProductDetailsComponent implements OnInit {
     // Save the updated array back to local storage
     this.storageService.set('productids', JSON.stringify(productIds));
   }
+  fetchSimilarProducts() {
+    this.isLoading = true; // Show loader
+
+    this.productService.getProducts().subscribe(
+      (products) => {
+        this.similarProducts = products;
+        this.isLoading = false; // Hide loader after fetching
+      },
+      (error) => {
+        console.error("Error fetching similar products:", error);
+        this.isLoading = false; // Hide loader on error
+      }
+    );
+  }
+
 }

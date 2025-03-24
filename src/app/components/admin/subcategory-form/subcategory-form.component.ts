@@ -79,6 +79,11 @@ export class SubCategoryFormComponent implements OnInit {
       event.preventDefault();
       return;
     }
+     // Trim leading spaces dynamically
+     setTimeout(() => {
+      this.subcategoryName = this.subcategoryName.trimStart();
+  }, 0);
+
   }
 
   loadCategories() {
@@ -98,10 +103,11 @@ export class SubCategoryFormComponent implements OnInit {
     this.errorMessage = '';
   }
 
-  saveSubCategory() {
-    this.errorMessage = ''; // Clear any previous error messages
-    console.log('subcategoryName:', this.subcategoryName);
-    console.log('categoryId:', this.categoryId);
+
+saveSubCategory() {
+  this.errorMessage = ""; // Clear any previous error messages
+    console.log("subcategoryName:", this.subcategoryName);
+    console.log("categoryId:", this.categoryId);
 
     this.errorMessage = ''; // Clear previous error messages
 
@@ -109,78 +115,79 @@ export class SubCategoryFormComponent implements OnInit {
       this.errorMessage = 'Select a Category';
       return;
     }
-    if (!this.subcategoryName.trim()) {
-      this.errorMessage = 'Subcategory Name should not be empty';
-      return;
+
+    // Trim the input
+    this.subcategoryName = this.subcategoryName.trim();
+
+    // Check if Subcategory Name is Empty
+    if (!this.subcategoryName) {
+        this.errorMessage = "Subcategory Name should not be empty";
+        return;
     }
 
-    let trimmedName = this.subcategoryName.trim().toLowerCase();
+    // Validate Name Format
+    let trimmedName = this.subcategoryName.toLowerCase();
 
-    if (
-      !/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) ||
-      /^[0-9]/.test(trimmedName)
-    ) {
-      this.errorMessage =
-        'Sub-Category Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.';
-      alert('Please enter a valid name');
-      return;
+    if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || /^[0-9]/.test(trimmedName)) {
+        this.errorMessage = "Subcategory Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
+        alert("Please enter a valid name");
+        return;
     }
 
     // **Check if Subcategory Already Exists in the Selected Category**
-    this.subCategoryService.getActiveSubCategories(this.categoryId).subscribe(
-      (subcategories: Subcategory[]) => {
-        const isDuplicate = subcategories.some(
-          (sub) => sub.subcategoryName.trim().toLowerCase() === trimmedName
-        );
+    this.subCategoryService.getSubcategoriesByCategoryId(this.categoryId).subscribe(
+        (subcategories: Subcategory[]) => {
+            console.log("Existing subcategories:", subcategories);
 
-        if (isDuplicate) {
-          this.errorMessage =
-            'This subcategory already exists under the selected category.';
-          return;
-        }
+            // Normalize the comparison
+            const isDuplicate = subcategories.some(
+                sub => sub.subcategoryName.trim().toLowerCase() === trimmedName
+            );
 
-        if (this.isAddMode) {
-          console.log('Adding new subcategory...');
-          const newCategory: Subcategory = {
-            subcategoryName: this.subcategoryName,
-            categoryId: this.categoryId,
-            createdBy: 1,
-            updateSubProductStatus: 0,
-            subcategoryId: 0,
-            categoryName: '',
-          };
-
-          this.subCategoryService.addSubcategory(newCategory).subscribe(
-            (data) => {
-              console.log('Response from API:', data);
-              if (data && data !== 'Subcategory Added Successfully') {
-                console.log('Subcategory already exists.');
-                this.errorMessage = data;
+            if (isDuplicate && this.isAddMode) {
+                this.errorMessage = "This subcategory already exists under the selected category.";
                 return;
-              }
-              alert('Subcategory Added Successfully');
-              this.dialogRef.close(true);
-            },
-            (error) => {
-              console.error('Error adding subcategory:', error);
-              alert('An error occurred while adding the subcategory.');
-              this.dialogRef.close(false);
             }
-          );
-        } else {
-          console.log('Updating existing subcategory...');
 
-          if (
-            this.subcategoryName.trim().toLowerCase() ===
-              this.data?.subcategoryName.trim().toLowerCase() &&
-            this.categoryId === this.data?.categoryId
-          ) {
-            this.errorMessage =
-              'No changes detected. Please modify the subcategory before updating.';
-            return;
-          }
+            if (this.isAddMode) {
+                console.log("Adding new subcategory...");
+                const newSubcategory: Subcategory = {
+                    subcategoryName: this.subcategoryName,
+                    categoryId: this.categoryId,
+                    createdBy: 1,
+                    updateSubProductStatus: 0,
+                    subcategoryId: 0,
+                    categoryName: ""
+                };
 
-          const updatedCategory: Subcategory = {
+                this.subCategoryService.addSubcategory(newSubcategory).subscribe(
+                    (response) => {
+                        console.log("Response from API:", response);
+                        if (response && response !== "Subcategory Added Successfully") {
+                            this.errorMessage = response;
+                            return;
+                        }
+                        alert("Subcategory Added Successfully");
+                        this.dialogRef.close(true);
+                    },
+                    (error) => {
+                        console.error("Error adding subcategory:", error);
+                        alert("An error occurred while adding the subcategory.");
+                        this.dialogRef.close(false);
+                    }
+                );
+            } else {
+                console.log("Updating existing subcategory...");
+
+                if (
+                    this.subcategoryName.toLowerCase() === this.data?.subcategoryName.toLowerCase() &&
+                    this.categoryId === this.data?.categoryId
+                ) {
+                    this.errorMessage = "No changes detected. Please modify the subcategory before updating.";
+                    return;
+                }
+
+          const updatedSubcategory: Subcategory = {
             subcategoryId: this.data?.subcategoryId ?? 0,
             categoryId: this.categoryId,
             subcategoryName: this.subcategoryName,
@@ -188,7 +195,7 @@ export class SubCategoryFormComponent implements OnInit {
             updateSubProductStatus: this.status,
             categoryName: '',
           };
-          this.subCategoryService.updateSubcategory(updatedCategory).subscribe(
+          this.subCategoryService.updateSubcategory(updatedSubcategory).subscribe(
             (result) => {
               if (result && result !== 'Subcategory updated successfully.') {
                 console.log('Subcategory already exists.');

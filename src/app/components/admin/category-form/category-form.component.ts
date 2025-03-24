@@ -59,8 +59,14 @@ export class CategoryFormComponent {
   }
   checkChanges() {
     this.hasChanges = this.categoryName.trim() !== this.originalCategoryName.trim();
-    this.errorMessage = ""; // ✅ Clear error message when input changes
+
+    if (!this.hasChanges && !this.isAddMode) {
+      this.errorMessage = "No changes detected. Modify the name to update.";
+    } else {
+      this.errorMessage = ""; // ✅ Clear error message when changes are made
+    }
   }
+
 
   saveCategory() {
     console.log("Saving category...");
@@ -96,6 +102,13 @@ export class CategoryFormComponent {
       this.errorMessage = "No changes detected. Modify the name to update.";
       return;
     }
+
+
+  if (!this.isAddMode && !this.hasChanges) {
+    this.errorMessage = "No changes detected. Modify the name to update.";
+    return;
+  }
+
 
     if (this.isAddMode) {
       console.log("Adding new category...");
