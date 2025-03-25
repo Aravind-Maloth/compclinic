@@ -37,8 +37,8 @@
 </div>
   <!-- Right Side: Product Details -->
   <div class="product-info">
-    <h1>{{ product?.productName }}</h1>
-    <h2 class="price">${{ product?.price }}</h2>
+    <h1 class="productNameText">{{ product?.productName }}</h1>
+    <h2 class="price"><span class="priceText">Price : </span>${{ product?.price }}</h2>
     <p class="description">{{ product?.description }}</p>
 
 
@@ -51,23 +51,6 @@
       </button> -->
     </div>
 
-
-    <!-- Specifications -->
-    <!-- <div class="specifications">
-
-      <table> -->
-        <!-- <tr *ngFor="let spec of product?.specifications">
-          <td><strong>{{ spec.name }}</strong></td>
-          <td>{{ spec.value }}</td>
-        </tr> -->
-        <!-- <tr>
-          <td>{{product?.description}}</td>
-        </tr>
-        <tr>
-          <td>{{product?.stock}}</td>
-        </tr>
-      </table> -->
-    <!-- </div> -->
 
     <mat-card class="mt-4 specifications">
       <h6 class="fw-bold mt-3">Specifications</h6>
@@ -128,24 +111,63 @@
 </div>
 
 
+
+
+
+
 <div class="view-similar-products">
   <h2>View Similar Products</h2>
   <p>Computer Clinic is Your local one-stop computer repair shop</p>
 
   <!-- Loader -->
-  <div class="loader-container" *ngIf="isLoading">
-    <div class="loader"></div>
+
+
+  <div class="carousel-container">
+    <button mat-icon-button class="nav-button prev-btn" (click)="prevSlide()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <div class="carousel-wrapper">
+      <div class="loader-container" *ngIf="isLoading">
+        <div class="loader"></div>
+      </div>
+      <div class="carousel" [style.transform]="'translateX(' + translateX + '%)'">
+        <div class="product-card" *ngFor="let product of products">
+          <!-- Love Icon -->
+          <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
+            <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+          </div>
+
+          <!-- Product Image -->
+          <div class="product-image" (click)="goToProductDetails(product.productId)">
+            <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+          </div>
+
+          <!-- Description -->
+          <div class="product-description">
+            <h3 class="productNameText" (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
+            <p class="description">{{ product.description }}</p>
+            <h4 class="priceText">${{ product.price }}</h4>
+          </div>
+
+          <!-- Buttons -->
+          <div class="product-buttons">
+            <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+            <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
+              <mat-icon>shopping_cart</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button mat-icon-button class="nav-button next-btn" (click)="nextSlide()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
   </div>
 
-  <div class="similar-products">
-    <ng-container *ngIf="!isLoading">
-      <!-- Similar products will be displayed here -->
-      <div *ngFor="let product of similarProducts" class="product-card">
-        <h3>{{ product.productName }}</h3>
-        <p>{{ product.description }}</p>
-      </div>
-    </ng-container>
-  </div>
+
+
 
 </div>
 

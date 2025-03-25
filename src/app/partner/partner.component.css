@@ -19,17 +19,19 @@
   justify-content: center;
   align-items: center;
   color: white;
-  font-size: 2rem;
-  font-weight: bold;
   text-align: center;
   width: 90%;
   max-width: 600px;
+
+  font-family: SF Pro Display;
+font-weight: 700;
+font-size: 60px;
+line-height: 72px;
+letter-spacing: 0px;
+
 }
 
-.hero-text span {
-  color: orange;
-  padding-left: 14px;
-}
+
 
 .partner-div {
   display: flex;
@@ -37,7 +39,7 @@
   align-items: center; /* Center vertically (if needed) */
   width: 100%; /* Full width */
   text-align: center; /* Fallback for inline elements */
-  padding: 20px; /* Add some spacing */
+  padding: 40px 0 40px 0; /* Add some spacing */
 }
 
 .partner-div img {
