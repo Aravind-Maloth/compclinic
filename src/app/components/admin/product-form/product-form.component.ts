@@ -27,6 +27,7 @@ import {
 import { Product, ProductService } from '../../../services/product.service';
 import { MatCardModule } from '@angular/material/card';
 import { map, Observable } from 'rxjs';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-product-form',
@@ -44,6 +45,7 @@ import { map, Observable } from 'rxjs';
     MatDialogModule,
     MatButtonModule,
     MatCardModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.css',
@@ -66,6 +68,7 @@ export class ProductFormComponent implements OnInit {
   subcategoryName: string = '';
   selectedFiles: File[] = []; // Store multiple selected files
  selectedFileNames: string[] = [];
+ loading: boolean = false; 
 
   constructor(
     private fb: FormBuilder,
@@ -213,7 +216,7 @@ export class ProductFormComponent implements OnInit {
       const fileExtension = file.name.split('.').pop()?.toLowerCase();
   
       // Validate file type
-      if (fileExtension !== 'jpeg' && fileExtension !== 'png') {
+      if (fileExtension !== 'jpeg' && fileExtension !== 'jpg' && fileExtension !== 'png') {
         this.imageErrorMessage = `Invalid file type: ${file.name}. Please upload JPEG or PNG files only.`;
         return false;
       }
@@ -345,6 +348,12 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'subcategory should not be empty';
     }
 
+    if (this.selectedFiles.length === 0) {
+      this.imageErrorMessage = "You must upload at least one file to proceed."
+      return;
+    }    
+
+    this.loading = true; 
     this.errorMessage = '';
     const product: Product = {
       productId: 0,
@@ -369,44 +378,79 @@ export class ProductFormComponent implements OnInit {
 
     this.selectedFiles.forEach((file, index) => {
       const fileExtension = file.name.split('.').pop()?.toLowerCase();
-      if (fileExtension !== 'jpeg'  && fileExtension !== 'png') {
+      if (fileExtension !== 'jpeg' && fileExtension !== 'jpg'  && fileExtension !== 'png') {
         this.errorMessage = 'Please upload only JPEG or PNG files';
         return;
       }
-      formData.append('imageFile', file); // Key should match backend expectation
+      formData.append('imageFile', file); 
     });
     
-    for (let pair of formData.entries()) {
-      console.log(pair[0], pair[1]);
-    }
+    // if (this.isAddMode) {
+    //   const searchTerm = this.productForm.get('productName')?.value.toLowerCase();
+    //   this.getProductByName(searchTerm).subscribe((prds) => {
+    //     console.log('Products:', prds);
+    //     if (prds == null || prds.length === 0) {
+    //       this.productService.addProduct(formData).subscribe(
+    //         () => {
+    //           alert('Product Added Successfully..');
+    //           this.dialogRef.close(true);
+    //         },
+    //         (error) => {
+    //           console.error('Error:', error);
+    //         }
+    //       );
+    //     } else {
+    //       alert('Product Already Existing..');
+    //       this.dialogRef.close(true);
+    //     }
+    //   });
+    // } else {
+    //   this.productService.updateProduct(this.productId, formData).subscribe(
+    //     () => {
+    //       this.dialogRef.close(true);
+    //     },
+    //     (error) => {
+    //       console.error('Error:', error);
+    //     }
+    //   );
+    // }
 
     if (this.isAddMode) {
-      const searchTerm = this.productForm
-        .get('productName')
-        ?.value.toLowerCase();
-      this.getProductByName(searchTerm).subscribe((prds) => {
-        console.log('Products:', prds);
-        if (prds == null || prds.length === 0) {
+     
           this.productService.addProduct(formData).subscribe(
-            () => {
+            (data) => {
+              this.loading = false;
+              console.log(data);
               alert('Product Added Successfully..');
               this.dialogRef.close(true);
+              
             },
             (error) => {
-              console.error('Error:', error);
+              this.loading = false;
+              console.log("error");
+              const errorMessage = error?.error?.text;
+              console.log(errorMessage); 
+              if(errorMessage === 'Product already exists'){
+                console.log("if");
+                alert("Product Already exists with the given name");
+
+              } else {
+                console.log("else");
+                 alert(errorMessage);
+                this.dialogRef.close(true);
+            }
             }
           );
-        } else {
-          alert('Product Already Existing..');
-          this.dialogRef.close(true);
-        }
-      });
+        
     } else {
       this.productService.updateProduct(this.productId, formData).subscribe(
+        
         () => {
+          this.loading = false;
           this.dialogRef.close(true);
         },
         (error) => {
+          this.loading = false;
           console.error('Error:', error);
         }
       );

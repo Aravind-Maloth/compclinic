@@ -28,7 +28,7 @@ export class ProductDetailsComponent implements OnInit {
   processorData: any;
   similarProducts: Product[] = [];
   isLoading: boolean = false;
-
+  activeCategoryId:string="";
   constructor(
     private productService: ProductService,
     private storageService: StorageService,

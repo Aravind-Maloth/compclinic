@@ -120,7 +120,7 @@
 
         <div class="product-card" *ngFor="let product of products">
         <!-- Love Icon (Top Right) -->
-        <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
+        <div class="love-icon" (mouseenter)="toggleHeart(product.productId,true)" (mouseleave)="toggleHeart(product.productId,false)">
           <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
         </div>
 
