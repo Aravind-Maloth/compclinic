@@ -14,7 +14,7 @@ export interface Category {
 })
 export class CategoryService {
 
-  private baseUrl =  'http://localhost:8081';
+  private baseUrl =  'http://34.233.136.131:8081';
 
   constructor(private http: HttpClient) {}
 
