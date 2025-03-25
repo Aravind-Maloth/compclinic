@@ -1,6 +1,6 @@
 <mat-card class="subcategory-card">
   <!-- Close Icon -->
-  
+
 
   <h2 *ngIf="isAddMode; else editMode">Add SubCategory</h2>
   <ng-template #editMode>
@@ -15,12 +15,20 @@
         {{ category.categoryName }}
       </mat-option>
     </mat-select>
-  </mat-form-field>  
+  </mat-form-field>
 
   <mat-form-field appearance="outline" class="full-width">
     <mat-label>SubCategory Name</mat-label>
-    <input matInput [(ngModel)]="subcategoryName" name="subcategoryName" (keypress)="preventNumbers($event)" required />
+    <input
+      matInput
+      [(ngModel)]="subcategoryName"
+      name="subcategoryName"
+      (input)="clearErrorMessage()"
+      (keypress)="preventNumbers($event)"
+      required
+    />
   </mat-form-field>
+
 
   <div class="actions">
     <button mat-raised-button color="primary" (click)="saveSubCategory()">

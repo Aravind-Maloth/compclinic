@@ -1,3 +1,7 @@
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
+
 <mat-card class="product-card">
   <h2 *ngIf="isAddMode; else editMode">Add Product</h2>
   <ng-template #editMode>
@@ -10,12 +14,12 @@
       <mat-label>Category</mat-label>
       <mat-select
         formControlName="categoryId"
-        (selectionChange)="onCategoryChange($event)"
+        (ngModelChange)="onCategoryChange($event)" 
         required
       >
-        <mat-option *ngIf="categories.length === 0" disabled
+        <!-- <mat-option *ngIf="categories.length === 0" disabled
           >No categories available</mat-option
-        >
+        > -->
         <mat-option
           *ngFor="let category of categories"
           [value]="category.categoryId"
@@ -80,12 +84,13 @@
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
     
+    
 
     <div class="button-group">
-      <button class="submit-btn" mat-raised-button type="submit">
+      <button mat-raised-button color="primary" type="submit">
         {{ isAddMode ? "Save Product" : "Update Product" }}
       </button>
-      <button class="cancel-btn" mat-button (click)="closeDialog()">
+      <button mat-raised-button color="warn" mat-button (click)="closeDialog()">
         Cancel
       </button>
     </div>

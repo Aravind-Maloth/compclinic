@@ -14,7 +14,7 @@ export interface Category {
 })
 export class CategoryService {
 
-  private baseUrl =  'http://34.233.136.131:8080';
+  private baseUrl =  'http://34.233.136.131:8081';
 
   constructor(private http: HttpClient) {}
 
@@ -25,6 +25,7 @@ export class CategoryService {
   getActiveCategories(): Observable<Category[]> {
     return this.http.get<Category[]>(`${this.baseUrl}/api/categories/active`);
   }
+
 
 addCategory(category: Category): Observable<string> {
   return this.http.post<string>(`${this.baseUrl}/api/categories`, category, { responseType: 'text' as 'json' });

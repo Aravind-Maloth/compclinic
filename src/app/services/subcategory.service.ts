@@ -18,7 +18,8 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://34.233.136.131:8081';
+
 
   constructor(private http: HttpClient) {}
 
@@ -34,6 +35,9 @@ export class SubcategoryService {
     return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/active/${num}`);
   }
 
+  getSubcategoriesByCategoryId(categoryId: number): Observable<Subcategory[]> {
+    return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/category/${categoryId}`);
+  }
 
   addSubcategory(subcategory: Subcategory): Observable<string> {
     return this.http.post<string>(`${this.apiUrl}/api/admin/subcategories`,subcategory, { responseType: 'text' as 'json' });

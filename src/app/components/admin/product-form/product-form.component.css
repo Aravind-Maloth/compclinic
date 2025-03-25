@@ -12,6 +12,13 @@
   padding: 20px;
 }
 
+.mat-mdc-dialog-surface {
+  height: auto !important;
+  max-height: none !important; /* Ensures no height restrictions */
+  min-height: unset !important; /* Removes inherited min-height */
+}
+
+
 /* Ensure inner content scrolls properly */
 .product-card {
   width: 100%;
@@ -77,6 +84,28 @@ mat-form-field {
 
 button {
   width: 48%;
+}
+
+/* Primary Button (Add/Save) */
+button[color="primary"] {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  border: none;
+}
+
+button[color="primary"]:hover {
+  background-color: #45a049;
+}
+
+/* Warning Button (Cancel) */
+button[color="warn"] {
+  background-color:gray; /* Red */
+  color: white;
+  border: none;
+}
+
+button[color="warn"]:hover {
+  background-color: #cc9c9c;
 }
 
 /* Responsive adjustments */

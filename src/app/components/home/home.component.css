@@ -1,8 +1,8 @@
 /* Ensure carousel takes full width and height */
 #carouselExample {
   width: 100%;
-  max-width: 1500px;
-  height: 500px; /* Fixed height */
+  /* max-width: 1500px; */
+  /* height: 500px;  */
   margin: auto;
   overflow: hidden;
 }
@@ -26,6 +26,7 @@
 .carousel-caption h2 {
   font-size: 2rem;
   font-weight: bold;
+
 }
 
 .carousel-caption p {
@@ -82,12 +83,22 @@
 }
 
 .cta-section {
-  margin-top: 50px;
-  font-size: 1.2rem;
+  font-size: 22px;
   background: #161a1e;
+ line-height: 40px;
   color: white;
-  padding: 30px;
+  padding: 10px;
   border-radius: 8px;
+  max-height: 260px;
+  margin-top: 120px;
+  margin-bottom: 50px;
+
+
+}
+.cta-section p{
+ text-align:center ;
+ padding: 30px;
+  width: 100%;
 }
 
 /* category container css */
@@ -95,53 +106,122 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  gap: 40px;
+  gap: 50px;
   text-align: center;
+  width:100% ;
+
 }
+
 .category {
   font-size: 18px;
   font-weight: 500;
   color: gray;
   cursor: pointer;
   position: relative;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 5px;
+
 }
 .category.active {
   font-weight: bold;
   color: black;
 }
-.category.active::after {
+/* .category:hover{
+  border: 2px solid black;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+
+} */
+
+.category:hover::after {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -5px;
+  bottom: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   background-color: black;
+  transition: width 0.3s ease-in-out;
 }
+
+
+
+.love-icon mat-icon {
+  transition: color 0.3s ease;
+  color: gray; /* Default color */
+}
+
+.love-icon:hover mat-icon {
+  color: red; /* Changes color on hover */
+  content: "favorite"; /* Replaces the outline heart with a filled heart */
+}
+
 
 /* static produts cards css */
 
 /* Product Grid */
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  padding: 50px;
+}
+
+.product-item {
+  flex: 1 1 calc(25% - 20px); /* 4 columns by default */
+  max-width: calc(25% - 20px);
 }
 
 /* Product Card */
 .product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensures spacing between content and buttons */
   background: #ffffff;
   border-radius: 15px;
   padding: 15px;
+  width: 100%;
+  max-width: 268px;
+  height: auto;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   position: relative;
   text-align: center;
   transition: transform 0.3s ease-in-out;
 }
 
+.product-description {
+  flex-grow: 1; /* Allows content to take up remaining space */
+}
+
+.product-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* Pushes the buttons to the bottom */
+}
+
+
 .product-card:hover {
   transform: translateY(-5px);
+}
+
+.more {
+  float: right;
+  font-size: 20px;
+  padding-top: 20px;
+  padding-right: 100px;
+  text-decoration: underline;
+  text-underline-offset: 12px;
+}
+.more a{
+  padding: 20px;
+  cursor: pointer;
+}
+.more:hover{
+  color:blue;
 }
 
 /* Love Icon (Top Right) */
@@ -149,7 +229,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(255, 0, 0, 0.1);
+  /* background: rgba(255, 0, 0, 0.1); */
   border-radius: 50%;
   padding: 5px;
 }
@@ -162,9 +242,11 @@
 /* Product Image */
 .product-image img {
   width: 100%;
-  height: 150px;
+  max-width: 176px;
+  height: 176px;
   object-fit: contain;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 /* Product Description */
@@ -177,6 +259,9 @@
 .product-description p {
   font-size: 14px;
   color: #555;
+  max-width:225px;
+  height: auto;
+  padding-top: 15px;
 }
 
 .product-description h4 {
@@ -189,8 +274,10 @@
 .product-buttons {
   display: flex;
   justify-content: center;
+
   gap: 10px;
-  margin-top: 10px;
+  margin-top: auto;
+
 }
 
 /* Buy Now Button */
@@ -198,9 +285,10 @@
   background-color: #271903;
   color: white;
   border: none;
-  padding: 3px 12px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
+  max-width:160px;
+  width: 100%;
   transition: background 0.3s ease-in-out;
 }
 
@@ -212,35 +300,127 @@
 .cart-button {
   background-color: #889098;
   color: white;
-  border-radius: 5px;
-  padding: 10px;
+  border-radius: 10px;
+  padding: 5px;
   cursor: pointer;
   transition: background 0.3s ease-in-out;
 }
 
 .cart-button:hover {
-  background-color: #e68900;
+  background-color: orange;
 }
+
+.services-grid[_ngcontent-ng-c1698326567] {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.home-img-card-cont{
+  padding-bottom: 80px;
+  position: relative;
+  margin-bottom: 190px;
+  margin-top: 50px;
+}
+ .img-card img{
+  width:100%;
+  max-width: 300px;
+  height: auto;
+
+ }
+ .card-data{
+  font-size: 16px;
+  border: 2px solid white;
+  /* left: 10px; */
+  position: absolute;
+  margin-top: -35%;
+  padding: 18px 19px;
+  width: 100%;
+  height: 200px;
+  max-width: 270px;
+  background: #FDB941;
+  margin: -27% 4%;
+ }
+
+ .card-data h2{
+  font-size: 16px;
+  font-weight: bold;
+ }
+ .card-data p{
+  font-size: 13px;
+ }
+ .read-more {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  bottom: 1px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+ .read-more a{
+   text-decoration: none;
+   font-size: 14px;
+   padding-right: 7px;
+   color: black;
+ }
+ .read-more a:hover{
+  color: #007bff;
+ }
+.arrow-icon{
+  font-size:15px;
+  padding:7px 0 0 7px;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  padding-top: 50px;
+}
+
+.loader {
+  border: 10px solid #f3f3f3;
+  border-top: 10px solid #3498db;
+  border-radius: 50%;
+
+  width: 100px;
+  height: 100px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .product-item {
+    flex: 1 1 calc(33.33% - 20px); /* 3 columns */
+    max-width: calc(33.33% - 20px);
   }
 }
 
 @media (max-width: 768px) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .product-item {
+    flex: 1 1 calc(50% - 20px); /* 2 columns */
+    max-width: calc(50% - 20px);
   }
 }
 
 @media (max-width: 480px) {
-  .product-grid {
-    grid-template-columns: repeat(1, 1fr);
+  .product-item {
+    flex: 1 1 100%; /* 1 column */
+    max-width: 100%;
   }
-}
 
+
+}
 
 /* end of static product css */
 
@@ -253,6 +433,9 @@
   gap: 20px;
   flex-wrap: wrap;
   margin-top: 30px;
+  margin-bottom: 10
+
+  0px;
 }
 
 /* Service Cards */
@@ -263,7 +446,7 @@
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
   border-radius: 8px;
   transition: transform 0.3s ease-in-out;
-
+}
   img {
     width: 100%;
     border-radius: 8px;
@@ -276,25 +459,11 @@
     font-size: 1.4rem;
   }
 
-  p {
-    font-size: 1rem;
-    color: #666;
-  }
+
 
   &:hover {
     transform: scale(1.05);
   }
-}
 
 
-/* ✅ Responsive Design */
-@media (max-width: 768px) {
-.services-grid {
-  flex-direction: column;
-  align-items: center;
-}
 
-.service-card {
-  width: 90%;
-}
-}

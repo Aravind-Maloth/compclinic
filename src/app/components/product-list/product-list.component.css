@@ -23,37 +23,50 @@
 /* Product Grid */
 
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  ); /* Adjust grid dynamically */
-  gap: 20px;
-  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+   gap:20px;
   padding: 20px;
 }
 
 /* Product Card */
 .product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensures spacing between content and buttons */
   background: #ffffff;
   border-radius: 15px;
   padding: 15px;
+  width: 100%;
+  max-width: 268px;
+  height: auto;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   position: relative;
   text-align: center;
   transition: transform 0.3s ease-in-out;
 }
 
+.product-description {
+  flex-grow: 1; /* Allows content to take up remaining space */
+}
+
+.product-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* Pushes the buttons to the bottom */
+}
+
+
 .product-card:hover {
   transform: translateY(-5px);
 }
-
 /* Love Icon (Top Right) */
 .love-icon {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(255, 0, 0, 0.1);
+  /* background: rgba(255, 0, 0, 0.1); */
   border-radius: 50%;
   padding: 5px;
 }
@@ -66,9 +79,11 @@
 /* Product Image */
 .product-image img {
   width: 100%;
-  height: 150px;
+  max-width: 176px;
+  height: 176px;
   object-fit: contain;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 /* Product Description */
@@ -81,6 +96,9 @@
 .product-description p {
   font-size: 14px;
   color: #555;
+  max-width:225px;
+  height: auto;
+  padding-top: 15px;
 }
 
 .product-description h4 {
@@ -93,8 +111,10 @@
 .product-buttons {
   display: flex;
   justify-content: center;
+
   gap: 10px;
-  margin-top: 10px;
+  margin-top: auto;
+
 }
 
 /* Buy Now Button */
@@ -102,9 +122,10 @@
   background-color: #271903;
   color: white;
   border: none;
-  padding: 3px 12px;
-  border-radius: 5px;
+  border-radius: 10px;
   cursor: pointer;
+  max-width:160px;
+  width: 100%;
   transition: background 0.3s ease-in-out;
 }
 
@@ -116,15 +137,57 @@
 .cart-button {
   background-color: #889098;
   color: white;
-  border-radius: 5px;
-  padding: 10px;
+  border-radius: 10px;
+  padding: 5px;
   cursor: pointer;
   transition: background 0.3s ease-in-out;
 }
 
 .cart-button:hover {
-  background-color: #e68900;
+  background-color: orange;
 }
+
+.services-grid[_ngcontent-ng-c1698326567] {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.product-list-container{
+  display: flex;
+  gap:0px;
+}
+ /* side nav filter */
+ .sidenav-container {
+  max-width: 400px;
+  width: 100%;
+  margin:40px;
+  width:100%;
+}
+
+mat-sidenav {
+  width: 700px !important; /* Adjust width as needed */
+  max-width: 300px; /* Optional: Limit max width */
+
+}
+.mat-expansion-panel{
+
+  margin: 20px;
+}
+.mat-expansion-panel-header{
+  padding: 10px;
+
+}
+
+.product-search-bar{
+  padding: 10px;
+}
+
+
+
+
 
 /* Responsive Design */
 @media (max-width: 1024px) {

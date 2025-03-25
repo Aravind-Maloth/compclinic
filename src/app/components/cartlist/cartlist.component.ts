@@ -5,10 +5,12 @@ import { Product, ProductService } from '../../services/product.service';
 import { StorageService } from '../../services/StorageService.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+
 
 @Component({
   selector: 'app-cartlist',
-  imports: [NavbarComponent, FooterComponent, CommonModule],
+  imports: [NavbarComponent, FooterComponent, CommonModule,MatIconModule],
   templateUrl: './cartlist.component.html',
   styleUrl: './cartlist.component.css',
 })

@@ -12,9 +12,11 @@
         <mat-label>Category Name</mat-label>
         <input
           matInput
+
           [(ngModel)]="categoryName"
           (ngModelChange)="checkChanges()"
           (keypress)="preventNumbers($event)"
+          placeholder="Enter category name"
           required
         />
       </mat-form-field>
@@ -24,7 +26,7 @@
           mat-raised-button
           color="primary"
           (click)="saveCategory()"
-          [disabled]="isEditMode && !hasChanges"
+
         >
           {{ isAddMode ? 'Add' : 'Update' }}
         </button>
