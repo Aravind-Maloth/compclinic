@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class LoginService {
-  private apiUrl =  'http://34.233.136.131:8081';
+  private apiUrl =  'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 

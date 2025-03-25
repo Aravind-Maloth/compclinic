@@ -35,7 +35,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MatCardModule,
     FormsModule,
     ReactiveFormsModule,
-
     MatSidenavModule,
     MatSliderModule,
     MatExpansionModule,
@@ -45,7 +44,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MatIconModule,
     MatButtonModule,
     MatListModule,
-    MatCardModule
+    MatCardModule,
+    NavbarComponent,
+    FooterComponent
 ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
@@ -60,6 +61,19 @@ export class ProductListComponent implements OnInit {
   brandSearch: string = '';
   ramSearch: string = '';
   price: number = 0; // Initialize with default value
+  minPrice: number = 0;
+  maxPrice: number = 24000;
+  priceOptions: number[] = [0, 5000, 10000, 15000, 20000, 24000];
+   // Toggle state for each section
+
+
+ showSections: { [key: string]: boolean } = {
+    price: true,
+    brand: true,
+    ram: true,
+    processor: true,
+    battery: true
+  };
 
 
   constructor(
@@ -172,34 +186,38 @@ export class ProductListComponent implements OnInit {
 
 
   //  side filtration
-
-
-
   brands = [
-    { name: 'Apple', count: 20, selected: false },
-    { name: 'HP', count: 8, selected: false },
-    { name: 'Dell', count: 16, selected: false },
-    { name: 'Samsung', count: 4, selected: false },
-    { name: 'Lenovo', count: 4, selected: false },
-    { name: 'Asus', count: 10, selected: false },
-    { name: 'Microsoft', count: 10, selected: false }
+    { name: 'Apple', selected: false, count: 120 },
+    { name: 'Samsung', selected: false, count: 95 },
+    { name: 'OnePlus', selected: false, count: 80 },
+    { name: 'Xiaomi', selected: false, count: 70 },
+    { name: 'Realme', selected: false, count: 65 }
   ];
 
   ramSizes = [
-    { size: '256 GB', count: 20, selected: false },
-    { size: '128 GB', count: 8, selected: false },
-    { size: '64 GB', count: 16, selected: false },
-    { size: '32 GB', count: 4, selected: false },
-    { size: '48 GB', count: 4, selected: false },
-    { size: '12 GB', count: 10, selected: false },
-    { size: '36 GB', count: 10, selected: false }
+    { size: 4, selected: false, count: 100 },
+    { size: 6, selected: false, count: 85 },
+    { size: 8, selected: false, count: 70 },
+    { size: 12, selected: false, count: 50 },
+    { size: 16, selected: false, count: 30 }
   ];
 
-  filteredBrands() {
-    return this.brands.filter(b => b.name.toLowerCase().includes(this.brandSearch.toLowerCase()));
+  processors = [
+    { name: 'Snapdragon 8 Gen 2', selected: false, count: 60 },
+    { name: 'Snapdragon 7 Gen 1', selected: false, count: 50 },
+    { name: 'Apple A17 Pro', selected: false, count: 40 },
+    { name: 'MediaTek Dimensity 9200', selected: false, count: 30 }
+  ];
+
+  batteryCapacities = [
+    { capacity: 3000, selected: false, count: 40 },
+    { capacity: 4000, selected: false, count: 60 },
+    { capacity: 5000, selected: false, count: 90 },
+    { capacity: 6000, selected: false, count: 75 }
+  ];
+  toggleSection(section: string) {
+    this.showSections[section] = !this.showSections[section];
   }
 
-  filteredRamSizes() {
-    return this.ramSizes.filter(r => r.size.toLowerCase().includes(this.ramSearch.toLowerCase()));
-  }
+
 }

@@ -1,45 +1,109 @@
 
-
+<app-navbar></app-navbar>
 <div class="product-list-container">
-    <mat-sidenav-container class="sidenav-container">
-      <mat-sidenav mode="side" opened>
-        <h3>Price: {{ price }}</h3>
-      <mat-slider min="0" max="24000" step="100" thumbLabel [(ngModel)]="price"></mat-slider>
+  <div class="sidebar">
+    <!-- Price Filter -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h4>Price</h4>
+        <button class="toggle-btn" (click)="toggleSection('price')">
+          <mat-icon>{{ showSections['brand'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+      <hr>
+      <div *ngIf="showSections['price']">
+
+        <input type="range" min="0" max="24000" [(ngModel)]="minPrice">
+        <input type="range" min="0" max="24000" [(ngModel)]="maxPrice">
+        <div class="price-inputs">
+          <select [(ngModel)]="minPrice">
+            <option *ngFor="let price of priceOptions">{{ price }}</option>
+          </select>
+          to
+          <select [(ngModel)]="maxPrice">
+            <option *ngFor="let price of priceOptions">{{ price }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Filter -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h4>Brand</h4>
+        <button class="toggle-btn" (click)="toggleSection('brand')">
+          <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+      <hr>
+      <div *ngIf="showSections['brand']">
+        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch">
+        <ul>
+          <li *ngFor="let brand of brands">
+            <input type="checkbox" [(ngModel)]="brand.selected"> {{ brand.name }} <span>{{ brand.count }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RAM Memory Size Filter -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h4>RAM Memory Size</h4>
+        <button class="toggle-btn" (click)="toggleSection('ram')">
+          <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+      <hr>
+      <div *ngIf="showSections['ram']">
+        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="ramSearch">
+        <ul>
+          <li *ngFor="let ram of ramSizes">
+            <input type="checkbox" [(ngModel)]="ram.selected"> {{ ram.size }} GB <span>{{ ram.count }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Processor Filter -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h4>Processor</h4>
+        <button class="toggle-btn" (click)="toggleSection('processor')">
+          <mat-icon>{{ showSections['processor'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+      <hr>
+      <div *ngIf="showSections['processor']">
+        <ul>
+          <li *ngFor="let processor of processors">
+            <input type="checkbox" [(ngModel)]="processor.selected"> {{ processor.name }} <span>{{ processor.count }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Battery Capacity Filter -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <h4>Battery Capacity</h4>
+        <button class="toggle-btn" (click)="toggleSection('battery')">
+          <mat-icon>{{ showSections['battery'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+      <hr>
+      <div *ngIf="showSections['battery']">
+        <ul>
+          <li *ngFor="let battery of batteryCapacities">
+            <input type="checkbox" [(ngModel)]="battery.selected"> {{ battery.capacity }} mAh <span>{{ battery.count }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
 
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>Brand</mat-expansion-panel-header>
-          <mat-form-field appearance="outline">
-            <mat-label>Search</mat-label>
-            <input matInput placeholder="Search"   class="product-search-bar" [(ngModel)]="brandSearch" />
-          </mat-form-field>
-          <mat-checkbox *ngFor="let brand of filteredBrands()" [(ngModel)]="brand.selected">
-            {{ brand.name }} ({{ brand.count }})
-          </mat-checkbox>
-        </mat-expansion-panel>
 
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>RAM Memory Size</mat-expansion-panel-header>
-          <mat-form-field appearance="outline">
-            <mat-label>Search</mat-label>
-            <input matInput placeholder="Search" [(ngModel)]="ramSearch" />
-          </mat-form-field>
-          <mat-checkbox *ngFor="let ram of filteredRamSizes()" [(ngModel)]="ram.selected">
-            {{ ram.size }} ({{ ram.count }})
-          </mat-checkbox>
-        </mat-expansion-panel>
-
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>Processor</mat-expansion-panel-header>
-          <!-- Add processor filter options here -->
-        </mat-expansion-panel>
-
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>Battery Capacity</mat-expansion-panel-header>
-          <!-- Add battery filter options here -->
-        </mat-expansion-panel>
-      </mat-sidenav>
-    </mat-sidenav-container>
 
 
 
@@ -91,3 +155,4 @@
     </div>
 
 </div>
+<app-footer></app-footer>

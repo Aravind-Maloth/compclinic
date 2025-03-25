@@ -328,6 +328,7 @@ export class ProductFormComponent implements OnInit {
       updateProductStatus: 0,
       productImage: this.selectedFile?.name ? this.selectedFile.name : '',
       imageName: this.selectedFile?.name ? this.selectedFile.name : '',
+      isFavorite: false
     };
     console.log('subcategory Value:' + this.productForm.value.subcategoryId);
 
