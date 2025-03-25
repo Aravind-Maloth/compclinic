@@ -34,11 +34,20 @@
 
   <!-- Image Column -->
   <ng-container matColumnDef="productImage">
-    <th mat-header-cell *matHeaderCellDef> Image </th>
-    <td mat-cell *matCellDef="let product">
-      <img *ngIf="product.productImage" [src]="getImageSrc(product.productImage)" alt="Product Image" class="product-img">
-    </td>
-  </ng-container>
+  <th mat-header-cell *matHeaderCellDef> Image </th>
+  <td mat-cell *matCellDef="let product">
+    <ng-container *ngIf="product.imageUrls?.length > 0; else noImage">
+      <div class="image-container">
+        <img *ngFor="let imageUrl of product.imageUrls" [src]="imageUrl" alt="Product Image" class="product-img">
+      </div>
+    </ng-container>
+  </td>
+</ng-container>
+
+<ng-template #noImage>
+  <span>No Image</span>
+</ng-template>
+
 
   <!-- Actions Column -->
   <ng-container matColumnDef="actions">
