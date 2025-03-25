@@ -28,7 +28,13 @@ export class ProductDetailsComponent implements OnInit {
   processorData: any;
   similarProducts: Product[] = [];
   isLoading: boolean = false;
-  activeCategoryId:string="";
+  activeCategoryId: any;
+   products: Product[] = [];
+    moreItem: boolean = false;
+    loading: boolean = true; // Show loader initially
+    visibleCards = 4;
+    startIndex = 0;
+
   constructor(
     private productService: ProductService,
     private storageService: StorageService,
@@ -44,7 +50,38 @@ export class ProductDetailsComponent implements OnInit {
     this.getProductDetailsById(this.productid);
 
     this.fetchSimilarProducts();
+    setTimeout(() => {
+      console.log("Products after fetching:", this.products);
+    }, 3000); // Wait for API response
 
+  }
+
+  isHovered = false;
+
+  toggleHeart(state: boolean) {
+    this.isHovered = state;
+  }
+  goToProductDetails(productid:number){
+    this.storageService.set('productid',productid.toString());
+    this.router.navigate(['product-details']);
+  }
+
+
+
+  setActiveCategory(categoryid: number) {
+    this.activeCategoryId = categoryid;
+    this.productService
+      .getProductsByCategoryId(categoryid)
+      .subscribe((result) => {
+        if (result) {
+          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
+          this.products = result;
+          console.log(this.products);
+        } else {
+          this.products = [];
+          this.moreItem = false;
+        }
+      });
   }
 
   getProductDetailsById(productsId: number) {
@@ -59,22 +96,18 @@ export class ProductDetailsComponent implements OnInit {
     });
     this.storageService.remove('productid');
   }
-
   getImageSrc(image: string | null): string {
     if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+      return 'assets/default-image.png';
     }
     if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+      return image;
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return `data:image/png;base64,${image}`;
   }
-
   setDefaultImage(event: Event) {
-    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg"; // Set your default image path
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
-
-
   displayedColumns: string[] = ['property', 'value'];
 
   generalData = [
@@ -141,19 +174,47 @@ export class ProductDetailsComponent implements OnInit {
     // Save the updated array back to local storage
     this.storageService.set('productids', JSON.stringify(productIds));
   }
-  fetchSimilarProducts() {
-    this.isLoading = true; // Show loader
 
-    this.productService.getProducts().subscribe(
-      (products) => {
-        this.similarProducts = products;
-        this.isLoading = false; // Hide loader after fetching
-      },
-      (error) => {
-        console.error("Error fetching similar products:", error);
-        this.isLoading = false; // Hide loader on error
-      }
-    );
+fetchSimilarProducts() {
+  this.isLoading = true;
+
+  this.productService.getProducts().subscribe(
+    (products) => {
+      console.log("Fetched products:", products);
+      this.products = products.length ? products : [];
+      this.isLoading = false;
+    },
+    (error) => {
+      console.error("Error fetching products:", error);
+      this.isLoading = false;
+    }
+  );
+
+
+
+
+
+
+
   }
+
+
+  get translateX() {
+    return -this.startIndex * (100 / this.visibleCards);
+  }
+
+  prevSlide() {
+    if (this.startIndex > 0) {
+      this.startIndex--;
+    }
+  }
+
+  nextSlide() {
+    if (this.startIndex + this.visibleCards < this.products.length) {
+      this.startIndex++;
+    }
+  }
+
+
 
 }

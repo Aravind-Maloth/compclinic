@@ -80,7 +80,7 @@
 
 .price {
   color: #333;
-  font-size: 24px;
+  font-size: 19px;
   font-weight: bold;
 }
 
@@ -136,19 +136,14 @@
 } */
 
 .add-to-cart {
-  padding: 8px;
-  width: 70%;
-  background:#b2b0b0;
+  padding: 8px 12px;
+  /* width: 58%; */
+  font-size: 16px;
+  /* background: #b2b0b0; */
   border: 1px solid #000;
-  border-radius: 5px;
+  border-radius: 7px;
 }
 
-.buy-now {
-  width: 70%;
-  background: orange;
-  border-radius: 5px;
-
-}
 .add-to-cart:hover, .buy-now:hover {
   opacity: 0.8;
 }
@@ -176,7 +171,8 @@
 }
 
 .fw-bold{
-  padding: 10px;
+  padding: 10px 8px;
+  font-size: 16px;
 }
 
 /* Style for the specifications card */
@@ -325,4 +321,189 @@ h6 {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+
+
+/* smiliar products */
+/* Product Card */
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-wrapper {
+  width: 80%;
+  overflow: hidden;
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card {
+  min-width: 300px;
+  width:100%;
+
+  margin: 20px 10px 70px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.nav-button {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 0 30px 0 30px;
+}
+.mat-icon[_ngcontent-ng-c2905917995] {
+  color: rgb(250, 149, 149);
+  font-size: 30px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensures spacing between content and buttons */
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 15px;
+  width: 100%;
+  max-width: 268px;
+  height: auto;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  text-align: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-description {
+  flex-grow: 1; /* Allows content to take up remaining space */
+}
+
+.product-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* Pushes the buttons to the bottom */
+}
+
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+
+
+/* Love Icon (Top Right) */
+.love-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  /* background: rgba(255, 0, 0, 0.1); */
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.love-icon mat-icon {
+  color: red;
+  font-size: 20px;
+}
+
+/* Product Image */
+.product-image img {
+  width: 100%;
+  max-width: 176px;
+  height: 176px;
+  object-fit: contain;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Product Description */
+.product-description h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+.description{
+  font-size: 15px;
+}
+.mt-4 {
+  margin-top: -0.5rem !important;
+}
+.product-description p {
+  font-size: 14px;
+  color: #555;
+  max-width:225px;
+  height: auto;
+  padding-top: 15px;
+}
+.product-description h4 {
+  font-size: 18px;
+  color: green;
+  margin: 10px 0;
+}
+/* Product Buttons */
+.product-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-top: auto;
+}
+
+/* Buy Now Button */
+.buy-now {
+  padding: 10px 16px;
+  /* width: 58%; */
+  font-size: 16px;
+  background-color: orange;
+  /* background: #b2b0b0; */
+  border: 1px solid #000;
+  border-radius: 7px;
+  color:white;
+}
+
+.buy-now:hover {
+  background-color: #e68900;
+}
+
+.buy-now mat-icon {
+  color: rgb(22, 21, 21); /* Change to your desired color */
+}
+
+/* Change the color of the Cart icon */
+.cart-button mat-icon {
+  color: rgb(1, 1, 1); /* Change to your desired color */
+}
+
+/* Cart Icon Button */
+.cart-button {
+  background-color: #889098;
+  color: white;
+  border-radius: 10px;
+  padding: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.cart-button:hover {
+  background-color: orange;
+}
+.productNameText{
+  font-size: 32px;
+  font-weight: 700;
+}
+.priceText{
+  font-size: 20px;
+  font-weight: 500;
 }

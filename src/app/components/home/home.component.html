@@ -2,13 +2,13 @@
 
 <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
   <div class="carousel-inner">
-    <div class="active carousel-item">
+    <div class="carousel-item active">
       <img
         src="./assets/imges/Banner_01.jpg"
         class="d-block w-100"
         alt="Banner 1"
       />
-      <div class="d-md-block d-none text-end carousel-caption">
+      <div class="carousel-caption d-none d-md-block text-end">
         <h2>
           Quality laptops,<span style="color: rgb(186, 186, 33)">Budget</span
           >-friendly Prices.
@@ -23,7 +23,7 @@
         class="d-block w-100"
         alt="Banner 2"
       />
-      <div class="d-md-block d-none text-end carousel-caption">
+      <div class="carousel-caption d-none d-md-block text-end">
         <h2>
           Data Recovery<span style="color: rgb(186, 186, 33)"> Solutions</span>
         </h2>
@@ -32,7 +32,7 @@
       </div>
     </div>
 
-    <!-- <div class="carousel-item">
+     <!-- <div class="carousel-item">
       <img src="/Banner_01.jpg" class="d-block w-100" alt="Banner 3">
     </div> -->
   </div>
@@ -84,18 +84,7 @@
 <div class="heading" (click)="ngOnInit()">Our Products</div>
 
 <div class="category-container">
-  <div class="category" id="Mobiles" (click)="setActiveCategory(50)">
-    Mobiles
-  </div>
-  <div class="category" id="Laptops1" (click)="setActiveCategory(51)">
-    Laptops
-  </div>
-  <div class="category" id="Desktop" (click)="setActiveCategory(52)">
-    Desktop
-  </div>
-  <div class="category" id="Tabs" (click)="setActiveCategory(53)">Tabs</div>
-  <div class="category" id="CPUs" (click)="setActiveCategory(54)">CPUs</div>
-  <!-- <div
+  <div
     *ngFor="let category of categories"
     [id]="category.categoryName"
     class="category"
@@ -104,61 +93,55 @@
   >
     {{ category.categoryName }}
   </div>
-
 </div>
-
+<!-- <div  class="loader-container">
+  <mat-spinner></mat-spinner>
+</div> -->
   <!-- Loader -->
-    <div class="loader-container" *ngIf="isLoading">
-      <div class="loader"></div>
-    </div>
+  <div class="loader-container" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div>
 
 
 <div *ngIf="!isLoading">
 <!-- static produts cards -->
 <div class="product-grid">
+  <div class="product-card" *ngFor="let product of products">
+    <!-- Love Icon (Top Right) -->
+    <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
+      <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </div>
 
 
-        <div class="product-card" *ngFor="let product of products">
-        <!-- Love Icon (Top Right) -->
-        <div class="love-icon" (mouseenter)="toggleHeart(product.productId,true)" (mouseleave)="toggleHeart(product.productId,false)">
-          <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
-        </div>
+    <!-- Product Image -->
+    <div class="product-image"  (click)="goToProductDetails(product.productId)"(click)="setActiveCategory(product.categoryId)">
+      <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+    </div>
+    <!-- Description -->
+    <div class="product-description">
+      <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
+      <p>{{ product.description }}</p>
+      <h4>${{ product.price }}</h4>
+    </div>
 
-        <!-- Product Image -->
-        <div class="product-image" (click)="goToProductDetails(product.productId)" >
-          <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
-        </div>
-
-        <!-- Description -->
-        <div class="product-description">
-          <!-- <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3> -->
-          <p>{{ product.description }}</p>
-          <h4>${{ product.price }}</h4>
-        </div>
-
-          <!-- Buttons (Buy Now & Cart) -->
-            <div class="product-buttons">
-              <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-              <button mat-icon-button class="cart-button">
-                <mat-icon>shopping_cart</mat-icon>
-              </button>
-          </div>
-      </div>
+    <!-- Buttons (Buy Now & Cart) -->
+    <div class="product-buttons">
+      <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+      <button mat-icon-button class="cart-button">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+    </div>
   </div>
 </div>
 
 <div class="more" *ngIf="moreItem">
-  <a (click)="goToProductPage()">More Products → </a>
+  <a (click)="goToProductPage()">More Products  → </a>
 </div>
 <!-- static products end -->
 
 <div class="cta-section">
   <p>
-    Computer Clinic is your local one-stop computer repair shop. Need new
-    software, or an entirely new system? Computer Clinic is your local one-stop
-    computer repair shop. How about data recovery or an Xbox repaired? We
-    specialize in building and repairing customized computers, Computer Clinic
-    is your local one-stop computer repair shop.
+    Computer Clinic is your local one-stop computer repair shop. Need new software, or an entirely new system? Computer Clinic is your local one-stop computer repair shop. How about data recovery or an Xbox repaired? We specialize in building and repairing customized computers, Computer Clinic is your local one-stop computer repair shop.
   </p>
 </div>
 
@@ -185,13 +168,13 @@
        </div>
    </div>
 
-  <div class="home-img-card-cont">
+   <div class="home-img-card-cont">
     <div class="img-card">
       <img src="./assets/imges/img_15.jpg" alt="Desktop Services" />
     </div>
     <div class="card-data">
-      <h2>IPAD/Mac Repair</h2>
-      <p>
+       <h2>IPAD/Mac Repair</h2>
+       <p >
         Looking for a reliable and authentic Iphone service center in your Town?
         You have come to right place. Computer Clinic is the best service center
         for Iphone repairs located in New Jersey
@@ -218,7 +201,7 @@
        </p>
 
     </div>
-  </div>
+</div>
 
 <div class="home-img-card-cont">
   <div class="img-card">
@@ -233,6 +216,11 @@
       <a [routerLink]="'/networkservice'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
     </p>
   </div>
+</div>
+
+
+
+
 </div>
 
 <app-footer></app-footer>
