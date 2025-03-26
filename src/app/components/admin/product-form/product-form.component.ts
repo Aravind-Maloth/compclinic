@@ -74,7 +74,6 @@ export class ProductFormComponent implements OnInit {
   selectedFiles: File[] = []; // Store multiple selected files
  selectedFileNames: string[] = [];
  loading: boolean = false; 
-
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
@@ -85,7 +84,7 @@ export class ProductFormComponent implements OnInit {
   ) {
     if (this.data) {
       console.log('has Data');
-      console.log('name of image:' + data?.imageName);
+      
       this.selectedFileName = data?.imageName;
       this.isAddMode = false;
       this.productId = data?.productId;
@@ -141,20 +140,7 @@ export class ProductFormComponent implements OnInit {
     this.categoryId = categoryId;
     this.loadSubcategories(categoryId);
     this.productForm.get('subcategoryId')?.enable();
-    // console.log('enter onCategoryChange');
-
-    // let categoryId = parseInt(event || '0');
-    // console.log(categoryId);
-
-    // this.categoryId = categoryId;
-
-    // if (categoryId) {
-    //   this.loadSubcategories(categoryId);
-    //   this.productForm.get('subcategoryId')?.enable();
-    // } else {
-    //   this.subcategories = [];
-    //   this.productForm.get('subcategoryId')?.disable();
-    // }
+   
   }
 
   loadCategories() {
@@ -186,11 +172,9 @@ export class ProductFormComponent implements OnInit {
         console.log('subcategoryid value: ' + this.subcategoryid);
         console.log('subcategoryName value: ' + this.subcategoryName);
 
-        // ✅ Update the form with the correct categoryId
         this.productForm.patchValue({ categoryId: this.categoryId });
         this.productForm.patchValue({ subcategoryId: this.subcategoryid });
 
-        // ✅ Find the categoryName based on the selected categoryId
         const selectedCategory = this.categories.find(
           (category) => category.categoryId === this.categoryId
         );
@@ -306,18 +290,6 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    // if (/^[^a-zA-Z0-9]/.test(description)) {
-    //   this.errorMessage =
-    //     'Product Description should not start with a special character';
-    //   return;
-    // }
-
-    // if (/^[^a-zA-Z]*$/.test(description)) {
-    //   this.errorMessage =
-    //     'Product Description should contain at least one letter';
-    //   return;
-    // }
-
     if (
       this.productForm.value.price === '' ||
       this.productForm.value.price == null
@@ -367,11 +339,14 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'subcategory should not be empty';
     }
 
-    if (this.selectedFiles.length === 0) {
-      this.imageErrorMessage = "You must upload at least one file to proceed."
-      return;
-    }    
-
+    if(this.isAddMode) {
+      console.log("isAddMode Value:"+this.isAddMode)
+      if (this.selectedFiles.length === 0) {
+        this.imageErrorMessage = "You must upload at least one file to proceed."
+        return;
+      }    
+    }
+    
     this.loading = true; 
     this.errorMessage = '';
     const product: Product = {
@@ -404,36 +379,6 @@ export class ProductFormComponent implements OnInit {
       }
       formData.append('imageFile', file); 
     });
-    
-    // if (this.isAddMode) {
-    //   const searchTerm = this.productForm.get('productName')?.value.toLowerCase();
-    //   this.getProductByName(searchTerm).subscribe((prds) => {
-    //     console.log('Products:', prds);
-    //     if (prds == null || prds.length === 0) {
-    //       this.productService.addProduct(formData).subscribe(
-    //         () => {
-    //           alert('Product Added Successfully..');
-    //           this.dialogRef.close(true);
-    //         },
-    //         (error) => {
-    //           console.error('Error:', error);
-    //         }
-    //       );
-    //     } else {
-    //       alert('Product Already Existing..');
-    //       this.dialogRef.close(true);
-    //     }
-    //   });
-    // } else {
-    //   this.productService.updateProduct(this.productId, formData).subscribe(
-    //     () => {
-    //       this.dialogRef.close(true);
-    //     },
-    //     (error) => {
-    //       console.error('Error:', error);
-    //     }
-    //   );
-    // }
 
     if (this.isAddMode) {
      

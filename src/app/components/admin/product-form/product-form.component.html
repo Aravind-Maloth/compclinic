@@ -17,9 +17,7 @@
         (ngModelChange)="onCategoryChange($event)" 
         required
       >
-        <!-- <mat-option *ngIf="categories.length === 0" disabled
-          >No categories available</mat-option
-        > -->
+       
         <mat-option
           *ngFor="let category of categories"
           [value]="category.categoryId"
@@ -59,7 +57,7 @@
              maxlength="500" 
              required />
     </mat-form-field>  
-    
+
     <div>
       <label for="">Description</label>
       <editor [init]="{
@@ -83,6 +81,8 @@
 
     
     <p style="color: red;">{{ imageErrorMessage }}</p>
+
+    
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
     

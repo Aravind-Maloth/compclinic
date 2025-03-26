@@ -10,6 +10,7 @@ export interface Product {
   stock: number;
   subcategoryId: number;
   categoryId:number;
+  shortDescription:string;
   description:string;
   adminId: number;
   updateProductStatus: number;
