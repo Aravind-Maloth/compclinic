@@ -91,7 +91,7 @@
         <ul class="file-list">
           <li *ngFor="let file of selectedFiles; let i = index" class="file-item">
             <span class="file-name">{{ file.name }}</span>
-            <button (click)="removeFile(i)" class="remove-btn">❌</button>
+            <button type="button" (click)="removeFile(i)" class="remove-btn">❌</button>
           </li>
         </ul>
       </div>
