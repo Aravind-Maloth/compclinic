@@ -244,3 +244,68 @@ button[color="warn"]:hover {
   justify-content: center;
   z-index: 1000;
 }
+
+
+.file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.file-item {
+  display: flex;
+  align-items: center; /* Aligns text and button in the same row */
+  justify-content: space-between; /* Ensures text and button stay aligned */
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  margin: 5px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  width: 100%;
+}
+
+.file-name {
+  flex-grow: 1; /* Allows text to take available space */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: #cc0000;
+  transform: scale(1.1);
+}
+
+.styled-textarea{
+  width: 100%;
+  height: 300px;
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+  padding: 10px;
+  border:1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  box-shadow: inset 0px 1px 3px rgba(0,0,0,0.2);
+  outline: none;
+  resize: none;
+}
+
+.styled-textarea:focus{
+  border-color: #0073ea;
+  box-shadow: 0 0 5px rgba(0,115,234,0.5);
+}
