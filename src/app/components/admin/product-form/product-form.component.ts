@@ -28,6 +28,7 @@ import { Product, ProductService } from '../../../services/product.service';
 import { MatCardModule } from '@angular/material/card';
 import { map, Observable } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
 
 @Component({
   selector: 'app-product-form',
@@ -45,10 +46,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatDialogModule,
     MatButtonModule,
     MatCardModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    EditorModule
   ],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.css',
+  providers:[
+    { provide: TINYMCE_SCRIPT_SRC, useValue: 'tinymce/tinymce.min.js' }
+  ]
 })
 export class ProductFormComponent implements OnInit {
   productForm: FormGroup;
@@ -91,6 +96,10 @@ export class ProductFormComponent implements OnInit {
 
     this.productForm = this.fb.group({
       productName: [data?.productName || '', Validators.required],
+      shortDescription: [
+        data?.shortDescription || '', 
+        [Validators.required, Validators.maxLength(500)]
+      ],
       description: [data?.description || '', Validators.required],
       price: [data?.price || '', [Validators.required, Validators.min(0)]],
       stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
@@ -257,9 +266,9 @@ export class ProductFormComponent implements OnInit {
   saveProduct() {
     console.log('entered into saveProduct() method...');
 
-    const description = this.productForm.value.description.trim();
     const productName = this.productForm.value.productName.trim();
 
+    const shortDescription = this.productForm.value.shortDescription.trim();
     
     if (!productName) {
       this.errorMessage = 'Product Name should not be empty';
@@ -287,17 +296,27 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    if (/^[^a-zA-Z0-9]/.test(description)) {
-      this.errorMessage =
-        'Product Description should not start with a special character';
+    if(shortDescription === ''){
+      this.errorMessage = 'allowed only 500 characters';
       return;
     }
 
-    if (/^[^a-zA-Z]*$/.test(description)) {
-      this.errorMessage =
-        'Product Description should contain at least one letter';
+    if(shortDescription.length > 500){
+      this.errorMessage = 'allowed only 500 characters';
       return;
     }
+
+    // if (/^[^a-zA-Z0-9]/.test(description)) {
+    //   this.errorMessage =
+    //     'Product Description should not start with a special character';
+    //   return;
+    // }
+
+    // if (/^[^a-zA-Z]*$/.test(description)) {
+    //   this.errorMessage =
+    //     'Product Description should contain at least one letter';
+    //   return;
+    // }
 
     if (
       this.productForm.value.price === '' ||
@@ -358,6 +377,7 @@ export class ProductFormComponent implements OnInit {
     const product: Product = {
       productId: 0,
       productName: this.productForm.value.productName,
+      shortDescription: this.productForm.value.shortDescription,
       description: this.productForm.value.description,
       price: this.productForm.value.price,
       stock: this.productForm.value.stock,
@@ -379,7 +399,7 @@ export class ProductFormComponent implements OnInit {
     this.selectedFiles.forEach((file, index) => {
       const fileExtension = file.name.split('.').pop()?.toLowerCase();
       if (fileExtension !== 'jpeg' && fileExtension !== 'jpg'  && fileExtension !== 'png') {
-        this.errorMessage = 'Please upload only JPEG or PNG files';
+        this.errorMessage = 'Please upload only JPEG, JPG, or PNG files.';
         return;
       }
       formData.append('imageFile', file); 

@@ -51,10 +51,25 @@
       <input matInput formControlName="productName" required />
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Description</mat-label>
-      <textarea matInput formControlName="description" required></textarea>
-    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Short Description</mat-label>
+      <input matInput 
+             type="text" 
+             formControlName="shortDescription" 
+             maxlength="500" 
+             required />
+    </mat-form-field>  
+    
+    <div>
+      <label for="">Description</label>
+      <editor [init]="{
+        height:300,
+        menubar:false,
+        plugins:'list link image table code',
+        toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent'
+       }" formControlName="description" required></editor>
+    </div>
+ 
 
     <mat-form-field appearance="outline">
       <mat-label>Price</mat-label>
@@ -66,15 +81,16 @@
       <input matInput type="number" formControlName="stock" required />
     </mat-form-field>
 
+    
     <p style="color: red;">{{ imageErrorMessage }}</p>
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
     
       <div *ngIf="selectedFiles.length > 0">
         <p>Selected Images:</p>
-        <ul>
-          <li *ngFor="let file of selectedFiles; let i = index">
-            {{ file.name }} 
+        <ul class="file-list">
+          <li *ngFor="let file of selectedFiles; let i = index" class="file-item">
+            <span class="file-name">{{ file.name }}</span>
             <button (click)="removeFile(i)" class="remove-btn">❌</button>
           </li>
         </ul>
