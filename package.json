@@ -24,15 +24,15 @@
     "@angular/ssr": "^19.0.6",
     "@paypal/paypal-js": "^8.2.0",
     "@tinymce/tinymce-angular": "^8.0.1",
+    "@txtextcontrol/tx-ng-document-editor": "^33.0.0",
+    "@txtextcontrol/tx-ng-document-viewer": "^33.0.2",
     "bootstrap": "^5.3.3",
     "ngx-owl-carousel-o": "^19.0.0",
     "ngx-toastr": "^19.0.0",
     "rxjs": "~7.8.0",
+    "tinymce": "^7.7.2",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.0",
-    "@txtextcontrol/tx-ng-document-editor": "^33.0.0",
-    "@txtextcontrol/tx-ng-document-viewer": "^33.0.2",
-    "tinymce": "^7.7.2"
+    "zone.js": "~0.15.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.0.6",
