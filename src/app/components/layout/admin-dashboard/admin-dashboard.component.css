@@ -13,4 +13,5 @@ app-side-navbar {
   padding: 20px; /* Adjust for spacing */
   display: flex;
   flex-direction: column;
+  padding-top: 60px;
 }
