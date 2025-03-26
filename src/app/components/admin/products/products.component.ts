@@ -79,10 +79,8 @@ export class ProductsComponent implements OnInit{
 
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '400px',
-      height : 'auto',
-      maxHeight:'70vh',
-      panelClass: 'custom-dialog-container' // Add custom class for styling
+
+      // Add custom class for styling
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -94,22 +92,22 @@ export class ProductsComponent implements OnInit{
 
   getImageSrc(image: string | null): string {
     if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+      return 'assets/defaultimg.png';
     }
     if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+      return image;
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return `data:image/png;base64,${image}`;
   }
+
 
   openEditProductForm(product: Product) {
     console.log('Opening edit product form:', product);
 
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '450px',
-      height: '600px',  // Let height adjust dynamically
+
       disableClose: true,
-      data: product  // ✅ Pass the product object as data
+      data: product
     });
 
     dialogRef.afterClosed().subscribe(result => {

@@ -1,7 +1,7 @@
 .category-actions {
     display: flex;
     align-items: center; /* Ensures all elements align in a line */
-    gap: 20px; /* Adjust spacing between elements */
+    gap: 10px; /* Adjust spacing between elements */
   }
 
   .category-actions span {
@@ -20,6 +20,7 @@
     display: flex;
     justify-content: center;
     margin-bottom: 20px;
+    margin-top: 20px;
   }
 
   .search-bar {

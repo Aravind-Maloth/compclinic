@@ -48,6 +48,7 @@ export class HomeComponent implements OnInit {
     this.isLoading = true; // Show loader before fetching products
     this.productService.getActiveProducts().subscribe((result) => {
       if (result && result.length > 0) {
+        console.log('Fetched Products:', result);
         this.products = result.slice(0, 8);
         this.moreItem = result.length > 8;
       } else {
@@ -82,12 +83,12 @@ export class HomeComponent implements OnInit {
 
   getImageSrc(image: string | null): string {
     if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+      return 'assets/default-image.png';
     }
     if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+      return image;
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return `data:image/png;base64,${image}`;
   }
 
   setActiveCategory(categoryid: number) {

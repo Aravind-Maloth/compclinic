@@ -6,6 +6,8 @@
   display: flex;
   flex-direction: column;
   padding: 25px 0 0 60px;
+  max-height: 400px;
+  height: 100%;
 }
 
 
@@ -15,8 +17,9 @@
   justify-content: space-between;
   margin: 0 auto;
   /* max-width: 1500px;  */
+  height: 100%;
   width: 100%;
-  padding: 20px;
+  padding: 10px;
 
 }
 
@@ -25,7 +28,6 @@
   flex-direction: column;
   gap:10px;
   flex: 1;
-  margin: 20px;
 }
 .footer-column img{
   width: 100px;

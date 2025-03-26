@@ -31,17 +31,7 @@ export class ProductService {
     return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
   }
 
-  // addProduct(formData: FormData): Observable<HttpResponse<Product>> {
-  //   return this.http.post<Product>(`${this.apiUrl}/create`, formData, {
-  //     reportProgress: true,
-  //     observe: 'response'
-  //   }).pipe(
-  //     catchError((error: HttpErrorResponse) => {
-  //       console.error("Error occurred:", error);
-  //       return throwError(() => new Error(error.message));
-  //     })
-  //   );
-  // }
+
 
 
 

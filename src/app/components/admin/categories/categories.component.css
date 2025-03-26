@@ -33,7 +33,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 50px; /* Adds spacing between the edit button and toggle */
+  gap: 10px; /* Adds spacing between the edit button and toggle */
 }
 
 .addCat{
@@ -45,10 +45,11 @@
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
+  margin-top: 20px;
 }
 
 .search-bar {
-  width: 50%;
+  width: 40%;
 }
 
 .search{

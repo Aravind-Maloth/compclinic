@@ -1,9 +1,6 @@
 /* Custom styles for dialog container */
 .custom-dialog-container .mat-dialog-container {
-  width: 90vw !important; /* Make it responsive */
-  max-width: 500px; /* Set max width */
-  height: auto !important; /* Adjust height dynamically */
-  max-height: 90vh; /* Prevents overflow */
+
   overflow: hidden; /* Prevent full page scroll */
   display: flex;
   flex-direction: column;
@@ -18,17 +15,39 @@
   min-height: unset !important; /* Removes inherited min-height */
 }
 
+.close-form {
+  position: absolute;
+  top: 10px;
+  right: 40px;
+  background-color: transparent;
+}
+
+.close-form button {
+  background-color: transparent;
+  border: none;
+  padding: 10px;
+  color: red; /* Set the icon color to red */
+}
+.close-form mat-icon {
+  font-size: 29px; /* Increase icon size */
+  color: red; /* Set color */
+}
+
+.close-form button:hover {
+  background-color: transparent !important; /* Remove hover background */
+  color: darkred; /* Optional: Make it darker on hover */
+}
+
 
 /* Ensure inner content scrolls properly */
 .product-card {
   width: 100%;
-  max-width: 500px;
   max-height: 90vh; /* Ensure it doesn’t exceed viewport height */
   overflow-y: auto; /* Enables vertical scrolling */
   overflow-x: hidden; /* Prevents horizontal scrolling */
-  padding: 20px;
+  padding: 30px;
   background: white;
-  border-radius: 12px;
+  border-radius: 5px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -41,15 +60,18 @@ mat-form-field {
   width: 100% !important;
 }
 
+.img-header{
+  font-size: 20px;
+}
 /* Upload container */
 .upload-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 20px;
   border: 1px dashed #007bff;
-  padding: 30px;
+  padding: 10px;
   border-radius: 8px;
   cursor: pointer;
   width: 100%; /* Ensure it fits properly */
@@ -62,6 +84,32 @@ mat-form-field {
   text-overflow: ellipsis; /* Show '...' if text is too long */
   font-size: 14px; /* Adjust font size for smaller screens */
 }
+/* .upload-container ul li{
+  display: flex;
+  flex-direction: row;
+  gap:30px;
+} */
+.image-upload-container{
+  display: flex;
+  gap:10px;
+  padding-top: 20px;
+  font-size: 20px;
+}
+
+.remove-btn {
+  background-color:transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  padding: 3px 6px;
+  font-size: 14px;
+  border-radius: 50%;
+}
+
+.remove-btn:hover {
+  background-color: darkred;
+}
+
 /* Scrollable Content */
 .form-card {
   width: 100%;
@@ -80,10 +128,12 @@ mat-form-field {
   display: flex;
   justify-content: space-between;
   margin-top: 20px;
+
 }
 
 button {
   width: 48%;
+  font-size: 17px;
 }
 
 /* Primary Button (Add/Save) */
@@ -168,20 +218,6 @@ button[color="warn"]:hover {
   }
 }
 
-.remove-btn {
-  background-color: red;
-  color: white;
-  border: none;
-  cursor: pointer;
-  margin-left: 10px;
-  padding: 3px 6px;
-  font-size: 14px;
-  border-radius: 50%;
-}
-
-.remove-btn:hover {
-  background-color: darkred;
-}
 
 .custom-file-label {
   display: inline-block;
@@ -208,6 +244,7 @@ button[color="warn"]:hover {
   justify-content: center;
   z-index: 1000;
 }
+
 
 .file-list {
   list-style: none;
@@ -267,7 +304,7 @@ button[color="warn"]:hover {
   outline: none;
   resize: none;
 }
- 
+
 .styled-textarea:focus{
   border-color: #0073ea;
   box-shadow: 0 0 5px rgba(0,115,234,0.5);

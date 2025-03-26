@@ -1,5 +1,10 @@
 /* General Navbar Styling */
 .navbar {
+  position: fixed; /* Fix it at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Ensure it stays above other elements */
     display: flex;
     justify-content: space-between;
     align-items: center;

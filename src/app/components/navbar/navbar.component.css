@@ -1,5 +1,5 @@
 .navbar {
-  padding: 10px 50px;
+  padding: 10px 10px;
   background-color:white;
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@ nav {
 }
 .nav-links {
   display: flex;
-  gap: 50px;
+  gap: 30px;
 }
 
 .nav-links a {
@@ -49,8 +49,8 @@ nav {
 }
 .icons {
   display: flex;
-  gap: 50px;
-  padding-right: 50px;
+  gap: 20px;
+  padding-right: 30px;
   font-size: 25px;
 }
 .category-bar {

@@ -3,6 +3,12 @@
 </div>
 
 <mat-card class="product-card">
+  <div class="close-form">
+    <button  (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
   <h2 *ngIf="isAddMode; else editMode">Add Product</h2>
   <ng-template #editMode>
     <h2>Edit Product</h2>
@@ -14,10 +20,10 @@
       <mat-label>Category</mat-label>
       <mat-select
         formControlName="categoryId"
-        (ngModelChange)="onCategoryChange($event)" 
+        (ngModelChange)="onCategoryChange($event)"
         required
       >
-       
+
         <mat-option
           *ngFor="let category of categories"
           [value]="category.categoryId"
@@ -51,12 +57,12 @@
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Short Description</mat-label>
-      <input matInput 
-             type="text" 
-             formControlName="shortDescription" 
-             maxlength="500" 
+      <input matInput
+             type="text"
+             formControlName="shortDescription"
+             maxlength="500"
              required />
-    </mat-form-field>  
+    </mat-form-field>
 
     <div>
       <label for="">Description</label>
@@ -67,7 +73,7 @@
         toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent'
        }" formControlName="description" required></editor>
     </div>
- 
+
 
     <mat-form-field appearance="outline">
       <mat-label>Price</mat-label>
@@ -79,15 +85,14 @@
       <input matInput type="number" formControlName="stock" required />
     </mat-form-field>
 
-    
+
     <p style="color: red;">{{ imageErrorMessage }}</p>
 
-    
+
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
-    
+
       <div *ngIf="selectedFiles.length > 0">
-        <p>Selected Images:</p>
         <ul class="file-list">
           <li *ngFor="let file of selectedFiles; let i = index" class="file-item">
             <span class="file-name">{{ file.name }}</span>
@@ -95,12 +100,12 @@
           </li>
         </ul>
       </div>
-    
+
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
-    
-    
+
+
 
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">

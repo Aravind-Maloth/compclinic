@@ -142,6 +142,10 @@ export class CategoryFormComponent {
             if (parsedResponse.body && parsedResponse.body.message) {
               this.errorMessage = parsedResponse.body.message;
               this.messageStatus = parsedResponse.body.status; // Capture success/error status
+              if (this.messageStatus === "success") {
+                alert("Category added successfully!"); // Show success message
+                this.dialogRef.close(true);
+              }
             } else {
               this.errorMessage = "Unexpected response format.";
               this.messageStatus = "error";
