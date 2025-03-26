@@ -6,8 +6,23 @@ export interface Category {
   categoryId?: number;
   categoryName: string;
   createdBy?: number;
+  updatedBy?:number;
   status:number;
+
 }
+
+export interface ApiResponse {
+  message: string;
+  status: string;
+  category?: {
+    categoryId: number | null;
+    categoryName: string;
+    createdBy: number;
+    updatedBy: number | null;
+    status: number;
+  };
+}
+
 
 @Injectable({
   providedIn: 'root'

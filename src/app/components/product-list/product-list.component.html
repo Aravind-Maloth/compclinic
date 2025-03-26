@@ -7,25 +7,29 @@
       <div class="filter-header">
         <h4>Price</h4>
         <button class="toggle-btn" (click)="toggleSection('price')">
-          <mat-icon>{{ showSections['brand'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+          <mat-icon>{{ showSections['price'] ? 'expand_less' : 'expand_more' }}</mat-icon>
         </button>
       </div>
       <hr>
-      <div *ngIf="showSections['price']">
 
-        <input type="range" min="0" max="24000" [(ngModel)]="minPrice">
-        <input type="range" min="0" max="24000" [(ngModel)]="maxPrice">
+      <div *ngIf="showSections['price']">
         <div class="price-inputs">
+          <!-- Min Price Dropdown -->
           <select [(ngModel)]="minPrice">
-            <option *ngFor="let price of priceOptions">{{ price }}</option>
+            <option *ngFor="let price of priceOptions" [value]="price">{{ price }}</option>
           </select>
           to
-          <select [(ngModel)]="maxPrice">
-            <option *ngFor="let price of priceOptions">{{ price }}</option>
+          <!-- Max Price Dropdown with custom input -->
+          <select [(ngModel)]="maxPrice" (change)="handleMaxPriceChange()">
+            <option *ngFor="let price of priceOptions" [value]="price">{{ price }}</option>
+            <option value="custom">Custom</option>
           </select>
+          <!-- Custom Input for Max Price -->
+          <input *ngIf="maxPrice === 'custom'" type="number" [(ngModel)]="customMaxPrice" placeholder="Enter custom max price">
         </div>
       </div>
     </div>
+
 
     <!-- Brand Filter -->
     <div class="filter-section">
@@ -47,7 +51,7 @@
     </div>
 
     <!-- RAM Memory Size Filter -->
-    <div class="filter-section">
+    <!-- <div class="filter-section">
       <div class="filter-header">
         <h4>RAM Memory Size</h4>
         <button class="toggle-btn" (click)="toggleSection('ram')">
@@ -63,10 +67,10 @@
           </li>
         </ul>
       </div>
-    </div>
+    </div> -->
 
     <!-- Processor Filter -->
-    <div class="filter-section">
+    <!-- <div class="filter-section">
       <div class="filter-header">
         <h4>Processor</h4>
         <button class="toggle-btn" (click)="toggleSection('processor')">
@@ -81,10 +85,10 @@
           </li>
         </ul>
       </div>
-    </div>
+    </div> -->
 
     <!-- Battery Capacity Filter -->
-    <div class="filter-section">
+    <!-- <div class="filter-section">
       <div class="filter-header">
         <h4>Battery Capacity</h4>
         <button class="toggle-btn" (click)="toggleSection('battery')">
@@ -99,7 +103,8 @@
           </li>
         </ul>
       </div>
-    </div>
+    </div> -->
+
   </div>
 
 
@@ -145,7 +150,7 @@
 
           <!-- Buttons (Buy Now & Cart) -->
             <div class="product-buttons">
-              <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+              <button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
               <button mat-icon-button class="cart-button">
                 <mat-icon>shopping_cart</mat-icon>
               </button>

@@ -4,7 +4,7 @@ import { AbstractControl, FormsModule } from '@angular/forms';  // ✅ Import Fo
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { Category, CategoryService } from '../../../services/category.service';
+import { ApiResponse, Category, CategoryService } from '../../../services/category.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 
@@ -32,6 +32,10 @@ export class CategoryFormComponent {
   hasChanges: boolean = false;  // ✅ Track changes
   status: number = 0;
   errorMessage: string = '';
+  messageStatus: string = "";  // Add this property
+
+
+
 
   constructor(
     private categoryService: CategoryService,
@@ -110,27 +114,55 @@ export class CategoryFormComponent {
   }
 
 
+  const AdminId = localStorage.getItem('adminId');
+
+  // Check if doctorId exists
+  if (!AdminId) {
+    this.errorMessage = "AdminID not found in local storage.";
+    return;
+  }
+
+
     if (this.isAddMode) {
       console.log("Adding new category...");
 
       const newCategory: Category = {
         categoryName: this.categoryName,
-        createdBy: 1,
+        createdBy: parseInt(AdminId),
         status: 0
       };
 
-      this.categoryService.addCategory(newCategory).subscribe((data) => {
-        if (data && data !== "Category Saved Successfully..") {
-          this.errorMessage = data;
-          return;
+      this.categoryService.addCategory(newCategory).subscribe(
+        (response: string) => {
+          console.log("Raw API Response:", response);
+
+          try {
+            const parsedResponse = JSON.parse(response); // Convert string to JSON
+
+            if (parsedResponse.body && parsedResponse.body.message) {
+              this.errorMessage = parsedResponse.body.message;
+              this.messageStatus = parsedResponse.body.status; // Capture success/error status
+            } else {
+              this.errorMessage = "Unexpected response format.";
+              this.messageStatus = "error";
+            }
+          } catch (error) {
+            console.error("Error parsing response:", error);
+            this.errorMessage = "An error occurred while processing the response.";
+            this.messageStatus = "error";
+          }
+        },
+        (error) => {
+          console.error("Error saving category:", error);
+          this.errorMessage = "An error occurred while saving the category.";
+          this.messageStatus = "error";
         }
-        this.errorMessage = "";
-        alert(data);
-        this.dialogRef.close(true);
-      }, error => {
-        console.error("Error saving category:", error);
-        this.errorMessage = "An error occurred while saving the category.";
-      });
+      );
+
+
+
+
+
 
     } else {
       console.log("Updating category...");
@@ -138,10 +170,11 @@ export class CategoryFormComponent {
       const updatedCategory: Category = {
         categoryId: this.data?.categoryId,
         categoryName: this.categoryName,
-        createdBy: 1,
+        // createdBy: parseInt(doctorId),
+        updatedBy:parseInt(AdminId),
         status: this.status
       };
-
+      console.log("created By : ",parseInt(AdminId));
       this.categoryService.updateCategory(updatedCategory).subscribe(() => {
         alert('Category updated successfully!');
         this.dialogRef.close(true);
