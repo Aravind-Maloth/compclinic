@@ -3,6 +3,13 @@
 </div>
 
 <mat-card class="product-card">
+
+  <div class="close-form">
+    <button  (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
   <h2 *ngIf="isAddMode; else editMode">Add Product</h2>
   <ng-template #editMode>
     <h2>Edit Product</h2>
@@ -14,7 +21,7 @@
       <mat-label>Category</mat-label>
       <mat-select
         formControlName="categoryId"
-        (ngModelChange)="onCategoryChange($event)" 
+        (ngModelChange)="onCategoryChange($event)"
         required
       >
         <!-- <mat-option *ngIf="categories.length === 0" disabled
@@ -69,22 +76,22 @@
     <p style="color: red;">{{ imageErrorMessage }}</p>
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
-    
+
       <div *ngIf="selectedFiles.length > 0">
-        <p>Selected Images:</p>
-        <ul>
-          <li *ngFor="let file of selectedFiles; let i = index">
-            {{ file.name }} 
+        <p class="img-header">Selected Images:</p>
+        <ul >
+          <li class="image-upload-container" *ngFor="let file of selectedFiles; let i = index">
+            {{ file.name }}
             <button (click)="removeFile(i)" class="remove-btn">❌</button>
           </li>
         </ul>
       </div>
-    
+
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
-    
-    
+
+
 
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">
