@@ -9,6 +9,7 @@ export interface Subcategory {
   subcategoryId:number;
   categoryId?: number;
   createdBy:number;
+  updatedBy:number;
   updateSubProductStatus:number;
   categoryName:string;
 }

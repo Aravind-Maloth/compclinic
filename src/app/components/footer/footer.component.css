@@ -1,10 +1,13 @@
 .footer {
-  background-color: #000;
+  background-image: url('/assets/imges/footer.png');
+  background-position: center;
+  background-repeat: no-repeat;
   color: #fff;
   display: flex;
   flex-direction: column;
   padding: 25px 0 0 60px;
 }
+
 
 .footer-cont {
   display: flex;
@@ -22,21 +25,21 @@
   flex-direction: column;
   gap:10px;
   flex: 1;
-
   margin: 20px;
 }
 .footer-column img{
   width: 100px;
 }
+
 .footer h3 {
   color: #ffa500; /* Golden yellow */
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .footer a, .footer p {
   color:white;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .footer a:hover {
@@ -83,6 +86,9 @@
   }
   .map {
     max-width: 120px;
+  }
+  .footer-bottom h2{
+    padding-left: 20px;
   }
 }
 

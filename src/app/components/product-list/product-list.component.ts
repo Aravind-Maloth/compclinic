@@ -61,11 +61,12 @@ export class ProductListComponent implements OnInit {
   brandSearch: string = '';
   ramSearch: string = '';
   price: number = 0; // Initialize with default value
-  minPrice: number = 0;
-  maxPrice: number = 24000;
+
   priceOptions: number[] = [0, 5000, 10000, 15000, 20000, 24000];
    // Toggle state for each section
-
+   minPrice: number = this.priceOptions[0];
+   maxPrice: any = this.priceOptions[this.priceOptions.length - 1];
+   customMaxPrice: number | null = null;
 
  showSections: { [key: string]: boolean } = {
     price: true,
@@ -194,27 +195,13 @@ export class ProductListComponent implements OnInit {
     { name: 'Realme', selected: false, count: 65 }
   ];
 
-  ramSizes = [
-    { size: 4, selected: false, count: 100 },
-    { size: 6, selected: false, count: 85 },
-    { size: 8, selected: false, count: 70 },
-    { size: 12, selected: false, count: 50 },
-    { size: 16, selected: false, count: 30 }
-  ];
+  handleMaxPriceChange() {
+    if (this.maxPrice !== 'custom') {
+      this.customMaxPrice = null; // Reset custom input when a predefined value is selected
+    }
 
-  processors = [
-    { name: 'Snapdragon 8 Gen 2', selected: false, count: 60 },
-    { name: 'Snapdragon 7 Gen 1', selected: false, count: 50 },
-    { name: 'Apple A17 Pro', selected: false, count: 40 },
-    { name: 'MediaTek Dimensity 9200', selected: false, count: 30 }
-  ];
+  }
 
-  batteryCapacities = [
-    { capacity: 3000, selected: false, count: 40 },
-    { capacity: 4000, selected: false, count: 60 },
-    { capacity: 5000, selected: false, count: 90 },
-    { capacity: 6000, selected: false, count: 75 }
-  ];
   toggleSection(section: string) {
     this.showSections[section] = !this.showSections[section];
   }
