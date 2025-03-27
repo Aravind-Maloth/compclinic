@@ -65,13 +65,19 @@
     </mat-form-field>
 
     <div>
-      <label for="">Specifications</label>
-      <editor [init]="{
+      <!-- <label for="">Specifications</label> -->
+
+    <p class="specifications">Specifications</p>
+      <editor class="editor" [init]="{
         height:300,
         menubar:false,
+        branding: false,
         plugins:'list link image table code',
-        toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent'
-       }" formControlName="description" required></editor>
+        toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent',
+        statusbar: false,
+       }" formControlName="description" required>
+      </editor>
+
     </div>
 
 
