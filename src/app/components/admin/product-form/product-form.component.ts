@@ -29,6 +29,8 @@ import { MatCardModule } from '@angular/material/card';
 import { map, Observable } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-product-form',
@@ -47,7 +49,8 @@ import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
     MatButtonModule,
     MatCardModule,
     MatProgressSpinnerModule,
-    EditorModule
+    EditorModule,
+
   ],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.css',
@@ -77,10 +80,12 @@ export class ProductFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
+    private snackBar: MatSnackBar,
     private categoryService: CategoryService,
     private subcategoryService: SubcategoryService,
     public dialogRef: MatDialogRef<ProductFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
+
   ) {
     if (this.data) {
       console.log('has Data');
@@ -386,7 +391,12 @@ export class ProductFormComponent implements OnInit {
             (data) => {
               this.loading = false;
               console.log(data);
-              alert('Product Added Successfully..');
+              this.snackBar.open('Product  Added Successfully!', 'Close', {
+                duration: 3000, // Auto close after 3 sec
+                horizontalPosition: 'center', // Center horizontally
+                verticalPosition: 'top', // Center vertically
+                panelClass: ['snackbar-success'] // Custom styling (Optional)
+              });
               this.dialogRef.close(true);
 
             },
@@ -397,11 +407,20 @@ export class ProductFormComponent implements OnInit {
               console.log(errorMessage);
               if(errorMessage === 'Product already exists'){
                 console.log("if");
-                alert("Product Already exists with the given name");
-
+                this.snackBar.open('Product already exists!', 'Close', {
+                 // Auto close after 3 sec
+                  horizontalPosition: 'center', // Center horizontally
+                  verticalPosition: 'top', // Center vertically
+                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                });
               } else {
                 console.log("else");
-                 alert(errorMessage);
+                 this.snackBar.open(errorMessage, 'Close', {
+                  // Auto close after 3 sec
+                  horizontalPosition: 'center', // Center horizontally
+                  verticalPosition: 'top', // Center vertically
+                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                });
                 this.dialogRef.close(true);
             }
             }
@@ -412,6 +431,12 @@ export class ProductFormComponent implements OnInit {
 
         () => {
           this.loading = false;
+          this.snackBar.open('Product Updated Successfully!', 'Close', {
+            duration: 3000, // Auto close after 3 sec
+            horizontalPosition: 'center', // Center horizontally
+            verticalPosition: 'top', // Center vertically
+            panelClass: ['snackbar-success'] // Custom styling (Optional)
+          });
           this.dialogRef.close(true);
         },
         (error) => {

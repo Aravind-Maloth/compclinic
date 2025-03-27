@@ -7,6 +7,7 @@ import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/materia
 import { ApiResponse, Category, CategoryService } from '../../../services/category.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-category-form',
@@ -39,6 +40,7 @@ export class CategoryFormComponent {
 
   constructor(
     private categoryService: CategoryService,
+    private snackBar: MatSnackBar,
     private dialogRef: MatDialogRef<CategoryFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Category | null
   ) {
@@ -143,7 +145,13 @@ export class CategoryFormComponent {
               this.errorMessage = parsedResponse.body.message;
               this.messageStatus = parsedResponse.body.status; // Capture success/error status
               if (this.messageStatus === "success") {
-                alert("Category added successfully!"); // Show success message
+                this.snackBar.open('Product Category Added Successfully!', 'Close', {
+                  duration: 3000, // Auto close after 3 sec
+                  horizontalPosition: 'center', // Center horizontally
+                  verticalPosition: 'top', // Center vertically
+                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                });
+                 // Show success message
                 this.dialogRef.close(true);
               }
             } else {
@@ -180,8 +188,13 @@ export class CategoryFormComponent {
       };
       console.log("created By : ",parseInt(AdminId));
       this.categoryService.updateCategory(updatedCategory).subscribe(() => {
-        alert('Category updated successfully!');
-        this.dialogRef.close(true);
+        this.snackBar.open('Product Category Updated Successfully!', 'Close', {
+          duration: 3000, // Auto close after 3 sec
+          horizontalPosition: 'center', // Center horizontally
+          verticalPosition: 'top', // Center vertically
+          panelClass: ['snackbar-success'] // Custom styling (Optional)
+        });
+                this.dialogRef.close(true);
       }, error => {
         console.error("Error updating category:", error);
         this.errorMessage = "An error occurred while updating the category.";

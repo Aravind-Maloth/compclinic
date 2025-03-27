@@ -1,9 +1,9 @@
 <mat-card class="category-card">
   <div class="form-container">
     <div class="form-card">
-      <h2 *ngIf="isAddMode; else editMode">Add Category</h2>
+      <h2 *ngIf="isAddMode; else editMode">Add Product Type</h2>
       <ng-template #editMode>
-        <h2>Edit Category</h2>
+        <h2>Edit Product Tpye</h2>
       </ng-template>
 
       <p *ngIf="errorMessage" [ngStyle]="{'color': messageStatus === 'success' ? 'green' : 'red'}">
@@ -11,7 +11,7 @@
       </p>
 
       <mat-form-field appearance="outline">
-        <mat-label>Category Name</mat-label>
+        <mat-label>Product Type Name</mat-label>
         <input
           matInput
 
