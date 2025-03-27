@@ -10,6 +10,7 @@ import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 @Component({
   selector: 'app-home',
   imports: [
@@ -83,13 +84,14 @@ export class HomeComponent implements OnInit {
 
   getImageSrc(image: string | null): string {
     if (!image) {
-      return 'assets/default-image.png';
+      return 'assets/imges/defaultimg.jpg';
     }
     if (image.startsWith('http')) {
       return image;
     }
     return `data:image/png;base64,${image}`;
   }
+
 
   setActiveCategory(categoryid: number) {
     this.activeCategoryId = categoryid;

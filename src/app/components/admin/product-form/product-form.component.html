@@ -17,7 +17,7 @@
   <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
     <p style="color: red">{{ errorMessage }}</p>
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Category</mat-label>
+      <mat-label>Product Type</mat-label>
       <mat-select
         formControlName="categoryId"
         (ngModelChange)="onCategoryChange($event)"
@@ -33,13 +33,13 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Subcategory</mat-label>
+      <mat-label>Product Brand</mat-label>
       <mat-select
         formControlName="subcategoryId"
         [disabled]="!categoryId || subcategories.length === 0"
       >
         <mat-option *ngIf="subcategories.length === 0" disabled
-          >No subcategories available</mat-option
+          >No Product Brands available</mat-option
         >
         <mat-option
           *ngFor="let subcategory of subcategories"
@@ -65,7 +65,7 @@
     </mat-form-field>
 
     <div>
-      <label for="">Description</label>
+      <label for="">Specifications</label>
       <editor [init]="{
         height:300,
         menubar:false,
