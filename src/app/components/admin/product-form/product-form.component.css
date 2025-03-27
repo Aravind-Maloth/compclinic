@@ -261,6 +261,7 @@ button[color="warn"]:hover {
   margin: 5px 0;
   border-radius: 6px;
   border: 1px solid #ddd;
+
   width: 100%;
 }
 
@@ -269,11 +270,11 @@ button[color="warn"]:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  max-width: 300px;
+  width:100%;
 }
 
 .remove-btn {
-  background-color: #ff4d4d;
-  color: white;
   border: none;
   cursor: pointer;
   width: 30px;
@@ -308,4 +309,12 @@ button[color="warn"]:hover {
 .styled-textarea:focus{
   border-color: #0073ea;
   box-shadow: 0 0 5px rgba(0,115,234,0.5);
+}
+.specifications{
+  text-align: start;
+  font-size: 18px;
+  padding-left: 10px;
+}
+.editor{
+  margin-bottom: 30px;
 }

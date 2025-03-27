@@ -113,7 +113,7 @@ export class ProductsComponent implements OnInit{
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.loadProducts(); // Refresh product list
-        alert('Product updated successfully!'); // ✅ Show success message
+
       }
     });
   }
