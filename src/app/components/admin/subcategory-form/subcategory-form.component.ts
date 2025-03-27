@@ -17,6 +17,7 @@ import {
 } from '../../../services/subcategory.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-category-form',
@@ -46,6 +47,7 @@ export class SubCategoryFormComponent implements OnInit {
 
   constructor(
     private subCategoryService: SubcategoryService,
+    private snackBar: MatSnackBar,
     private categoryService: CategoryService,
     private dialogRef: MatDialogRef<SubCategoryFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Subcategory | null
@@ -163,19 +165,33 @@ export class SubCategoryFormComponent implements OnInit {
               response = JSON.parse(response);
             } catch (error) {
               this.errorMessage = "Invalid response format.";
-              alert(this.errorMessage);
-              return;
+              this.snackBar.open(this.errorMessage, 'Close', {
+                // Auto close after 3 sec
+                horizontalPosition: 'center', // Center horizontally
+                verticalPosition: 'top', // Center vertically
+                panelClass: ['snackbar-success'] // Custom styling (Optional)
+              });              return;
             }
           }
 
           // Check if the response structure is correct
           if (response?.body?.status !== "success") {
             this.errorMessage = response?.body?.message || "An error occurred.";
-            alert(this.errorMessage);
+            this.snackBar.open(this.errorMessage, 'Close', {
+              duration: 3000, // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });
             return;
           }
 
-          alert("Subcategory Added Successfully");
+          this.snackBar.open('Product Brand Added Successfully!', 'Close', {
+            duration: 3000, // Auto close after 3 sec
+            horizontalPosition: 'center', // Center horizontally
+            verticalPosition: 'top', // Center vertically
+            panelClass: ['snackbar-success'] // Custom styling (Optional)
+          });
           this.dialogRef.close(true);
         },
         (error) => {
@@ -185,10 +201,16 @@ export class SubCategoryFormComponent implements OnInit {
           this.errorMessage =
             error?.error?.message ||
             error?.message ||
-            "An error occurred while adding the subcategory.";
+            "An error occurred while adding the Product Brand.";
 
-          alert(this.errorMessage);
-          this.dialogRef.close(false);
+            this.snackBar.open(this.errorMessage, 'Close', {
+              // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });
+
+            this.dialogRef.close(false);
         }
       );
 
@@ -200,7 +222,7 @@ export class SubCategoryFormComponent implements OnInit {
         this.subcategoryName.toLowerCase() === this.data?.subcategoryName.toLowerCase() &&
         this.categoryId === this.data?.categoryId
       ) {
-        this.errorMessage = "No changes detected. Please modify the subcategory before updating.";
+        this.errorMessage = "No changes detected. Please modify the Product Brand before updating.";
         return;
       }
 
@@ -225,19 +247,32 @@ export class SubCategoryFormComponent implements OnInit {
               response = JSON.parse(response);
             } catch (error) {
               this.errorMessage = "Invalid response format.";
-              alert(this.errorMessage);
-              return;
+              this.snackBar.open(this.errorMessage, 'Close', {
+               // Auto close after 3 sec
+                horizontalPosition: 'center', // Center horizontally
+                verticalPosition: 'top', // Center vertically
+                panelClass: ['snackbar-success'] // Custom styling (Optional)
+              });              return;
             }
           }
 
           // Check if the response structure is correct
           if (response?.body?.status !== "success") {
             this.errorMessage = response?.body?.message || "An error occurred.";
-            alert(this.errorMessage);
-            return;
+            this.snackBar.open(this.errorMessage, 'Close', {
+              duration: 3000, // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });            return;
           }
 
-          alert("Subcategory Updated Successfully");
+          this.snackBar.open('Product Brand Updated Successfully!', 'Close', {
+            duration: 3000, // Auto close after 3 sec
+            horizontalPosition: 'center', // Center horizontally
+            verticalPosition: 'top', // Center vertically
+            panelClass: ['snackbar-success'] // Custom styling (Optional)
+          });
           this.dialogRef.close(true);
         },
         (error) => {
@@ -247,10 +282,15 @@ export class SubCategoryFormComponent implements OnInit {
           this.errorMessage =
             error?.error?.message ||
             error?.message ||
-            "An error occurred while updating the subcategory.";
+            "An error occurred while updating the Product Brand.";
 
-          alert(this.errorMessage);
-          this.dialogRef.close(false);
+            this.snackBar.open(this.errorMessage, 'Close', {
+             // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });
+               this.dialogRef.close(false);
         }
       );
 

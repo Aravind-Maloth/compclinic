@@ -1,25 +1,25 @@
 
 <div class="search-container search">
   <mat-form-field appearance="outline" class="search-bar">
-    <mat-label>Search Sub-Category</mat-label>
+    <mat-label>Search Product Brands</mat-label>
     <input matInput (change)="applyFilter($event)" placeholder="Search by Name">
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 </div>
 <button mat-raised-button class="addSub" (click)="openAddSubCategoryDialog()">
-  Add Subcategory
+  Add Product Brand
 </button>
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
   <!-- Category Name Column -->
   <ng-container matColumnDef="categoryName">
-    <th mat-header-cell *matHeaderCellDef> Category </th>
+    <th mat-header-cell *matHeaderCellDef> Product Type </th>
     <td mat-cell *matCellDef="let element"> {{ element.categoryName }} </td>
   </ng-container>
 
   <!-- Subcategory Name Column -->
   <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef> Subcategory </th>
+    <th mat-header-cell *matHeaderCellDef> Product Brand</th>
     <td mat-cell *matCellDef="let element"> {{ element.subcategoryName  }} </td>
   </ng-container>
 
