@@ -13,6 +13,8 @@ import { SubCategoryFormComponent } from '../subcategory-form/subcategory-form.c
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-subcategories',
@@ -42,7 +44,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private subcategoryService: SubcategoryService, private dialog: MatDialog) {}
+  constructor(private subcategoryService: SubcategoryService, private dialog: MatDialog, private snackBar: MatSnackBar,) {}
 
   ngOnInit(): void {
     this.loadSubcategories();
@@ -116,7 +118,13 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
         },
         (error) => {
           console.error('Error updating subcategory status:', error);
-          alert('Failed to update status. Please try again.');
+        
+          this.snackBar.open('Failed to update status. Please try again.', 'Close', {
+            // Auto close after 3 sec
+            horizontalPosition: 'center', // Center horizontally
+            verticalPosition: 'top', // Center vertically
+            panelClass: ['snackbar-success'] // Custom styling (Optional)
+          });
         }
       );
   }
