@@ -1,15 +1,45 @@
-<mat-sidenav-container class="sidenav-container">
+<mat-sidenav mode="side" opened class="side-navbar">
+  <mat-nav-list class="nav-list">
+    <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+      <mat-icon class="nav-icon">dashboard</mat-icon>
+      <span>Dashboard</span>
+    </a>
+
+    <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link">
+      <mat-icon class="nav-icon">category</mat-icon>
+      <span>Product Types</span>
+    </a>
+
+    <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link">
+      <mat-icon class="nav-icon">branding_watermark</mat-icon>
+      <span>Product Brands</span>
+    </a>
+
+    <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link">
+      <mat-icon class="nav-icon">shopping_cart</mat-icon>
+      <span>Products</span>
+    </a>
+  </mat-nav-list>
+</mat-sidenav>
+
+
+
+
+<!-- <mat-sidenav-container class="sidenav-container">
     <mat-sidenav mode="side" opened class="side-navbar">
-      <mat-nav-list>
+      <mat-nav-list >
+        <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link">
+          <mat-icon>dashboard</mat-icon> Dashboard
+        </a><hr>
         <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link">
-          📁 Product Types
+          <mat-icon>category</mat-icon> Product Types
         </a><hr>
         <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link">
-          📂 Product Brands
+          <mat-icon>branding_watermark</mat-icon>  Product Brands
         </a><hr>
         <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link">
-          🛒 Products
+          <mat-icon>shopping_cart</mat-icon> Products
         </a><hr>
       </mat-nav-list>
     </mat-sidenav>
-  </mat-sidenav-container>
+  </mat-sidenav-container> -->
