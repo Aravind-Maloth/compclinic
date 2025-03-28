@@ -19,10 +19,9 @@
   justify-content: center;
   align-items: center;
   color: white;
+  font-family: SF Pro Display;
+  font-weight: 500;
   font-size: 50px;
-  text-align: center;
-  width: 90%;
-  max-width: 600px;
 }
 
 .hero-text span {
@@ -33,7 +32,7 @@
 /* Data Recovery Text */
 .data-recvory-text {
   text-align: center;
-  font-size: 1.5rem;
+  font-size: 25px;
   font-weight: bold;
   width: 90%;
   max-width: 800px;
@@ -44,10 +43,12 @@
 /* Our Service Title */
 .our-service {
   text-align: center;
-  font-size: 2.3rem;
-  margin-bottom: 10px;
-  color: orange;
-  margin-top: 70px;
+    padding-top: 70px;
+    font-family: SF Pro Display;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 52px;
+    color :#FDB941;
 }
 
 /* Services Section */
@@ -63,7 +64,7 @@
   display: flex;
   flex-wrap: nowrap;
   max-width: 400px;
-  border-radius: 8px;
+
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -82,20 +83,57 @@
 }
 
 .services-card div h3 {
+  font-family: SF Pro Display;
+  font-weight: 700;
   font-size: 18px;
-  font-weight: bold;
-  line-height: 25px;
-  padding-top: 10px;
-  text-align: center;
+  line-height: 34px;
+  letter-spacing: 3%;
 }
 
 .services-card div p {
   font-size: 14px;
   line-height: 22px;
   text-align: start;
-  padding: 10px 0px 0 10px;
+padding-top: 10px;
 }
 
+@media (max-width:1500px) and (min-width:1200px){
+  .services {
+    gap: 35px;
+    justify-content: center;
+    padding: 20px;
+    margin: 27px;
+  }
+  .services-card{
+    max-width: 400px;
+  }
+  .services-card img{
+      max-width: 150px;
+      height: 280px;
+   }
+   .services-card div {
+    padding: 20px;
+    max-width: 150px;
+    height:280px ;
+  }
+  .services-card div h3{
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .services-card div p {
+    font-family: SF Pro Display;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 18px;
+
+  }
+  .our-service{
+    font-size: 37px;
+  }
+
+
+}
 /* Responsive Design */
 @media (max-width: 992px) {
   .hero-text {
