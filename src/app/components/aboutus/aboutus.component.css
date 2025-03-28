@@ -2,7 +2,6 @@
 .about-container p{
   font-family: SF Pro Display;
 font-weight: 400;
-font-size: 20px;
 line-height: 30px;
 letter-spacing: 0%;
 text-align: center;
@@ -25,20 +24,15 @@ text-align: center;
   top: 50%;
   left: 80%;
   transform: translate(-50%, -50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   color: white;
-  font-size: 2.9rem;
-  font-weight: bold;
-
-  width: auto;
+  font-family: SF Pro Display;
+font-weight: 700;
+font-size: 55px;
+line-height: 72px;
 }
-
 
 .hero-text span {
   color: orange;
-  padding-left: 14px;
 }
 
 
@@ -52,21 +46,25 @@ text-align: center;
 
 
 .comlogos {
-  width: 100%;
+  width: 96%;
   /* max-width: 800px; */
   padding: 20px;
   height: auto;
 }
 
 .about-data {
-  width: 80%;
-  max-width: 1300px;
+  width: 100%;
+  max-width: 1000px;
+  height: 150px;
   margin: 0 auto;
-  margin-top: 20px;
+  margin-top: 30px;
+  font-family: SF Pro Display;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 30px;
+  letter-spacing: 0%;
   text-align: center;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  padding: 20px;
+
   color: #333;
 }
 
@@ -75,42 +73,44 @@ text-align: center;
   max-width: 1200px;
   margin: 0 auto;
   text-align: center;
+  margin-bottom: 60px;
 }
 
-.mission-vision h2 {
-  text-align: center;
+.about-mission-header {
+  padding-top: 70px;
   font-family: SF Pro Display;
-  font-weight: 700;
+  font-weight: bold;
   font-size: 40px;
   line-height: 52px;
-  letter-spacing: 0px;
+  color :#FDB941;
 
-  margin-bottom: 6px;
-  color: orange;
-  margin-top: 70px;
 }
 
 .mission-div {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 190px;
-  padding: 50px 0;
+  gap: 130px;
+
 }
 
 .mission-div p {
   max-width: 600px;
   width: 90%;
-  font-size: 20px;
-  line-height: 1.9;
-  padding: 20px;
-  text-align: start;
+  font-family: SF Pro Display;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 30px;
+  letter-spacing: 0%;
+  text-align: justify;
+
 }
 
 .mission-div img {
-  width: 280px;
-  height: auto;
-  max-width: 100%;
+  width:270px ;
+  /* width: 100%; */
+  height: 246px;
+  /* max-width: 100%; */
 
 }
 .mission2{
