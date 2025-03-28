@@ -29,7 +29,7 @@ export interface ApiResponse {
 })
 export class CategoryService {
 
-  private baseUrl =  'http://localhost:8081';
+  private baseUrl =  'http://34.233.136.131:8080';
 
   constructor(private http: HttpClient) {}
 
