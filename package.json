@@ -23,6 +23,7 @@
     "@angular/router": "^19.0.0",
     "@angular/ssr": "^19.0.6",
     "@paypal/paypal-js": "^8.2.0",
+    "@swimlane/ngx-charts": "^22.0.0-alpha.1",
     "@tinymce/tinymce-angular": "^8.0.1",
     "@txtextcontrol/tx-ng-document-editor": "^33.0.0",
     "@txtextcontrol/tx-ng-document-viewer": "^33.0.2",

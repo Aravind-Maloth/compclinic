@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, Routes, withHashLocation } from '@angular/router';
 
 import {
@@ -27,7 +27,8 @@ import { PartnerComponent } from './partner/partner.component';import { ProductL
 import { ProductDetailsComponent } from './components/product-details/product-details.component';
 import { WishlistComponent } from './components/wishlist/wishlist.component';
 import { CartlistComponent } from './components/cartlist/cartlist.component';
-
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { DashboardReportsComponent } from './components/layout/dashboard-reports/dashboard-reports.component';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'product-list', component: ProductListComponent },
@@ -48,11 +49,15 @@ const routes: Routes = [
     path: 'admin',
     component: AdminDashboardComponent,
     children: [
+
+      { path: '', redirectTo: 'admindashboard', pathMatch: 'full' },
+      {path:'admindashboard',component:DashboardReportsComponent},
       { path: 'categories', component: CategoriesComponent },
       { path: 'category-form', component: CategoryFormComponent },
       { path: 'subcategories', component: SubcategoriesComponent },
       { path: 'products', component: ProductsComponent },
       { path: 'change-password', component: ChangepasswordComponent },
+
     ],
   },
   { path: '**', redirectTo: '', pathMatch: 'full' }, // Redirect unknown routes to home
@@ -65,6 +70,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
-    provideAnimationsAsync(),
+    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule)
+
   ],
 };
