@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 
 export interface Category {
   categoryId?: number;
@@ -52,4 +52,12 @@ updateCategory(category: Category): Observable<string> {
 deleteCategory(category: Category): Observable<string> {
   return this.http.delete<string>(`${this.baseUrl}/api/categories/${category.categoryId}?status=${category.status}`, { responseType: 'text' as 'json' });
 }
+
+getActiveCategoryCount(): Observable<number> {
+  return this.http.get<{ activeCategoryCount: number }>(`${this.baseUrl}/api/categories/activeCount`).pipe(
+    map(response => response.activeCategoryCount)
+  );
+}
+
+
 }

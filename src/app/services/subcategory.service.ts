@@ -57,4 +57,9 @@ export class SubcategoryService {
   getAllActiveSubcategory():Observable<Subcategory[]>{
     return this.http.get<Subcategory[]>(`${this.apiUrl}/api/admin/subcategories/getAllActiveSubcategories`);
   }
+
+  getActiveSubcategoryCount(categoryId: number): Observable<number> {
+    return this.http.get<number>(`${this.apiUrl}/api/admin/subcategories/count/category/${categoryId}/active`);
+ }
+
 }
