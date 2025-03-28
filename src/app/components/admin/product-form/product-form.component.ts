@@ -431,18 +431,39 @@ export class ProductFormComponent implements OnInit {
 
         () => {
           this.loading = false;
-          this.snackBar.open('Product Updated Successfully!', 'Close', {
-            duration: 3000, // Auto close after 3 sec
-            horizontalPosition: 'center', // Center horizontally
-            verticalPosition: 'top', // Center vertically
-            panelClass: ['snackbar-success'] // Custom styling (Optional)
-          });
+
           this.dialogRef.close(true);
         },
+        // (error) => {
+        //   this.loading = false;
+        //   console.error('Error:', error);
+        //   alert(error)
+        // }
         (error) => {
           this.loading = false;
-          console.error('Error:', error);
+          console.log("error");
+          const errorMessage = error?.error?.text;
+          console.log(errorMessage);
+          if(errorMessage === 'Product already exists'){
+            console.log("if");
+            this.snackBar.open('Product  Already Exist !', 'Close', {
+             // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });
+          } else {
+            console.log("else");
+            //  alert(errorMessage);
+            this.snackBar.open('Product  Updated Successfully!', 'Close', {
+              duration: 3000, // Auto close after 3 sec
+              horizontalPosition: 'center', // Center horizontally
+              verticalPosition: 'top', // Center vertically
+              panelClass: ['snackbar-success'] // Custom styling (Optional)
+            });            this.dialogRef.close(true);
         }
+        }
+
       );
     }
   }
