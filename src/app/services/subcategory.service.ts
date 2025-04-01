@@ -59,7 +59,7 @@ export class SubcategoryService {
   }
 
   getActiveSubcategoryCount(categoryId: number): Observable<number> {
-    return this.http.get<number>(`${this.apiUrl}/api/admin/subcategories/count/category/${categoryId}/active`);
+    return this.http.get<number>(`${this.apiUrl}/api/admin/subcategories/count/active`);
  }
 
 }
