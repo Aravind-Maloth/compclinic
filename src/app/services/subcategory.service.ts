@@ -19,7 +19,7 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 
