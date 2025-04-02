@@ -105,8 +105,23 @@ export class ProductFormComponent implements OnInit {
         [Validators.required, Validators.maxLength(500)]
       ],
       description: [data?.description || '', Validators.required],
-      price: [data?.price || '', [Validators.required, Validators.min(0)]],
-      stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
+      price: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/), // Only numbers with up to 2 decimal places
+          Validators.min(0.01), // Prevents zero & negative values
+        ],
+      ],
+      stock: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(/^\d+$/), // Only whole numbers allowed
+          Validators.min(1), // Prevents zero & negatives
+        ],
+      ],
+            // stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
       subcategoryId: [data?.subcategoryId, Validators.required],
       categoryId: [[0], Validators.required],
       createdBy: [data?.createdBy || ''],
@@ -146,6 +161,49 @@ export class ProductFormComponent implements OnInit {
     this.loadSubcategories(categoryId);
     this.productForm.get('subcategoryId')?.enable();
 
+  }
+
+  // get priceControl() {
+  //   return this.productForm.get('price');
+  // }
+
+  // validatePrice() {
+  //   if (this.priceControl?.invalid) {
+  //     this.productForm.controls['price'].markAsTouched();
+  //   }
+  // }
+
+
+  restrictPriceInput(event: KeyboardEvent) {
+    const char = event.key;
+    if (!char.match(/[\d.]/) || (char === '.' && (event.target as HTMLInputElement).value.includes('.'))) {
+      event.preventDefault();
+    }
+  }
+
+  // Prevents invalid keypresses for stock (only numbers)
+  restrictStockInput(event: KeyboardEvent) {
+    const char = event.key;
+    if (!char.match(/\d/)) {
+      event.preventDefault();
+    }
+  }
+
+  // Cleans input if user pastes invalid characters
+  sanitizeInput(field: string) {
+    let value = this.productForm.controls[field].value;
+
+    if (field === 'price') {
+      value = value.replace(/[^0-9.]/g, ''); // Remove non-numeric characters except '.'
+      const parts = value.split('.');
+      if (parts.length > 2) {
+        value = parts[0] + '.' + parts.slice(1).join(''); // Ensure only one decimal point
+      }
+    } else if (field === 'stock') {
+      value = value.replace(/\D/g, ''); // Remove all non-numeric characters
+    }
+
+    this.productForm.controls[field].setValue(value, { emitEvent: false });
   }
 
   loadCategories() {
@@ -256,6 +314,7 @@ export class ProductFormComponent implements OnInit {
     console.log('entered into saveProduct() method...');
 
     const productName = this.productForm.value.productName.trim();
+    const description = this.productForm.value.description.trim();
 
     const shortDescription = this.productForm.value.shortDescription.trim();
 
@@ -286,7 +345,7 @@ export class ProductFormComponent implements OnInit {
     }
 
     if(shortDescription === ''){
-      this.errorMessage = 'allowed only 500 characters';
+      this.errorMessage = 'Short Description should not be empty.';
       return;
     }
 
@@ -296,6 +355,18 @@ export class ProductFormComponent implements OnInit {
     }
 
     if (
+      description === '' ||
+      description == null
+    ) {
+      this.errorMessage = 'Specifications should not be empty';
+      return;
+    }
+
+    if(description.length > 255){
+      this.errorMessage = 'Specifications allows only 255 characters..';
+    }
+
+   if (
       this.productForm.value.price === '' ||
       this.productForm.value.price == null
     ) {
@@ -310,6 +381,13 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'Stock should not be empty';
       return;
     }
+
+    // const numericPrice = Number(this.productForm.value.price);
+
+    // if (isNaN(numericPrice)) {
+    //   this.errorMessage = 'Price should be a number';
+    //   return;
+    // }
 
     if (
       !/^\d+(\.\d+)?$/.test(this.productForm.value.price) ||

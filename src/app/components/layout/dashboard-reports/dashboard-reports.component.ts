@@ -18,7 +18,8 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     RouterModule,
     MatIconModule,
     MatToolbarModule,
-    NgxChartsModule
+    NgxChartsModule,
+    RouterModule
 ],
   templateUrl: './dashboard-reports.component.html',
   styleUrl: './dashboard-reports.component.css'
@@ -75,5 +76,10 @@ export class DashboardReportsComponent implements OnInit {
       { name: 'Subcategories', value: this.activeSubcategoryCount },
       { name: 'Products', value: this.activeProductCount }
     ];
+  }
+
+  navigateTo(event: Event, path: string) {
+    event.stopPropagation(); 
+    this.router.navigate([`/admin/${path}`]); 
   }
 }

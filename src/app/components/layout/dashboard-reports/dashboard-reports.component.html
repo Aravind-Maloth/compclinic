@@ -2,19 +2,19 @@
   <!-- Grid Section -->
   <div *ngIf="isDashboardView" class="dashboard-grid-container">
 
-    <div class="dashboard-grid-item category">
+    <div class="dashboard-grid-item category" (click)="navigateTo($event, 'categories')">
       <i class="fas fa-layer-group dash-icon"></i>
       <h2>Active Product Categories</h2>
       <p class="category-count">{{ activeCategoryCount }}</p>
     </div>
 
-    <div class="dashboard-grid-item subcategory">
+    <div class="dashboard-grid-item subcategory" (click)="navigateTo($event, 'subcategories')">
       <i class="fas fa-th-list dash-icon"></i>
       <h2>Active Product Subcategories</h2>
       <p class="category-count">{{ activeSubcategoryCount }}</p>
     </div>
 
-    <div class="dashboard-grid-item product">
+    <div class="dashboard-grid-item product" (click)="navigateTo($event, 'products')">
       <i class="fas fa-box-open dash-icon"></i>
       <h2>Active Products</h2>
       <p class="category-count">{{ activeProductCount }}</p>
