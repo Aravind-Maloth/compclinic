@@ -58,7 +58,7 @@ nav {
   padding: 10px 50px;
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 65px;
 }
 .category-bar a {
   text-decoration: none;
