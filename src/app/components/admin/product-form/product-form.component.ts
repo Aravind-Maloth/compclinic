@@ -106,7 +106,7 @@ export class ProductFormComponent implements OnInit {
       ],
       description: [data?.description || '', Validators.required],
       price: [
-        '',
+        data?.price || '',
         [
           Validators.required,
           Validators.pattern(/^\d+(\.\d{1,2})?$/), // Only numbers with up to 2 decimal places
@@ -114,7 +114,7 @@ export class ProductFormComponent implements OnInit {
         ],
       ],
       stock: [
-        '',
+        data?.stock ||'',
         [
           Validators.required,
           Validators.pattern(/^\d+$/), // Only whole numbers allowed
