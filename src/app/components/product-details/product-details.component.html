@@ -39,7 +39,9 @@
   <div class="product-info">
     <h1 class="productNameText">{{ product?.productName }}</h1>
     <h2 class="price"><span class="priceText">Price : </span>${{ product?.price }}</h2>
-    <p class="description">{{ product?.description }}</p>
+    <!-- <p class="description">{{ product?.description }}</p> -->
+    <p [innerHTML]="product?.description"></p>
+
 
 
 

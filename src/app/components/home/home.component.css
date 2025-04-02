@@ -25,7 +25,7 @@
 .carousel-caption h2 {
   font-family: SF Pro Display;
 font-weight: 500;
-font-size: 45px;
+font-size: 55px;
 line-height: 54px;
 
 }
@@ -48,12 +48,56 @@ line-height: 54px;
 
 
 }
+.carousel-caption {
+  right: 18%;
+  left: auto;
+  bottom: 20%;
+  text-align: left;
+  white-space: normal; /* Allow text wrapping */
+  word-wrap: break-word;
+}
 
+.carousel-caption h2 {
+  font-family: SF Pro Display;
+font-weight: 500;
+font-size: 50px;
+line-height: 54px;
+
+}
+
+.carousel-caption p {
+  font-family: SF Pro Display;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 32px;
+  max-width: 400px; /* Ensure proper wrapping */
+}
+
+.carousel-caption .btn {
+
+  width: 150px;
+  border-radius: 10px;
+  font-family: SF Pro Display;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.data-recvery-banner-text{
+  font-size: 65px;
+}
+.carousal2{
+  font-size: 75px;
+  line-height: 40px;
+ }
 @media (max-width:1300px)  {
    .carousel-caption h2{
     font-weight: 500;
-    font-size: 32px;
-    line-height: 39px;
+    font-size: 44px;
+    line-height: 50px;
+   }
+   .carousal2{
+    font-size: 75px;
+    line-height: 40px;
    }
 }
 
@@ -109,7 +153,7 @@ line-height: 54px;
   font-size: 36px; /* Adjust size as needed */
   font-family: 'Poppins', sans-serif;
   font-weight: 600; /* Bold weight */
-  color: rgb(197, 156, 20);
+  color: #FDB941;
   margin: 20px 0; /* Adds spacing above and below */
 }
 

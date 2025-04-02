@@ -4,6 +4,8 @@ import { catchError, Observable, throwError } from 'rxjs';
 
 
 export interface Product {
+
+  imageUrls?: string[];
   productId: number;
   productName: string;
   price: number;
@@ -73,6 +75,4 @@ export class ProductService {
   getActiveProductCount(): Observable<number> {
     return this.http.get<number>(`${this.apiUrl}/api/admin/products/countActiveProducts`);
   }
-
-
 }
