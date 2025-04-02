@@ -32,6 +32,8 @@ export class HomeComponent implements OnInit {
   activeCategoryId: number = 0;
   moreItem: boolean = false;
   isLoading: boolean = false;
+  filteredProducts: any[] = [];
+
 
   constructor(
     private productService: ProductService,
@@ -81,17 +83,29 @@ export class HomeComponent implements OnInit {
     this.isHovered = state;
   }
 
+  // getImageSrc(image: string | null): string {
+  //   if (!image) {
+  //     return 'assets/default-image.png';
+  //   }
+  //   if (image.startsWith('http')) {
+  //     return image;
+  //   }
+  //   return `data:image/png;base64,${image}`;
+  // }
 
-  getImageSrc(image: string | null): string {
-    if (!image) {
-      return 'assets/imges/defaultimg.jpg';
-    }
-    if (image.startsWith('http')) {
-      return image;
-    }
-    return `data:image/png;base64,${image}`;
+  // getImageSrc(image: string | null): string {
+  //   if (!image) {
+  //     return 'assets/imges/defaultimg.jpg';
+  //   }
+  //   if (image.startsWith('http')) {
+  //     return image;
+  //   }
+  //   return `data:image/png;base64,${image}`;
+  // }
+
+ setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
-
 
   setActiveCategory(categoryid: number) {
     this.activeCategoryId = categoryid;
@@ -138,5 +152,32 @@ export class HomeComponent implements OnInit {
   // Navigate to cart page
   this.router.navigate(['cartlist']);
   }
+
+
+
+
+
+// new code for image display
+
+getImageSrc(product: Product | string): string {
+  if (typeof product === 'string') {
+    return product || 'assets/default-image.png'; // Return the string URL or default image if empty
+  }
+  if (product.imageUrls && product.imageUrls.length > 0) {
+    return product.imageUrls[0]; // Return the first image from the product
+  }
+  return 'assets/default-image.png'; // Return default image if no images available
+}
+
+
+// new setactive category items  code
+
+
+
+
+
+
+
+
 
 }

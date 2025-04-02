@@ -25,13 +25,13 @@
         class="d-block w-100"
         alt="Banner 2"
       />
-      <div class="carousel-caption ">
-        <h2>
+      <div class="carousel-caption carousal2 ">
+        <h2 class="data-recvery-banner-text">
           Data  <span class="highlight"> Recovery</span>  <br>
            Solutions
         </h2>
         <p>We recover data from all types of Media</p>
-        <a routerLink="/datarecovery" class="btn btn-light">Shop now</a>
+        <a routerLink="/datarecovery" class="btn btn-light">View now</a>
       </div>
     </div>
 
@@ -89,6 +89,18 @@
 
 <div class="heading" (click)="ngOnInit()">Our Products</div>
 
+<!-- <div class="category-container">
+  <div
+    *ngFor="let category of categories"
+    [id]="category.categoryName"
+    class="category"
+    (click)="setActiveCategory(category.categoryId!)"
+    [class.underline]="category.categoryId === activeCategoryId"
+  >
+    {{ category.categoryName }}
+  </div>
+</div> -->
+<!-- this is my new category filter code -->
 <div class="category-container">
   <div
     *ngFor="let category of categories"
@@ -100,6 +112,7 @@
     {{ category.categoryName }}
   </div>
 </div>
+
 <!-- <div  class="loader-container">
   <mat-spinner></mat-spinner>
 </div> -->
@@ -120,13 +133,14 @@
 
 
     <!-- Product Image -->
-    <div class="product-image"  (click)="goToProductDetails(product.productId)"(click)="setActiveCategory(product.categoryId)">
-      <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+    <div class="product-image" (click)="goToProductDetails(product.productId)" (click)="setActiveCategory(product.categoryId)">
+      <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
     </div>
     <!-- Description -->
     <div class="product-description">
       <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-      <p>{{ product.description }}</p>
+      <p [innerHTML]="product.description"></p>
+      <!-- <p >{{ product.description }}</p> -->
       <h4>${{ product.price }}</h4>
     </div>
 
@@ -153,7 +167,7 @@
 
 <div class="heading">Our Services</div>
 <p style="color: black; text-align: center">
-  Computer Clinic is Your Local One-shop Computer Repair Shop
+  Computer Clinic is Your Local One-stop Computer Repair Shop
 </p>
 
 <!-- Service Cards -->
