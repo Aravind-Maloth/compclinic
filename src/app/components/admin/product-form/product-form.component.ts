@@ -345,7 +345,7 @@ export class ProductFormComponent implements OnInit {
     }
 
     if(shortDescription === ''){
-      this.errorMessage = 'allowed only 500 characters';
+      this.errorMessage = 'Short Description should not be empty.';
       return;
     }
 
