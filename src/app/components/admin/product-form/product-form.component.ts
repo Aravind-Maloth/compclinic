@@ -3,7 +3,6 @@ import {
   FormBuilder,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import {
@@ -30,6 +29,7 @@ import { map, Observable } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @Component({
@@ -77,6 +77,8 @@ export class ProductFormComponent implements OnInit {
   selectedFiles: File[] = []; // Store multiple selected files
  selectedFileNames: string[] = [];
  loading: boolean = false;
+ priceValidation: boolean = false;
+
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
@@ -196,8 +198,10 @@ export class ProductFormComponent implements OnInit {
     if (field === 'price') {
       value = value.replace(/[^0-9.]/g, ''); // Remove non-numeric characters except '.'
       const parts = value.split('.');
-      if (parts.length > 2) {
-        value = parts[0] + '.' + parts.slice(1).join(''); // Ensure only one decimal point
+      if (parts.length > 2 || (parts[1] && parts[1].length > 2)) {
+        this.priceValidation = true;
+      } else {
+        this.priceValidation = false;  // Reset if valid
       }
     } else if (field === 'stock') {
       value = value.replace(/\D/g, ''); // Remove all non-numeric characters
@@ -366,6 +370,10 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'Specifications allows only 255 characters..';
     }
 
+    if(this.priceValidation){
+      return;
+    }
+
    if (
       this.productForm.value.price === '' ||
       this.productForm.value.price == null
@@ -413,12 +421,12 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    if (this.productForm.value.subcategoryId == '') {
+    if (this.productForm.value.subcategoryId === null) {
       this.errorMessage = 'Select SubCategory';
       return;
     }
 
-    if (this.productForm.value.subCategory == ' ') {
+    if (this.productForm.value.subCategory === '') {
       this.errorMessage = 'subcategory should not be empty';
     }
 
