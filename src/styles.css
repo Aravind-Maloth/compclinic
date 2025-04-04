@@ -1,11 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0;   font-family: SF Pro Display; }
-/* Completely remove scrolling from the dialog */
-/* Custom class for the dialog */
+/* html, body { height: 100%; }
+body { margin: 0;   font-family: SF Pro Display; } */
 
 
 
-html, body { height: 100%; }
-body { margin: 0;   font-family: SF Pro Display; }
+
+
+
+
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('assets/fonts/SFPRODISPLAYBOLD.OTF') format('otf'),
+       url('assets/fonts/SFPRODISPLAYMEDIUM.OTF') format('otf'),
+       url('assets/fonts/SFPRODISPLAYREGULAR.OTF') format('otf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('assets/fonts/SFPRODISPLAYBOLD.OTF') format('otf'),
+  url('assets/fonts/SFPRODISPLAYMEDIUM.OTF') format('otf'),
+  url('assets/fonts/SFPRODISPLAYREGULAR.OTF') format('otf');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('assets/fonts/SFPRODISPLAYBOLD.OTF') format('otf'),
+  url('assets/fonts/SFPRODISPLAYMEDIUM.OTF') format('otf'),
+  url('assets/fonts/SFPRODISPLAYREGULAR.OTF') format('otf');
+  font-weight: bold;
+  font-style: normal;
+}
+
+body {
+  font-family: 'SF Pro Display', sans-serif;
+}
