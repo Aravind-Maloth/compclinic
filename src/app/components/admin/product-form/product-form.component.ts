@@ -315,12 +315,19 @@ export class ProductFormComponent implements OnInit {
 
 
   saveProduct() {
-    console.log('entered into saveProduct() method...');
+    this.errorMessage = "";
+    console.log('entered into saveProduct() method...'+this.productForm.value.subcategoryId);
 
     const productName = this.productForm.value.productName.trim();
     const description = this.productForm.value.description.trim();
 
     const shortDescription = this.productForm.value.shortDescription.trim();
+    
+    if (this.productForm.value.subcategoryId === null) {
+      console.log('entered');
+      this.errorMessage = 'Select Product Brand';
+      return;
+    } 
 
     if (!productName) {
       this.errorMessage = 'Product Name should not be empty';
@@ -370,15 +377,29 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'Specifications allows only 255 characters..';
     }
 
-    if(this.priceValidation){
-      return;
-    }
 
    if (
       this.productForm.value.price === '' ||
       this.productForm.value.price == null
     ) {
       this.errorMessage = 'Price should not be empty';
+      return;
+    }
+
+    if (
+      !/^\d+(\.\d+)?$/.test(this.productForm.value.price) ||
+      this.productForm.value.price <= 0
+    ) {
+      this.errorMessage = 'Price should be a positive number';
+      return;
+    }
+
+    if (this.productForm.value.price < 0) {
+      this.errorMessage = 'Price should not be less than 0';
+      return;
+    }
+   
+    if(this.priceValidation){
       return;
     }
 
@@ -390,18 +411,8 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
-    // const numericPrice = Number(this.productForm.value.price);
-
-    // if (isNaN(numericPrice)) {
-    //   this.errorMessage = 'Price should be a number';
-    //   return;
-    // }
-
-    if (
-      !/^\d+(\.\d+)?$/.test(this.productForm.value.price) ||
-      this.productForm.value.price <= 0
-    ) {
-      this.errorMessage = 'Price should be a positive number';
+    if (this.productForm.value.stock < 0) {
+      this.errorMessage = 'stock should not be less than 0';
       return;
     }
 
@@ -411,24 +422,7 @@ export class ProductFormComponent implements OnInit {
       this.errorMessage = 'Stock should be zero or a positive integer';
       return;
     }
-
-    if (this.productForm.value.price < 0) {
-      this.errorMessage = 'Price should not be less than 0';
-      return;
-    }
-    if (this.productForm.value.stock < 0) {
-      this.errorMessage = 'stock should not be less than 0';
-      return;
-    }
-
-    if (this.productForm.value.subcategoryId === null) {
-      this.errorMessage = 'Select SubCategory';
-      return;
-    }
-
-    if (this.productForm.value.subCategory === '') {
-      this.errorMessage = 'subcategory should not be empty';
-    }
+  
 
     if(this.isAddMode) {
       console.log("isAddMode Value:"+this.isAddMode)
