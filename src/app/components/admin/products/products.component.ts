@@ -15,6 +15,8 @@ import { Console } from 'console';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { StorageService } from '../../../services/StorageService.service';
+import { MatOptionModule } from '@angular/material/core';
+
 @Component({
   selector: 'app-products',
   standalone:true,
@@ -29,7 +31,8 @@ import { StorageService } from '../../../services/StorageService.service';
         MatTableModule,
         MatDialogModule,
         MatSlideToggleModule,
-        MatPaginatorModule
+        MatPaginatorModule,
+        MatOptionModule
   ],
   templateUrl: './products.component.html',
   styleUrl: './products.component.css'
@@ -39,6 +42,9 @@ export class ProductsComponent implements OnInit{
   displayedColumns: string[] = ['name', 'price', 'stock', 'productImage', 'actions'];
   dataSource = new MatTableDataSource<Product>();
   filteredProducts: Product[] = [];
+  searchQuery: string = '';
+  selectedCategory: string = 'All';
+
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
@@ -66,16 +72,43 @@ export class ProductsComponent implements OnInit{
   }
 
   applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+
     this.filteredProducts = this.products.filter(product =>
-      product.productName && product.productName.toLowerCase().includes(filterValue)
+      product.productName && product.productName.toLowerCase().includes(this.searchQuery)
     );
 
     this.dataSource.data = this.filteredProducts;
+
     if (this.paginator) {
       this.paginator.firstPage();
     }
   }
+
+  clearSearch() {
+    this.searchQuery = ''; // Reset the input field
+    this.filteredProducts = this.products; // Reset to original data
+    this.dataSource.data = this.products;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+  applyProductFilter() {
+    if (this.selectedCategory === 'All') {
+      this.filteredProducts = [...this.products]; // Show all products
+    } else {
+      const categoryIdNumber = Number(this.selectedCategory); // Convert to number
+      this.filteredProducts = this.products.filter(product =>
+        product.categoryId === categoryIdNumber
+      );
+    }
+    this.dataSource.data = this.filteredProducts;
+  }
+
+
+
 
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {

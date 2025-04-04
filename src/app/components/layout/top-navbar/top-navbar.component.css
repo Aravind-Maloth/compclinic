@@ -1,16 +1,15 @@
 /* General Navbar Styling */
 .navbar {
-  position: fixed; /* Fix it at the top */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000; /* Ensure it stays above other elements */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    background-color:white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: linear-gradient(to right, white 220px, #FDB941 220px); /* Two colors */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 /* Logo Styling */
@@ -46,6 +45,12 @@
 }
 
 /* User Profile Icon */
+.user-profile span{
+  font-family: Roboto;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: right;
+}
 .user-profile i {
     font-size: 24px;
     color: black;

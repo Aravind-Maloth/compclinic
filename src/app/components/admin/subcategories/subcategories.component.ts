@@ -40,6 +40,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   originalSubcategoryName: string = '';
   filterSubcat : Subcategory[] =[];
   subCategory: Subcategory[]=[];
+  searchQuery: string = '';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -52,7 +53,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     setTimeout(() => {
-      this.dataSource.paginator = this.paginator; // ✅ Ensure paginator is assigned after view loads
+      this.dataSource.paginator = this.paginator; //  Ensure paginator is assigned after view loads
     });
   }
 
@@ -64,6 +65,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
         this.dataSource.data = data;
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
+        console.log("data:",data)
         },
       (error) => {
         console.error('Error fetching subcategories', error);
@@ -71,17 +73,35 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
     );
   }
 
-  applyFilter(event:Event){
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.filterSubcat = this.subCategory.filter(subcCats=>
-      subcCats.subcategoryName && subcCats.subcategoryName.toLowerCase().includes(filterValue)
-    );
 
-    this.dataSource.data = this.filterSubcat;
-    if(this.paginator){
+  applyFilter(event: Event) {
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+
+    // Ensure subCategory exists before filtering
+    if (this.subCategory.length > 0) {
+      this.filterSubcat = this.subCategory.filter(subcCats =>
+        subcCats.subcategoryName && subcCats.subcategoryName.toLowerCase().includes(this.searchQuery)
+      ); 
+
+      this.dataSource.data = [...this.filterSubcat]; // Ensure change detection
+    }
+
+    if (this.paginator) {
       this.paginator.firstPage();
     }
   }
+
+  clearSearch() {
+    this.searchQuery = ''; // Reset input field
+    this.filterSubcat = [...this.subCategory]; // Reset to original data
+    this.dataSource.data = [...this.subCategory]; // Update table data
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+
 
   openAddSubCategoryDialog() {
     const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
@@ -118,7 +138,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
         },
         (error) => {
           console.error('Error updating subcategory status:', error);
-        
+
           this.snackBar.open('Failed to update status. Please try again.', 'Close', {
             // Auto close after 3 sec
             horizontalPosition: 'center', // Center horizontally
