@@ -11,6 +11,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatInputModule } from '@angular/material/input';
 import { MatSort } from '@angular/material/sort';
 import { FormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-categories',
@@ -18,12 +19,13 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     MatButtonModule,
-    MatIconModule,   // ✅ Add MatIconModule here
+    MatIconModule,
     MatTableModule,
     MatPaginatorModule,
     MatSlideToggleModule,
     MatInputModule,
-    FormsModule
+    FormsModule,
+    MatSelectModule
   ],
   templateUrl: './categories.component.html',
   styleUrl: './categories.component.css'
@@ -33,9 +35,14 @@ export class CategoriesComponent implements OnInit {
   displayedColumns: string[] = ['id', 'name', 'actions'];
   dataSource = new MatTableDataSource<Category>();
   filterCategories: Category[] = [];
+  searchQuery: string = '';
+  selectedCategory: string = 'All';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
+
+    // Category filter options
+    productTypes: string[] = ['All', 'Laptop', 'Desktop', 'CPU'];
 
   constructor(private categoryService: CategoryService,
     private dialog: MatDialog
@@ -49,17 +56,41 @@ export class CategoriesComponent implements OnInit {
     this.dataSource.paginator = this.paginator;
   }
 
-  applyFilter(event:Event){
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  applyFilter(event: Event) {
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+
     this.filterCategories = this.categories.filter(catego =>
-      catego.categoryName && catego.categoryName.toLowerCase().includes(filterValue)
+      catego.categoryName && catego.categoryName.toLowerCase().includes(this.searchQuery)
     );
 
     this.dataSource.data = this.filterCategories;
-    if(this.paginator){
+
+    if (this.paginator) {
       this.paginator.firstPage();
     }
   }
+
+  clearSearch() {
+    this.searchQuery = ''; // Reset the input field
+    this.filterCategories = this.categories; // Reset to original data
+    this.dataSource.data = this.categories;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+  applyCategoryFilter() {
+    if (this.selectedCategory === 'All') {
+      this.filterCategories = [...this.categories]; // Show all categories
+    } else {
+      this.filterCategories = this.categories.filter(category =>
+        category.categoryName.toLowerCase() === this.selectedCategory.toLowerCase()
+      );
+    }
+    this.dataSource.data = this.filterCategories;
+  }
+
 
   loadCategories() {
     this.categoryService.getCategories().subscribe(
@@ -97,7 +128,7 @@ export class CategoriesComponent implements OnInit {
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '350px',
       height: 'auto',
-      data: category  // ✅ Pass the category object as data
+      data: category  // Pass the category object as data
     });
 
     dialogRef.afterClosed().subscribe(result => {

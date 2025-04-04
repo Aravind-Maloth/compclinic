@@ -1,16 +1,28 @@
+<div class="search-section">
+    <div class="search-container">
+      <div class="search-bar">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="applyFilter($event)"
+          placeholder="Search Products ..."
+        />
+        <mat-icon *ngIf="!searchQuery" class="search-icon">search</mat-icon>
+        <mat-icon *ngIf="searchQuery" class="clear-icon" (click)="clearSearch()">close</mat-icon>
+      </div>
+    </div>
 
-<div class="search-container">
-  <mat-form-field appearance="outline" class="search-bar">
-    <mat-label>Search Products </mat-label>
-    <input matInput (change)="applyFilter($event)" placeholder="Search by Name">
-    <mat-icon matSuffix>search</mat-icon>
-  </mat-form-field>
+    <div class="add-cat-cont">
+      <button mat-raised-button class="addCat" color="primary" (click)="openAddProductDialog()">
+        <mat-icon>add</mat-icon>  Add Product
+      </button>
+    </div>
 </div>
 
-<button mat-raised-button class="addProd" color="primary" (click)="openAddProductDialog()">Add Product</button>
+<hr style="color: #A0A0A0; border:1px solid">
 
-<!-- ✅ Use [dataSource]="dataSource" instead of products -->
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+<!--  Use [dataSource]="dataSource" instead of products -->
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8 custom-table">
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">
