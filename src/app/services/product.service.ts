@@ -75,4 +75,8 @@ export class ProductService {
   getActiveProductCount(): Observable<number> {
     return this.http.get<number>(`${this.apiUrl}/api/admin/products/countActiveProducts`);
   }
+
+  getProductsByFilters(minPrice: number, maxPrice: number, brands: number[],brandSearch:string): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/bySubcategoryAndPrice?subcategoryIds=${brands}&minPrice=${minPrice}&maxPrice=${maxPrice}&productName=${brandSearch}`);
+  }
 }
