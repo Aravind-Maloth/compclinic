@@ -1,8 +1,6 @@
-
 <app-navbar></app-navbar>
 <div class="product-list-container">
   <div class="sidebar">
-    <!-- Price Filter -->
     <div class="filter-section">
       <div class="filter-header">
         <h4>Price</h4>
@@ -11,27 +9,34 @@
         </button>
       </div>
       <hr>
-
       <div *ngIf="showSections['price']">
         <div class="price-inputs">
-          <!-- Min Price Dropdown -->
-          <select [(ngModel)]="minPrice">
-            <option *ngFor="let price of priceOptions" [value]="price">{{ price }}</option>
-          </select>
-          to
-          <!-- Max Price Dropdown with custom input -->
-          <select [(ngModel)]="maxPrice" (change)="handleMaxPriceChange()">
-            <option *ngFor="let price of priceOptions" [value]="price">{{ price }}</option>
-            <option value="custom">Custom</option>
-          </select>
-          <!-- Custom Input for Max Price -->
-          <input *ngIf="maxPrice === 'custom'" type="number" [(ngModel)]="customMaxPrice" placeholder="Enter custom max price">
+        
+          <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+    
+          <div class="price-dropdowns">
+            <select [(ngModel)]="minPrice" (change)="onPriceChange()">
+              <option value="" disabled>Min</option>
+              <option *ngFor="let price of priceOptions" [value]="price">
+                {{ price }}
+              </option>
+            </select>
+            
+            to
+      
+            <select [(ngModel)]="maxPrice" (change)="onPriceChange()">
+              <option value="" disabled>Max</option>
+              <option *ngFor="let price of priceOptions" [value]="price">
+                {{ price }}
+              </option>
+            </select>
+          </div>
+      
         </div>
-      </div>
+      </div>      
+      
     </div>
 
-
-    <!-- Brand Filter -->
     <div class="filter-section">
       <div class="filter-header">
         <h4>Brand</h4>
@@ -41,114 +46,44 @@
       </div>
       <hr>
       <div *ngIf="showSections['brand']">
-        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch">
+        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (change)="onSearchChange(brandSearch)">
         <ul>
-          <li *ngFor="let brand of brands">
-            <input type="checkbox" [(ngModel)]="brand.selected"> {{ brand.name }} <span>{{ brand.count }}</span>
+          <li *ngFor="let subcategory of subcategories">
+            <input 
+              type="checkbox"
+              [checked]="selectedSubcategories.includes(subcategory.subcategoryId)" 
+              (change)="onSubcategoryChange(subcategory.subcategoryId, $event)"> 
+            {{ subcategory.subcategoryName }}
           </li>
+          
         </ul>
+        <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button> 
       </div>
     </div>
-
-    <!-- RAM Memory Size Filter -->
-    <!-- <div class="filter-section">
-      <div class="filter-header">
-        <h4>RAM Memory Size</h4>
-        <button class="toggle-btn" (click)="toggleSection('ram')">
-          <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
-      </div>
-      <hr>
-      <div *ngIf="showSections['ram']">
-        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="ramSearch">
-        <ul>
-          <li *ngFor="let ram of ramSizes">
-            <input type="checkbox" [(ngModel)]="ram.selected"> {{ ram.size }} GB <span>{{ ram.count }}</span>
-          </li>
-        </ul>
-      </div>
-    </div> -->
-
-    <!-- Processor Filter -->
-    <!-- <div class="filter-section">
-      <div class="filter-header">
-        <h4>Processor</h4>
-        <button class="toggle-btn" (click)="toggleSection('processor')">
-          <mat-icon>{{ showSections['processor'] ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
-      </div>
-      <hr>
-      <div *ngIf="showSections['processor']">
-        <ul>
-          <li *ngFor="let processor of processors">
-            <input type="checkbox" [(ngModel)]="processor.selected"> {{ processor.name }} <span>{{ processor.count }}</span>
-          </li>
-        </ul>
-      </div>
-    </div> -->
-
-    <!-- Battery Capacity Filter -->
-    <!-- <div class="filter-section">
-      <div class="filter-header">
-        <h4>Battery Capacity</h4>
-        <button class="toggle-btn" (click)="toggleSection('battery')">
-          <mat-icon>{{ showSections['battery'] ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
-      </div>
-      <hr>
-      <div *ngIf="showSections['battery']">
-        <ul>
-          <li *ngFor="let battery of batteryCapacities">
-            <input type="checkbox" [(ngModel)]="battery.selected"> {{ battery.capacity }} mAh <span>{{ battery.count }}</span>
-          </li>
-        </ul>
-      </div>
-    </div> -->
-
   </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!-- Loader -->
     <div class="loader-container" *ngIf="isLoading">
       <div class="loader"></div>
     </div>
 
-
     <div *ngIf="!isLoading">
-    <!-- static produts cards -->
+      <div *ngIf="products.length > 0; else noProducts">
     <div class="product-grid">
-
-
         <div class="product-card" *ngFor="let product of products">
-        <!-- Love Icon (Top Right) -->
+     
         <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
           <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
         </div>
 
-        <!-- Product Image -->
-        <div class="product-image" (click)="goToProductDetails(product.productId)" >
-          <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+        <div class="product-image" (click)="goToProductDetails(product.productId)">
+          <img [src]="getImageSrc(product)" alt="Product Image" />
         </div>
 
-        <!-- Description -->
         <div class="product-description">
-          <!-- <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3> -->
-          <p>{{ product.description }}</p>
+          <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
+          <p>{{ product.shortDescription }}</p>
           <h4>${{ product.price }}</h4>
         </div>
 
-          <!-- Buttons (Buy Now & Cart) -->
             <div class="product-buttons">
               <button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
               <button mat-icon-button class="cart-button">
@@ -158,6 +93,12 @@
       </div>
     </div>
     </div>
-
+    <ng-template #noProducts>
+      <div class="no-products-message">
+       
+        <p>{{ noResponse }}</p>
+      </div>
+    </ng-template>
+</div>
 </div>
 <app-footer></app-footer>
