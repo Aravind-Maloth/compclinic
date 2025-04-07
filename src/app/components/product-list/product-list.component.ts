@@ -23,6 +23,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 // import { MatIconModule } from '@angular/material/icon';
 // import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
 
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -61,13 +62,17 @@ export class ProductListComponent implements OnInit {
   brandSearch: string = '';
   ramSearch: string = '';
   price: number = 0; // Initialize with default value
+  subcategories: Subcategory[] = [];
+  selectedSubcategories: number[] = [];
+  errorMessage: string = '';
+  priceOptions: number[] = [];
+  minPrice: number = 0;
+  maxPrice: number = 0;
+  noResponse: string = "";
+  minValue: number = 0;
+  maxValue: number = 0;
 
-  priceOptions: number[] = [0, 5000, 10000, 15000, 20000, 24000];
-   // Toggle state for each section
-   minPrice: number = this.priceOptions[0];
-   maxPrice: any = this.priceOptions[this.priceOptions.length - 1];
-   customMaxPrice: number | null = null;
-
+  
  showSections: { [key: string]: boolean } = {
     price: true,
     brand: true,
@@ -79,6 +84,7 @@ export class ProductListComponent implements OnInit {
 
   constructor(
     private productService: ProductService,
+    private subcategoryService: SubcategoryService,
     private route: ActivatedRoute,
     private storageService: StorageService,
     private router: Router
@@ -101,6 +107,7 @@ export class ProductListComponent implements OnInit {
       if (this.activeCategoryId === 0) {
         this.getAllActiveProducts();
       } else {
+        this.getSubCategoriesByCategory(this.activeCategoryId);
         this.getAllProductsByCategory(this.activeCategoryId);
       }
     }
@@ -111,8 +118,10 @@ export class ProductListComponent implements OnInit {
       if (result) {
         this.products = result;
         console.log(this.products);
+        this.updatePriceOptions();
       } else {
         this.products = [];
+        this.noResponse ="No Products Available";
       }
     });
   }
@@ -120,14 +129,33 @@ export class ProductListComponent implements OnInit {
     this.isHovered = state;
   }
 
+  getSubCategoriesByCategory(catId:number){
+    console.log("getSubCategoriesByCategory:"+catId)
+  this.subcategoryService.getActiveSubCategories(catId).subscribe((result) => {
+    if (result && result.length > 0) {
+      console.log("records are there..")
+      this.subcategories = result.map(subcategory => ({
+        ...subcategory, 
+        selected: false  // Add a selected property for checkboxes
+      }));
+      console.log("Updated Subcategories:", this.subcategories);
+    } else {
+      this.subcategories = [];
+      this.noResponse ="No Products Available";
+    }
+    });
+  }
+
   getAllProductsByCategory(catId: number) {
-    // Assuming you have a method in your service to get products by category
+
     this.productService.getProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
         console.log(this.products);
+        this.updatePriceOptions();
       } else {
         this.products = [];
+        this.noResponse ="No Products Available";
       }
     });
     this.storageService.remove('activeCategoryId');
@@ -142,19 +170,21 @@ export class ProductListComponent implements OnInit {
         console.log(result);
       } else {
         this.products = [];
+        this.noResponse ="No Products Available";
       }
     });
     this.storageService.remove('productName');
   }
 
-  getImageSrc(image: string | null): string {
-    if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+  getImageSrc(product: Product | string): string {
+    console.log("getImageSrc");
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
     }
-    if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      return product.imageUrls[0]; // Return the first image from the product
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return 'assets/default-image.png'; // Return default image if no images available
   }
 
   goToProductDetails(productid: number) {
@@ -182,29 +212,104 @@ export class ProductListComponent implements OnInit {
   }
 
 
-
-
-
-
-  //  side filtration
-  brands = [
-    { name: 'Apple', selected: false, count: 120 },
-    { name: 'Samsung', selected: false, count: 95 },
-    { name: 'OnePlus', selected: false, count: 80 },
-    { name: 'Xiaomi', selected: false, count: 70 },
-    { name: 'Realme', selected: false, count: 65 }
-  ];
-
-  handleMaxPriceChange() {
-    if (this.maxPrice !== 'custom') {
-      this.customMaxPrice = null; // Reset custom input when a predefined value is selected
-    }
-
-  }
-
   toggleSection(section: string) {
     this.showSections[section] = !this.showSections[section];
   }
 
+  updatePriceOptions() {
+    this.priceOptions = [0, ...Array.from(new Set(this.products.map(p => p.price))).sort((a, b) => a - b)];
+
+    console.log('Extracted Prices:', this.priceOptions); // Debugging
+  
+    if (this.priceOptions.length > 0) {
+      this.minPrice = 0;
+      this.maxPrice = this.priceOptions[this.priceOptions.length - 1];
+      this.minValue = 0;
+      this.maxValue = this.priceOptions[this.priceOptions.length - 1];
+    } else {
+      this.minPrice = 0;
+      this.maxPrice = 0;
+    }
+  
+    console.log(`Min Price: ${this.minPrice}, Max Price: ${this.maxPrice}`); // Debugging
+  }
+  
+  onPriceChange() {
+    console.log("onPriceChange...");
+    const min = Number(this.minPrice);
+    const max = Number(this.maxPrice);
+
+    if (min > max) {
+        console.log('Min price cannot be greater than Max price.');
+        this.errorMessage = 'Min price cannot be greater than Max price.';
+
+        // Use setTimeout to revert the dropdown's selected value
+        setTimeout(() => {
+            this.minPrice = this.minValue; // Restore previous valid value
+            this.maxPrice = this.maxValue; // Restore previous valid value
+        });
+    } else {
+        this.errorMessage = '';
+        this.minValue = this.minPrice; 
+        this.maxValue = this.maxPrice;
+        this.filterProductsByPrice(this.minPrice, this.maxPrice, this.selectedSubcategories, this.brandSearch);
+    }   
+}
+  
+  resetPrices() {
+    this.minPrice = this.priceOptions[0] || 0;
+    this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  }
+
+  filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
+    console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
+  
+    this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
+      if(result && result.length > 0){
+        console.log("if because products are there..");
+      this.products = result;
+      console.log(`Filtered Products:`, this.products);
+      } else {
+        console.log("else because no products");
+        this.products=[];
+        this.noResponse ="No Products Available"; 
+        
+        console.log("msg:"+this.noResponse);
+      }
+    });
+  }
+  
+
+  onSubcategoryChange(subcategoryId: number, event: Event) {
+    const isChecked = (event.target as HTMLInputElement).checked;
+  
+    if (isChecked) {
+      this.selectedSubcategories.push(subcategoryId); // Add if checked
+    } else {
+      this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subcategoryId); // Remove if unchecked
+    }
+  
+    console.log("Selected Subcategories:", this.selectedSubcategories);
+
+    this.onPriceChange();
+  }
+
+onSearchChange(searchValue: string) {
+  console.log('Search Value:', searchValue);
+  this.onPriceChange();
+
+}
+
+clearFilters() {
+  this.minPrice = this.priceOptions[0] || 0;
+  this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  this.minValue = this.minPrice;
+  this.maxValue = this.maxPrice;
+  this.selectedSubcategories = []; // Clear selected subcategories
+  this.brandSearch = '';
+  this.errorMessage = '';
+
+  this.getAllActiveProducts();
+}
 
 }

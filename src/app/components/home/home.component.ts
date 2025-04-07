@@ -43,7 +43,6 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getAllProductDetails();
     this.getAllCategories();
   }
 
@@ -68,14 +67,21 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result) {
+      if (result && result.length > 0) {
         this.categories = result;
-        console.log(this.categories);
+        console.log('Fetched Categories:', this.categories);
+  
+        this.activeCategoryId = this.categories[0].categoryId!;
+        this.setActiveCategory(this.activeCategoryId);
       } else {
         this.categories = [];
+        this.products = []; 
       }
+    }, (error) => {
+      console.error('Error fetching categories:', error);
     });
   }
+  
 
   isHovered = false;
 
@@ -108,13 +114,15 @@ export class HomeComponent implements OnInit {
   }
 
   setActiveCategory(categoryid: number) {
+    console.log("setActiveCategory categoryId:"+categoryid);
     this.activeCategoryId = categoryid;
     this.productService
       .getProductsByCategoryId(categoryid)
       .subscribe((result) => {
         if (result) {
-          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
-          this.products = result;
+
+          this.moreItem = result.length > 10;
+          this.products = result.slice(0, 10);
           console.log(this.products);
         } else {
           this.products = [];
@@ -153,10 +161,6 @@ export class HomeComponent implements OnInit {
   this.router.navigate(['cartlist']);
   }
 
-
-
-
-
 // new code for image display
 
 getImageSrc(product: Product | string): string {
@@ -168,16 +172,5 @@ getImageSrc(product: Product | string): string {
   }
   return 'assets/default-image.png'; // Return default image if no images available
 }
-
-
-// new setactive category items  code
-
-
-
-
-
-
-
-
 
 }

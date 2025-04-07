@@ -104,10 +104,9 @@
 <div class="category-container">
   <div
     *ngFor="let category of categories"
-    [id]="category.categoryName"
     class="category"
     (click)="setActiveCategory(category.categoryId!)"
-    [class.underline]="category.categoryId === activeCategoryId"
+    [class.active-category]="category.categoryId === activeCategoryId"
   >
     {{ category.categoryName }}
   </div>
@@ -139,7 +138,7 @@
     <!-- Description -->
     <div class="product-description">
       <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-      <p [innerHTML]="product.description"></p>
+      <p [innerHTML]="product.shortDescription"></p>
       <!-- <p >{{ product.description }}</p> -->
       <h4>${{ product.price }}</h4>
     </div>
