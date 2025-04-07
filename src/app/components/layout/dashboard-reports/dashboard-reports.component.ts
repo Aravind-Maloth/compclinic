@@ -74,8 +74,8 @@ export class DashboardReportsComponent implements OnInit {
 
   updateChartData(): void {
     this.chartData = [
-      { name: 'Categories', value: this.activeCategoryCount },
-      { name: 'Subcategories', value: this.activeSubcategoryCount },
+      { name: 'Product Types', value: this.activeCategoryCount },
+      { name: 'Product Brands', value: this.activeSubcategoryCount },
       { name: 'Products', value: this.activeProductCount }
     ];
   }

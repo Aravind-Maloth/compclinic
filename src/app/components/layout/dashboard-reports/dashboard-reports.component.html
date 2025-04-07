@@ -4,13 +4,13 @@
 
     <div class="dashboard-grid-item category" (click)="navigateTo($event, 'categories')">
       <i class="fas fa-layer-group dash-icon"></i>
-      <h2>Active <br>Product Categories</h2>
+      <h2>Active <br>Product Typs</h2>
       <p class="category-count">{{ activeCategoryCount }}</p>
     </div>
 
     <div class="dashboard-grid-item subcategory" (click)="navigateTo($event, 'subcategories')">
       <i class="fas fa-th-list dash-icon"></i>
-      <h2>Active <br>Product Subcategories</h2>
+      <h2>Active <br>Product Brands</h2>
       <p class="category-count">{{ activeSubcategoryCount }}</p>
     </div>
 
@@ -33,7 +33,6 @@
         [legend]="false"
         [showXAxisLabel]="true"
         [showYAxisLabel]="true"
-        [xAxisLabel]="'Categories'"
         [yAxisLabel]="'Count'"
         [barPadding]="150"
         [animations]="true"
