@@ -10,6 +10,7 @@ import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-home',
@@ -39,7 +40,8 @@ export class HomeComponent implements OnInit {
     private productService: ProductService,
     private categoryService: CategoryService,
     private router: Router,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -153,6 +155,34 @@ export class HomeComponent implements OnInit {
   this.router.navigate(['cartlist']);
   }
 
+
+  addToCart(productId: number) {
+    console.log("Adding to cart:", productId);
+
+    // Get existing product IDs from storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    // Add the product if not already present (optional: avoid duplicates)
+    productIds.push(productId);
+
+    // Save back to storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    // Show snackBar with "View Cart" action
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+
+  // Handle "View Cart" click
+  snackBarRef.onAction().subscribe(() => {
+    this.router.navigate(['cartlist']);
+  });
+    // this.router.navigate(['cartlist']); // Only if you want immediate navigation
+  }
 
 
 

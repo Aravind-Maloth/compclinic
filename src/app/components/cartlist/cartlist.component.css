@@ -4,12 +4,10 @@
 .cart-container {
   display: flex;
   justify-content: space-between;
-  justify-content: center;
   padding: 20px;
 }
 
 .cart-items {
-
   padding: 30px;
 }
 
@@ -17,10 +15,81 @@
 .order-summary {
   max-width: 400px;
   width: 100%;
+  max-height: 387px;
+  height: 100%;
   padding: 20px;
   border-radius: 10px;
-  background: #f8f8f8;
 }
+.order-summary-header{
+  padding-top: 24px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-cart-order-details {
+  max-width: 320px;
+  width: 100%;
+  border: 1px solid #EBEBEB;
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  font-family: 'Arial', sans-serif;
+  color: #000;
+}
+ .product-cart-order-details p:first-child{
+  font-weight:600 ;
+ }
+.product-cart-order-details p,
+.product-cart-order-details h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  font-size: 15px;
+}
+
+.product-cart-order-details h4 {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.product-cart-order-details .light-text {
+  color: #999;
+}
+
+.product-cart-order-details hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 16px 0;
+}
+
+.product-cart-order-details .checkout-btn {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.product-cart-order-details .checkout-btn:hover {
+  background-color: #222;
+}
+
+.product-cart-order-details .label {
+  text-align: left;
+}
+
+.product-cart-order-details .value {
+  text-align: right;
+}
+
 
 table {
   width: 100%;
@@ -30,30 +99,44 @@ table {
 
 
 th, td {
-  padding: 10px;
-  text-align: left;
+  padding: 15px;
+  text-align: center;
   border-bottom: 1px solid #ddd;
 }
 .check-box{
   height: 50px;
 }
-.product-image {
-  width: 130px;
-  height: auto;
+.cart-details-cont img {
+  width: 123px;
+  height: 90px;
   margin-right: 10px;
 }
 .cart-details-cont{
   display: flex;
-
+  gap:2px
 }
 .product-details {
   display: inline-block;
+  width: 150px;
+}
+.product-details p:first-child {
+  font-weight: 600;
+  font-size: 16px;
+}
+.product-details p:nth-child(2){
+  font-weight: 500;
+  font-size: 16px;
+}
+.product-details span{
+font-weight: 400;
+font-size: 16px;
+color: #9D9D9D;
 }
 
 
-
 .delete-btn {
-
+  width: 22px;
+  height: 25px;
   color: rgb(250, 140, 140);
   background: none;
   border: none;
@@ -69,3 +152,110 @@ th, td {
   border-radius: 5px;
   font-size: 16px;
 }
+
+/* empty-cart */
+
+.empty-cart {
+  text-align: center;
+  margin-top: 100px;
+  color: #555;
+  margin-bottom: 100px;
+}
+
+.empty-cart h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: 500px;
+}
+
+.empty-cart button {
+  margin-top: 20px;
+  background-color: #FDB941;
+  color: white;
+  padding: 10px;
+  font-weight: 600px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0px 2px 9px black;
+}
+.empty-cart button:hover{
+  box-shadow: 0px 2px 9px rgb(84, 84, 250);
+  ;
+}
+
+/* loader */
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  padding-top: 250px;
+  padding-bottom: 250px;
+
+}
+
+.loader {
+  border: 10px solid #f3f3f3;
+  border-top: 10px solid #3498db;
+  border-radius: 50%;
+
+  width: 100px;
+  height: 100px;
+  animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* product quantity */
+
+
+.product-quantities{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 2px 8px;
+  gap: 12px;
+  width: 90px;
+  margin: 0 auto;
+  height: 32px;
+}
+.product-quantity button{
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-quantity span {
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+}
+@media (min-width:1300px){
+  .cart-items{
+    padding: 25px;
+  }
+  .cart-container {
+    display: flex;
+    justify-content: space-between;
+    justify-content: center;
+    padding: 20px;
+  }
+  .product-cart-order-details{
+    max-width: 500px;
+    padding: 30px;
+  }
+
+
+  }

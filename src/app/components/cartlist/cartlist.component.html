@@ -1,9 +1,27 @@
 <!-- <p>cartlist works!</p> -->
 <app-navbar></app-navbar>
 
+
+  <!-- Loader -->
+  <div class="loader-container" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div>
+
+<!-- Show this message if there are no products after loading -->
+<div *ngIf="!isLoading && products.length === 0" class="empty-cart">
+  <h2>Your cart is empty 🛒</h2>
+  <p>Looks like you haven't added anything yet.</p>
+  <button mat-flat-button color="primary" (click)="router.navigate(['/shop'])">
+    Continue Shopping
+  </button>
+</div>
+
 <!-- shopping-cart.component.html -->
-<div class="cart-datals-container">
+<div *ngIf="!isLoading && products.length > 0" class="cart-datals-container">
+
+
    <div class="cart-container">
+
       <div class="cart-items">
         <table>
           <thead>
@@ -16,38 +34,49 @@
               <th></th>
             </tr>
           </thead>
-          <tbody class="added-cart-data">
+          <tbody  class="added-cart-data">
             <tr *ngFor="let product of products">
-              <td  class="check-box"> <input type="checkbox"/></td>
+              <td  class="check-box">
+                <input type="checkbox"/>
+              </td>
               <td class="cart-details-cont">
-                <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
+                <img [src]="getImageSrc(product)" alt="{{ product.productName }}" (error)="setDefaultImage($event)" />
                 <div class="product-details">
-                  <h5>{{product.productName }}</h5>
-                  <p>{{ product.description }}</p>
+                  <p>{{product.productName }}</p>
+                  <p [innerHTML]="product.description"></p>
                   <span class="product-id">#{{ product.productId }}</span>
                 </div>
               </td>
               <td class="product-quantity">
-                <button (click)="productDecrement(product.productId)"><mat-icon>remove</mat-icon></button>
-                <span> {{ quantityMap[product.productId] || 1 }} </span>
-                <button (click)="productIncrement(product.productId)" ><mat-icon>add</mat-icon></button>
+                 <div class="product-quantities">
+                    <button (click)="productDecrement(product.productId)"><mat-icon>remove</mat-icon></button>
+                    <span> {{ quantityMap[product.productId] || 1 }} </span>
+                    <button (click)="productIncrement(product.productId)" ><mat-icon>add</mat-icon></button>
+                 </div>
               </td>
               <td>${{product.price}} </td>
               <td><strong> ${{ product.price * (quantityMap[product.productId] || 1) }} </strong></td>
-              <button  class="delete-btn" (click)="deleteFromCart(product.productId)"><mat-icon>delete</mat-icon></button>
+              <td>
+                <button  class="delete-btn" (click)="deleteFromCart(product.productId)">
+                   <img src="./assets/imges/Vector.png" alt="delete-icon"  class="delete-btn"/>
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="order-summary">
-        <h3>Order Summary</h3>
-        <p>Subtotal: <span> {{totalPrice }} </span></p>
-        <p>Estimated Tax: <span> {{tax}} </span></p>
-        <p>Estimated Shipping & Handling: <span> {{shipping}} </span></p>
-        <hr />
-        <h4>Total: <span>{{totalPrice}} </span></h4>
-        <button class="checkout-btn">Checkout</button>
+        <p class="order-summary-header">Order Summary</p>
+        <div class="product-cart-order-details">
+          <p><span class="label">Subtotal</span> <span class="value">${{ totalPrice }}</span></p>
+          <p class="light-text"><span class="label">Estimated Tax</span> <span class="value">${{ tax }}</span></p>
+          <p class="light-text"><span class="label">Estimated Shipping & Handling</span> <span class="value">${{ shipping }}</span></p>
+          <hr />
+          <h4><span class="label">Total</span> <span class="value">${{ totalPrice + tax + shipping }}</span></h4>
+          <button class="checkout-btn">Checkout</button>
+        </div>
+
       </div>
    </div>
 </div>
