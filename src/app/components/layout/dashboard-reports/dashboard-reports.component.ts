@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { TopNavbarComponent } from '../top-navbar/top-navbar.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { Color, ScaleType } from '@swimlane/ngx-charts';
 
 @Component({
   selector: 'app-dashboard-reports',
@@ -35,6 +36,7 @@ export class DashboardReportsComponent implements OnInit {
   // Chart Data
   chartData: any[] = [];
   view: [number, number] = [700, 400]; // Chart size
+
 
   constructor(
     private categoryService: CategoryService,
@@ -72,14 +74,35 @@ export class DashboardReportsComponent implements OnInit {
 
   updateChartData(): void {
     this.chartData = [
-      { name: 'Categories', value: this.activeCategoryCount },
-      { name: 'Subcategories', value: this.activeSubcategoryCount },
+      { name: 'Product Types', value: this.activeCategoryCount },
+      { name: 'Product Brands', value: this.activeSubcategoryCount },
       { name: 'Products', value: this.activeProductCount }
     ];
   }
 
   navigateTo(event: Event, path: string) {
-    event.stopPropagation(); 
-    this.router.navigate([`/admin/${path}`]); 
+    event.stopPropagation();
+    this.router.navigate([`/admin/${path}`]);
   }
+
+
+
+
+  customColorScheme = {
+    domain: ['#78c2c4', '#0b72b9', '#9b5fa3']
+  };
+
+  getColor(category: string): string {
+    const colorMap: Record<string, string> = {
+      Categories: '#a63636',
+      Subcategories: '#6699ff',
+      Products: '#9166a0'
+    };
+
+    return colorMap[category] || '#000';  // Default to black if not found
+  }
+
+
+
 }
+

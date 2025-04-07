@@ -4,11 +4,62 @@
   table-layout: fixed; /* Ensures all columns have equal width */
 }
 
+.custom-table {
+  width: 100%;
+  border-radius: 12px; /* Rounded corners */
+  overflow: hidden; /* Ensures border-radius is applied */
+  margin-top: 30px;
+  border: 1px solid #000 !important; /* Ensures outer border is applied */
+  border-collapse: separate; /* Prevents collapsing borders */
+  border-spacing: 0; /* Ensures no extra spacing */
+}
+
+
+.custom-table th {
+  font-weight: bold;
+  font-size: 15px;
+  background-color: #FDB941;
+}
+
+.custom-table th, .custom-table td {
+  text-align: center; /* Align content center */
+  padding: 8px; /* Adjust padding for better spacing */
+  border-bottom: none; /* Remove individual cell borders */
+}
+.custom-table td{
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+/* Reduce inner row border effect */
+.custom-table tr {
+  position: relative;
+}
+
+.custom-table tr::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30px; /* Starting 20px empty */
+  right: 30px; /* Ending 20px empty */
+  height: 1px; /* Thin line */
+  background-color: #CDCDCD; /* Line color */
+}
+
+.custom-table tr:last-child::after {
+  display: none; /* Remove border for the last row */
+}
+
+
+
+
+
+
 /* Ensure headers and cells have equal width and alignment */
 .mat-header-cell, .mat-cell {
   text-align: center;
   padding: 12px 8px;
   font-size: 14px;
+
   white-space: nowrap; /* Prevents text wrapping */
 }
 
@@ -16,6 +67,10 @@
 .mat-column-id {
   width: 15%;
   text-align: center;
+  font-family: Roboto;
+font-weight: 500;
+font-size: 15px;
+
 }
 
 .mat-column-name {
@@ -36,12 +91,14 @@
   gap: 10px; /* Adds spacing between the edit button and toggle */
 }
 
-.addCat{
+.addCat {
   background-color: rgb(120, 213, 120) !important;
   margin-bottom: 20px;
 }
 
-.search-container {
+
+
+/* .search-container {
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
@@ -54,4 +111,70 @@
 
 .search{
   margin-bottom: 0;
+} */
+
+.search-category-top-bar{
+ display: flex;
+ justify-content: space-between;
+ gap:10px;
+ padding-top: 50px;
 }
+.search-section{
+  display: flex;
+  gap:70px;
+}
+.search-container {
+  display: flex;
+  justify-content: start;
+  margin: 0px ;
+}
+
+.search-bar {
+  min-width: 350px;
+  width: 100%;
+  height: 45px;
+  border: 1px solid #000; /* Border color */
+  border-radius: 15px; /* Fully rounded corners */
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background-color: white;
+  position: relative;
+}
+
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+  background: transparent;
+}
+
+.search-icon,
+.clear-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: black;
+}
+
+.clear-icon {
+  margin-left: 10px;
+}
+
+
+mat-select {
+  width: 120px;
+  height: 43px;
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 14px;
+  text-align: start;
+}
+
+/* mat-select:focus {
+  outline: none;
+  border-color: #fdb941;
+} */
+

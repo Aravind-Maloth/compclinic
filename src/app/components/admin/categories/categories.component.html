@@ -1,19 +1,61 @@
 
 
-<div class="search-container search">
+<!-- <div class="search-container">
   <mat-form-field appearance="outline" class="search-bar">
     <mat-label>Search Product Types</mat-label>
-    <input matInput (change)="applyFilter($event)" placeholder="Search by Name">
-    <mat-icon matSuffix>search</mat-icon>
+    <input
+      matInput
+      [(ngModel)]="searchQuery"
+      (input)="applyFilter($event)"
+      placeholder="Search by Name"
+    />
+    <mat-icon matSuffix *ngIf="!searchQuery">search</mat-icon>
+    <mat-icon
+      matSuffix
+      *ngIf="searchQuery"
+      class="clear-icon"
+      (click)="clearSearch()">
+      close
+    </mat-icon>
   </mat-form-field>
+</div> -->
+
+<div class="search-category-top-bar">
+    <div class="search-section">
+        <div class="search-container">
+          <div class="search-bar">
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (input)="applyFilter($event)"
+              placeholder="Search Product Types ..."
+            />
+            <mat-icon *ngIf="!searchQuery" class="search-icon">search</mat-icon>
+            <mat-icon *ngIf="searchQuery" class="clear-icon" (click)="clearSearch()">close</mat-icon>
+          </div>
+        </div>
+
+        <div class="filter-container">
+
+            <mat-select [(value)]="selectedCategory" (selectionChange)="applyCategoryFilter()">
+              <mat-option *ngFor="let product of productTypes" [value]="product">
+                {{ product }}
+              </mat-option>
+            </mat-select>
+        </div>
+    </div>
+
+    <div class="add-cat-cont">
+      <button mat-raised-button class="addCat" (click)="openAddCategoryForm()">
+        <mat-icon>add</mat-icon>  Add Product Type
+      </button>
+    </div>
 </div>
 
-<button mat-raised-button class="addCat" (click)="openAddCategoryForm()">
-  Add Product Type
-</button>
 
+<hr style="color: #A0A0A0; border:1px solid">
 <div class="table-container">
-  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table custom-table">
 
     <!-- ID Column -->
      <ng-container matColumnDef="id">
