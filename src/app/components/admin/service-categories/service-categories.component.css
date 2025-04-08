@@ -1,0 +1,74 @@
+
+.mat-mdc-dialog-surface {
+    height: auto !important;
+    max-height: none !important; /* Ensures no height restrictions */
+    min-height: unset !important; /* Removes inherited min-height */
+  }
+  
+  .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+  
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      margin-top: 20px;
+      border-radius: 15px;
+    }
+  
+    .search-bar {
+      width: 50%;
+      border-radius: 5px;
+    }
+  
+    table {
+      width: 100%;
+    }
+  
+    .image-container{
+      display: flex;
+      flex-direction: row;
+      gap:5px;
+    }
+    .image-container img{
+      width:60px ;
+      height: 60px;
+      /* border: 1px solid; */
+      margin: 10px;
+      padding: 2px;
+    }
+    .category-actions {
+      display: flex;
+      align-items: center; /* Ensures all elements align in a line */
+      gap: 7px; /* Adjust spacing between elements */
+    }
+    .action-column{
+      padding-left: 40px;
+    }
+    th.mat-header-cell, td.mat-cell {
+      text-align: center;
+    }
+  
+    .product-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 5px;
+    }
+  
+    button {
+      margin-right: 8px;
+    }
+  
+    .addProd{
+      background-color: rgb(120, 213, 120) !important;
+      margin-bottom: 20px;
+    }
+  
+    .search{
+      margin-bottom: 0;
+    }
+  
