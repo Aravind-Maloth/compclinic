@@ -10,6 +10,7 @@ import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-home',
@@ -33,17 +34,22 @@ export class HomeComponent implements OnInit {
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
-
+  hoveredProductId: number = 0;
+  wishlist: any;
 
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
     private router: Router,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
+    this.getAllProductDetails();
     this.getAllCategories();
+    this.updateWishlist();
+    window.addEventListener('storage', () => this.updateWishlist());
   }
 
   getAllProductDetails() {
@@ -67,26 +73,54 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result && result.length > 0) {
+      if (result) {
         this.categories = result;
-        console.log('Fetched Categories:', this.categories);
-  
-        this.activeCategoryId = this.categories[0].categoryId!;
-        this.setActiveCategory(this.activeCategoryId);
+        console.log(this.categories);
       } else {
         this.categories = [];
-        this.products = []; 
       }
-    }, (error) => {
-      console.error('Error fetching categories:', error);
     });
   }
-  
 
   isHovered = false;
 
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
+  // addToWishlist(productId: number) {
+  //   let stored = this.storageService.get('wishlist');
+  //   let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+  //   if (!productIds.includes(productId)) {
+  //     productIds.push(productId);
+  //     this.storageService.set('wishlist', JSON.stringify(productIds));
+  //     this.updateWishlist(); // Refresh list
+  //     window.dispatchEvent(new Event('storage')); // Notify others
+  //   }
+  // }
+  toggleWishlist(productId: number) {
+    let stored = this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId); // remove if exists
+    } else {
+      productIds.push(productId); // add if not exists
+    }
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
+  }
+
+
+  updateWishlist() {
+    let stored = this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlist.includes(productId);
   }
 
   // getImageSrc(image: string | null): string {
@@ -114,15 +148,13 @@ export class HomeComponent implements OnInit {
   }
 
   setActiveCategory(categoryid: number) {
-    console.log("setActiveCategory categoryId:"+categoryid);
     this.activeCategoryId = categoryid;
     this.productService
       .getProductsByCategoryId(categoryid)
       .subscribe((result) => {
         if (result) {
-
-          this.moreItem = result.length > 10;
-          this.products = result.slice(0, 10);
+          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
+          this.products = result;
           console.log(this.products);
         } else {
           this.products = [];
@@ -161,6 +193,38 @@ export class HomeComponent implements OnInit {
   this.router.navigate(['cartlist']);
   }
 
+
+  addToCart(productId: number) {
+    console.log("Adding to cart:", productId);
+
+    // Get existing product IDs from storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    // Add the product if not already present (optional: avoid duplicates)
+    productIds.push(productId);
+
+    // Save back to storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    // Show snackBar with "View Cart" action
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+
+  // Handle "View Cart" click
+  snackBarRef.onAction().subscribe(() => {
+    this.router.navigate(['cartlist']);
+  });
+    // this.router.navigate(['cartlist']); // Only if you want immediate navigation
+  }
+
+
+
+
 // new code for image display
 
 getImageSrc(product: Product | string): string {
@@ -172,5 +236,16 @@ getImageSrc(product: Product | string): string {
   }
   return 'assets/default-image.png'; // Return default image if no images available
 }
+
+
+// new setactive category items  code
+
+
+
+
+
+
+
+
 
 }

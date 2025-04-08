@@ -32,7 +32,16 @@
         <!-- <i class="far fa-heart"></i>
         <i class="fa-solid fa-cart-shopping"></i> -->
 
-        <i class="far fa-heart" (click)="goToWishlist()"></i>
+        <i
+        class="fa-heart"
+        [ngClass]="{
+          'far': !isOnWishlistPage,
+          'fas': isOnWishlistPage
+        }"
+        [style.color]="isOnWishlistPage ? 'red' : ''"
+        (click)="goToWishlist()"
+      ></i>
+
         <i class="fa-solid fa-cart-shopping" (click)="goToCart()"></i>
       </div>
   </nav>

@@ -1,6 +1,7 @@
 .category-actions {
     display: flex;
     align-items: center; /* Ensures all elements align in a line */
+    justify-content: center;
     gap: 10px; /* Adjust spacing between elements */
   }
 
@@ -104,6 +105,4 @@
     display: none; /* Remove border for the last row */
   }
 
-  .action-col{
-    padding-left: 50px;
-  }
+

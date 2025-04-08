@@ -8,6 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-product-details',
@@ -38,7 +40,8 @@ export class ProductDetailsComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private storageService: StorageService,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
@@ -159,21 +162,49 @@ export class ProductDetailsComponent implements OnInit {
     this.router.navigate(['cartlist']);
   }
 
-  addToCart(productid: number) {
-    console.log('Adding to cart: ' + productid);
+  // addToCart(productid: number) {
+  //   console.log('Adding to cart: ' + productid);
 
-    // Retrieve existing cart data
-    let cartProducts = this.storageService.get('productids');
+  //   let cartProducts = this.storageService.get('productids');
+  //   let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-    // Parse it or create a new array if null
-    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+  //   if (!productIds.includes(productid)) {
+  //     productIds.push(productid);
+  //     this.storageService.set('productids', JSON.stringify(productIds));
+  //     console.log('Product added.');
+  //   } else {
+  //     console.log('Product already in cart.');
+  //   }
+  // }
 
-    // Add the new product to the array
-    productIds.push(productid);
+  addToCart(productId: number) {
+    console.log("Adding to cart:", productId);
 
-    // Save the updated array back to local storage
+    // Get existing product IDs from storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    // Add the product (optional: you can check for duplicates if needed)
+    productIds.push(productId);
+
+    // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
+
+    // Show snackBar with "View Cart" action
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    // Handle "View Cart" click
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['cartlist']);
+    });
   }
+
+
 
 fetchSimilarProducts() {
   this.isLoading = true;
