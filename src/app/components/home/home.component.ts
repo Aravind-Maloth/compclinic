@@ -46,7 +46,7 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getAllProductDetails();
+    // this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
@@ -73,12 +73,17 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result) {
+      if (result && result.length > 0) {
         this.categories = result;
         console.log(this.categories);
+        this.activeCategoryId = this.categories[0].categoryId!;
+        this.setActiveCategory(this.activeCategoryId);
       } else {
         this.categories = [];
+        this.products = []; 
       }
+    }, (error) => {
+      console.error('Error fetching categories:', error);
     });
   }
 
@@ -153,8 +158,8 @@ export class HomeComponent implements OnInit {
       .getProductsByCategoryId(categoryid)
       .subscribe((result) => {
         if (result) {
-          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
-          this.products = result;
+          this.moreItem = result.length > 10;
+          this.products = result.slice(0, 10);
           console.log(this.products);
         } else {
           this.products = [];
