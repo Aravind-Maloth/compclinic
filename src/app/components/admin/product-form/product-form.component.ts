@@ -536,8 +536,6 @@ console.log("categoryId Value:"+this.categoryId);
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success']
-              }).afterDismissed().subscribe(() => {
-                window.location.reload(); // ✅ Will reload after snackbar disappears
               });
           } else {
             console.log("else");
@@ -547,9 +545,7 @@ console.log("categoryId Value:"+this.categoryId);
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success'] // Custom styling (Optional)
-            }).afterDismissed().subscribe(() => {
-              window.location.reload(); // ✅ Will reload after snackbar disappears
-            });        
+            });       
             this.dialogRef.close(true);
         }
         }
