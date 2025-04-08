@@ -122,40 +122,35 @@
       <mat-error *ngIf="productForm.controls['stock'].hasError('min')">
         Stock should be greater than 0
       </mat-error>
-    </mat-form-field>       
-    
-    <!-- <mat-form-field appearance="outline">
-      <mat-label>Stock</mat-label>
-      <input matInput type="number" formControlName="stock" required />
-    </mat-form-field> -->
-
+    </mat-form-field> 
 
     <p style="color: red;">{{ imageErrorMessage }}</p>
 
-
+    <div class="image-preview-grid">
+      <div *ngFor="let url of imageUrls; let i = index" class="image-box">
+        <img [src]="url" alt="Product Image" class="preview-img" />
+        <button type="button" class="remove-btn" (click)="onRemoveImage(i)">X</button>
+      </div>
+    </div>
+    
+    <div class="image-preview-grid" *ngIf="previewUrls.length > 0">
+      <div *ngFor="let preview of previewUrls; let i = index" class="image-box">
+        <img [src]="preview" alt="Preview Image" class="preview-img" />
+        <button type="button" class="remove-btn" (click)="removeFile(i)">X</button>
+      </div>
+    </div>
+    
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
-
-      <div *ngIf="selectedFiles.length > 0">
-        <ul class="file-list">
-          <li *ngFor="let file of selectedFiles; let i = index" class="file-item">
-            <span class="file-name">{{ file.name }}</span>
-            <button type="button" (click)="removeFile(i)" class="remove-btn">❌</button>
-          </li>
-        </ul>
-      </div>
-
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
-
-
-
+    
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">
         {{ isAddMode ? "Save Product" : "Update Product" }}
       </button>
-      <button mat-raised-button color="warn" mat-button (click)="closeDialog()">
+      <button type="button" mat-raised-button color="warn" mat-button (click)="closeDialog()">
         Cancel
       </button>
     </div>

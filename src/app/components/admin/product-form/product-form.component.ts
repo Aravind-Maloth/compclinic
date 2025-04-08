@@ -78,6 +78,10 @@ export class ProductFormComponent implements OnInit {
  selectedFileNames: string[] = [];
  loading: boolean = false;
  priceValidation: boolean = false;
+ imageUrls: string[] = [];
+ imageUrlNames: string[] = [];
+ removedImages: string[] = [];
+ previewUrls: string[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -95,6 +99,8 @@ export class ProductFormComponent implements OnInit {
       this.selectedFileName = data?.imageName;
       this.isAddMode = false;
       this.productId = data?.productId;
+      this.imageUrls = data.imageUrls;
+      console.log('imageUrls:' + this.imageUrls);
       console.log('subcategoryId value:' + data?.subcategoryId);
       this.getCategoryId(data?.subcategoryId);
     }
@@ -131,7 +137,7 @@ export class ProductFormComponent implements OnInit {
       imageFile: [''],
       imageUrl: [data?.imageUrl || ''],
     });
-
+console.log("categoryId Value:"+this.categoryId);
     this.loadSubcategories(this.categoryId);
   }
 
@@ -152,6 +158,15 @@ export class ProductFormComponent implements OnInit {
     // this.productForm.get('subcategoryId')?.disable();
   }
 
+  onRemoveImage(index: number) {
+    const removedImage = this.imageUrls[index];
+    this.removedImages.push(removedImage);
+    this.imageUrls.splice(index, 1);
+    console.log("RI"+this.removedImages);
+    
+    console.log("IU:"+this.imageUrls);
+  }
+
   onCategoryChange(categoryId: any) {
     if (!categoryId || categoryId === '0') {
       this.subcategories = []; // Clear subcategories if invalid category
@@ -165,17 +180,6 @@ export class ProductFormComponent implements OnInit {
 
   }
 
-  // get priceControl() {
-  //   return this.productForm.get('price');
-  // }
-
-  // validatePrice() {
-  //   if (this.priceControl?.invalid) {
-  //     this.productForm.controls['price'].markAsTouched();
-  //   }
-  // }
-
-
   restrictPriceInput(event: KeyboardEvent) {
     const char = event.key;
     if (!char.match(/[\d.]/) || (char === '.' && (event.target as HTMLInputElement).value.includes('.'))) {
@@ -183,7 +187,6 @@ export class ProductFormComponent implements OnInit {
     }
   }
 
-  // Prevents invalid keypresses for stock (only numbers)
   restrictStockInput(event: KeyboardEvent) {
     const char = event.key;
     if (!char.match(/\d/)) {
@@ -191,20 +194,19 @@ export class ProductFormComponent implements OnInit {
     }
   }
 
-  // Cleans input if user pastes invalid characters
   sanitizeInput(field: string) {
     let value = this.productForm.controls[field].value;
 
     if (field === 'price') {
-      value = value.replace(/[^0-9.]/g, ''); // Remove non-numeric characters except '.'
+      value = value.replace(/[^0-9.]/g, '');
       const parts = value.split('.');
       if (parts.length > 2 || (parts[1] && parts[1].length > 2)) {
         this.priceValidation = true;
       } else {
-        this.priceValidation = false;  // Reset if valid
+        this.priceValidation = false;
       }
     } else if (field === 'stock') {
-      value = value.replace(/\D/g, ''); // Remove all non-numeric characters
+      value = value.replace(/\D/g, '');
     }
 
     this.productForm.controls[field].setValue(value, { emitEvent: false });
@@ -247,6 +249,7 @@ export class ProductFormComponent implements OnInit {
         );
         console.log('Category Name:', selectedCategory?.categoryId);
         console.log('Category Name:', selectedCategory?.categoryName);
+        console.log("selected categoryid:"+selectedCategory)
         this.loadSubcategories(selectedCategory?.categoryId);
       },
       (error) => {
@@ -268,20 +271,18 @@ export class ProductFormComponent implements OnInit {
   onFilesSelected(event: any) {
     this.imageErrorMessage = "";
     const files: FileList = event.target.files;
+    
     if (!files.length) return;
 
-    // Convert FileList to array and filter valid files
     const newFiles = Array.from(files).filter((file) => {
-      const fileSizeMB = file.size / (1024 * 1024); // Convert bytes to MB
+      const fileSizeMB = file.size / (1024 * 1024);
       const fileExtension = file.name.split('.').pop()?.toLowerCase();
 
-      // Validate file type
       if (fileExtension !== 'jpeg' && fileExtension !== 'jpg' && fileExtension !== 'png') {
         this.imageErrorMessage = `Invalid file type: ${file.name}. Please upload JPEG or PNG files only.`;
         return false;
       }
 
-      // Validate file size
       if (fileSizeMB > 2) {
         this.imageErrorMessage = `File ${file.name} exceeds the 2MB limit.`;
         return false;
@@ -290,31 +291,38 @@ export class ProductFormComponent implements OnInit {
       return true;
     });
 
-    // Check total image limit (max 4 images)
-    if (this.selectedFiles.length + newFiles.length > 4) {
-      this.imageErrorMessage = `You can upload a maximum of 4 images.`;
-      return;
-    }
+    if(this.data){
+      console.log("ImageUrls:"+this.imageUrls.length);
+      console.log("new files:"+newFiles.length);
+      if (this.imageUrls.length + this.selectedFiles.length + newFiles.length > 4) {
+        this.imageErrorMessage = `You can upload a maximum of 4 images.`;
+        return;
+      }
+    } else {
+      if (this.selectedFiles.length + newFiles.length > 4) {
+        this.imageErrorMessage = `You can upload a maximum of 4 images.`;
+        return;
+      }
+  }
 
-    // Append new valid files
-    this.selectedFiles.push(...newFiles);
-    this.selectedFileNames = this.selectedFiles.map((file) => file.name);
+  for (let file of newFiles) {
+    this.selectedFiles.push(file);
 
-    console.log('Selected Files:', this.selectedFiles);
-    console.log('Selected FileNames:', this.selectedFileNames);
-
-    // Reset error message if everything is fine
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      this.previewUrls.push(e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
     this.errorMessage = '';
-
   }
 
   removeFile(index: number) {
     this.selectedFiles.splice(index, 1);
   }
 
-
-
   saveProduct() {
+    this.imageErrorMessage = "";
     this.errorMessage = "";
     console.log('entered into saveProduct() method...'+this.productForm.value.subcategoryId);
 
@@ -463,8 +471,8 @@ export class ProductFormComponent implements OnInit {
         return;
       }
       formData.append('imageFile', file);
+      
     });
-
     if (this.isAddMode) {
 
           this.productService.addProduct(formData).subscribe(
@@ -507,40 +515,42 @@ export class ProductFormComponent implements OnInit {
           );
 
     } else {
-      this.productService.updateProduct(this.productId, formData).subscribe(
+      this.productService.updateProduct(this.productId, this.removedImages,formData).subscribe(
 
         () => {
           this.loading = false;
 
           this.dialogRef.close(true);
         },
-        // (error) => {
-        //   this.loading = false;
-        //   console.error('Error:', error);
-        //   alert(error)
-        // }
+  
         (error) => {
           this.loading = false;
           console.log("error");
           const errorMessage = error?.error?.text;
           console.log(errorMessage);
+          
           if(errorMessage === 'Product already exists'){
             console.log("if");
             this.snackBar.open('Product  Already Exist !', 'Close', {
              // Auto close after 3 sec
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
-              panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });
+              panelClass: ['snackbar-success']
+              }).afterDismissed().subscribe(() => {
+                window.location.reload(); // ✅ Will reload after snackbar disappears
+              });
           } else {
             console.log("else");
-            //  alert(errorMessage);
+            //  alert(errorMessage);  
             this.snackBar.open('Product  Updated Successfully!', 'Close', {
               duration: 3000, // Auto close after 3 sec
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });            this.dialogRef.close(true);
+            }).afterDismissed().subscribe(() => {
+              window.location.reload(); // ✅ Will reload after snackbar disappears
+            });        
+            this.dialogRef.close(true);
         }
         }
 

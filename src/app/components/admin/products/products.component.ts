@@ -136,11 +136,11 @@ export class ProductsComponent implements OnInit{
 
   openEditProductForm(product: Product) {
     console.log('Opening edit product form:', product);
-
+    const clonedProduct = structuredClone(product);
     const dialogRef = this.dialog.open(ProductFormComponent, {
 
       disableClose: true,
-      data: product
+      data: clonedProduct
     });
 
     dialogRef.afterClosed().subscribe(result => {
