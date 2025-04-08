@@ -1,61 +1,45 @@
-<!-- Navbar -->
 <app-navbar></app-navbar>
-
-<!-- <div class="wishlist-container">
-  <h2>My Wishlist</h2>
-
-
-  <p *ngIf="products.length === 0" class="empty-message">
-    Your wishlist is empty! Start adding your favorite items.
-  </p>
-
-
-  <div class="wishlist-grid">
-    <div *ngFor="let product of products" class="wishlist-item">
-      <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
-      <h3>{{ product.productName }}</h3>
-      <p>Price: ${{ product.price }}</p>
-
-
-      <button mat-button color="warn" (click)="removeFromWishList(product.productId)">
-        Remove
-      </button>
-
-
-      <button mat-button color="primary" (click)="addToCart(product.productId)">
-        Add to Cart
-      </button>
-    </div>
-  </div>
-</div> -->
 
 <div class="product-grid">
 
-  <p *ngIf="products.length === 0" class="empty-message">
+  <div class="loader-container" *ngIf="loading">
+    <div class="loader"></div>
+  </div>
+
+
+  <p *ngIf="!loading && products.length === 0" class="empty-message">
     Your wishlist is empty! Start adding your favorite items.
   </p>
 
+ <div *ngIf="!loading && products.length > 0" class="product-grid">
+
   <div *ngFor="let product of products" class="product-card">
-    <!-- Wishlist Icon -->
-    <div
-      class="wishlist-icon"
+    <!-- Love Icon (Top Right) -->
+    <div class="love-icon"
       (mouseenter)="toggleHeart(product.productId, true)"
       (mouseleave)="toggleHeart(product.productId, false)"
-      (click)="addToWishList(product.productId)">
-      <mat-icon [ngStyle]="{ color: isInWishlist(product.productId) ? 'red' : 'black' }">
-        {{ hoveredProductId === product.productId || isInWishlist(product.productId) ? "favorite" : "favorite_border" }}
+      (click)="toggleWishlist(product.productId)">
+      <mat-icon
+        class="wishlist-icon"
+        [ngClass]="{
+          'in-wishlist': isInWishlist(product.productId),
+          'hovered': hoveredProductId === product.productId
+        }">
+        {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
       </mat-icon>
     </div>
 
     <!-- Product Image -->
-    <img [src]="getImageSrc(product.productImage)" alt="{{ product.imageName }}" class="product-image" />
-
+     <div class="product-image">
+      <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
+    </div>
     <!-- Product Info -->
-    <h3>{{ product.productName }}</h3>
-    <p class="price">${{ product.price }}</p>
-
+    <div class="product-description">
+      <p [innerHTML]="product.description"></p>
+      <p class="price">${{ product.price }}</p>
+    </div>
     <!-- Buttons -->
-    <div class="button-group">
+    <div class="product-buttons">
       <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy now</button>
       <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
         <mat-icon>shopping_cart</mat-icon>
@@ -63,6 +47,6 @@
     </div>
   </div>
 </div>
+</div>
 
-<!-- Footer -->
 <app-footer></app-footer>

@@ -6,11 +6,12 @@ import { StorageService } from '../../services/StorageService.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-cartlist',
-  imports: [NavbarComponent, FooterComponent, CommonModule,MatIconModule],
+  standalone: true,
+  imports: [NavbarComponent, FooterComponent, CommonModule, MatIconModule, MatProgressSpinnerModule],
   templateUrl: './cartlist.component.html',
   styleUrl: './cartlist.component.css',
 })
@@ -18,16 +19,19 @@ export class CartlistComponent implements OnInit {
   products: Product[] = [];
   productId: number = 0;
   qantityCount: number = 0;
-  quantityMap: { [productId: number]: number } = {}; // Stores quantity per product
+  quantityMap: { [productId: number]: number } = {};
   totalPrice: number = 1;
   productPrice: number = 1;
   tax: number = 19;
   shipping: number = 29;
   incPrice: number = 1;
+  isLoading: boolean = true; // Added loader flag
 
   constructor(
     private productService: ProductService,
-    private router: Router,
+    // private router: Router,
+    public router: Router,
+
     private storageService: StorageService
   ) {}
 
@@ -38,26 +42,34 @@ export class CartlistComponent implements OnInit {
       const productIds: number[] = JSON.parse(storedProductIds);
 
       if (productIds.length > 0) {
+        let loadedCount = 0;
         productIds.forEach((id) => {
-          this.loadProductsIntoCart(id);
+          this.productService.getProductById(id).subscribe((result) => {
+            if (result) {
+              let existingProduct = this.products.find(p => p.productId === id);
+              if (!existingProduct) {
+                this.products.push(result);
+              }
+              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
+              this.calculateTotalPrice();
+            }
+            loadedCount++;
+            if (loadedCount === productIds.length) {
+              this.isLoading = false; // ✅ Stop loader once all products loaded
+            }
+          }, () => {
+            loadedCount++;
+            if (loadedCount === productIds.length) {
+              this.isLoading = false;
+            }
+          });
         });
+      } else {
+        this.isLoading = false;
       }
+    } else {
+      this.isLoading = false;
     }
-  }
-
-  loadProductsIntoCart(prodId: number) {
-    this.productService.getProductById(prodId).subscribe((result) => {
-      if (result) {
-        let existingProduct = this.products.find(p => p.productId === prodId);
-
-        if (!existingProduct) {
-          this.products.push(result); // Add product only if it doesn't exist
-        }
-
-        this.quantityMap[prodId] = (this.quantityMap[prodId] || 0) + 1; // Increase quantity
-        this.calculateTotalPrice();
-      }
-    });
   }
 
   productIncrement(productId: number) {
@@ -82,7 +94,6 @@ export class CartlistComponent implements OnInit {
     this.products = this.products.filter(p => p.productId !== productId);
     delete this.quantityMap[productId];
 
-    // Update local storage
     let storedProductIds = this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
     productIds = productIds.filter(id => id !== productId);
@@ -91,13 +102,29 @@ export class CartlistComponent implements OnInit {
     this.calculateTotalPrice();
   }
 
-  getImageSrc(image: string | null): string {
-    if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+  getImageSrc(product: Product | string | null): string {
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png';
     }
-    if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+
+    // If product.imageUrls exists and has at least one item, return the first
+    if (product?.imageUrls?.length) {
+      return product.imageUrls[0];
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+
+    // If productImage is available and not a URL, assume it's base64
+    if (product?.productImage) {
+      return product.productImage.startsWith('http')
+        ? product.productImage
+        : `data:image/png;base64,${product.productImage}`;
+    }
+
+    return 'assets/default-image.png';
   }
+
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
+  }
+
+
 }

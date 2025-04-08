@@ -22,22 +22,42 @@ export class WishlistComponent implements OnInit {
     private storageService: StorageService
   ) {}
   products: Product[] = [];
+  loading: boolean = true;
 
   ngOnInit() {
+    this.loading = true;
     this.loadWishlist();
+    this.updateWishlist();
     window.addEventListener('storage', () => this.loadWishlist());
   }
 
   loadWishlist() {
-    this.products = []; // Clear existing list
+    this.loading = true;
+    this.products = [];
     const storedProductIds = this.storageService.get('wishlist');
     if (storedProductIds) {
       const productIds: number[] = JSON.parse(storedProductIds);
-      productIds.forEach((id) => {
-        this.loadProductById(id);
-      });
+      let loaded = 0;
+      if (productIds.length === 0) {
+        this.loading = false;
+      } else {
+        productIds.forEach((id) => {
+          this.productService.getProductById(id).subscribe((result) => {
+            if (result) {
+              this.products.push(result);
+            }
+            loaded++;
+            if (loaded === productIds.length) {
+              this.loading = false;
+            }
+          });
+        });
+      }
+    } else {
+      this.loading = false;
     }
   }
+
 
   loadProductById(prodId: number) {
     this.productService.getProductById(prodId).subscribe((result) => {
@@ -47,16 +67,19 @@ export class WishlistComponent implements OnInit {
     });
   }
 
-  getImageSrc(image: string | null): string {
-    if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+  getImageSrc(product: Product | string): string {
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
     }
-    if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      return product.imageUrls[0]; // Return the first image from the product
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return 'assets/default-image.png'; // Return default image if no images available
   }
 
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
+  }
   removeFromWishList(productId: number) {
     this.products = this.products.filter((p) => p.productId !== productId);
 
@@ -106,15 +129,19 @@ export class WishlistComponent implements OnInit {
     return this.wishlist.includes(productId);
   }
 
-  addToWishList(productid: number) {
-    let wishList = this.storageService.get('wishlist');
-    let productIds: number[] = wishList ? JSON.parse(wishList) : [];
-    if (!productIds.includes(productid)) {
-      productIds.push(productid);
-      this.storageService.set('wishlist', JSON.stringify(productIds));
+  toggleWishlist(productId: number) {
+    let stored = this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId); // remove if exists
+    } else {
+      productIds.push(productId); // add if not exists
     }
-    // this.storageService.set('productids', JSON.stringify(productIds));
-    window.dispatchEvent(new Event('storage'));
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
   }
 
   buyNowCart(productid: number) {
