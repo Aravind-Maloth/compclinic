@@ -126,9 +126,19 @@
 <div class="product-grid">
   <div class="product-card" *ngFor="let product of products">
     <!-- Love Icon (Top Right) -->
-    <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-      <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
-    </div>
+    <div class="love-icon"
+    (mouseenter)="toggleHeart(product.productId, true)"
+    (mouseleave)="toggleHeart(product.productId, false)"
+    (click)="toggleWishlist(product.productId)">
+ <mat-icon
+   class="wishlist-icon"
+   [ngClass]="{
+     'in-wishlist': isInWishlist(product.productId),
+     'hovered': hoveredProductId === product.productId
+   }">
+   {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+ </mat-icon>
+</div>
 
 
     <!-- Product Image -->
@@ -146,9 +156,11 @@
     <!-- Buttons (Buy Now & Cart) -->
     <div class="product-buttons">
       <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-      <button mat-icon-button class="cart-button">
+
+      <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)" >
         <mat-icon>shopping_cart</mat-icon>
       </button>
+
     </div>
   </div>
 </div>

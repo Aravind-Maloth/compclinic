@@ -37,6 +37,12 @@ export class NavbarComponent {
   dataSource = new MatTableDataSource<Product>();
   constructor(private router: Router, private storageService: StorageService) {}
   isMenuOpen = false;
+  isOnWishlistPage = false;
+  isOnCartPage = false;
+
+  ngOnInit(): void {
+    this.isOnWishlistPage = this.router.url.includes('wishlist');
+  }
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
@@ -45,9 +51,12 @@ export class NavbarComponent {
   goToCart() {
     this.router.navigate(['cartlist']);
   }
-  goToWishlist() {
-    this.router.navigate(['wishlist']);
+   goToWishlist() {
+    this.router.navigate(['wishlist']).then(() => {
+      this.isOnWishlistPage = true;
+    });
   }
+
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
