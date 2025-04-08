@@ -34,7 +34,8 @@ export class HomeComponent implements OnInit {
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
-
+  hoveredProductId: number = 0;
+  wishlist: any;
 
   constructor(
     private productService: ProductService,
@@ -47,6 +48,8 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     this.getAllProductDetails();
     this.getAllCategories();
+    this.updateWishlist();
+    window.addEventListener('storage', () => this.updateWishlist());
   }
 
   getAllProductDetails() {
@@ -81,8 +84,43 @@ export class HomeComponent implements OnInit {
 
   isHovered = false;
 
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
+  // addToWishlist(productId: number) {
+  //   let stored = this.storageService.get('wishlist');
+  //   let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+  //   if (!productIds.includes(productId)) {
+  //     productIds.push(productId);
+  //     this.storageService.set('wishlist', JSON.stringify(productIds));
+  //     this.updateWishlist(); // Refresh list
+  //     window.dispatchEvent(new Event('storage')); // Notify others
+  //   }
+  // }
+  toggleWishlist(productId: number) {
+    let stored = this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId); // remove if exists
+    } else {
+      productIds.push(productId); // add if not exists
+    }
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
+  }
+
+
+  updateWishlist() {
+    let stored = this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlist.includes(productId);
   }
 
   // getImageSrc(image: string | null): string {

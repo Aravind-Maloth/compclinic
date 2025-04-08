@@ -221,16 +221,21 @@ line-height: 54px;
 }
 
 
-
-.love-icon mat-icon {
-  transition: color 0.3s ease;
-  color: gray; /* Default color */
+.wishlist-icon {
+  cursor: pointer;
+  color: gray;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.love-icon:hover mat-icon {
-  color: red; /* Changes color on hover */
-  content: "favorite"; /* Replaces the outline heart with a filled heart */
+.wishlist-icon.in-wishlist {
+  color: red;
 }
+
+.wishlist-icon.hovered {
+  transform: scale(1.2);
+}
+
+
 
 
 /* static produts cards css */
