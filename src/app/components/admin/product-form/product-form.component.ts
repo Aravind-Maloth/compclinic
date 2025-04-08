@@ -319,6 +319,7 @@ console.log("categoryId Value:"+this.categoryId);
 
   removeFile(index: number) {
     this.selectedFiles.splice(index, 1);
+    this.previewUrls.splice(index, 1); 
   }
 
   saveProduct() {
