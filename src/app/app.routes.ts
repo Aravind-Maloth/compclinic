@@ -14,6 +14,9 @@ import { ProductListComponent } from './components/product-list/product-list.com
 import { ProductDetailsComponent } from './components/product-details/product-details.component';
 import { WishlistComponent } from './components/wishlist/wishlist.component';
 import { CartlistComponent } from './components/cartlist/cartlist.component';
+import { ServiceCategoryComponent } from './components/admin/service-category/service-category.component';
+import { AddServiceComponent } from './components/admin/add-service/add-service.component';
+import { ServiceCategoriesComponent } from './components/admin/service-categories/service-categories.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -34,6 +37,9 @@ export const routes: Routes = [
       { path: 'subcategories', component: SubcategoriesComponent },
       { path: 'products', component: ProductsComponent },
       { path: 'change-password', component: ChangepasswordComponent },
+     { path: 'service-category', component: ServiceCategoryComponent },
+     { path: 'service-categories', component: ServiceCategoriesComponent },
+      { path: 'add-service', component: AddServiceComponent },
     ],
   },
   { path: '**', redirectTo: 'admin', pathMatch: 'full' },

@@ -1,0 +1,41 @@
+<div class="banner-container">
+    <h2 class="banner-title">Service Category Details</h2>
+
+    <div class="form-group">
+        <label for="serviceCatName">Service Category Name*</label>
+        <input type="text" id="serviceCatName" [(ngModel)]="serviceCatName" 
+               class="form-control" placeholder="Enter service category name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" [(ngModel)]="description" 
+                  class="form-control description-textarea" 
+                  placeholder="Enter description (optional)"></textarea>
+    </div>
+
+    <img [src]="serviceCatImage" alt="Product Image" style="width: 50px; height: 50px;" />
+
+    <div class="form-group">
+        <label for="bannerImage">Upload Category Image</label>
+        <div class="file-upload">
+            <input type="file" id="bannerImage" (change)="onFileSelected($event)" 
+                    accept=".png, .jpg, .jpeg">
+            <label for="bannerImage" class="file-btn">Choose File</label>
+            <span class="file-name">{{ selectedFileName || 'No File chosen' }}</span>
+        </div>
+        <small class="file-info">Max 1 MB (PNG, JPG, JPEG only)</small>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </div>
+
+    <div class="button-group">
+        <button class="add-service-btn" (click)="addService()" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Add Service Category</span>
+            <span *ngIf="isLoading">Creating...</span>
+        </button>
+        <button class="cancel-btn" (click)="closeDialog()" [disabled]="isLoading">Cancel</button>
+    </div>
+</div>
