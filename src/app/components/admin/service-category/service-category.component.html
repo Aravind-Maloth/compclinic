@@ -14,7 +14,7 @@
                   placeholder="Enter description (optional)"></textarea>
     </div>
 
-    <img [src]="serviceCatImage" alt="Product Image" style="width: 50px; height: 50px;" />
+    <img *ngIf="serviceCatImage" [src]="serviceCatImage" alt="Product Image" style="width: 50px; height: 50px;" />
 
     <div class="form-group">
         <label for="bannerImage">Upload Category Image</label>
