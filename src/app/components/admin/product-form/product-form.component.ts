@@ -79,6 +79,7 @@ export class ProductFormComponent implements OnInit {
  loading: boolean = false;
  priceValidation: boolean = false;
  imageUrls: string[] = [];
+ imageUrlNames: string[] = [];
  removedImages: string[] = [];
  previewUrls: string[] = [];
 
@@ -136,7 +137,7 @@ export class ProductFormComponent implements OnInit {
       imageFile: [''],
       imageUrl: [data?.imageUrl || ''],
     });
-
+console.log("categoryId Value:"+this.categoryId);
     this.loadSubcategories(this.categoryId);
   }
 
@@ -179,17 +180,6 @@ export class ProductFormComponent implements OnInit {
 
   }
 
-  // get priceControl() {
-  //   return this.productForm.get('price');
-  // }
-
-  // validatePrice() {
-  //   if (this.priceControl?.invalid) {
-  //     this.productForm.controls['price'].markAsTouched();
-  //   }
-  // }
-
-
   restrictPriceInput(event: KeyboardEvent) {
     const char = event.key;
     if (!char.match(/[\d.]/) || (char === '.' && (event.target as HTMLInputElement).value.includes('.'))) {
@@ -197,7 +187,6 @@ export class ProductFormComponent implements OnInit {
     }
   }
 
-  // Prevents invalid keypresses for stock (only numbers)
   restrictStockInput(event: KeyboardEvent) {
     const char = event.key;
     if (!char.match(/\d/)) {
@@ -205,20 +194,19 @@ export class ProductFormComponent implements OnInit {
     }
   }
 
-  // Cleans input if user pastes invalid characters
   sanitizeInput(field: string) {
     let value = this.productForm.controls[field].value;
 
     if (field === 'price') {
-      value = value.replace(/[^0-9.]/g, ''); // Remove non-numeric characters except '.'
+      value = value.replace(/[^0-9.]/g, '');
       const parts = value.split('.');
       if (parts.length > 2 || (parts[1] && parts[1].length > 2)) {
         this.priceValidation = true;
       } else {
-        this.priceValidation = false;  // Reset if valid
+        this.priceValidation = false;
       }
     } else if (field === 'stock') {
-      value = value.replace(/\D/g, ''); // Remove all non-numeric characters
+      value = value.replace(/\D/g, '');
     }
 
     this.productForm.controls[field].setValue(value, { emitEvent: false });
@@ -261,6 +249,7 @@ export class ProductFormComponent implements OnInit {
         );
         console.log('Category Name:', selectedCategory?.categoryId);
         console.log('Category Name:', selectedCategory?.categoryName);
+        console.log("selected categoryid:"+selectedCategory)
         this.loadSubcategories(selectedCategory?.categoryId);
       },
       (error) => {
@@ -325,23 +314,12 @@ export class ProductFormComponent implements OnInit {
     };
     reader.readAsDataURL(file);
   }
-    // // Append new valid files
-    // this.selectedFiles.push(...newFiles);
-    // this.selectedFileNames = this.selectedFiles.map((file) => file.name);
-
-    // console.log('Selected Files:', this.selectedFiles);
-    // console.log('Selected FileNames:', this.selectedFileNames);
-
-    // Reset error message if everything is fine
     this.errorMessage = '';
-
   }
 
   removeFile(index: number) {
     this.selectedFiles.splice(index, 1);
   }
-
-
 
   saveProduct() {
     this.imageErrorMessage = "";
@@ -495,7 +473,6 @@ export class ProductFormComponent implements OnInit {
       formData.append('imageFile', file);
       
     });
-    
     if (this.isAddMode) {
 
           this.productService.addProduct(formData).subscribe(
@@ -545,11 +522,7 @@ export class ProductFormComponent implements OnInit {
 
           this.dialogRef.close(true);
         },
-        // (error) => {
-        //   this.loading = false;
-        //   console.error('Error:', error);
-        //   alert(error)
-        // }
+  
         (error) => {
           this.loading = false;
           console.log("error");
@@ -568,7 +541,7 @@ export class ProductFormComponent implements OnInit {
               });
           } else {
             console.log("else");
-            //  alert(errorMessage);
+            //  alert(errorMessage);  
             this.snackBar.open('Product  Updated Successfully!', 'Close', {
               duration: 3000, // Auto close after 3 sec
               horizontalPosition: 'center', // Center horizontally
