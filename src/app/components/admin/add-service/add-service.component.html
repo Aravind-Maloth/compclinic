@@ -1,0 +1,43 @@
+<div class="banner-container">
+  <h2 class="banner-title">Service Details</h2>
+
+  <div class="category-dropdown">
+    <label for="serviceCategory">Service Category</label>
+    <select id="serviceCategory" [(ngModel)]="selectedCategory" class="form-control">
+        <option value="" disabled selected>Please select the service category</option>
+        <option *ngFor="let category of serviceCategories" [value]="category">{{ category }}</option>
+    </select>
+ </div>
+
+  <!-- Service Title -->
+  <div class="form-group">
+      <label for="serviceTitle">Service Title</label>
+      <input type="text" id="serviceTitle" [(ngModel)]="serviceTitle" class="form-control" placeholder="Enter Service Title">
+  </div>
+
+  <!-- Service Description (Now Bigger & Multi-line) -->
+  <div class="form-group">
+      <label for="serviceDescription">Service Description</label>
+      <textarea id="serviceDescription" [(ngModel)]="serviceDescription" class="form-control description-textarea" placeholder="Enter the description"></textarea>
+  </div>
+
+  <!-- Upload Banner Image & Service Category Dropdown (Side by Side) -->
+  <div class="form-group flex-container">
+      <!-- Upload Banner Image -->
+      <div class="upload-section">
+          <label for="bannerImage">Upload Banner Image</label>
+          <div class="file-upload">
+              <input type="file" id="bannerImage" (change)="onFileSelected($event)" accept=".png, .jpg, .jpeg">
+              <label for="bannerImage" class="file-btn">Choose File</label>
+              <span class="file-name">{{ selectedFileName || 'No File chosen' }}</span>
+          </div>
+          <small class="file-info">Max size: 1 MB | Formats: PNG, JPG, JPEG</small>
+      </div>
+
+      <!-- Service Category Dropdown -->
+     
+  </div>
+
+  <!-- Add Service Button -->
+  <button class="add-service-btn" (click)="addService()">Add Service</button>
+</div>
