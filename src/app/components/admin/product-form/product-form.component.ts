@@ -3,7 +3,6 @@ import {
   FormBuilder,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import {
@@ -30,6 +29,7 @@ import { map, Observable } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @Component({
@@ -77,6 +77,8 @@ export class ProductFormComponent implements OnInit {
   selectedFiles: File[] = []; // Store multiple selected files
  selectedFileNames: string[] = [];
  loading: boolean = false;
+ priceValidation: boolean = false;
+
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
@@ -105,8 +107,23 @@ export class ProductFormComponent implements OnInit {
         [Validators.required, Validators.maxLength(500)]
       ],
       description: [data?.description || '', Validators.required],
-      price: [data?.price || '', [Validators.required, Validators.min(0)]],
-      stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
+      price: [
+        data?.price || '',
+        [
+          Validators.required,
+          Validators.pattern(/^\d+(\.\d{1,2})?$/), // Only numbers with up to 2 decimal places
+          Validators.min(0.01), // Prevents zero & negative values
+        ],
+      ],
+      stock: [
+        data?.stock ||'',
+        [
+          Validators.required,
+          Validators.pattern(/^\d+$/), // Only whole numbers allowed
+          Validators.min(1), // Prevents zero & negatives
+        ],
+      ],
+            // stock: [data?.stock || '', [Validators.required, Validators.min(0)]],
       subcategoryId: [data?.subcategoryId, Validators.required],
       categoryId: [[0], Validators.required],
       createdBy: [data?.createdBy || ''],
@@ -146,6 +163,51 @@ export class ProductFormComponent implements OnInit {
     this.loadSubcategories(categoryId);
     this.productForm.get('subcategoryId')?.enable();
 
+  }
+
+  // get priceControl() {
+  //   return this.productForm.get('price');
+  // }
+
+  // validatePrice() {
+  //   if (this.priceControl?.invalid) {
+  //     this.productForm.controls['price'].markAsTouched();
+  //   }
+  // }
+
+
+  restrictPriceInput(event: KeyboardEvent) {
+    const char = event.key;
+    if (!char.match(/[\d.]/) || (char === '.' && (event.target as HTMLInputElement).value.includes('.'))) {
+      event.preventDefault();
+    }
+  }
+
+  // Prevents invalid keypresses for stock (only numbers)
+  restrictStockInput(event: KeyboardEvent) {
+    const char = event.key;
+    if (!char.match(/\d/)) {
+      event.preventDefault();
+    }
+  }
+
+  // Cleans input if user pastes invalid characters
+  sanitizeInput(field: string) {
+    let value = this.productForm.controls[field].value;
+
+    if (field === 'price') {
+      value = value.replace(/[^0-9.]/g, ''); // Remove non-numeric characters except '.'
+      const parts = value.split('.');
+      if (parts.length > 2 || (parts[1] && parts[1].length > 2)) {
+        this.priceValidation = true;
+      } else {
+        this.priceValidation = false;  // Reset if valid
+      }
+    } else if (field === 'stock') {
+      value = value.replace(/\D/g, ''); // Remove all non-numeric characters
+    }
+
+    this.productForm.controls[field].setValue(value, { emitEvent: false });
   }
 
   loadCategories() {
@@ -253,11 +315,19 @@ export class ProductFormComponent implements OnInit {
 
 
   saveProduct() {
-    console.log('entered into saveProduct() method...');
+    this.errorMessage = "";
+    console.log('entered into saveProduct() method...'+this.productForm.value.subcategoryId);
 
     const productName = this.productForm.value.productName.trim();
+    const description = this.productForm.value.description.trim();
 
     const shortDescription = this.productForm.value.shortDescription.trim();
+    
+    if (this.productForm.value.subcategoryId === null) {
+      console.log('entered');
+      this.errorMessage = 'Select Product Brand';
+      return;
+    } 
 
     if (!productName) {
       this.errorMessage = 'Product Name should not be empty';
@@ -286,7 +356,7 @@ export class ProductFormComponent implements OnInit {
     }
 
     if(shortDescription === ''){
-      this.errorMessage = 'allowed only 500 characters';
+      this.errorMessage = 'Short Description should not be empty.';
       return;
     }
 
@@ -296,18 +366,23 @@ export class ProductFormComponent implements OnInit {
     }
 
     if (
+      description === '' ||
+      description == null
+    ) {
+      this.errorMessage = 'Specifications should not be empty';
+      return;
+    }
+
+    if(description.length > 255){
+      this.errorMessage = 'Specifications allows only 255 characters..';
+    }
+
+
+   if (
       this.productForm.value.price === '' ||
       this.productForm.value.price == null
     ) {
       this.errorMessage = 'Price should not be empty';
-      return;
-    }
-
-    if (
-      this.productForm.value.stock === '' ||
-      this.productForm.value.stock == null
-    ) {
-      this.errorMessage = 'Stock should not be empty';
       return;
     }
 
@@ -319,30 +394,35 @@ export class ProductFormComponent implements OnInit {
       return;
     }
 
+    if (this.productForm.value.price < 0) {
+      this.errorMessage = 'Price should not be less than 0';
+      return;
+    }
+   
+    if(this.priceValidation){
+      return;
+    }
+
+    if (
+      this.productForm.value.stock === '' ||
+      this.productForm.value.stock == null
+    ) {
+      this.errorMessage = 'Stock should not be empty';
+      return;
+    }
+
+    if (this.productForm.value.stock < 0) {
+      this.errorMessage = 'stock should not be less than 0';
+      return;
+    }
+
     const stockValue = parseInt(this.productForm.value.stock, 10);
 
     if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
       this.errorMessage = 'Stock should be zero or a positive integer';
       return;
     }
-
-    if (this.productForm.value.price < 0) {
-      this.errorMessage = 'Price should not be less than 0';
-      return;
-    }
-    if (this.productForm.value.stock < 0) {
-      this.errorMessage = 'stock should not be less than 0';
-      return;
-    }
-
-    if (this.productForm.value.subcategoryId == '') {
-      this.errorMessage = 'Select SubCategory';
-      return;
-    }
-
-    if (this.productForm.value.subCategory == ' ') {
-      this.errorMessage = 'subcategory should not be empty';
-    }
+  
 
     if(this.isAddMode) {
       console.log("isAddMode Value:"+this.isAddMode)

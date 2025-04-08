@@ -145,7 +145,7 @@ export class CategoryFormComponent {
               this.errorMessage = parsedResponse.body.message;
               this.messageStatus = parsedResponse.body.status; // Capture success/error status
               if (this.messageStatus === "success") {
-                this.snackBar.open('Product Category Added Successfully!', 'Close', {
+                this.snackBar.open('Product Type Added Successfully!', 'Close', {
                   duration: 3000, // Auto close after 3 sec
                   horizontalPosition: 'center', // Center horizontally
                   verticalPosition: 'top', // Center vertically
@@ -187,18 +187,58 @@ export class CategoryFormComponent {
         status: this.status
       };
       console.log("created By : ",parseInt(AdminId));
-      this.categoryService.updateCategory(updatedCategory).subscribe(() => {
-        this.snackBar.open('Product Category Updated Successfully!', 'Close', {
-          duration: 3000, // Auto close after 3 sec
-          horizontalPosition: 'center', // Center horizontally
-          verticalPosition: 'top', // Center vertically
-          panelClass: ['snackbar-success'] // Custom styling (Optional)
-        });
-                this.dialogRef.close(true);
-      }, error => {
-        console.error("Error updating category:", error);
-        this.errorMessage = "An error occurred while updating the category.";
-      });
+      // this.categoryService.updateCategory(updatedCategory).subscribe(() => {
+      //   this.snackBar.open('Product Category Updated Successfully!', 'Close', {
+      //     duration: 3000, // Auto close after 3 sec
+      //     horizontalPosition: 'center', // Center horizontally
+      //     verticalPosition: 'top', // Center vertically
+      //     panelClass: ['snackbar-success'] // Custom styling (Optional)
+      //   });
+      //           this.dialogRef.close(true);
+      // }, error => {
+      //   console.error("Error updating category:", error);
+      //   this.errorMessage = "An error occurred while updating the category.";
+      // });
+
+      this.categoryService.updateCategory(updatedCategory).subscribe(
+        (response: string) => {
+          console.log("Raw API Response:", response);
+
+          try {
+            const parsedResponse = JSON.parse(response); // Convert string to JSON
+
+            if (parsedResponse.body && parsedResponse.body.message) {
+              this.errorMessage = parsedResponse.body.message;
+              this.messageStatus = parsedResponse.body.status; // Capture success/error status
+
+              if (this.messageStatus === "success") {
+                this.snackBar.open('Product Category Updated Successfully!', 'Close', {
+                  duration: 3000, // Auto close after 3 sec
+                  horizontalPosition: 'center', // Center horizontally
+                  verticalPosition: 'top', // Center vertically
+                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                });
+
+                this.dialogRef.close(true); // Close dialog on success
+              }
+            } else {
+              this.errorMessage = "Unexpected response format.";
+              this.messageStatus = "error";
+            }
+          } catch (error) {
+            console.error("Error parsing response:", error);
+            this.errorMessage = "An error occurred while processing the response.";
+            this.messageStatus = "error";
+          }
+        },
+        (error) => {
+          console.error("Error updating category:", error);
+          this.errorMessage = "An error occurred while updating the category.";
+          this.messageStatus = "error";
+        }
+      );
+
+
     }
   }
 

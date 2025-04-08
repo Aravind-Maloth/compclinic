@@ -1,23 +1,31 @@
 <mat-sidenav mode="side" opened class="side-navbar">
   <mat-nav-list class="nav-list">
     <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-      <mat-icon class="nav-icon">dashboard</mat-icon>
-      <span>Dashboard</span>
+      <div class="admin-sidenav">
+        <mat-icon class="nav-icon">dashboard</mat-icon>
+        <span>Dashboard</span>
+      </div>
     </a>
 
     <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link">
-      <mat-icon class="nav-icon">category</mat-icon>
-      <span>Product Types</span>
+      <div class="admin-sidenav">
+        <mat-icon class="nav-icon">category</mat-icon>
+        <span>Product Types</span>
+      </div>
     </a>
 
     <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link">
-      <mat-icon class="nav-icon">branding_watermark</mat-icon>
-      <span>Product Brands</span>
+      <div class="admin-sidenav">
+        <mat-icon class="nav-icon">branding_watermark</mat-icon>
+        <span>Product Brands</span>
+      </div>
     </a>
 
     <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link">
-      <mat-icon class="nav-icon">shopping_cart</mat-icon>
-      <span>Products</span>
+      <div class="admin-sidenav">
+        <mat-icon class="nav-icon">shopping_cart</mat-icon>
+        <span>Products</span>
+      </div>
     </a>
 
     <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link">

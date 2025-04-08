@@ -26,8 +26,8 @@
 
                 <div class="actions">
 
-                  <button class="add-to-cart">Add to Cart 🛒</button>
-                  <button class="buy-now">Buy now →</button>
+                  <button class="add-to-cart">Add to Cart  🛒</button>
+                  <button class="buy-now">Buy now  →</button>
 
                 </div>
                 </div>
@@ -39,7 +39,9 @@
   <div class="product-info">
     <h1 class="productNameText">{{ product?.productName }}</h1>
     <h2 class="price"><span class="priceText">Price : </span>${{ product?.price }}</h2>
-    <p class="description">{{ product?.description }}</p>
+    <!-- <p class="description">{{ product?.description }}</p> -->
+    <p [innerHTML]="product?.description"></p>
+
 
 
 
@@ -113,7 +115,7 @@
 
 
 
-
+<hr class="product-details-hr">
 
 <div class="view-similar-products">
   <h2>View Similar Products</h2>

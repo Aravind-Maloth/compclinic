@@ -40,6 +40,12 @@ nav {
   color: rgb(138, 115, 115);
   font-weight: 500;
   padding-top: 10px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: black;
+  transform: scale(1.05); /* Enlarges the text slightly without affecting layout */
 }
 
 .menu-icon {
@@ -52,13 +58,28 @@ nav {
   gap: 20px;
   padding-right: 30px;
   font-size: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+
 }
+.icons .fa-heart:hover {
+  color: #FF0000; /* Red color for wishlist */
+  transform: scale(1.1);
+}
+
+/* Cart Icon Hover Effect */
+.icons .fa-cart-shopping:hover {
+  color: #FDB941; /* Yellow color for cart */
+  transform: scale(1.1);
+}
+
 .category-bar {
   background-color: #FDB941;
   padding: 10px 50px;
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 65px;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 .category-bar a {
   text-decoration: none;
@@ -67,8 +88,12 @@ nav {
   display: flex;
   align-items: center;
   gap: 5px;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
-
+.category-bar a:hover{
+  color: black;
+  transform: scale(1.05);
+}
 .dropdown-btn {
   background-color: transparent !important; /* Remove background */
   border: none !important; /* Remove border */
@@ -77,10 +102,14 @@ nav {
   color: rgb(138, 115, 115); /* Keep text color unchanged */
   padding: 10px 0px;
   font-weight: 500;
-
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
+.dropdown-btn:hover {
 
+  color: black;
+  transform: scale(1.05); /* Enlarges the text slightly without affecting layout */
+}
 /* .dropdown-btn:hover {
   background-color: #59b5dc !important;
   border-color: none !important;
