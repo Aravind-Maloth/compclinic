@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 
@@ -51,8 +51,17 @@ export class ProductService {
 
 
   /** Update an existing product */
-  updateProduct(id: number, formData: FormData): Observable<Product> {
-    return this.http.put<Product>(`${this.apiUrl}/api/admin/products/update/${id}`, formData);
+  updateProduct(id: number, imageUrls: string[], formData: FormData): Observable<Product> {
+    console.log("imageUrls:"+imageUrls);
+    const params = imageUrls.reduce((acc, url) => {
+      return acc.append('removedImages', url);
+    }, new HttpParams());
+  
+    return this.http.put<Product>(
+      `${this.apiUrl}/api/admin/products/update/${id}`,
+      formData,
+      { params: params }
+    );
   }
 
   /** Delete a product */

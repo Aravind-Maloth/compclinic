@@ -78,6 +78,9 @@ export class ProductFormComponent implements OnInit {
  selectedFileNames: string[] = [];
  loading: boolean = false;
  priceValidation: boolean = false;
+ imageUrls: string[] = [];
+ removedImages: string[] = [];
+ previewUrls: string[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -95,6 +98,8 @@ export class ProductFormComponent implements OnInit {
       this.selectedFileName = data?.imageName;
       this.isAddMode = false;
       this.productId = data?.productId;
+      this.imageUrls = data.imageUrls;
+      console.log('imageUrls:' + this.imageUrls);
       console.log('subcategoryId value:' + data?.subcategoryId);
       this.getCategoryId(data?.subcategoryId);
     }
@@ -150,6 +155,15 @@ export class ProductFormComponent implements OnInit {
       });
     }
     // this.productForm.get('subcategoryId')?.disable();
+  }
+
+  onRemoveImage(index: number) {
+    const removedImage = this.imageUrls[index];
+    this.removedImages.push(removedImage);
+    this.imageUrls.splice(index, 1);
+    console.log("RI"+this.removedImages);
+    
+    console.log("IU:"+this.imageUrls);
   }
 
   onCategoryChange(categoryId: any) {
@@ -268,20 +282,18 @@ export class ProductFormComponent implements OnInit {
   onFilesSelected(event: any) {
     this.imageErrorMessage = "";
     const files: FileList = event.target.files;
+    
     if (!files.length) return;
 
-    // Convert FileList to array and filter valid files
     const newFiles = Array.from(files).filter((file) => {
-      const fileSizeMB = file.size / (1024 * 1024); // Convert bytes to MB
+      const fileSizeMB = file.size / (1024 * 1024);
       const fileExtension = file.name.split('.').pop()?.toLowerCase();
 
-      // Validate file type
       if (fileExtension !== 'jpeg' && fileExtension !== 'jpg' && fileExtension !== 'png') {
         this.imageErrorMessage = `Invalid file type: ${file.name}. Please upload JPEG or PNG files only.`;
         return false;
       }
 
-      // Validate file size
       if (fileSizeMB > 2) {
         this.imageErrorMessage = `File ${file.name} exceeds the 2MB limit.`;
         return false;
@@ -290,18 +302,35 @@ export class ProductFormComponent implements OnInit {
       return true;
     });
 
-    // Check total image limit (max 4 images)
-    if (this.selectedFiles.length + newFiles.length > 4) {
-      this.imageErrorMessage = `You can upload a maximum of 4 images.`;
-      return;
-    }
+    if(this.data){
+      console.log("ImageUrls:"+this.imageUrls.length);
+      console.log("new files:"+newFiles.length);
+      if (this.imageUrls.length + this.selectedFiles.length + newFiles.length > 4) {
+        this.imageErrorMessage = `You can upload a maximum of 4 images.`;
+        return;
+      }
+    } else {
+      if (this.selectedFiles.length + newFiles.length > 4) {
+        this.imageErrorMessage = `You can upload a maximum of 4 images.`;
+        return;
+      }
+  }
 
-    // Append new valid files
-    this.selectedFiles.push(...newFiles);
-    this.selectedFileNames = this.selectedFiles.map((file) => file.name);
+  for (let file of newFiles) {
+    this.selectedFiles.push(file);
 
-    console.log('Selected Files:', this.selectedFiles);
-    console.log('Selected FileNames:', this.selectedFileNames);
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      this.previewUrls.push(e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+    // // Append new valid files
+    // this.selectedFiles.push(...newFiles);
+    // this.selectedFileNames = this.selectedFiles.map((file) => file.name);
+
+    // console.log('Selected Files:', this.selectedFiles);
+    // console.log('Selected FileNames:', this.selectedFileNames);
 
     // Reset error message if everything is fine
     this.errorMessage = '';
@@ -315,6 +344,7 @@ export class ProductFormComponent implements OnInit {
 
 
   saveProduct() {
+    this.imageErrorMessage = "";
     this.errorMessage = "";
     console.log('entered into saveProduct() method...'+this.productForm.value.subcategoryId);
 
@@ -463,8 +493,9 @@ export class ProductFormComponent implements OnInit {
         return;
       }
       formData.append('imageFile', file);
+      
     });
-
+    
     if (this.isAddMode) {
 
           this.productService.addProduct(formData).subscribe(
@@ -507,7 +538,7 @@ export class ProductFormComponent implements OnInit {
           );
 
     } else {
-      this.productService.updateProduct(this.productId, formData).subscribe(
+      this.productService.updateProduct(this.productId, this.removedImages,formData).subscribe(
 
         () => {
           this.loading = false;
@@ -524,14 +555,17 @@ export class ProductFormComponent implements OnInit {
           console.log("error");
           const errorMessage = error?.error?.text;
           console.log(errorMessage);
+          
           if(errorMessage === 'Product already exists'){
             console.log("if");
             this.snackBar.open('Product  Already Exist !', 'Close', {
              // Auto close after 3 sec
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
-              panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });
+              panelClass: ['snackbar-success']
+              }).afterDismissed().subscribe(() => {
+                window.location.reload(); // ✅ Will reload after snackbar disappears
+              });
           } else {
             console.log("else");
             //  alert(errorMessage);
@@ -540,7 +574,10 @@ export class ProductFormComponent implements OnInit {
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });            this.dialogRef.close(true);
+            }).afterDismissed().subscribe(() => {
+              window.location.reload(); // ✅ Will reload after snackbar disappears
+            });        
+            this.dialogRef.close(true);
         }
         }
 

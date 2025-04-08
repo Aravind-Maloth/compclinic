@@ -132,10 +132,21 @@
 
     <p style="color: red;">{{ imageErrorMessage }}</p>
 
-
-    <div class="upload-container">
+    <div class="image-preview-grid">
+      <div *ngFor="let url of imageUrls; let i = index" class="image-box">
+        <img [src]="url" alt="Product Image" class="preview-img" />
+        <button type="button" class="remove-btn" (click)="onRemoveImage(i)">X</button>
+      </div>
+    </div>
+    <!-- <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
 
+      <div class="image-preview-grid" *ngIf="imageUrls.length > 0">
+        <div *ngFor="let url of imageUrls; let i = index" class="image-box">
+          <img [src]="url" alt="Product Image" class="preview-img" />
+          <button type="button" class="remove-btn" (click)="onRemoveImage(i)">X</button>
+        </div>
+      </div> 
       <div *ngIf="selectedFiles.length > 0">
         <ul class="file-list">
           <li *ngFor="let file of selectedFiles; let i = index" class="file-item">
@@ -147,9 +158,21 @@
 
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
+    </div> -->
+
+    <div class="image-preview-grid" *ngIf="previewUrls.length > 0">
+      <div *ngFor="let preview of previewUrls; let i = index" class="image-box">
+        <img [src]="preview" alt="Preview Image" class="preview-img" />
+        <button type="button" class="remove-btn" (click)="removeFile(i)">X</button>
+      </div>
     </div>
-
-
+    
+    <div class="upload-container">
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <label for="file-upload" class="custom-file-label">Choose File</label>
+      <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
+    </div>
+    
 
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">
