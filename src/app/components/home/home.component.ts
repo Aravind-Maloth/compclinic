@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // this.getAllProductDetails();
+    this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
@@ -103,17 +103,12 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result && result.length > 0) {
+      if (result) {
         this.categories = result;
         console.log(this.categories);
-        this.activeCategoryId = this.categories[0].categoryId!;
-        this.setActiveCategory(this.activeCategoryId);
       } else {
         this.categories = [];
-        this.products = []; 
       }
-    }, (error) => {
-      console.error('Error fetching categories:', error);
     });
   }
 
@@ -182,20 +177,19 @@ export class HomeComponent implements OnInit {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
 
-  setActiveCategory(categoryid: number) {
-    this.activeCategoryId = categoryid;
-    this.productService
-      .getProductsByCategoryId(categoryid)
-      .subscribe((result) => {
-        if (result) {
-          this.moreItem = result.length > 10;
-          this.products = result.slice(0, 10);
-          console.log(this.products);
-        } else {
-          this.products = [];
-          this.moreItem = false;
-        }
-      });
+  setActiveCategory(categoryId: number) {
+    this.activeCategoryId = categoryId;
+    this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
+      if (result) {
+        this.products = result.slice(0, 6);  // Show only 6 initially
+        this.moreItem = result.length > 6;
+        this.filteredProducts = result; // Store full list for "More"
+      } else {
+        this.products = [];
+        this.filteredProducts = [];
+        this.moreItem = false;
+      }
+    });
   }
 
   loadMoreProducts() {
@@ -205,11 +199,11 @@ export class HomeComponent implements OnInit {
 
 
   goToProductPage() {
-    this.router.navigate(['product-list'], {
-      queryParams: { categoryId: this.activeCategoryId }
-    });
-  } 
-  
+    // Navigate to a new page, passing the product data or category ID to the next page
+    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
+    this.router.navigate(['product-list']);
+  }
+
   goToProductDetails(productid:number){
     this.storageService.set('productid',productid.toString());
     this.router.navigate(['product-details']);
@@ -301,5 +295,11 @@ expandCategory(categoryId?: number) {
     this.expandedCategories[categoryId] = true;
   }
 }
+
+
+
+
+
+
 
 }
