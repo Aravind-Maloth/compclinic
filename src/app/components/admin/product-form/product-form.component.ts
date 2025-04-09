@@ -319,6 +319,7 @@ console.log("categoryId Value:"+this.categoryId);
 
   removeFile(index: number) {
     this.selectedFiles.splice(index, 1);
+    this.previewUrls.splice(index, 1);
   }
 
   saveProduct() {
@@ -440,7 +441,7 @@ console.log("categoryId Value:"+this.categoryId);
       }
     }
 
-    
+
     this.loading = true;
     this.errorMessage = '';
     const product: Product = {
@@ -537,8 +538,6 @@ console.log("categoryId Value:"+this.categoryId);
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success']
-              }).afterDismissed().subscribe(() => {
-                window.location.reload(); // ✅ Will reload after snackbar disappears
               });
           } else {
             console.log("else");
@@ -550,6 +549,7 @@ console.log("categoryId Value:"+this.categoryId);
               panelClass: ['snackbar-success'] // Custom styling (Optional)
             }).afterDismissed().subscribe(() => {
               window.location.reload(); // ✅ Will reload after snackbar disappears
+            
             });
             this.dialogRef.close(true);
         }

@@ -2,41 +2,31 @@
 <div class="product-list-container">
   <div class="sidebar">
     <div class="filter-section">
-      <div class="filter-header">
-        <h4>Price</h4>
+      <div class="filter-header" *ngIf="priceRanges.length">
+         <h4>Price Range</h4> 
         <button class="toggle-btn" (click)="toggleSection('price')">
           <mat-icon>{{ showSections['price'] ? 'expand_less' : 'expand_more' }}</mat-icon>
         </button>
       </div>
       <hr>
-      <div *ngIf="showSections['price']">
-        <div class="price-inputs">
-        
-          <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
     
-          <div class="price-dropdowns">
-            <select [(ngModel)]="minPrice" (change)="onPriceChange()">
-              <option value="" disabled>Min</option>
-              <option *ngFor="let price of priceOptions" [value]="price">
-                {{ price }}
-              </option>
-            </select>
-            
-            to
-      
-            <select [(ngModel)]="maxPrice" (change)="onPriceChange()">
-              <option value="" disabled>Max</option>
-              <option *ngFor="let price of priceOptions" [value]="price">
-                {{ price }}
-              </option>
-            </select>
-          </div>
-      
-        </div>
-      </div>      
+      <div *ngFor="let range of priceRanges">
+        <label>
+          <input
+            type="radio"
+            name="priceRange"
+            [value]="range"
+            [(ngModel)]="selectedPriceRange"
+            (change)="onPriceRangeSelect(range)"
+          />
+          ₹{{ range.start }} -
+          {{ range.end ? ('₹' + range.end) : 'above' }}
+          ({{ range.count }})
+        </label>
+      </div>
       
     </div>
-
+    <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (input)="applyFilter($event)">
     <div class="filter-section">
       <div class="filter-header">
         <h4>Brand</h4>
@@ -46,7 +36,7 @@
       </div>
       <hr>
       <div *ngIf="showSections['brand']">
-        <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (change)="onSearchChange(brandSearch)">
+        
         <ul>
           <li *ngFor="let subcategory of subcategories">
             <input 
@@ -68,7 +58,7 @@
     <div *ngIf="!isLoading">
       <div *ngIf="products.length > 0; else noProducts">
     <div class="product-grid">
-        <div class="product-card" *ngFor="let product of products">
+        <div class="product-card" *ngFor="let product of dataSource.data">
      
         <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
           <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>

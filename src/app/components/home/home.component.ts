@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getAllProductDetails();
+    // this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
@@ -103,12 +103,17 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result) {
+      if (result && result.length > 0) {
         this.categories = result;
         console.log(this.categories);
+        this.activeCategoryId = this.categories[0].categoryId!;
+        this.setActiveCategory(this.activeCategoryId);
       } else {
         this.categories = [];
+        this.products = []; 
       }
+    }, (error) => {
+      console.error('Error fetching categories:', error);
     });
   }
 
@@ -200,11 +205,11 @@ export class HomeComponent implements OnInit {
 
 
   goToProductPage() {
-    // Navigate to a new page, passing the product data or category ID to the next page
-    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
-    this.router.navigate(['product-list']);
-  }
-
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  } 
+  
   goToProductDetails(productid:number){
     this.storageService.set('productid',productid.toString());
     this.router.navigate(['product-details']);
@@ -296,11 +301,5 @@ expandCategory(categoryId?: number) {
     this.expandedCategories[categoryId] = true;
   }
 }
-
-
-
-
-
-
 
 }
