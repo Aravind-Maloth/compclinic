@@ -98,11 +98,12 @@ export class ProductListComponent implements OnInit {
       this.searchProductsByName(selectedProductName);
     }
     else {
-      const categoryIdFromStorage = this.storageService.get('activeCategoryId');
-      if (categoryIdFromStorage) {
-        this.activeCategoryId = Number(categoryIdFromStorage);
-      }
-
+      this.route.queryParams.subscribe(params => {
+        this.activeCategoryId = +params['categoryId'];
+        console.log('Active Category ID:', this.activeCategoryId);
+               
+      });
+      console.log("active categoryId:"+this.activeCategoryId);
       // If there's no category ID (or it is zero), fetch all active products
       if (this.activeCategoryId === 0) {
         this.getAllActiveProducts();
