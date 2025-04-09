@@ -71,9 +71,13 @@ export class ProductListComponent implements OnInit {
   noResponse: string = "";
   minValue: number = 0;
   maxValue: number = 0;
+  priceRanges: { start: number, end: number | null; count: number }[] = [];
+  selectedPriceRange: { start: number, end: number | null } | null = null;
+  filteredProducts: Product[] = [];
+  subcategoryIds:number[] = [];
 
-  
- showSections: { [key: string]: boolean } = {
+
+  showSections: { [key: string]: boolean } = {
     price: true,
     brand: true,
     ram: true,
@@ -98,13 +102,13 @@ export class ProductListComponent implements OnInit {
       this.searchProductsByName(selectedProductName);
     }
     else {
+      console.log("else..")
+      
       this.route.queryParams.subscribe(params => {
-        this.activeCategoryId = +params['categoryId'];
-        console.log('Active Category ID:', this.activeCategoryId);
+        this.activeCategoryId = +params['categoryId']; 
+        console.log('Active Category ID:',+params['categoryId']);
                
       });
-      console.log("active categoryId:"+this.activeCategoryId);
-      // If there's no category ID (or it is zero), fetch all active products
       if (this.activeCategoryId === 0) {
         this.getAllActiveProducts();
       } else {
@@ -152,6 +156,8 @@ export class ProductListComponent implements OnInit {
     this.productService.getProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
+        this.filteredProducts = [...this.products];
+        this.dataSource.data = this.filteredProducts;
         console.log(this.products);
         this.updatePriceOptions();
       } else {
@@ -218,43 +224,65 @@ export class ProductListComponent implements OnInit {
   }
 
   updatePriceOptions() {
-    this.priceOptions = [0, ...Array.from(new Set(this.products.map(p => p.price))).sort((a, b) => a - b)];
-
-    console.log('Extracted Prices:', this.priceOptions); // Debugging
-  
-    if (this.priceOptions.length > 0) {
-      this.minPrice = 0;
-      this.maxPrice = this.priceOptions[this.priceOptions.length - 1];
-      this.minValue = 0;
-      this.maxValue = this.priceOptions[this.priceOptions.length - 1];
-    } else {
-      this.minPrice = 0;
-      this.maxPrice = 0;
+    const prices = this.dataSource.data.map(p => p.price);
+    if (prices.length === 0) {
+      this.priceRanges = [];
+      return;
     }
   
-    console.log(`Min Price: ${this.minPrice}, Max Price: ${this.maxPrice}`); // Debugging
+    const min = Math.floor(Math.min(...prices));
+    const max = Math.ceil(Math.max(...prices));
+  
+    this.minPrice = min;
+    this.maxPrice = max;
+  
+    const rangeCount = 5; // or 4, 5 depending on how many ranges you want
+    const step = Math.ceil((max - min) / rangeCount);
+  
+    this.priceRanges = [];
+  
+    for (let i = 0; i < rangeCount; i++) {
+      const start = i === 0 ? 0 : this.roundToNearest(this.minPrice + step * i, 1000);
+      const end = i < rangeCount - 1
+        ? this.roundToNearest(this.minPrice + step * (i + 1) - 1, 1000)
+        : null;
+  
+      const count = this.products.filter(p => {
+        if (end !== null) return p.price >= start && p.price <= end;
+        return p.price >= start;
+      }).length;
+  
+      if (count > 0) {
+        this.priceRanges.push({ start, end, count });
+      }
+    }
   }
+  
+  roundToNearest(value: number, base: number): number {
+    return Math.ceil(value / base) * base;
+  }  
   
   onPriceChange() {
     console.log("onPriceChange...");
     const min = Number(this.minPrice);
     const max = Number(this.maxPrice);
 
-    if (min > max) {
-        console.log('Min price cannot be greater than Max price.');
-        this.errorMessage = 'Min price cannot be greater than Max price.';
-
-        // Use setTimeout to revert the dropdown's selected value
-        setTimeout(() => {
-            this.minPrice = this.minValue; // Restore previous valid value
-            this.maxPrice = this.maxValue; // Restore previous valid value
-        });
-    } else {
+    if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
+      console.log("No subcategories selected");
+      const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
+      this.subcategoryIds = allSubcategoryIds;
+    }
+  
+    console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
         this.minValue = this.minPrice; 
         this.maxValue = this.maxPrice;
-        this.filterProductsByPrice(this.minPrice, this.maxPrice, this.selectedSubcategories, this.brandSearch);
-    }   
+        if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
+          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.subcategoryIds, this.brandSearch);
+        } else {
+          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.selectedSubcategories, this.brandSearch);
+        }
+       
 }
   
   resetPrices() {
@@ -268,7 +296,7 @@ export class ProductListComponent implements OnInit {
     this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
       if(result && result.length > 0){
         console.log("if because products are there..");
-      this.products = result;
+      this.dataSource.data = result;
       console.log(`Filtered Products:`, this.products);
       } else {
         console.log("else because no products");
@@ -312,5 +340,33 @@ clearFilters() {
 
   this.getAllActiveProducts();
 }
+
+onPriceRangeSelect(range: { start: number, end: number | null }) {
+  this.selectedPriceRange = range;
+
+  const selectedMin = range.start;
+  const selectedMax = range.end ?? 0;
+
+  console.log("Selected Price Range:", selectedMin, selectedMax);
+  this.minPrice = selectedMin;
+  this.maxPrice = selectedMax;
+  
+  this.onPriceChange();
+}
+
+applyFilter(event: Event) {
+  console.log("input:"+(event.target as HTMLInputElement).value.trim().toLowerCase());
+  this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  console.log("search:"+this.brandSearch);
+  
+  this.filteredProducts = this.products.filter(product =>
+    product.productName && product.productName.toLowerCase().includes(this.brandSearch)
+  );
+  this.dataSource.data = this.filteredProducts;
+  if(this.brandSearch==''){
+
+  }
+}
+
 
 }
