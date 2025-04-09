@@ -1,0 +1,55 @@
+<app-navbar></app-navbar>
+
+<div class="container text-center mt-5">
+  <ng-container *ngIf="!isLoading && paymentStatus === 'COMPLETED'; else loadingOrError">
+    <div class="success-container">
+      <div class="check-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2 class="text-success">🎉 Payment Successful</h2>
+      <div class="order-details">
+        <span>Order ID:</span>
+        <div class="order-value">{{ orderId }}</div>
+        <span>Payer Name:</span>
+        <div class="order-value">{{ payerName}}</div>
+       
+  
+        <span>Status:</span>
+        <div class="order-value">{{ paymentStatus }}</div>
+        <span>Payment Date:</span>
+        <div class="order-value">{{paymentTime | date: 'medium' }}</div>
+        
+  
+        <span>Payer Email:</span>
+        <div class="order-value">{{ payerEmail }}</div>
+  
+        <span>Amount:</span>
+        <div class="order-value">${{ amount }}</div>
+      </div>
+      <a routerLink="/" class="btn btn-primary mt-3">Back to Home</a>
+    </div>
+  </ng-container>
+
+  <!-- Handle the cancelled payment scenario -->
+  <ng-container *ngIf="isCancelled">
+    <div class="cancelled-container">
+      <div class="error-icon">
+        <i class="fas fa-times-circle"></i>
+      </div>
+      <h2 class="text-danger">❌ Payment Cancelled</h2>
+      <p>We regret to inform you that the payment was cancelled.</p>
+      <a routerLink="/" class="btn btn-secondary mt-3">Back to Home</a>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingOrError>
+    <div *ngIf="isLoading">
+      <h4>⏳ Confirming your payment...</h4>
+    </div>
+    <div *ngIf="!isLoading && paymentStatus === 'FAILED'">
+      <h4 class="text-danger">❌ Payment Failed</h4>
+    </div>
+  </ng-template>
+</div>
+
+<app-footer></app-footer>
