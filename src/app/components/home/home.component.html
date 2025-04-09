@@ -100,82 +100,109 @@
     {{ category.categoryName }}
   </div>
 </div> -->
+
 <!-- this is my new category filter code -->
+
+<!-- Category Filter Section -->
 <div class="category-container">
-  <div
+  <!-- <div
     *ngFor="let category of categories"
     class="category"
     (click)="setActiveCategory(category.categoryId!)"
     [class.active-category]="category.categoryId === activeCategoryId"
   >
     {{ category.categoryName }}
-  </div>
-</div>
+  </div> -->
 
-<!-- <div  class="loader-container">
-  <mat-spinner></mat-spinner>
-</div> -->
+  <!-- <div class="loader-container" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div> -->
+
+  <div *ngFor="let item of categoryProductMap" class="category-group ">
+    <h2 class="category-title">{{ item.category.categoryName }}</h2>
+
+    <div class="product-grid ">
+      <div
+        class="product-card"
+        *ngFor="let product of products">
+
+        <!-- Wishlist Icon -->
+        <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image" (click)="goToProductDetails(product.productId)">
+          <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
+        </div>
+
+        <!-- Description -->
+        <div class="product-description">
+          <h3 (click)="goToProductDetails(product.productId)">
+            {{ product.productName }}
+          </h3>
+          <p [innerHTML]="product.shortDescription"></p>
+          <h4>${{ product.price }}</h4>
+        </div>
+
+        <!-- Buttons -->
+        <div class="product-buttons">
+          <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+          <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
+            <mat-icon>shopping_cart</mat-icon>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- More Button -->
+    <!-- <div class="more-button" *ngIf="shouldShowMore(item)">
+      <button mat-raised-button color="primary" (click)="expandCategory(item.category.categoryId)">
+        More
+      </button>
+    </div> -->
+    <div class="more-button" *ngIf="shouldShowMore(item)">
+      <button mat-raised-button color="primary" [routerLink]="['/product-list']">
+        More
+      </button>
+    </div>
+
+  </div>
+
+
   <!-- Loader -->
   <div class="loader-container" *ngIf="isLoading">
     <div class="loader"></div>
   </div>
 
 
-<div *ngIf="!isLoading">
-<!-- static produts cards -->
-<div class="product-grid">
-  <div class="product-card" *ngFor="let product of products">
-    <!-- Love Icon (Top Right) -->
-    <div class="love-icon"
-    (mouseenter)="toggleHeart(product.productId, true)"
-    (mouseleave)="toggleHeart(product.productId, false)"
-    (click)="toggleWishlist(product.productId)">
- <mat-icon
-   class="wishlist-icon"
-   [ngClass]="{
-     'in-wishlist': isInWishlist(product.productId),
-     'hovered': hoveredProductId === product.productId
-   }">
-   {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
- </mat-icon>
+<!-- Loader -->
+
 </div>
 
 
-    <!-- Product Image -->
-    <div class="product-image" (click)="goToProductDetails(product.productId)" (click)="setActiveCategory(product.categoryId)">
-      <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
-    </div>
-    <!-- Description -->
-    <div class="product-description">
-      <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-      <p [innerHTML]="product.shortDescription"></p>
-      <!-- <p >{{ product.description }}</p> -->
-      <h4>${{ product.price }}</h4>
-    </div>
 
-    <!-- Buttons (Buy Now & Cart) -->
-    <div class="product-buttons">
-      <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
 
-      <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)" >
-        <mat-icon>shopping_cart</mat-icon>
-      </button>
-
-    </div>
-  </div>
-</div>
-
-<div class="more" *ngIf="moreItem">
-  <a (click)="goToProductPage()">More Products  → </a>
-</div>
 <!-- static products end -->
 
-<div class="cta-section">
+<!-- <div class="cta-section">
   <p>
     Computer Clinic is your local one-stop computer repair shop. Need new software, or an entirely new system? Computer Clinic is your local one-stop computer repair shop. How about data recovery or an Xbox repaired? We specialize in building and repairing customized computers, Computer Clinic is your local one-stop computer repair shop.
   </p>
-</div>
-
+</div> -->
+<hr class="product-details-hr">
 <div class="heading">Our Services</div>
 <p style="color: black; text-align: center">
   Computer Clinic is Your Local One-stop Computer Repair Shop

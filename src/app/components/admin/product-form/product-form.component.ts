@@ -163,7 +163,7 @@ console.log("categoryId Value:"+this.categoryId);
     this.removedImages.push(removedImage);
     this.imageUrls.splice(index, 1);
     console.log("RI"+this.removedImages);
-    
+
     console.log("IU:"+this.imageUrls);
   }
 
@@ -271,7 +271,7 @@ console.log("categoryId Value:"+this.categoryId);
   onFilesSelected(event: any) {
     this.imageErrorMessage = "";
     const files: FileList = event.target.files;
-    
+
     if (!files.length) return;
 
     const newFiles = Array.from(files).filter((file) => {
@@ -319,7 +319,7 @@ console.log("categoryId Value:"+this.categoryId);
 
   removeFile(index: number) {
     this.selectedFiles.splice(index, 1);
-    this.previewUrls.splice(index, 1); 
+    this.previewUrls.splice(index, 1);
   }
 
   saveProduct() {
@@ -331,12 +331,12 @@ console.log("categoryId Value:"+this.categoryId);
     const description = this.productForm.value.description.trim();
 
     const shortDescription = this.productForm.value.shortDescription.trim();
-    
+
     if (this.productForm.value.subcategoryId === null) {
       console.log('entered');
       this.errorMessage = 'Select Product Brand';
       return;
-    } 
+    }
 
     if (!productName) {
       this.errorMessage = 'Product Name should not be empty';
@@ -407,7 +407,7 @@ console.log("categoryId Value:"+this.categoryId);
       this.errorMessage = 'Price should not be less than 0';
       return;
     }
-   
+
     if(this.priceValidation){
       return;
     }
@@ -431,7 +431,7 @@ console.log("categoryId Value:"+this.categoryId);
       this.errorMessage = 'Stock should be zero or a positive integer';
       return;
     }
-  
+
 
     if(this.isAddMode) {
       console.log("isAddMode Value:"+this.isAddMode)
@@ -440,6 +440,7 @@ console.log("categoryId Value:"+this.categoryId);
         return;
       }
     }
+
 
     this.loading = true;
     this.errorMessage = '';
@@ -472,7 +473,7 @@ console.log("categoryId Value:"+this.categoryId);
         return;
       }
       formData.append('imageFile', file);
-      
+
     });
     if (this.isAddMode) {
 
@@ -523,13 +524,13 @@ console.log("categoryId Value:"+this.categoryId);
 
           this.dialogRef.close(true);
         },
-  
+
         (error) => {
           this.loading = false;
           console.log("error");
           const errorMessage = error?.error?.text;
           console.log(errorMessage);
-          
+
           if(errorMessage === 'Product already exists'){
             console.log("if");
             this.snackBar.open('Product  Already Exist !', 'Close', {
@@ -540,13 +541,16 @@ console.log("categoryId Value:"+this.categoryId);
               });
           } else {
             console.log("else");
-            //  alert(errorMessage);  
+            //  alert(errorMessage);
             this.snackBar.open('Product  Updated Successfully!', 'Close', {
               duration: 3000, // Auto close after 3 sec
               horizontalPosition: 'center', // Center horizontally
               verticalPosition: 'top', // Center vertically
               panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });       
+            }).afterDismissed().subscribe(() => {
+              window.location.reload(); // ✅ Will reload after snackbar disappears
+            
+            });
             this.dialogRef.close(true);
         }
         }
