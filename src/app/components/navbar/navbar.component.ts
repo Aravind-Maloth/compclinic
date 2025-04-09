@@ -39,11 +39,23 @@ export class NavbarComponent {
   isMenuOpen = false;
   isOnWishlistPage = false;
   isOnCartPage = false;
+  cartCount: number = 0;
 
   ngOnInit(): void {
     this.isOnWishlistPage = this.router.url.includes('wishlist');
+    this.updateCartCount();
   }
 
+  updateCartCount(): void {
+    const storedProductIds = this.storageService.get('productids');
+    if (storedProductIds) {
+      const productIds: number[] = JSON.parse(storedProductIds);
+      this.cartCount = productIds.length;
+    } else {
+      this.cartCount = 0;
+    }
+  }
+  
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }

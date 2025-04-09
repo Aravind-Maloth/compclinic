@@ -127,4 +127,30 @@ export class CartlistComponent implements OnInit {
   }
 
 
+  goToCheckout(event: Event): void {
+    event.preventDefault();  // Prevent any default action like a form submission
+
+     // Prepare full cart data
+  const cartItems = this.products.map(p => ({
+    name: p.productName,
+    sku: p.productId,
+    price: p.price,
+    quantity: this.quantityMap[p.productId] || 1
+  }));
+
+  const total = this.totalPrice;
+
+  const cartData = {
+    items: cartItems,
+    total: total,
+    currency: 'USD'
+  };
+
+  // Save full cart for later use in checkout
+  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+    // Using navigateByUrl to directly navigate to the checkout page
+    this.router.navigateByUrl('/checkout-new');
+  }
+
 }
