@@ -169,11 +169,11 @@ export class HomeComponent implements OnInit {
   }
 
   goToProductPage() {
-    // Navigate to a new page, passing the product data or category ID to the next page
-    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
-    this.router.navigate(['product-list']);
-  }
-
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  } 
+  
   goToProductDetails(productid:number){
     this.storageService.set('productid',productid.toString());
     this.router.navigate(['product-details']);
@@ -244,12 +244,6 @@ getImageSrc(product: Product | string): string {
 
 
 // new setactive category items  code
-
-
-
-
-
-
 
 
 
