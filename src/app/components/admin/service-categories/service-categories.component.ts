@@ -33,6 +33,7 @@ export class ServiceCategoriesComponent implements OnInit{
   displayedColumns: string[] = ['id', 'name','serviceCatImage', 'actions'];
   dataSource = new MatTableDataSource<ServiceCategory>();
   filterServiceCategories: ServiceCategory[] = [];
+  searchQuery: string = '';
 
     @ViewChild(MatPaginator) paginator!: MatPaginator;
     @ViewChild(MatSort) sort!: MatSort;
@@ -49,19 +50,32 @@ export class ServiceCategoriesComponent implements OnInit{
     this.dataSource.paginator = this.paginator;
   }
 
-  applyFilter(event:Event){
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  applyFilter(event: Event) {
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+
     this.filterServiceCategories = this.serviceCategories.filter(servicecat =>
-      servicecat.serviceCatName && servicecat.serviceCatName.toLowerCase().includes(filterValue)
+      servicecat.serviceCatName && servicecat.serviceCatName.toLowerCase().includes(this.searchQuery)
     );
 
     this.dataSource.data = this.filterServiceCategories;
-    if(this.paginator){
+
+    if (this.paginator) {
       this.paginator.firstPage();
     }
   }
 
-  
+  clearSearch() {
+    this.searchQuery = ''; // Reset the input field
+    this.filterServiceCategories = this.serviceCategories; // Reset to original data
+    this.dataSource.data = this.serviceCategories;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+
+
   loadServiceCategories() {
     this.serviceCategoryService.getServiceCategories().subscribe(
       (data) => {
@@ -81,14 +95,15 @@ export class ServiceCategoriesComponent implements OnInit{
     openAddServiceCategoryForm() {
       console.log('Opening add category form');
       const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-        // width: '350px',
+        width: '400px',
         // height: 'auto',
+        // panelClass: 'custom-dialog-container',
         disableClose: true,
        });
-  
+
             dialogRef.afterClosed().subscribe(result => {
               if (result) {
-                this.loadServiceCategories(); 
+                this.loadServiceCategories();
               }
             });
     }
@@ -107,13 +122,14 @@ export class ServiceCategoriesComponent implements OnInit{
         console.log('Opening edit serviceCategory form:', serviceCategory);
         this.storage.set('serviceCategoryId', JSON.stringify({ id: serviceCategory.id }));
         const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-          // width: '350px',
-          // height: 'auto',
+          width: '400px',
+          height: '550px', // Set a fixed height
+          panelClass: 'custom-dialog-container', // Apply custom styling
           disableClose: true,
-          data: serviceCategory  // ✅ Pass the category object as data
-          
+          data: serviceCategory  // Pass the category object as data
+
         });
-    
+
         dialogRef.afterClosed().subscribe(result => {
           if (result) {
             this.loadServiceCategories(); // Refresh category list
@@ -125,7 +141,7 @@ export class ServiceCategoriesComponent implements OnInit{
         const newStatus = serviceCategory.status === 1 ? 0 : 1;
         serviceCategory.status= newStatus;
         console.log(`Updating serviceCategory ${serviceCategory.id} status to: ${newStatus}`);
-    
+
         this.serviceCategoryService.deleteCategory(serviceCategory)
       .subscribe(
         (response) => {

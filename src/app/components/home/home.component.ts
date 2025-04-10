@@ -36,6 +36,8 @@ export class HomeComponent implements OnInit {
   filteredProducts: any[] = [];
   hoveredProductId: number = 0;
   wishlist: any;
+  expandedCategories: { [categoryId: number]: boolean } = {};
+  categoryProductMap: { category: Category, products: Product[] }[] = [];
 
   constructor(
     private productService: ProductService,
@@ -46,11 +48,39 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // this.getAllProductDetails();
+    this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
+    this.fetchCategoriesAndProducts();
+
   }
+
+  fetchCategoriesAndProducts() {
+    this.isLoading = true;
+    this.categoryService.getActiveCategories().subscribe((categories) => {
+      if (categories) {
+        const requests = categories.map(category =>
+          this.productService.getProductsByCategoryId(category.categoryId!).toPromise().then(products => ({
+            category,
+            products: products || []
+          }))
+        );
+
+        Promise.all(requests).then(categoryProductArray => {
+          this.categoryProductMap = categoryProductArray;
+          this.isLoading = false;
+        }).catch(error => {
+          console.error("Error fetching category products", error);
+          this.isLoading = false;
+        });
+      } else {
+        this.isLoading = false;
+      }
+    });
+  }
+
+  // (Other methods like wishlist, addToCart, image error etc. remain the same)
 
   getAllProductDetails() {
     this.isLoading = true; // Show loader before fetching products
@@ -73,17 +103,12 @@ export class HomeComponent implements OnInit {
 
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
-      if (result && result.length > 0) {
+      if (result) {
         this.categories = result;
         console.log(this.categories);
-        this.activeCategoryId = this.categories[0].categoryId!;
-        this.setActiveCategory(this.activeCategoryId);
       } else {
         this.categories = [];
-        this.products = []; 
       }
-    }, (error) => {
-      console.error('Error fetching categories:', error);
     });
   }
 
@@ -152,28 +177,33 @@ export class HomeComponent implements OnInit {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
 
-  setActiveCategory(categoryid: number) {
-    this.activeCategoryId = categoryid;
-    this.productService
-      .getProductsByCategoryId(categoryid)
-      .subscribe((result) => {
-        if (result) {
-          this.moreItem = result.length > 10;
-          this.products = result.slice(0, 10);
-          console.log(this.products);
-        } else {
-          this.products = [];
-          this.moreItem = false;
-        }
-      });
+  setActiveCategory(categoryId: number) {
+    this.activeCategoryId = categoryId;
+    this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
+      if (result) {
+        this.products = result.slice(0, 6);  // Show only 6 initially
+        this.moreItem = result.length > 6;
+        this.filteredProducts = result; // Store full list for "More"
+      } else {
+        this.products = [];
+        this.filteredProducts = [];
+        this.moreItem = false;
+      }
+    });
   }
 
+  loadMoreProducts() {
+    this.products = this.filteredProducts; // Show all
+    this.moreItem = false; // Hide the button
+  }
+
+
   goToProductPage() {
-    this.router.navigate(['product-list'], {
-      queryParams: { categoryId: this.activeCategoryId }
-    });
-  } 
-  
+    // Navigate to a new page, passing the product data or category ID to the next page
+    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
+    this.router.navigate(['product-list']);
+  }
+
   goToProductDetails(productid:number){
     this.storageService.set('productid',productid.toString());
     this.router.navigate(['product-details']);
@@ -244,6 +274,31 @@ getImageSrc(product: Product | string): string {
 
 
 // new setactive category items  code
+
+
+// Get products to display (max 6 unless expanded)
+// getDisplayProducts(item: any): any[] {
+//   const categoryId = item.category.categoryId;
+//   const isExpanded = this.expandedCategories[categoryId];
+//   return isExpanded ? item.products : item.products.slice(0, 6);
+// }
+
+// Check if "More" button should be shown
+shouldShowMore(item: any): boolean {
+  const categoryId = item.category.categoryId;
+  return item.products.length > 10 && !this.expandedCategories[categoryId];
+}
+
+// On click of "More"
+expandCategory(categoryId?: number) {
+  if (categoryId != null) {
+    this.expandedCategories[categoryId] = true;
+  }
+}
+
+
+
+
 
 
 
