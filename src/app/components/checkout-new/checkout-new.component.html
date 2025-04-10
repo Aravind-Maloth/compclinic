@@ -1,0 +1,99 @@
+
+<app-navbar></app-navbar>
+
+<div class="checkout-card">
+  <h2>Fill details for Payment</h2>
+
+  <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+    <!-- First Name -->
+    <div class="form-group">
+      <label for="firstName">
+        <i class="fas fa-user"></i> Your Name
+      </label>
+      <input 
+        type="text" 
+        [(ngModel)]="firstName" 
+        name="firstName" 
+        id="firstName"
+        required
+        minlength="2"
+        class="form-control"
+        #firstNameField="ngModel"
+      />
+      <div *ngIf="firstNameField.invalid && firstNameField.touched" class="error-message">
+        <small *ngIf="firstNameField.errors?.['required']">First Name is required.</small>
+        <small *ngIf="firstNameField.errors?.['minlength']">First Name must be at least 2 characters long.</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">
+        <i class="fas fa-envelope"></i> Email ID
+      </label>
+      <input 
+        type="email" 
+        [(ngModel)]="email" 
+        name="email" 
+        id="email"
+        required
+        email
+        class="form-control"
+        #emailField="ngModel"
+      />
+      <div *ngIf="emailField.invalid && emailField.touched" class="error-message">
+        <small *ngIf="emailField.errors?.['required']">Email is required.</small>
+        <small *ngIf="emailField.errors?.['email']">Please enter a valid email address.</small>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label for="phone">
+        <i class="fas fa-phone-alt"></i> Phone Number
+      </label>
+      <input 
+        type="text" 
+        [(ngModel)]="phone" 
+        name="phone" 
+        id="phone"
+        required
+        pattern="^[0-9]{10}$"
+        class="form-control"
+        #phoneField="ngModel"
+      />
+      <div *ngIf="phoneField.invalid && phoneField.touched" class="error-message">
+        <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
+        <small *ngIf="phoneField.errors?.['pattern']">Please enter a valid 10-digit phone number.</small>
+      </div>
+    </div>
+
+    <h3>🛒 Cart Items</h3>
+
+    <div class="cart-item" *ngFor="let item of cart">
+      <div class="cart-icon">
+        <i class="fas fa-laptop"></i>
+      </div>
+      <div class="cart-details">
+        <div class="cart-name">{{ item.name }}</div>
+        <div class="cart-meta">${{ item.price }} x {{ item.quantity }}</div>
+      </div>
+      <hr />
+    </div>
+    
+    <div class="cart-total">
+      <strong>Total:</strong> ${{ getTotalAmount() }}
+    </div>
+    
+
+    <!-- Submit Button -->
+    <button 
+      type="submit" 
+      class="btn btn-paypal" 
+      [disabled]="checkoutForm.invalid"
+    >
+      <i class="fab fa-paypal"></i> Pay with PayPal
+    </button>
+  </form>
+</div>
+<app-footer></app-footer>

@@ -1,19 +1,22 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
 import { ServiceCategory, ServiceCategoryService } from '../../../services/serviceCategory.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { StorageService } from '../../../services/StorageService.service';
 import { ProductFormComponent } from '../product-form/product-form.component';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-service-category',
   templateUrl: './service-category.component.html',
   styleUrls: ['./service-category.component.css'],
   standalone: true,
-  imports: [FormsModule, HttpClientModule, CommonModule],
+  imports: [FormsModule, MatIconModule,HttpClientModule, CommonModule,MatFormFieldModule,MatInputModule],
 })
 export class ServiceCategoryComponent implements OnInit {
   // Form fields
@@ -27,18 +30,21 @@ export class ServiceCategoryComponent implements OnInit {
   // State management
   errorMessage: string | undefined;
   isLoading: boolean = false;
+  isAddMode: boolean = true;
 
-  constructor(private serviceCategoryService: ServiceCategoryService, 
-    private snackBar: MatSnackBar, 
+
+  constructor(private serviceCategoryService: ServiceCategoryService,
+    private snackBar: MatSnackBar,
     private dialog: MatDialog,
     private storage: StorageService,
     public dialogRef: MatDialogRef<ProductFormComponent>,
-  
+
  @Inject(MAT_DIALOG_DATA) public data: any) {
   console.log("data:"+data);
     if (this.data) {
+      this.isAddMode=false;
       console.log("data:"+JSON.stringify(data));
-      
+
       this.serviceCatName= data.serviceCatName;
       this.description = data.description;
       this.serviceCatImage = data.serviceCatImage;
@@ -52,7 +58,7 @@ export class ServiceCategoryComponent implements OnInit {
     //   var scid = JSON.parse(id);
     //   if(scid!=0){
     //     console.log(scid.id);
-        
+
     //     this.getById(scid.id);
     //   }
     // }
@@ -63,7 +69,7 @@ export class ServiceCategoryComponent implements OnInit {
       if(result){
         this.serviceCategories= result;
         console.log(this.serviceCategories);
-        
+
       }
     });
   }
@@ -97,6 +103,12 @@ export class ServiceCategoryComponent implements OnInit {
     }
   }
 
+  removeImage(): void {
+    this.serviceCatImage = '';
+    this.selectedFile = null;
+    this.selectedFileName = '';
+  
+  }
 
   addService() {
     this.errorMessage = '';
@@ -153,6 +165,14 @@ export class ServiceCategoryComponent implements OnInit {
       }
     }
 
+
+    if (this.isAddMode && !this.selectedFile) {
+      this.errorMessage = 'Please select an image file to add a new service category.';
+      return;
+    }
+
+
+
     this.isLoading = true;
 
     const serviceCategory: ServiceCategory = {
@@ -169,6 +189,7 @@ export class ServiceCategoryComponent implements OnInit {
       this.serviceCategoryService.createServiceCategory(serviceCategory, this.selectedFile)
         .subscribe(
           (data) => {
+            this.isAddMode = true;
             this.isLoading = false;
             console.log(data);
             const responseMessage = typeof data === 'string' ? data : data.body.message;
@@ -220,7 +241,9 @@ export class ServiceCategoryComponent implements OnInit {
     } else {
       console.log("edit..");
       this.serviceCategoryService.updateCategory(this.data.id,serviceCategory,this.selectedFile).subscribe(
+
         (response) => {
+
           this.isLoading = false;
           console.log("update response : "+response);
           const responseMessage = typeof response === 'string' ? response : response.body.message;
