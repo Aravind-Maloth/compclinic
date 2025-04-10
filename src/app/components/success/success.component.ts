@@ -1,0 +1,95 @@
+import { animate, style, transition, trigger } from '@angular/animations';
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FooterComponent } from '../footer/footer.component';
+import { NavbarComponent } from '../navbar/navbar.component';
+
+@Component({
+  selector: 'app-success',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    FooterComponent, 
+    NavbarComponent
+    
+  ],
+  templateUrl: './success.component.html',
+  styleUrls: ['./success.component.css'],
+
+  
+})
+export class SuccessComponent  implements OnInit{
+  orderId: string = '';
+  paymentStatus: string = '';
+  payerEmail: string = '';
+  payerName: string = '';
+  amount: string = '';
+  paymentTime: string = '';
+  firstName: string = '';
+  email: string = '';
+  phone: string = '';
+  isLoading: boolean = true;
+  isCancelled: boolean = false;
+
+  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      const token = params['token'];
+      const status = params['status'];
+
+      if (status === 'cancelled') {
+        this.isCancelled = true;
+        this.paymentStatus = 'CANCELLED';
+        this.isLoading = false;
+        return;
+      }
+
+      const storedForm = localStorage.getItem('checkoutForm');
+      if (token && storedForm) {
+        const formData = JSON.parse(storedForm);
+        this.firstName = formData.firstName;
+        this.email = formData.email;
+        this.phone = formData.phone;
+
+        const capturePayload = {
+          token: token,
+          firstName: formData.firstName,
+          email: formData.email,
+          phone: formData.phone
+        };
+
+        this.http.post<any>('http://localhost:8080/api/paypal/capture', capturePayload)
+          .subscribe({
+            next: (res) => {
+              console.log('✅ PayPal Capture Response:', res);
+              this.orderId = res.orderId;
+              this.paymentStatus = res.status;
+              this.payerEmail = res.payerEmail;
+              this.payerName = res.payerName;
+              this.amount = res.amount;
+              this.paymentTime = res.paymentTime;
+              this.isLoading = false;
+
+              // Clean up stored form
+              localStorage.removeItem('checkoutForm');
+              localStorage.removeItem('checkoutCart');
+            },
+            error: (err) => {
+              console.error('❌ Capture Error:', err);
+              this.paymentStatus = 'FAILED';
+              this.isLoading = false;
+            }
+          });
+      } else {
+        console.warn("❌ No token or checkoutForm in localStorage");
+        this.paymentStatus = 'FAILED';
+        this.isLoading = false;
+      }
+    });
+  }
+  
+}

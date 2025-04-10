@@ -173,9 +173,9 @@
         More
       </button>
     </div> -->
-    <div class="more-button" *ngIf="shouldShowMore(item)">
-      <button mat-raised-button color="primary" [routerLink]="['/product-list']">
-        More
+    <div class="more-button">
+      <button mat-raised-button color="primary" *ngIf="item.category?.categoryId !== undefined" (click)="goToProductPage(item.category.categoryId)">
+       More
       </button>
     </div>
 

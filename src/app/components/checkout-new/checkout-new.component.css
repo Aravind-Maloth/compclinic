@@ -1,0 +1,133 @@
+.checkout-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 450px; /* Increased width */
+    margin: 50px auto; /* Centering the card with margin */
+  }
+  
+  .checkout-card h2 {
+    text-align: center;
+    color: #333;
+    font-size: 24px; /* Increased font size for the title */
+    margin-bottom: 20px;
+    font-family: 'Roboto', sans-serif; /* Changing font family */
+  }
+  
+  .checkout-card .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .checkout-card label {
+    display: flex;
+    align-items: center;
+    font-size: 16px; /* Adjusted font size */
+    color: #333;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .checkout-card label i {
+    margin-right: 8px;
+    color: #FF9900; /* PayPal-like color */
+  }
+  
+  .checkout-card .form-control {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px; /* Increased font size */
+    border-radius: 8px; /* Slightly rounded input fields */
+    border: 1px solid #ddd;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .checkout-card .form-control:focus {
+    border-color: #FF9900;
+    outline: none;
+  }
+  
+  .checkout-card .error-message {
+    color: red;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .checkout-card .btn-paypal {
+    width: 100%;
+    background-color: #FF9900;
+    color: white;
+    padding: 14px;
+    font-size: 18px; /* Increased button text size */
+    border: none;
+    border-radius: 8px; /* Rounded button */
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .checkout-card .btn-paypal i {
+    margin-right: 8px;
+  }
+  
+  .checkout-card .btn-paypal:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  /* this is css for only cart items */
+  
+  
+  .checkout-card h3 {
+    margin-top: 30px;
+    color: #333;
+    font-size: 20px;
+    font-family: 'Roboto', sans-serif;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+  }
+  
+  .cart-item {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 15px;
+  }
+  
+  .cart-icon {
+    margin-right: 12px;
+    color: #007bff;
+    font-size: 24px;
+    padding-top: 4px;
+  }
+  
+  .cart-details {
+    flex-grow: 1;
+  }
+  
+  .cart-name {
+    font-weight: 500;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 2px;
+  }
+  
+  .cart-meta {
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .checkout-card hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 12px 0;
+  }
+  
+  .cart-total {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #000;
+    font-weight: bold;
+    text-align: right;
+  }
+  
+  

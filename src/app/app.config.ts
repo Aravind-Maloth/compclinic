@@ -32,6 +32,8 @@ import { DashboardReportsComponent } from './components/layout/dashboard-reports
 import { ServiceCategoryComponent } from './components/admin/service-category/service-category.component';
 import { AddServiceComponent } from './components/admin/add-service/add-service.component';
 import { ServiceCategoriesComponent } from './components/admin/service-categories/service-categories.component';
+import { SuccessComponent } from './components/success/success.component';
+import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'product-list', component: ProductListComponent },
@@ -48,6 +50,8 @@ const routes: Routes = [
     {path:'ipadrep',component:IpadRepComponent},
     {path:'networkservice',component:NetworkserviceComponent},
     {path:'partner',component:PartnerComponent},
+    { path: 'success', component: SuccessComponent },
+    { path: 'checkout-new', component:CheckoutNewComponent},
   {
     path: 'admin',
     component: AdminDashboardComponent,
@@ -78,7 +82,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
-    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule)
+    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule),
+    provideRouter(routes)
 
   ],
 };
