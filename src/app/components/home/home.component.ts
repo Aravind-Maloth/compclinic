@@ -211,6 +211,17 @@ setActiveCategory(categoryId: number) {
     });
   }
 
+
+    console.log("activeCategoryID:"+this.activeCategoryId);
+    console.log("item:"+categoryId);
+    this.activeCategoryId = categoryId;
+    console.log("activeC:"+this.activeCategoryId);
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  }
+
   }
 
   goToProductDetails(productid:number){

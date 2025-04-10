@@ -24,6 +24,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 // import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -47,7 +48,8 @@ import { Subcategory, SubcategoryService } from '../../services/subcategory.serv
     MatListModule,
     MatCardModule,
     NavbarComponent,
-    FooterComponent
+    FooterComponent,
+    MatProgressSpinnerModule
 ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
@@ -75,14 +77,12 @@ export class ProductListComponent implements OnInit {
   selectedPriceRange: { start: number, end: number | null } | null = null;
   filteredProducts: Product[] = [];
   subcategoryIds:number[] = [];
-
+  loading: boolean = false;
+  highestValue: any;
 
   showSections: { [key: string]: boolean } = {
     price: true,
-    brand: true,
-    ram: true,
-    processor: true,
-    battery: true
+    brand: true
   };
 
 
@@ -236,6 +236,8 @@ export class ProductListComponent implements OnInit {
     this.minPrice = min;
     this.maxPrice = max;
 
+    this.highestValue=max;
+
     const rangeCount = 5; // or 4, 5 depending on how many ranges you want
     const step = Math.ceil((max - min) / rangeCount);
 
@@ -264,23 +266,25 @@ export class ProductListComponent implements OnInit {
 
   onPriceChange() {
     console.log("onPriceChange...");
-    const min = Number(this.minPrice);
-    const max = Number(this.maxPrice);
+    this.loading=true;
 
     if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
       console.log("No subcategories selected");
       const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
       this.subcategoryIds = allSubcategoryIds;
+     // this.maxValue = this.highestValue;
     }
 
+
+    console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
     console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        // this.minValue = this.minPrice;
-        // this.maxValue = this.maxPrice;
+        this.minValue = this.minPrice;
+        this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
-          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.subcategoryIds, this.brandSearch);
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
         } else {
-          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.selectedSubcategories, this.brandSearch);
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.selectedSubcategories, this.brandSearch);
         }
 
 }
@@ -295,10 +299,13 @@ export class ProductListComponent implements OnInit {
 
     this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
       if(result && result.length > 0){
+        this.loading=false;
         console.log("if because products are there..");
-      this.dataSource.data = result;
-      console.log(`Filtered Products:`, this.products);
+      this.products = result;
+      this.dataSource.data = this.products;
+      console.log(`Filtered Products:`, result);
       } else {
+        this.loading=false;
         console.log("else because no products");
         this.products=[];
         this.noResponse ="No Products Available";
@@ -350,6 +357,9 @@ onPriceRangeSelect(range: { start: number, end: number | null }) {
   console.log("Selected Price Range:", selectedMin, selectedMax);
   this.minPrice = selectedMin;
   this.maxPrice = selectedMax;
+
+  this.minValue = selectedMin;
+  this.maxValue = selectedMax;
 
   this.onPriceChange();
 }
