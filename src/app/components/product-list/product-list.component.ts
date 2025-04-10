@@ -355,8 +355,8 @@ onPriceRangeSelect(range: { start: number, end: number | null }) {
   const selectedMax = range.end ?? 0;
 
   console.log("Selected Price Range:", selectedMin, selectedMax);
-  this.minPrice = selectedMin;
-  this.maxPrice = selectedMax;
+  // this.minPrice = selectedMin;
+  // this.maxPrice = selectedMax;
 
   this.minValue = selectedMin;
   this.maxValue = selectedMax;
