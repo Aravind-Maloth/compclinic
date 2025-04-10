@@ -34,20 +34,27 @@ export class WishlistComponent implements OnInit {
   loadWishlist() {
     this.loading = true;
     this.products = [];
-    const storedProductIds = this.storageService.get('wishlist');
-    if (storedProductIds) {
-      const productIds: number[] = JSON.parse(storedProductIds);
+
+    const stored = this.storageService.get('wishlist');
+    if (stored) {
+      const wishlist: { productId: number; categoryName: string }[] = JSON.parse(stored);
       let loaded = 0;
-      if (productIds.length === 0) {
+       console.log("has records"+this.wishlist.length)
+      if (wishlist.length === 0) {
+        console.log("length zero")
+
         this.loading = false;
       } else {
-        productIds.forEach((id) => {
-          this.productService.getProductById(id).subscribe((result) => {
+        console.log("else");
+        wishlist.forEach((item) => {
+
+        console.log("item DATA:"+item);
+          this.productService.getProductById(item.productId).subscribe((result) => {
             if (result) {
               this.products.push(result);
             }
             loaded++;
-            if (loaded === productIds.length) {
+            if (loaded === wishlist.length) {
               this.loading = false;
             }
           });
@@ -57,6 +64,7 @@ export class WishlistComponent implements OnInit {
       this.loading = false;
     }
   }
+
 
 
   loadProductById(prodId: number) {

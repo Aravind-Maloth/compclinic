@@ -129,6 +129,7 @@ export class HomeComponent implements OnInit {
   //   }
   // }
   toggleWishlist(productId: number) {
+    console.log("whislit id:",productId)
     let stored = this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
@@ -177,20 +178,19 @@ export class HomeComponent implements OnInit {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
 
-  setActiveCategory(categoryId: number) {
-    this.activeCategoryId = categoryId;
-    this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
-      if (result) {
-        this.products = result.slice(0, 6);  // Show only 6 initially
-        this.moreItem = result.length > 6;
-        this.filteredProducts = result; // Store full list for "More"
-      } else {
-        this.products = [];
-        this.filteredProducts = [];
-        this.moreItem = false;
-      }
-    });
-  }
+setActiveCategory(categoryId: number) {
+  this.activeCategoryId = categoryId;
+  this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
+    if (result) {
+      this.products = result;  // Show all products without limiting to 6
+      this.moreItem = false;   // No need for "More" button
+    } else {
+      this.products = [];
+      this.moreItem = false;
+    }
+  });
+}
+
 
   loadMoreProducts() {
     this.products = this.filteredProducts; // Show all
@@ -210,7 +210,18 @@ export class HomeComponent implements OnInit {
       queryParams: { categoryId: this.activeCategoryId }
     });
   }
-    
+
+
+    console.log("activeCategoryID:"+this.activeCategoryId);
+    console.log("item:"+categoryId);
+    this.activeCategoryId = categoryId;
+    console.log("activeC:"+this.activeCategoryId);
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  }
+
   }
 
   goToProductDetails(productid:number){
@@ -286,24 +297,28 @@ getImageSrc(product: Product | string): string {
 
 
 // Get products to display (max 6 unless expanded)
-// getDisplayProducts(item: any): any[] {
-//   const categoryId = item.category.categoryId;
-//   const isExpanded = this.expandedCategories[categoryId];
-//   return isExpanded ? item.products : item.products.slice(0, 6);
-// }
+getDisplayProducts(item: any): any[] {
+  const categoryId = item.category.categoryId;
+  const isExpanded = this.expandedCategories[categoryId];
+  return isExpanded ? item.products : item.products.slice(0, 8);
+}
 
 // Check if "More" button should be shown
 shouldShowMore(item: any): boolean {
+  console.log("items:", item);
+  console.log("Category:", item?.category?.categoryId, "Products count:", item?.products?.length);
+
   const categoryId = item.category.categoryId;
-  return item.products.length > 10 && !this.expandedCategories[categoryId];
+  return item.products.length > 8;
 }
 
+
 // On click of "More"
-expandCategory(categoryId?: number) {
-  if (categoryId != null) {
-    this.expandedCategories[categoryId] = true;
-  }
-}
+// expandCategory(categoryId?: number) {
+//   if (categoryId != null) {
+//     this.expandedCategories[categoryId] = true;
+//   }
+// }
 
 
 
