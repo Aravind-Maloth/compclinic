@@ -173,10 +173,11 @@
         More
       </button>
     </div> -->
-    <div class="more-button" *ngIf="shouldShowMore(item)">
+    <div class="more-button" >
       <button mat-raised-button color="primary" [routerLink]="['/product-list']">
-        More
+        More {{ item.category.categoryName }}
       </button>
+
     </div>
 
   </div>
@@ -219,10 +220,11 @@
           <p >
             Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
           </p>
+          <div class="read-more-cont">
           <p class="read-more">
             <a [routerLink]="'/desktoprep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
           </p>
-
+          </div>
        </div>
    </div>
 
@@ -237,9 +239,11 @@
         You have come to right place. Computer Clinic is the best service center
         for Iphone repairs located in New Jersey
        </p>
+       <div class="read-more-cont">
            <p class="read-more">
             <a [routerLink]="'/ipadrep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
         </p>
+      </div>
        </div>
   </div>
 
@@ -254,10 +258,11 @@
          inaccessible data loss quickly and securely and will have you back up
          and running in no time.
        </p>
-       <p class="read-more">
-         <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
-       </p>
-
+       <div class="read-more-cont">
+        <p class="read-more">
+          <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+       </div>
     </div>
 </div>
 
@@ -270,9 +275,11 @@
      <p >
       offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.
      </p>
+     <div class="read-more-cont">
      <p class="read-more">
       <a [routerLink]="'/networkservice'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
     </p>
+    </div>
   </div>
 </div>
 
