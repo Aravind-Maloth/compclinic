@@ -277,8 +277,8 @@ export class ProductListComponent implements OnInit {
     console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
     console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        this.minValue = this.minPrice; 
-        this.maxValue = this.maxPrice;
+        // this.minValue = this.minPrice; 
+        // this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
           this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
         } else {
