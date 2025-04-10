@@ -30,7 +30,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class HomeComponent implements OnInit {
   products: Product[] = [];
   categories: Category[] = [];
-  activeCategoryId: number = 0;
+  activeCategoryId: any;
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
@@ -198,10 +198,19 @@ export class HomeComponent implements OnInit {
   }
 
 
-  goToProductPage() {
+  goToProductPage(categoryId: number | undefined) {
     // Navigate to a new page, passing the product data or category ID to the next page
-    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
-    this.router.navigate(['product-list']);
+
+    console.log("activeCategoryID:"+this.activeCategoryId);
+    console.log("item:"+categoryId);
+    this.activeCategoryId = categoryId;
+    console.log("activeC:"+this.activeCategoryId);
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  }
+    
   }
 
   goToProductDetails(productid:number){

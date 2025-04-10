@@ -1,3 +1,7 @@
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
+
 <app-navbar></app-navbar>
 <div class="product-list-container">
   <div class="sidebar">
@@ -10,6 +14,7 @@
       </div>
       <hr>
     
+      <div *ngIf="showSections['price']">
       <div *ngFor="let range of priceRanges">
         <label>
           <input
@@ -24,9 +29,9 @@
           ({{ range.count }})
         </label>
       </div>
-      
     </div>
-    <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (input)="applyFilter($event)">
+    </div>
+    
     <div class="filter-section">
       <div class="filter-header">
         <h4>Brand</h4>
@@ -36,7 +41,7 @@
       </div>
       <hr>
       <div *ngIf="showSections['brand']">
-        
+         <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (input)="applyFilter($event)">
         <ul>
           <li *ngFor="let subcategory of subcategories">
             <input 
