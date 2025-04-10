@@ -513,3 +513,8 @@ h6 {
   font-size: 20px;
   font-weight: 500;
 }
+
+.selected {
+  border: 2px solid #007bff;
+  opacity: 0.8;
+}

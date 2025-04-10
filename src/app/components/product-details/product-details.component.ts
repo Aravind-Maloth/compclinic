@@ -36,6 +36,7 @@ export class ProductDetailsComponent implements OnInit {
     loading: boolean = true; // Show loader initially
     visibleCards = 4;
     startIndex = 0;
+    selectedImageUrl: string | null = null;
 
   constructor(
     private productService: ProductService,
@@ -96,6 +97,8 @@ export class ProductDetailsComponent implements OnInit {
       } else {
         this.product = null;
       }
+
+      this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
     });
     this.storageService.remove('productid');
   }
@@ -246,6 +249,8 @@ fetchSimilarProducts() {
     }
   }
 
-
+  onThumbnailClick(url: string) {
+    this.selectedImageUrl = url;
+  }
 
 }
