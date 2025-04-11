@@ -43,7 +43,7 @@
 .main-image img {
   max-width: 478px;
   width: 100%; /* Ensure the image is responsive */
-
+  height: 360px;
   display: block;
 }
 

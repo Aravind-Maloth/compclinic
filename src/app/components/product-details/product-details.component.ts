@@ -53,10 +53,10 @@ export class ProductDetailsComponent implements OnInit {
 
     this.getProductDetailsById(this.productid);
 
-    this.fetchSimilarProducts();
-    setTimeout(() => {
-      console.log("Products after fetching:", this.products);
-    }, 3000); // Wait for API response
+    // this.fetchSimilarProducts();
+    // setTimeout(() => {
+    //   console.log("Products after fetching:", this.products);
+    // }, 3000); // Wait for API response
 
   }
 
@@ -98,11 +98,34 @@ export class ProductDetailsComponent implements OnInit {
         this.product = null;
       }
 
+      if (this.product?.subcategoryId) {
+        this.getProductBySubcategoryId(this.product.subcategoryId);
+      } else {
+        console.warn('subcategoryId is null or undefined');
+      }
+      this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
+    });
+
+    this.storageService.remove('productid');
+  }
+
+  getProductBySubcategoryId(subcategoryId: number | undefined) {
+    console.log("SC"+subcategoryId+" productId:"+this.product?.productId);
+    this.productService.getActiveProductBySubCategoryId(subcategoryId).subscribe((result) => {
+      console.log(" dddd:"+JSON.stringify(result));
+      if (result) {
+        this.products = result.filter(p => p.productId !== this.product?.productId);
+        console.log(" dddd:"+JSON.stringify(this.products));
+      } else {
+        this.products = [];
+      }
+
       this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
     });
     this.storageService.remove('productid');
   }
-  getImageSrc(image: string | null): string {
+
+  getImageSrc(image: string | null | undefined): string {
     if (!image) {
       return 'assets/default-image.png';
     }
