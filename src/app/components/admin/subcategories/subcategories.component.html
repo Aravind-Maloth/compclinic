@@ -1,42 +1,66 @@
-<h2>Subcategories</h2>
-<button mat-raised-button color="primary" (click)="openAddSubCategoryDialog()">
-  Add Subcategory
-</button>
 
-<table mat-table [dataSource]="subcategories" class="mat-elevation-z8">
-  
-  <!-- ID Column -->
-  <ng-container matColumnDef="id">
-    <th mat-header-cell *matHeaderCellDef> ID </th>
-    <td mat-cell *matCellDef="let subcategory"> {{ subcategory.subcategoryId }} </td>
+<div class="search-section">
+    <div class="search-container">
+      <div class="search-bar">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="applyFilter($event)"
+          placeholder="Search Product Types ..."
+        />
+        <mat-icon *ngIf="!searchQuery" class="search-icon">search</mat-icon>
+        <mat-icon *ngIf="searchQuery" class="clear-icon" (click)="clearSearch()">close</mat-icon>
+      </div>
+    </div>
+
+    <div class="add-cat-cont">
+      <button mat-raised-button class="addCat" (click)="openAddSubCategoryDialog()">
+        <mat-icon>add</mat-icon>   Add Product Brand
+      </button>
+    </div>
+</div>
+
+<hr style="color: #A0A0A0; border:1px solid">
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8 custom-table">
+
+  <!-- Category Name Column -->
+  <ng-container matColumnDef="categoryName">
+    <th mat-header-cell *matHeaderCellDef> Product Type </th>
+    <td mat-cell *matCellDef="let element"> {{ element.categoryName }} </td>
   </ng-container>
 
-  <ng-container matColumnDef="categoryId">
-    <th mat-header-cell *matHeaderCellDef> CategoryID </th>
-    <td mat-cell *matCellDef="let subcategory"> {{ subcategory.categoryId }} </td>
-  </ng-container>
-  <!-- Name Column -->
+  <!-- Subcategory Name Column -->
   <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef> Name </th>
-    <td mat-cell *matCellDef="let subcategory"> 
-      <div class="category-actions">
-        <span>{{ subcategory.subcategoryName }}</span>
+    <th mat-header-cell *matHeaderCellDef> Product Brand</th>
+    <td mat-cell *matCellDef="let element"> {{ element.subcategoryName  }} </td>
+  </ng-container>
 
-        <!-- Edit Button -->
-        <button mat-icon-button color="accent" (click)="openEditCategoryForm(subcategory)">
+  <!--  New: Actions Column (Edit & Toggle Status) -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef class="action-col"> Actions </th>
+    <td mat-cell *matCellDef="let element">
+      <div class="category-actions">
+        <button mat-icon-button color="primary" (click)="openEditCategoryForm(element)" class="btn btn-primary"
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        title="Edit"
+        >
           <mat-icon>edit</mat-icon>
         </button>
 
-        <!-- Toggle Switch -->
-        <mat-slide-toggle 
-          [checked]="subcategory.updateSubProductStatus === 1" 
-          (change)="onToggleStatus(subcategory)">
+        <mat-slide-toggle
+          [checked]="element.updateSubProductStatus === 1"
+          (change)="onToggleStatus(element)">
         </mat-slide-toggle>
       </div>
     </td>
   </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="['id', 'name',]"></tr>
-  <tr mat-row *matRowDef="let row; columns: ['id', 'name',];"></tr>
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
 </table>
+
+<!--  Paginator -->
+<mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>

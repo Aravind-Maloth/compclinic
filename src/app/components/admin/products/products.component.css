@@ -1,35 +1,150 @@
+
+.mat-mdc-dialog-surface {
+  height: auto !important;
+  max-height: none !important; /* Ensures no height restrictions */
+  min-height: unset !important; /* Removes inherited min-height */
+}
+
 .title {
     text-align: center;
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 16px;
   }
-  
+
+
+  .search-section{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+  }
   .search-container {
     display: flex;
-    justify-content: center;
+    justify-content: start;
+    margin: 0px ;
+  }
+
+  .search-bar {
+    min-width: 350px;
+    width: 100%;
+    height: 45px;
+    border: 1px solid #000; /* Border color */
+    border-radius: 15px; /* Fully rounded corners */
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background-color: white;
+    position: relative;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 8px;
+    background: transparent;
+  }
+
+  .search-icon,
+  .clear-icon {
+    font-size: 20px;
+    cursor: pointer;
+    color: black;
+  }
+
+  .clear-icon {
+    margin-left: 10px;
+  }
+
+  .addCat {
+    background-color: rgb(120, 213, 120) !important;
     margin-bottom: 20px;
   }
-  
-  .search-bar {
-    width: 50%;
-  }
-  
+
+
+
   table {
     width: 100%;
   }
-  
+
+  .image-container{
+    display: flex;
+    justify-content: center;
+    gap:5px;
+  }
+  .image-container img{
+    width:60px ;
+    height: 60px;
+    /* border: 1px solid; */
+    margin: 10px;
+    padding: 2px;
+  }
+  .category-actions {
+    display: flex;
+    align-items: center; /* Ensures all elements align in a line */
+    gap: 7px; /* Adjust spacing between elements */
+  }
+  .action-column{
+    padding-left: 40px;
+  }
   th.mat-header-cell, td.mat-cell {
     text-align: center;
   }
-  
-  .product-img {
-    width: 50px;
-    height: 50px;
-    border-radius: 5px;
-  }
-  
+
+
+
   button {
     margin-right: 8px;
   }
+
+
+
+  .custom-table {
+    width: 100%;
+    border-radius: 12px; /* Rounded corners */
+    overflow: hidden; /* Ensures border-radius is applied */
+    margin-top: 30px;
+    border: 1px solid #000 !important; /* Ensures outer border is applied */
+    border-collapse: separate; /* Prevents collapsing borders */
+    border-spacing: 0; /* Ensures no extra spacing */
+  }
+
+
+  .custom-table th {
+    font-weight: bold;
+    font-size: 15px;
+    background-color: #FDB941;
+  }
+
+  .custom-table th, .custom-table td {
+    text-align: center; /* Align content center */
+    padding: 8px; /* Adjust padding for better spacing */
+    border-bottom: none; /* Remove individual cell borders */
+  }
+  .custom-table td{
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  /* Reduce inner row border effect */
+  .custom-table tr {
+    position: relative;
+  }
+
+  .custom-table tr::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 30px; /* Starting 20px empty */
+    right: 30px; /* Ending 20px empty */
+    height: 1px; /* Thin line */
+    background-color: #CDCDCD; /* Line color */
+  }
+
+  .custom-table tr:last-child::after {
+    display: none; /* Remove border for the last row */
+  }
+
+
+
   

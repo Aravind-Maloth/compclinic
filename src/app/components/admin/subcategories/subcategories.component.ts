@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,97 +7,147 @@ import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { SubCategoryFormComponent } from '../subcategory-form/subcategory-form.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-subcategories',
+  standalone: true,
   imports: [
     CommonModule,
-     MatButtonModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatListModule,
-        MatIconModule,
-        FormsModule,
-        MatTableModule,
-        MatSlideToggleModule
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatListModule,
+    MatIconModule,
+    FormsModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSlideToggleModule
   ],
   templateUrl: './subcategories.component.html',
   styleUrl: './subcategories.component.css'
 })
-export class SubcategoriesComponent implements OnInit{
-  subcategories: Subcategory[] = [];
+export class SubcategoriesComponent implements OnInit, AfterViewInit {
+  displayedColumns: string[] = ['categoryName', 'name','actions']; // ✅ Fixed missing column
+  dataSource = new MatTableDataSource<Subcategory>();
+  originalSubcategoryName: string = '';
+  filterSubcat : Subcategory[] =[];
+  subCategory: Subcategory[]=[];
+  searchQuery: string = '';
 
-  constructor(private subcategoryService: SubcategoryService,
-     private dialog: MatDialog
-  ) {}
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
+
+  constructor(private subcategoryService: SubcategoryService, private dialog: MatDialog, private snackBar: MatSnackBar,) {}
 
   ngOnInit(): void {
-    console.log('ngonInit..');
     this.loadSubcategories();
   }
 
-  loadSubcategories() {    
-    console.log('data..');
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.dataSource.paginator = this.paginator; //  Ensure paginator is assigned after view loads
+    });
+  }
+
+  loadSubcategories() {
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
-        this.subcategories = data;
-        console.log(data);
-      },
+        this.subCategory = data;
+        this.filterSubcat =[...this.subCategory];
+        this.dataSource.data = data;
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        console.log("data:",data)
+        },
       (error) => {
         console.error('Error fetching subcategories', error);
       }
     );
   }
 
-  openAddSubCategoryDialog() {
-      const dialogRef = this.dialog.open(SubCategoryFormComponent, { 
-        width: '500px',  // Ensure form fits properly
-    height: 'auto',
-    disableClose: true});
-  
-      dialogRef.afterClosed().subscribe(result => {
-        if (result) {
-          this.loadSubcategories(); // Refresh category list
-        }
-      });
+
+  applyFilter(event: Event) {
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+
+    // Ensure subCategory exists before filtering
+    if (this.subCategory.length > 0) {
+      this.filterSubcat = this.subCategory.filter(subcCats =>
+        subcCats.subcategoryName && subcCats.subcategoryName.toLowerCase().includes(this.searchQuery)
+      );
+
+      this.dataSource.data = [...this.filterSubcat]; // Ensure change detection
     }
 
-    openEditCategoryForm(subcategory: Subcategory) {
-        console.log('Opening edit category form:', subcategory);
-      
-        const dialogRef = this.dialog.open(SubCategoryFormComponent, {
-          width: '500px',
-         height: 'auto',  // Let height adjust dynamically
-        
-        disableClose: true,
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
 
-          data: subcategory  
-        });
-      
-        dialogRef.afterClosed().subscribe(result => {
-          if (result) {
-            this.loadSubcategories(); // Refresh category list
-          }
-        });
+  clearSearch() {
+    this.searchQuery = ''; // Reset input field
+    this.filterSubcat = [...this.subCategory]; // Reset to original data
+    this.dataSource.data = [...this.subCategory]; // Update table data
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+
+
+  openAddSubCategoryDialog() {
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadSubcategories();
       }
-      
-      onToggleStatus(subcategory: Subcategory) {
-        const newStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
-        subcategory.updateSubProductStatus= newStatus;
-        console.log(`Updating category ${subcategory.subcategoryId} status to: ${newStatus}`);
-        
-        this.subcategoryService.deleteSubcategory(subcategory)
-          .subscribe(
-            () => {
-              subcategory.updateSubProductStatus = newStatus;  // ✅ Update UI after successful API call
-              console.log(`Category ${subcategory.categoryId} status updated successfully!`);
-            },
-            (error) => console.error('Error updating category status', error)
-          );
+    });
+  }
+
+  openEditCategoryForm(subcategory: Subcategory) {
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true, data: subcategory });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadSubcategories();
       }
-      
+    });
+  }
+
+  onToggleStatus(subcategory: Subcategory) {
+    // Toggle the status
+    subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
+    window.location.reload();
+    // Send the entire subcategory object to the backend
+    this.subcategoryService.updatecategoryStatus(subcategory)
+      .subscribe(
+        (response) => {
+          console.log('Status updated successfully:', response);
+
+          //  Re-sort the table after toggling
+          this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
+        },
+        (error) => {
+          console.error('Error updating subcategory status:', error);
+
+          this.snackBar.open('Failed to update status. Please try again.', 'Close', {
+            // Auto close after 3 sec
+            horizontalPosition: 'center', // Center horizontally
+            verticalPosition: 'top', // Center vertically
+            panelClass: ['snackbar-success'] // Custom styling (Optional)
+          });
+        }
+      );
+  }
+
+
 }

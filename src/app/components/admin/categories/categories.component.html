@@ -1,22 +1,73 @@
-<h2>Categories</h2>
-<button mat-raised-button color="primary" (click)="openAddCategoryForm()">
-  Add Category
-</button>
 
+
+<!-- <div class="search-container">
+  <mat-form-field appearance="outline" class="search-bar">
+    <mat-label>Search Product Types</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchQuery"
+      (input)="applyFilter($event)"
+      placeholder="Search by Name"
+    />
+    <mat-icon matSuffix *ngIf="!searchQuery">search</mat-icon>
+    <mat-icon
+      matSuffix
+      *ngIf="searchQuery"
+      class="clear-icon"
+      (click)="clearSearch()">
+      close
+    </mat-icon>
+  </mat-form-field>
+</div> -->
+
+<div class="search-category-top-bar">
+    <div class="search-section">
+        <div class="search-container">
+          <div class="search-bar">
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (input)="applyFilter($event)"
+              placeholder="Search Product Types ..."
+            />
+            <mat-icon *ngIf="!searchQuery" class="search-icon">search</mat-icon>
+            <mat-icon *ngIf="searchQuery" class="clear-icon" (click)="clearSearch()">close</mat-icon>
+          </div>
+        </div>
+<!--
+        <div class="filter-container">
+
+            <mat-select [(value)]="selectedCategory" (selectionChange)="applyCategoryFilter()">
+              <mat-option *ngFor="let product of productTypes" [value]="product">
+                {{ product }}
+              </mat-option>
+            </mat-select>
+        </div> -->
+    </div>
+
+    <div class="add-cat-cont">
+      <button mat-raised-button class="addCat" (click)="openAddCategoryForm()">
+        <mat-icon>add</mat-icon>  Add Product Type
+      </button>
+    </div>
+</div>
+
+
+<hr style="color: #A0A0A0; border:1px solid">
 <div class="table-container">
-  <table mat-table [dataSource]="categories" class="mat-elevation-z8 full-width-table">
-    
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 full-width-table custom-table">
+
     <!-- ID Column -->
      <ng-container matColumnDef="id">
       <th mat-header-cell *matHeaderCellDef class="mat-column-id"> ID </th>
       <td mat-cell *matCellDef="let category" class="mat-column-id">
         {{ category.categoryId }}
       </td>
-    </ng-container> 
+    </ng-container>
 
     <!-- Name Column -->
     <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef class="mat-column-name"> Name </th>
+      <th mat-header-cell *matHeaderCellDef class="mat-column-name"> Product Type </th>
       <td mat-cell *matCellDef="let category" class="mat-column-name">
         {{ category.categoryName }}
       </td>
@@ -27,7 +78,12 @@
       <th mat-header-cell *matHeaderCellDef class="mat-column-actions"> Actions </th>
       <td mat-cell *matCellDef="let category" class="mat-column-actions">
         <div class="category-actions">
-          <button mat-icon-button color="accent" (click)="openEditCategoryForm(category)">
+          <button mat-icon-button color="accent" (click)="openEditCategoryForm(category)"
+          class="btn btn-primary"
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          title="Edit"
+          >
             <mat-icon>edit</mat-icon>
           </button>
           <mat-slide-toggle [checked]="category.status === 1" (change)="onToggleStatus(category)">
@@ -36,7 +92,10 @@
       </td>
     </ng-container>
 
-     <tr mat-header-row *matHeaderRowDef="['id', 'name', 'actions']"></tr> -->
-    <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'actions'];"></tr>
-  </table>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>
 </div>

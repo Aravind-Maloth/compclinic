@@ -1,0 +1,156 @@
+import { Component, OnInit } from '@angular/core';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { FooterComponent } from '../footer/footer.component';
+import { Product, ProductService } from '../../services/product.service';
+import { StorageService } from '../../services/StorageService.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+@Component({
+  selector: 'app-cartlist',
+  standalone: true,
+  imports: [NavbarComponent, FooterComponent, CommonModule, MatIconModule, MatProgressSpinnerModule],
+  templateUrl: './cartlist.component.html',
+  styleUrl: './cartlist.component.css',
+})
+export class CartlistComponent implements OnInit {
+  products: Product[] = [];
+  productId: number = 0;
+  qantityCount: number = 0;
+  quantityMap: { [productId: number]: number } = {};
+  totalPrice: number = 1;
+  productPrice: number = 1;
+  tax: number = 19;
+  shipping: number = 29;
+  incPrice: number = 1;
+  isLoading: boolean = true; // Added loader flag
+
+  constructor(
+    private productService: ProductService,
+    // private router: Router,
+    public router: Router,
+
+    private storageService: StorageService
+  ) {}
+
+  ngOnInit(): void {
+    const storedProductIds = this.storageService.get('productids');
+
+    if (storedProductIds) {
+      const productIds: number[] = JSON.parse(storedProductIds);
+
+      if (productIds.length > 0) {
+        let loadedCount = 0;
+        productIds.forEach((id) => {
+          this.productService.getProductById(id).subscribe((result) => {
+            if (result) {
+              let existingProduct = this.products.find(p => p.productId === id);
+              if (!existingProduct) {
+                this.products.push(result);
+              }
+              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
+              this.calculateTotalPrice();
+            }
+            loadedCount++;
+            if (loadedCount === productIds.length) {
+              this.isLoading = false; // ✅ Stop loader once all products loaded
+            }
+          }, () => {
+            loadedCount++;
+            if (loadedCount === productIds.length) {
+              this.isLoading = false;
+            }
+          });
+        });
+      } else {
+        this.isLoading = false;
+      }
+    } else {
+      this.isLoading = false;
+    }
+  }
+
+  productIncrement(productId: number) {
+    this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
+    this.calculateTotalPrice();
+  }
+
+  calculateTotalPrice() {
+    this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
+  }
+
+  productDecrement(productId: number) {
+    if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
+      this.quantityMap[productId]--;
+    } else {
+      this.deleteFromCart(productId);
+    }
+    this.calculateTotalPrice();
+  }
+
+  deleteFromCart(productId: number) {
+    this.products = this.products.filter(p => p.productId !== productId);
+    delete this.quantityMap[productId];
+
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+    productIds = productIds.filter(id => id !== productId);
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    this.calculateTotalPrice();
+  }
+
+  getImageSrc(product: Product | string | null): string {
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png';
+    }
+
+    // If product.imageUrls exists and has at least one item, return the first
+    if (product?.imageUrls?.length) {
+      return product.imageUrls[0];
+    }
+
+    // If productImage is available and not a URL, assume it's base64
+    if (product?.productImage) {
+      return product.productImage.startsWith('http')
+        ? product.productImage
+        : `data:image/png;base64,${product.productImage}`;
+    }
+
+    return 'assets/default-image.png';
+  }
+
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
+  }
+
+
+  goToCheckout(event: Event): void {
+    event.preventDefault();  // Prevent any default action like a form submission
+
+     // Prepare full cart data
+  const cartItems = this.products.map(p => ({
+    name: p.productName,
+    sku: p.productId,
+    price: p.price,
+    quantity: this.quantityMap[p.productId] || 1
+  }));
+
+  const total = this.totalPrice;
+
+  const cartData = {
+    items: cartItems,
+    total: total,
+    currency: 'USD'
+  };
+
+  // Save full cart for later use in checkout
+  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+    // Using navigateByUrl to directly navigate to the checkout page
+    this.router.navigateByUrl('/checkout-new');
+  }
+
+}

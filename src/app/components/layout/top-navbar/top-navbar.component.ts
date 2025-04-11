@@ -29,12 +29,7 @@ export class TopNavbarComponent {
     this.router.navigate(['/admin/change-password']);
   }
 
-  viewProfile() {
-    //this.router.navigate(['/profile']);
-  }
-
   logout() {
-    //this.authService.logout();
-    //this.router.navigate(['/login']);
+   this.router.navigate(['/login']);
   }
 }

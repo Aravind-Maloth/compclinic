@@ -1,0 +1,48 @@
+<div class="main-contents">
+  <!-- Grid Section -->
+  <div *ngIf="isDashboardView" class="dashboard-grid-container">
+
+    <div class="dashboard-grid-item category" (click)="navigateTo($event, 'categories')">
+      <i class="fas fa-layer-group dash-icon"></i>
+      <h2>Active <br>Product Types</h2>
+      <p class="category-count">{{ activeCategoryCount }}</p>
+    </div>
+
+    <div class="dashboard-grid-item subcategory" (click)="navigateTo($event, 'subcategories')">
+      <i class="fas fa-th-list dash-icon"></i>
+      <h2>Active <br>Product Brands</h2>
+      <p class="category-count">{{ activeSubcategoryCount }}</p>
+    </div>
+
+    <div class="dashboard-grid-item product" (click)="navigateTo($event, 'products')">
+      <i class="fas fa-box-open dash-icon"></i>
+      <h2>Active <br> Products</h2>
+      <p class="category-count">{{ activeProductCount }}</p>
+    </div>
+
+  </div>
+
+  <!-- Graph Section -->
+  <div *ngIf="isDashboardView" class="chart-wrapper">
+    <!-- <h2 class="chart-title">Category Distribution</h2> -->
+    <div class="chart-box">
+      <ngx-charts-bar-vertical
+        [results]="chartData"
+        [xAxis]="true"
+        [yAxis]="true"
+        [legend]="false"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        [yAxisLabel]="'Count'"
+        [barPadding]="150"
+        [animations]="true"
+        [view]="[760, 450]"
+      >
+      </ngx-charts-bar-vertical>
+    </div>
+
+  </div>
+
+
+</div>
+

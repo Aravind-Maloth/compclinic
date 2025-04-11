@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<div class="product-grid">
+
+  <div class="loader-container" *ngIf="loading">
+    <div class="loader"></div>
+  </div>
+
+
+  <p *ngIf="!loading && products.length === 0" class="empty-message">
+    Your wishlist is empty! Start adding your favorite items.
+  </p>
+
+ <div *ngIf="!loading && products.length > 0" class="product-grid">
+
+  <div *ngFor="let product of products" class="product-card">
+    <!-- Love Icon (Top Right) -->
+    <div class="love-icon"
+      (mouseenter)="toggleHeart(product.productId, true)"
+      (mouseleave)="toggleHeart(product.productId, false)"
+      (click)="toggleWishlist(product.productId)">
+      <mat-icon
+        class="wishlist-icon"
+        [ngClass]="{
+          'in-wishlist': isInWishlist(product.productId),
+          'hovered': hoveredProductId === product.productId
+        }">
+        {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+      </mat-icon>
+    </div>
+
+    <!-- Product Image -->
+     <div class="product-image">
+      <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
+    </div>
+    <!-- Product Info -->
+    <div class="product-description">
+      <p [innerHTML]="product.description"></p>
+      <p class="price">${{ product.price }}</p>
+    </div>
+    <!-- Buttons -->
+    <div class="product-buttons">
+      <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy now</button>
+      <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<app-footer></app-footer>

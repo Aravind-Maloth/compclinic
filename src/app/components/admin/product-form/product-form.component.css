@@ -1,139 +1,392 @@
-/* Ensure the dialog displays correctly without scrolling */
-.custom-dialog .mat-dialog-container {
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+/* Custom styles for dialog container */
+.custom-dialog-container .mat-dialog-container {
+
+  overflow: hidden; /* Prevent full page scroll */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
-/* Product card container */
+.mat-mdc-dialog-surface {
+  height: auto !important;
+  max-height: none !important; /* Ensures no height restrictions */
+  min-height: unset !important; /* Removes inherited min-height */
+}
+
+.close-form {
+  position: absolute;
+  top: 10px;
+  right: 40px;
+  background-color: transparent;
+}
+
+.close-form button {
+  background-color: transparent;
+  border: none;
+  padding: 10px;
+  color: red; /* Set the icon color to red */
+}
+.close-form mat-icon {
+  font-size: 29px; /* Increase icon size */
+  color: red; /* Set color */
+}
+
+.close-form button:hover {
+  background-color: transparent !important; /* Remove hover background */
+  color: darkred; /* Optional: Make it darker on hover */
+}
+
+
+/* Ensure inner content scrolls properly */
 .product-card {
-    width: 100%;
-    max-width: 500px;
-    padding: 24px;
-    background: white;
-    border-radius: 12px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-height: 90vh; /* Ensure it doesn’t exceed viewport height */
+  overflow-y: auto; /* Enables vertical scrolling */
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+  padding: 30px;
+  background: white;
+  border-radius: 5px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Center the heading */
-h2 {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 16px;
-}
-
-/* Form fields */
+/* Ensure form fields don't expand */
 mat-form-field {
-    width: 100% !important;
+  width: 100% !important;
 }
 
-/* File upload section */
+.img-header{
+  font-size: 20px;
+}
+/* Upload container */
 .upload-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 1px dashed #007bff;
-    padding: 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 1px dashed #007bff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%; /* Ensure it fits properly */
+  transition: all 0.3s ease-in-out;
+}
+.file-name {
+  max-width: 100%; /* Ensure it doesn't exceed container */
+  white-space: nowrap; /* Prevent text from wrapping */
+  overflow: hidden; /* Hide overflowing text */
+  text-overflow: ellipsis; /* Show '...' if text is too long */
+  font-size: 14px; /* Adjust font size for smaller screens */
+}
+/* .upload-container ul li{
+  display: flex;
+  flex-direction: row;
+  gap:30px;
+} */
+.image-upload-container{
+  display: flex;
+  gap:10px;
+  padding-top: 20px;
+  font-size: 20px;
 }
 
-.upload-container:hover {
-    background: #f1f1f1;
+.remove-btn {
+  background-color:transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  padding: 3px 6px;
+  font-size: 14px;
+  border-radius: 50%;
 }
 
-.upload-container input {
-    display: none;
+.remove-btn:hover {
+  background-color: darkred;
 }
 
-.upload-container label {
-    cursor: pointer;
-    font-weight: bold;
-    color: #007bff;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
+/* Scrollable Content */
+.form-card {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto; /* Enable vertical scrolling */
+  padding: 10px;
+  display: flex;
 
-/* Upload icon */
-.upload-icon {
-    font-size: 20px;
-    color: #007bff;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Buttons */
 .button-group {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.button-group button {
-    width: 48%;
-    
-}
-
-.submit-btn {
-    width: 48%;
-    background-color: #4CAF50; /* Green */
-    color: white;
-}
-
-.cancel-btn {
-    width: 48%;
-    background-color:gray; /* Red */
-    color: white;
-}
-
-.submit-btn:hover{
-    background-color: #45a049;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
 
 }
 
-.cancel-btn:hover{
-    background-color: #cc9c9c;
-
+button {
+  width: 48%;
+  font-size: 17px;
 }
 
+/* Primary Button (Add/Save) */
+button[color="primary"] {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  border: none;
+}
 
+button[color="primary"]:hover {
+  background-color: #45a049;
+}
 
+/* Warning Button (Cancel) */
+button[color="warn"] {
+  background-color:gray; /* Red */
+  color: white;
+  border: none;
+}
 
-.mat-dialog-container {
-    overflow: hidden !important; /* Hide scrollbar */
+button[color="warn"]:hover {
+  background-color: #cc9c9c;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .custom-dialog-container .mat-dialog-container {
+    width: 95vw !important;
+    max-width: 95%; /* Use more screen space */
+    padding: 15px;
   }
-  
-  .form-card {
-    width: 100%;
-    padding: 20px;
-    display: flex;
+
+  .product-card {
+    max-height: 85vh; /* Adjust height for smaller screens */
+    padding: 15px;
+  }
+
+  .button-group {
     flex-direction: column;
     align-items: center;
   }
-  
+
   mat-form-field {
     width: 100%; /* Full width input fields */
     margin-bottom: 16px;
   }
-  
+
   .button-group {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    margin-top: 20px;
+    margin-bottom: 10px;
   }
-  
+
   button {
     width: 48%;
   }
-  
+
+}
+
+@media (max-width: 480px) {
+  .custom-dialog-container .mat-dialog-container {
+    width: 100vw !important;
+    height: auto !important;
+    padding: 10px;
+  }
+
+  .product-card {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .upload-container {
+    gap:9px;
+    padding: 25px;
+  }
+  .file-name {
+    white-space: normal; /* Allow text to wrap */
+    word-break: break-word; /* Break long words */
+    font-size: 12px; /* Reduce font size */
+    text-align: center;
+  }
+}
+
+
+.custom-file-label {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#file-upload {
+  display: none; /* Hide default file input */
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+
+.file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.file-item {
+  display: flex;
+  align-items: center; /* Aligns text and button in the same row */
+  justify-content: space-between; /* Ensures text and button stay aligned */
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  margin: 5px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+
+  width: 100%;
+}
+
+.file-name {
+  flex-grow: 1; /* Allows text to take available space */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 300px;
+  width:100%;
+}
+
+.remove-btn {
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: #cc0000;
+  transform: scale(1.1);
+}
+
+.styled-textarea{
+  width: 100%;
+  height: 300px;
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+  padding: 10px;
+  border:1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  box-shadow: inset 0px 1px 3px rgba(0,0,0,0.2);
+  outline: none;
+  resize: none;
+}
+
+.styled-textarea:focus{
+  border-color: #0073ea;
+  box-shadow: 0 0 5px rgba(0,115,234,0.5);
+}
+.specifications{
+  text-align: start;
+  font-size: 18px;
+  padding-left: 10px;
+}
+.editor{
+  margin-bottom: 30px;
+}
+
+/* .image-preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-box {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  line-height: 20px;
+  text-align: center;
+}*/
+
+
+.image-preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.image-box {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}

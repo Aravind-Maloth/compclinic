@@ -1,0 +1,382 @@
+import { Component, OnInit } from '@angular/core';
+import { Product, ProductService } from '../../services/product.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { StorageService } from '../../services/StorageService.service';
+import { NavbarComponent } from '../navbar/navbar.component';
+import { FooterComponent } from '../footer/footer.component';
+import { FilterSidebarComponent } from '../layout/filter-sidebar/filter-sidebar.component';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatCardModule } from '@angular/material/card';
+import { CommonModule } from '@angular/common';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatButtonModule } from '@angular/material/button';
+
+// import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+// import { MatIconModule } from '@angular/material/icon';
+// import { MatButtonModule } from '@angular/material/button';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+// import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-productlist',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatIconModule,
+    MatCardModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatSidenavModule,
+    MatSliderModule,
+    MatExpansionModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatCheckboxModule,
+    MatIconModule,
+    MatButtonModule,
+    MatListModule,
+    MatCardModule,
+    NavbarComponent,
+    FooterComponent,
+    MatProgressSpinnerModule
+],
+  templateUrl: './product-list.component.html',
+  styleUrl: './product-list.component.css',
+})
+export class ProductListComponent implements OnInit {
+  products: Product[] = [];
+  activeCategoryId: number = 0;
+  moreItem: boolean = false;
+  isLoading: boolean = false;
+  dataSource = new MatTableDataSource<Product>();
+  isHovered = false;
+  brandSearch: string = '';
+  ramSearch: string = '';
+  price: number = 0; // Initialize with default value
+  subcategories: Subcategory[] = [];
+  selectedSubcategories: number[] = [];
+  errorMessage: string = '';
+  priceOptions: number[] = [];
+  minPrice: number = 0;
+  maxPrice: number = 0;
+  noResponse: string = "";
+  minValue: number = 0;
+  maxValue: number = 0;
+  priceRanges: { start: number, end: number | null; count: number }[] = [];
+  selectedPriceRange: { start: number, end: number | null } | null = null;
+  filteredProducts: Product[] = [];
+  subcategoryIds:number[] = [];
+  loading: boolean = false;
+  highestValue: any;
+
+  showSections: { [key: string]: boolean } = {
+    price: true,
+    brand: true
+  };
+
+
+  constructor(
+    private productService: ProductService,
+    private subcategoryService: SubcategoryService,
+    private route: ActivatedRoute,
+    private storageService: StorageService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    console.log('ProductListComponent');
+    const selectedProductName = this.storageService.get('productName');
+    if (selectedProductName) {
+      console.log(selectedProductName);
+      this.searchProductsByName(selectedProductName);
+    }
+    else {
+      console.log("else..")
+
+      this.route.queryParams.subscribe(params => {
+        this.activeCategoryId = +params['categoryId'];
+        console.log('Active Category ID:',+params['categoryId']);
+
+      });
+      if (this.activeCategoryId === 0) {
+        this.getAllActiveProducts();
+      } else {
+        this.getSubCategoriesByCategory(this.activeCategoryId);
+        this.getAllProductsByCategory(this.activeCategoryId);
+      }
+    }
+  }
+
+  getAllActiveProducts() {
+    this.productService.getActiveProducts().subscribe((result) => {
+      if (result) {
+        this.products = result;
+        console.log(this.products);
+        this.updatePriceOptions();
+      } else {
+        this.products = [];
+        this.noResponse ="No Products Available";
+      }
+    });
+  }
+  toggleHeart(state: boolean) {
+    this.isHovered = state;
+  }
+
+  getSubCategoriesByCategory(catId:number){
+    console.log("getSubCategoriesByCategory:"+catId)
+  this.subcategoryService.getActiveSubCategories(catId).subscribe((result) => {
+    if (result && result.length > 0) {
+      console.log("records are there..")
+      this.subcategories = result.map(subcategory => ({
+        ...subcategory,
+        selected: false  // Add a selected property for checkboxes
+      }));
+      console.log("Updated Subcategories:", this.subcategories);
+    } else {
+      this.subcategories = [];
+      this.noResponse ="No Products Available";
+    }
+    });
+  }
+
+  getAllProductsByCategory(catId: number) {
+
+    this.productService.getProductsByCategoryId(catId).subscribe((result) => {
+      if (result) {
+        this.products = result;
+        this.filteredProducts = [...this.products];
+        this.dataSource.data = this.filteredProducts;
+        console.log(this.products);
+        this.updatePriceOptions();
+      } else {
+        this.products = [];
+        this.noResponse ="No Products Available";
+      }
+    });
+    this.storageService.remove('activeCategoryId');
+  }
+
+  getProductsBySubcategory() {}
+
+  searchProductsByName(prodName: string) {
+    this.productService.getActiveProductByName(prodName).subscribe((result) => {
+      if (result) {
+        this.products = result;
+        console.log(result);
+      } else {
+        this.products = [];
+        this.noResponse ="No Products Available";
+      }
+    });
+    this.storageService.remove('productName');
+  }
+
+  getImageSrc(product: Product | string): string {
+    console.log("getImageSrc");
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
+    }
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      return product.imageUrls[0]; // Return the first image from the product
+    }
+    return 'assets/default-image.png'; // Return default image if no images available
+  }
+
+  goToProductDetails(productid: number) {
+    this.storageService.set('productid', productid.toString());
+    this.router.navigate(['product-details']);
+  }
+
+  buyNowCart(productid:number){
+    console.log("Ffrom home "+productid);
+
+    // Retrieve existing cart data
+  let cartProducts = this.storageService.get('productids');
+
+  // Parse it or create a new array if null
+  let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+
+  // Add the new product to the array
+  productIds.push(productid);
+
+  // Save the updated array back to local storage
+  this.storageService.set('productids', JSON.stringify(productIds));
+
+  // Navigate to cart page
+  this.router.navigate(['cartlist']);
+  }
+
+
+  toggleSection(section: string) {
+    this.showSections[section] = !this.showSections[section];
+  }
+
+  updatePriceOptions() {
+    const prices = this.dataSource.data.map(p => p.price);
+    if (prices.length === 0) {
+      this.priceRanges = [];
+      return;
+    }
+
+    const min = Math.floor(Math.min(...prices));
+    const max = Math.ceil(Math.max(...prices));
+
+    this.minPrice = min;
+    this.maxPrice = max;
+
+    this.highestValue=max;
+
+    const rangeCount = 5; // or 4, 5 depending on how many ranges you want
+    const step = Math.ceil((max - min) / rangeCount);
+
+    this.priceRanges = [];
+
+    for (let i = 0; i < rangeCount; i++) {
+      const start = i === 0 ? 0 : this.roundToNearest(this.minPrice + step * i, 1000);
+      const end = i < rangeCount - 1
+        ? this.roundToNearest(this.minPrice + step * (i + 1) - 1, 1000)
+        : null;
+
+      const count = this.products.filter(p => {
+        if (end !== null) return p.price >= start && p.price <= end;
+        return p.price >= start;
+      }).length;
+
+      if (count > 0) {
+        this.priceRanges.push({ start, end, count });
+      }
+    }
+  }
+
+  roundToNearest(value: number, base: number): number {
+    return Math.ceil(value / base) * base;
+  }
+
+  onPriceChange() {
+    console.log("onPriceChange...");
+    this.loading=true;
+
+    if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
+      console.log("No subcategories selected");
+      const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
+      this.subcategoryIds = allSubcategoryIds;
+     // this.maxValue = this.highestValue;
+    }
+
+
+    console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
+    console.log("this.selectedSubcategories:"+this.selectedSubcategories);
+        this.errorMessage = '';
+        // this.minValue = this.minPrice; 
+        // this.maxValue = this.maxPrice;
+        if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
+        } else {
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.selectedSubcategories, this.brandSearch);
+        }
+
+}
+
+  resetPrices() {
+    this.minPrice = this.priceOptions[0] || 0;
+    this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  }
+
+  filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
+    console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
+
+    this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
+      if(result && result.length > 0){
+        this.loading=false;
+        console.log("if because products are there..");
+      this.products = result;
+      this.dataSource.data = this.products;
+      console.log(`Filtered Products:`, result);
+      } else {
+        this.loading=false;
+        console.log("else because no products");
+        this.products=[];
+        this.noResponse ="No Products Available";
+
+        console.log("msg:"+this.noResponse);
+      }
+    });
+  }
+
+
+  onSubcategoryChange(subcategoryId: number, event: Event) {
+    const isChecked = (event.target as HTMLInputElement).checked;
+
+    if (isChecked) {
+      this.selectedSubcategories.push(subcategoryId); // Add if checked
+    } else {
+      this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subcategoryId); // Remove if unchecked
+    }
+
+    console.log("Selected Subcategories:", this.selectedSubcategories);
+
+    this.onPriceChange();
+  }
+
+onSearchChange(searchValue: string) {
+  console.log('Search Value:', searchValue);
+  this.onPriceChange();
+
+}
+
+clearFilters() {
+  this.minPrice = this.priceOptions[0] || 0;
+  this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  this.minValue = this.minPrice;
+  this.maxValue = this.maxPrice;
+  this.selectedSubcategories = []; // Clear selected subcategories
+  this.brandSearch = '';
+  this.errorMessage = '';
+
+  this.getAllActiveProducts();
+}
+
+onPriceRangeSelect(range: { start: number, end: number | null }) {
+  this.selectedPriceRange = range;
+
+  const selectedMin = range.start;
+  const selectedMax = range.end ?? 0;
+
+  console.log("Selected Price Range:", selectedMin, selectedMax);
+  // this.minPrice = selectedMin;
+  // this.maxPrice = selectedMax;
+
+  this.minValue = selectedMin;
+  this.maxValue = selectedMax;
+
+  this.onPriceChange();
+}
+
+applyFilter(event: Event) {
+  console.log("input:"+(event.target as HTMLInputElement).value.trim().toLowerCase());
+  this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  console.log("search:"+this.brandSearch);
+
+  this.filteredProducts = this.products.filter(product =>
+    product.productName && product.productName.toLowerCase().includes(this.brandSearch)
+  );
+  this.dataSource.data = this.filteredProducts;
+  if(this.brandSearch==''){
+
+  }
+}
+
+
+}

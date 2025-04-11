@@ -1,0 +1,194 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+}
+
+.hero-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero Text */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: sans-serif;
+  font-weight: 500;
+  font-size: 50px;
+}
+
+.hero-text span {
+  color: orange;
+  padding-left: 14px;
+}
+
+/* Data Recovery Text */
+.data-recvory-text {
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 50px;
+}
+
+/* Our Service Title */
+.our-service {
+  text-align: center;
+    padding-top: 70px;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 52px;
+    color :#FDB941;
+}
+
+/* Services Section */
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.services-card {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 400px;
+
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.services-card img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: cover;
+}
+
+.services-card div {
+  padding: 10px;
+  max-width: 180px;
+  height: auto;
+}
+
+.services-card div h3 {
+  font-family: sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 34px;
+  letter-spacing: 3%;
+}
+
+.services-card div p {
+  font-size: 14px;
+  line-height: 22px;
+  text-align: start;
+padding-top: 10px;
+}
+
+@media (max-width:1500px) and (min-width:1200px){
+  .services {
+    gap: 35px;
+    justify-content: center;
+    padding: 20px;
+    margin: 27px;
+  }
+  .services-card{
+    max-width: 400px;
+  }
+  .services-card img{
+      max-width: 150px;
+      height: 280px;
+   }
+   .services-card div {
+    padding: 20px;
+    max-width: 150px;
+    height:280px ;
+  }
+  .services-card div h3{
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .services-card div p {
+    font-family: sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 18px;
+
+  }
+  .our-service{
+    font-size: 37px;
+  }
+
+
+}
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero-text {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text {
+    font-size: 1.5rem;
+  }
+
+  .services {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .services-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-card img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .services-card div {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .services-card div p {
+    padding: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-text {
+    font-size: 0.8rem;
+  }
+
+  .data-recovery-text {
+    font-size: 1.2rem;
+    padding: 20px;
+  }
+
+  .our-service {
+    font-size: 1.7rem;
+  }
+
+  .services {
+    padding: 20px;
+  }
+}

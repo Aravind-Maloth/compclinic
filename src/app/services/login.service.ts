@@ -6,17 +6,17 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class LoginService {
-  private apiUrl = 'http://localhost:8080/api/admins'; // Replace with your backend API
+  private apiUrl =  'http://34.233.136.131:8080';
 
   constructor(private http: HttpClient) {}
 
   login(credentials: { email: string; password: string }): Observable<any> {
-    return this.http.post<any>(this.apiUrl, credentials);
+    return this.http.post<any>(`${this.apiUrl}/api/admins` , credentials);
   }
 
   changePassword(currentPassword: string, newPassword: string, createdBy: number): Observable<{ message: string }> {
     const body = { currentPassword, newPassword, createdBy };
-    return this.http.post<{ message: string }>(`${this.apiUrl}/changePassword`, body);
+    return this.http.post<{ message: string }>(`${this.apiUrl}/api/admins/changePassword`, body);
   }
 
   logout() {

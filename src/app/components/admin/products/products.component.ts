@@ -14,6 +14,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Console } from 'console';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
+import { StorageService } from '../../../services/StorageService.service';
+import { MatOptionModule } from '@angular/material/core';
+
 @Component({
   selector: 'app-products',
   standalone:true,
@@ -28,7 +31,8 @@ import { MatSort } from '@angular/material/sort';
         MatTableModule,
         MatDialogModule,
         MatSlideToggleModule,
-        MatPaginatorModule
+        MatPaginatorModule,
+        MatOptionModule
   ],
   templateUrl: './products.component.html',
   styleUrl: './products.component.css'
@@ -37,23 +41,26 @@ export class ProductsComponent implements OnInit{
   products: Product[] = [];
   displayedColumns: string[] = ['name', 'price', 'stock', 'productImage', 'actions'];
   dataSource = new MatTableDataSource<Product>();
+  filteredProducts: Product[] = [];
+  searchQuery: string = '';
+  selectedCategory: string = 'All';
+
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private productService: ProductService,public dialog: MatDialog) {}
+  constructor(private productService: ProductService,public dialog: MatDialog,private storage: StorageService) {}
 
   ngOnInit(): void {
     this.loadProducts();
-    
   }
 
   /** Fetch all products */
   loadProducts() {
     this.productService.getProducts().subscribe(
       (data) => {
-
-        this.products = data;  
-        this.dataSource.data = data; // ✅ Assign data to dataSource
+        this.products = data;
+        this.filteredProducts = [...this.products]; // Maintain a copy for filtering
+        this.dataSource.data = this.filteredProducts;
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
         console.log('data of products:'+this.products);
@@ -65,17 +72,48 @@ export class ProductsComponent implements OnInit{
   }
 
   applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.dataSource.filter = filterValue;
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
 
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage(); // ✅ Reset to first page after filtering
+    this.filteredProducts = this.products.filter(product =>
+      product.productName && product.productName.toLowerCase().includes(this.searchQuery)
+    );
+
+    this.dataSource.data = this.filteredProducts;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
     }
   }
 
+  clearSearch() {
+    this.searchQuery = ''; // Reset the input field
+    this.filteredProducts = this.products; // Reset to original data
+    this.dataSource.data = this.products;
+
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }
+
+  applyProductFilter() {
+    if (this.selectedCategory === 'All') {
+      this.filteredProducts = [...this.products]; // Show all products
+    } else {
+      const categoryIdNumber = Number(this.selectedCategory); // Convert to number
+      this.filteredProducts = this.products.filter(product =>
+        product.categoryId === categoryIdNumber
+      );
+    }
+    this.dataSource.data = this.filteredProducts;
+  }
+
+
+
+
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '400px'
+
+      // Add custom class for styling
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -87,52 +125,46 @@ export class ProductsComponent implements OnInit{
 
   getImageSrc(image: string | null): string {
     if (!image) {
-      return 'assets/default-image.png'; // ✅ Fallback image
+      return 'assets/defaultimg.png';
     }
     if (image.startsWith('http')) {
-      return image; // ✅ If it's already a URL, return as is.
+      return image;
     }
-    return `data:image/png;base64,${image}`; // ✅ Convert Base64 to image source
+    return `data:image/png;base64,${image}`;
   }
-  
-  
+
 
   openEditProductForm(product: Product) {
-    
     console.log('Opening edit product form:', product);
-  
+    const clonedProduct = structuredClone(product);
     const dialogRef = this.dialog.open(ProductFormComponent, {
-      width: '500px',
-     height: 'auto',  // Let height adjust dynamically
-    
-      disableClose: true,
 
-      data: product  // ✅ Pass the category object as data
+      disableClose: true,
+      data: clonedProduct
     });
-  
+
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadProducts(); // Refresh category list
+        this.loadProducts(); // Refresh product list
+
       }
     });
   }
-  
+
   onToggleStatus(product: Product) {
-    
-   
 
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
     console.log(`Updating product ${product.productId} status to: ${newStatus}`);
-
+    window.location.reload();
     this.productService.deleteProduct(product.productId, newStatus)
-        .subscribe(
-            () => {
-                product.updateProductStatus = newStatus;
-                console.log(`Product ${product.productId} status updated successfully!`);
-            },
-            (error) => console.error('Error updating product status', error)
-        );
-}
+      .subscribe(
+          () => {
+              product.updateProductStatus = newStatus;
+              console.log(`Product ${product.productId} status updated successfully!`);
+          },
+          (error) => console.error('Error updating product status', error)
+      );
+  }
 
 }

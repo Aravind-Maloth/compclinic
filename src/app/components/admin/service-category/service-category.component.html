@@ -1,0 +1,71 @@
+<div class="form-container">
+    <div class="banner-container">
+        <!-- <h2 class="banner-title">Add Service Type</h2> -->
+
+        <h2 *ngIf="isAddMode; else editMode" class="banner-title">Add Product Type</h2>
+      <ng-template #editMode>
+        <h2 class="banner-title" >Edit Product Tpye</h2>
+       </ng-template>
+
+      <div class="service-category-details">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Service Category Name</mat-label>
+          <input
+            matInput
+            type="text"
+            id="serviceCatName"
+            [(ngModel)]="serviceCatName"
+            name="serviceCatName"
+            placeholder="Enter service category name"
+            required
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea
+            matInput
+            id="description"
+            [(ngModel)]="description"
+            name="description"
+            placeholder="Enter description (optional)"
+            rows="4"
+          ></textarea>
+        </mat-form-field>
+      </div>
+
+
+      <div class="product-image-wrapper" *ngIf="serviceCatImage">
+        <img [src]="serviceCatImage" alt="Product Image" class="product-banner-img" />
+        <button type="button" mat-icon-button class="remove-btn" (click)="removeImage()">
+          <mat-icon fontSet="material-icons">close</mat-icon>
+        </button>
+      </div>
+
+
+        <div class="form-group">
+            <label for="bannerImage">Upload Banner Image</label>
+            <div class="file-upload">
+                <input type="file" id="bannerImage" (change)="onFileSelected($event)"
+                        accept=".png, .jpg, .jpeg">
+                <label for="bannerImage" class="file-btn">Choose File</label>
+                <span class="file-name">{{ selectedFileName || 'No File chosen' }}</span>
+            </div>
+            <small class="file-info">* Max 1 MB (PNG, JPG, JPEG only)</small>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </div>
+
+
+
+        <div class="button-group">
+          <button mat-raised-button color="primary" type="button" (click)="addService()">
+            {{ isAddMode ? "Save" : "Update" }}
+          </button>
+
+            <button  mat-raised-button color="warn" mat-button  (click)="closeDialog()" [disabled]="isLoading">Cancel</button>
+        </div>
+    </div>
+</div>

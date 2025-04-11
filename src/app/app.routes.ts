@@ -10,27 +10,42 @@ import { ProductsComponent } from './components/admin/products/products.componen
 import { CategoryFormComponent } from './components/admin/category-form/category-form.component';
 import { AdminLoginComponent } from './components/admin-login/admin-login.component';
 import { ChangepasswordComponent } from './components/admin/changepassword/changepassword.component';
+import { ProductListComponent } from './components/product-list/product-list.component';
+import { ProductDetailsComponent } from './components/product-details/product-details.component';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
+import { CartlistComponent } from './components/cartlist/cartlist.component';
+import { ServiceCategoryComponent } from './components/admin/service-category/service-category.component';
+import { AddServiceComponent } from './components/admin/add-service/add-service.component';
+import { ServiceCategoriesComponent } from './components/admin/service-categories/service-categories.component';
+import { SuccessComponent } from './components/success/success.component';
+import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
 
 export const routes: Routes = [
-
-    { path: '', component: HomeComponent },
-    { path: 'about-us', component: AboutusComponent },
-    { path: 'services', component: ServicesComponent }, 
-    { path: 'footer', component: FooterComponent },
-    { path: 'login', component:AdminLoginComponent },
-    
-    { 
-        path: 'admin', 
-        component: AdminDashboardComponent, 
-        children: [
-          { path: 'categories', component: CategoriesComponent },
-          {path:'category-form',component:CategoryFormComponent},
-          { path: 'subcategories', component: SubcategoriesComponent },
-          { path: 'products', component: ProductsComponent },
-          { path: 'change-password', component: ChangepasswordComponent }
-        ]
-      },
-      { path: '**', redirectTo: 'admin', pathMatch: 'full' }
-
-
+  { path: '', component: HomeComponent },
+  { path: 'product-list', component: ProductListComponent },
+  { path: 'product-details', component: ProductDetailsComponent },
+  { path: 'wishlist', component: WishlistComponent },
+  { path: 'cartlist', component: CartlistComponent },
+  { path: 'about-us', component: AboutusComponent },
+  { path: 'services', component: ServicesComponent },
+  { path: 'footer', component: FooterComponent },
+  { path: 'login', component: AdminLoginComponent },
+  { path: 'success', component: SuccessComponent },
+  
+  { path: 'checkout-new', component: CheckoutNewComponent },
+  {
+    path: 'admin',
+    component: AdminDashboardComponent,
+    children: [
+      { path: 'categories', component: CategoriesComponent },
+      { path: 'category-form', component: CategoryFormComponent },
+      { path: 'subcategories', component: SubcategoriesComponent },
+      { path: 'products', component: ProductsComponent },
+      { path: 'change-password', component: ChangepasswordComponent },
+     { path: 'service-category', component: ServiceCategoryComponent },
+     { path: 'service-categories', component: ServiceCategoriesComponent },
+      { path: 'add-service', component: AddServiceComponent },
+    ],
+  },
+  { path: '**', redirectTo: 'admin', pathMatch: 'full' },
 ];

@@ -31,7 +31,7 @@ export class ChangepasswordComponent implements OnInit{
     console.log("called///");
   }
 
-   
+
   changePasswordForm: FormGroup;
   //apiUrl = 'http://localhost:8080/api/admins/passwordChange';
 
@@ -51,8 +51,6 @@ export class ChangepasswordComponent implements OnInit{
   }
 
   changePassword() {
-
-    
     if (this.changePasswordForm.invalid) {
       alert('Please fill in all required fields.');
       return;
@@ -64,7 +62,7 @@ export class ChangepasswordComponent implements OnInit{
       this.errorMessage = 'New password and confirm password do not match.';
       return;
     }
-     
+
     this.loginService.changePassword(currentPassword, newPassword, 1).subscribe(
       (data) => {
         console.log("Success response:", data);
@@ -73,13 +71,13 @@ export class ChangepasswordComponent implements OnInit{
         if(data.message=="Password Updated Successfully..."){
           this.router.navigate(['/login']);
         }
-        
+
       },
       (error) => {
         console.log("Error response:", error);
         alert('Error occurred: ' + (error.error?.message || 'Unexpected error'));
       }
     );
-    
-  }    
+
+  }
 }

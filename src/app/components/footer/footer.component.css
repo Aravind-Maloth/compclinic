@@ -1,31 +1,125 @@
 .footer {
-    background-color: #0d0d0d;
-    padding: 40px 80px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+  background-image: url('/assets/imges/footer.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 0 0 60px;
+  max-height: 350px;
+  height: 100%;
 }
-.footer-column {
-    flex: 1;
-    min-width: 200px;
+
+
+.footer-cont {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 0 auto;
+  /* max-width: 1500px;  */
+  height: 100%;
+  width: 100%;
+  padding: 20px 80px 20px 20px;
+
 }
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap:15px;
+}
+.servic-footer-list{
+  display: flex;
+  flex-direction: column;
+
+}
+.footer-column h2{
+  padding-left: 20px;
+  padding-bottom: 10px;
+}
+ .footer-column h3{
+  padding-bottom: 10px;
+ }
+.service-footer-column{
+  display: flex;
+  flex-direction: column;
+
+}
+
+.footer-column img{
+  width: 100px;
+}
+
 .footer h3 {
-    color: #ffb800;
+  color: #ffa500; /* Golden yellow */
+  font-size: 19px;
 }
-.footer p, .footer a {
-    color: #fff;
-    text-decoration: none;
-    display: block;
-    margin: 5px 0;
+
+.footer a, .footer p {
+  color:white;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
 }
+
 .footer a:hover {
-    text-decoration: underline;
+  color: #fff;
 }
-.working-hours span {
-    color: #ffb800;
+
+.highlight {
+  color: #ffa500;
+  font-weight: bold;
 }
+
+.map {
+  width: 100%;
+  max-width: 150px;
+  border-radius: 8px;
+}
+
 .footer-bottom {
+  background-color: #000;
+  text-align: center;
+  padding: 10px;
+  font-size: 15px;
+  color: #ccc;
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .footer-cont {
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-cont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
     text-align: center;
-    padding: 20px;
-    background-color: #000;
+  }
+  .footer-column {
+    min-width: auto;
+    padding: 10px;
+  }
+  .map {
+    max-width: 120px;
+  }
+  .footer-bottom h2{
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-cont {
+    grid-template-columns: 1fr;
+  }
+  .footer-column {
+    text-align: center;
+  }
+  .map {
+    max-width: 100px;
+  }
 }

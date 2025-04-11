@@ -1,135 +1,302 @@
-
-
 <app-navbar></app-navbar>
-
+<!-- id="carouselExample"  -->
 <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
   <div class="carousel-inner">
+
     <div class="carousel-item active">
-      <img src="/Banner_01.jpg" class="d-block w-100" alt="Banner 1">
-      <div class="carousel-caption d-none d-md-block text-end">
-        <h2>Quality laptops,<span style="color: rgb(186, 186, 33);">Budget</span>-friendly Prices.</h2>
+      <img
+        src="./assets/imges/Banner_01.jpg"
+        class="d-block w-100"
+        alt="Banner 1"
+      />
+      <div class="carousel-caption " >
+        <h2>
+          Quality laptops,<br>
+          <span class="highlight">Budget</span>-friendly <br> prices.
+        </h2>
         <p>Save big, work smart, get laptop today!</p>
-        <a href="#" class="btn btn-warning">Shop now</a>
+        <a routerLink="/product-list" class="btn btn-light">Shop now</a>
       </div>
     </div>
+
     <div class="carousel-item">
-      <img src="/CompBanner.jpg" class="d-block w-100" alt="Banner 2">
-      <div class="carousel-caption d-none d-md-block text-end">
-        <h2>Data Recovery<span style="color: rgb(186, 186, 33);"> Solutions</span></h2>
+      <img
+        src="./assets/imges/CompBanner.jpg"
+        class="d-block w-100"
+        alt="Banner 2"
+      />
+      <div class="carousel-caption carousal2 ">
+        <h2 class="data-recvery-banner-text">
+          Data  <span class="highlight"> Recovery</span>  <br>
+           Solutions
+        </h2>
         <p>We recover data from all types of Media</p>
-        <a href="#" class="btn btn-warning">Shop now</a>
+        <a routerLink="/datarecovery" class="btn btn-light">View now</a>
       </div>
     </div>
-    
+
      <!-- <div class="carousel-item">
       <img src="/Banner_01.jpg" class="d-block w-100" alt="Banner 3">
     </div> -->
   </div>
 
-  <!-- Previous & Next Buttons -->
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
+  <div class="carousel-controls">
+    <!-- Previous & Next Buttons -->
+    <button
+      class="carousel-control-prev"
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide="prev"
+    >
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button
+      class="carousel-control-next"
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide="next"
+    >
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
   </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
+
+  </div>
 
   <!-- Carousel Indicators -->
   <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide-to="0"
+      class="active"
+      aria-label="Slide 1"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide-to="1"
+      aria-label="Slide 2"
+    ></button>
+    <!-- <button
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide-to="2"
+      aria-label="Slide 3"
+    ></button> -->
   </div>
 </div>
 
-<div class="heading">Our Products</div>
+<div class="heading" (click)="ngOnInit()">Our Products</div>
+
+<!-- <div class="category-container">
+  <div
+    *ngFor="let category of categories"
+    [id]="category.categoryName"
+    class="category"
+    (click)="setActiveCategory(category.categoryId!)"
+    [class.underline]="category.categoryId === activeCategoryId"
+  >
+    {{ category.categoryName }}
+  </div>
+</div> -->
+
+<!-- this is my new category filter code -->
 
 
+
+<div class="category-names-header">
+  <div *ngFor="let item of categoryProductMap" class="category-heading-row " [attr.id]="'category-' + item.category.categoryId" >
+    <div *ngIf="item.products.length > 0">
+      <h2 class="category-names"  *ngIf="item.category?.categoryId"
+      (click)="scrollToCategory(item.category.categoryId)"
+      > {{ item.category.categoryName }}</h2>
+    </div>
+  </div>
+
+</div>
+<!-- Category Filter Section -->
 <div class="category-container">
-  <div id="mobiles" class="category" onclick="setActiveCategory('mobiles')">Mobiles</div>
-  <div id="laptop" class="category" onclick="setActiveCategory('laptop')">Laptop</div>
-  <div id="desktop" class="category" onclick="setActiveCategory('desktop')">Desktop</div>
-  <div id="tab" class="category" onclick="setActiveCategory('tab')">Tab</div>
-  <div id="cpu" class="category" onclick="setActiveCategory('cpu')">CPU</div>
-</div>
+  <!-- <div
+    *ngFor="let category of categories"
+    class="category"
+    (click)="setActiveCategory(category.categoryId!)"
+    [class.active-category]="category.categoryId === activeCategoryId"
+  >
+    {{ category.categoryName }}
+  </div> -->
 
-<!-- static produts cards -->
-<div class="product-grid">
-  <div class="product-card" *ngFor="let product of products">
-    <!-- Love Icon (Top Right) -->
-    <div class="love-icon">
-      <mat-icon>favorite_border</mat-icon>
+  <div class="loader-container" *ngIf="isLoading">
+    <div class="loader"></div>
+  </div>
+
+
+
+  <div *ngFor="let item of categoryProductMap" class="category-group " >
+    <div *ngIf="item.products.length > 0">
+    <h2 class="category-title">{{ item.category.categoryName }}</h2>
+
+    <div class="product-grid ">
+      <div
+        class="product-card"
+        *ngFor="let product of getDisplayProducts(item)">
+
+        <!-- Wishlist Icon -->
+        <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </div>
+
+        <!-- Product Image -->
+        <div class="product-image" (click)="goToProductDetails(product.productId)">
+          <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
+        </div>
+
+        <!-- Description -->
+        <div class="product-description">
+          <h3 (click)="goToProductDetails(product.productId)">
+            {{ product.productName }}
+          </h3>
+          <p [innerHTML]="product.shortDescription"></p>
+          <h4>${{ product.price }}</h4>
+        </div>
+
+        <!-- Buttons -->
+        <div class="product-buttons">
+          <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+          <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
+            <mat-icon>shopping_cart</mat-icon>
+          </button>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Product Image -->
-    <div class="product-image">
-      <img [src]="product.image" alt="Product Image">
-    </div>
-
-    <!-- Description -->
-    <div class="product-description">
-      <h3>{{ product.name }}</h3>
-      <p>{{ product.description }}</p>
-      <h4>${{ product.price }}</h4>
-    </div>
-
-    <!-- Buttons (Buy Now & Cart) -->
-    <div class="product-buttons">
-      <button mat-button class="buy-now">Buy Now</button>
-      <button mat-icon-button class="cart-button">
-        <mat-icon>shopping_cart</mat-icon>
+    <!-- More Button -->
+    <!-- <div class="more-button" *ngIf="shouldShowMore(item)">
+      <button mat-raised-button color="primary" (click)="expandCategory(item.category.categoryId)">
+        More
       </button>
+    </div> -->
+    <div class="more-button">
+      <button mat-raised-button color="primary" *ngIf="shouldShowMore(item) && item.category?.categoryId !== undefined" (click)="goToProductPage(item.category.categoryId)">
+       More {{ item.category.categoryName }}
+      </button>
+
     </div>
   </div>
+
+
+
+
+
+
+
 </div>
 
- <!-- static products end -->
 
-<div class="cta-section">
-  <p>Computer Clinic is your local one-stop computer repair shop. Need new software, or an entirely new system? Computer Clinic is your local one-stop computer repair shop. How about data recovery or an Xbox repaired? We specialize in building and repairing customized computers, Computer Clinic is your local one-stop computer repair shop.</p>
-  
-</div>
 
+
+<!-- static products end -->
+
+<!-- <div class="cta-section">
+  <p>
+    Computer Clinic is your local one-stop computer repair shop. Need new software, or an entirely new system? Computer Clinic is your local one-stop computer repair shop. How about data recovery or an Xbox repaired? We specialize in building and repairing customized computers, Computer Clinic is your local one-stop computer repair shop.
+  </p>
+</div> -->
+<hr class="product-details-hr">
 <div class="heading">Our Services</div>
-<p style="color: black; text-align: center;">Computer Clinic is Your Local One-shop Computer Repair Shop </p>
+<p style="color: black; text-align: center">
+  Computer Clinic is Your Local One-stop Computer Repair Shop
+</p>
 
 <!-- Service Cards -->
 <div class="services-grid">
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="/img_14.jpg" alt="Laptop Repair">
-      <h3>Data Recovery</h3>
-      <p style="color: black;background-color: rgb(215, 215, 20);">We’ve recovered from all types of deleted, corrupt, missing, or inaccessible data loss quickly and securely and will have you back up and running in no time.</p>
-    </mat-card-content>
-  </mat-card>
+   <div class="home-img-card-cont">
+       <div class="img-card">
+         <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
+       </div>
+       <div class="card-data">
+          <h2>Desktop/Laptops Repairs </h2>
+          <p >
+            Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
+          </p>
+          <div class="read-more-cont">
+          <p class="read-more">
+            <a [routerLink]="'/desktoprep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+          </p>
+          </div>
+       </div>
+   </div>
 
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="/img_15.jpg" alt="Desktop Services">
-      <h3>IPAD/Mac Repair</h3>
-      <p style="color: black;background-color: rgb(215, 215, 20);">Looking for a reliable and authentic Iphone service center in your Town? You have come to right place. Computer Clinic is the best service center for Iphone repairs located in New Jersey</p>
-    </mat-card-content>
-  </mat-card>
+   <div class="home-img-card-cont">
+    <div class="img-card">
+      <img src="./assets/imges/img_15.jpg" alt="Desktop Services" />
+    </div>
+    <div class="card-data">
+       <h2>IPAD/Mac Repair</h2>
+       <p >
+        Looking for a reliable and authentic Iphone service center in your Town?
+        You have come to right place. Computer Clinic is the best service center
+        for Iphone repairs located in New Jersey
+       </p>
+       <div class="read-more-cont">
+           <p class="read-more">
+            <a [routerLink]="'/ipadrep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+      </div>
+       </div>
+  </div>
 
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="/img_16.jpg" alt="CPU Repairs">
-      <h3>CPU Repairs</h3>
-      <p style="color: black;background-color: rgb(215, 215, 20);">offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.</p>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="service-card">
-    <mat-card-content>
-      <img src="/img_17.jpg" alt="Data Recovery">
-      <h3>Desktop/Laptop Repair</h3>
-      <p style="color: black;background-color: rgb(215, 215, 20);">Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. 
-        Most important we guarantee our work!</p>
-    </mat-card-content>
-  </mat-card>
+  <div class="home-img-card-cont">
+    <div class="img-card">
+      <img src="./assets/imges/img_14.jpg" alt="Data Recovery" />
+    </div>
+    <div class="card-data">
+       <h2>Data Recovery</h2>
+       <p >
+         We’ve recovered from all types of deleted, corrupt, missing, or
+         inaccessible data loss quickly and securely and will have you back up
+         and running in no time.
+       </p>
+       <div class="read-more-cont">
+        <p class="read-more">
+          <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+       </div>
+    </div>
 </div>
 
+<div class="home-img-card-cont">
+  <div class="img-card">
+    <img src="./assets/imges/img_16.jpg" alt="Data Recovery" />
+  </div>
+  <div class="card-data">
+     <h2>Networking</h2>
+     <p >
+      offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.
+     </p>
+     <div class="read-more-cont">
+     <p class="read-more">
+      <a [routerLink]="'/networkservice'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+    </p>
+    </div>
+  </div>
+</div>
+
+
+
+
+</div>
 
 <app-footer></app-footer>
