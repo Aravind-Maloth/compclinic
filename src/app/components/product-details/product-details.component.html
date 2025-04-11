@@ -68,7 +68,8 @@
       <h6 class="fw-bold mt-3">Specifications</h6>
 
       <!-- General Section -->
-     <p>{{product?.description}}</p>
+      <div [innerHTML]="product?.description"></div>
+
 
 
 
@@ -125,13 +126,13 @@
 
           <!-- Product Image -->
           <div class="product-image" (click)="goToProductDetails(product.productId)">
-            <img [src]="getImageSrc(product.productImage)" alt="Product Image" />
+            <img [src]="getImageSrc(product.imageUrls?.[0])" alt="Product Image" />
           </div>
 
           <!-- Description -->
           <div class="product-description">
             <h3 class="productNameText" (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-            <p class="description">{{ product.description }}</p>
+            <p class="description">{{ product.shortDescription}}</p>
             <h4 class="priceText">${{ product.price }}</h4>
           </div>
 

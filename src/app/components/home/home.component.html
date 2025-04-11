@@ -103,6 +103,18 @@
 
 <!-- this is my new category filter code -->
 
+
+
+<div class="category-names-header">
+  <div *ngFor="let item of categoryProductMap" class="category-heading-row " [attr.id]="'category-' + item.category.categoryId" >
+    <div *ngIf="item.products.length > 0">
+      <h2 class="category-names"  *ngIf="item.category?.categoryId"
+      (click)="scrollToCategory(item.category.categoryId)"
+      > {{ item.category.categoryName }}</h2>
+    </div>
+  </div>
+
+</div>
 <!-- Category Filter Section -->
 <div class="category-container">
   <!-- <div
@@ -114,17 +126,20 @@
     {{ category.categoryName }}
   </div> -->
 
-  <!-- <div class="loader-container" *ngIf="isLoading">
+  <div class="loader-container" *ngIf="isLoading">
     <div class="loader"></div>
-  </div> -->
+  </div>
 
-  <div *ngFor="let item of categoryProductMap" class="category-group ">
+
+
+  <div *ngFor="let item of categoryProductMap" class="category-group " >
+    <div *ngIf="item.products.length > 0">
     <h2 class="category-title">{{ item.category.categoryName }}</h2>
 
     <div class="product-grid ">
       <div
         class="product-card"
-        *ngFor="let product of products">
+        *ngFor="let product of getDisplayProducts(item)">
 
         <!-- Wishlist Icon -->
         <div
@@ -174,22 +189,18 @@
       </button>
     </div> -->
     <div class="more-button">
-      <button mat-raised-button color="primary" *ngIf="item.category?.categoryId !== undefined" (click)="goToProductPage(item.category.categoryId)">
-       More
+      <button mat-raised-button color="primary" *ngIf="shouldShowMore(item) && item.category?.categoryId !== undefined" (click)="goToProductPage(item.category.categoryId)">
+       More {{ item.category.categoryName }}
       </button>
 
     </div>
-
   </div>
 
 
-  <!-- Loader -->
-  <div class="loader-container" *ngIf="isLoading">
-    <div class="loader"></div>
-  </div>
 
 
-<!-- Loader -->
+
+
 
 </div>
 

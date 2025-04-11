@@ -11,6 +11,8 @@ import { Category, CategoryService } from '../../services/category.service';
 import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ViewportScroller } from '@angular/common';
+
 
 @Component({
   selector: 'app-home',
@@ -44,10 +46,12 @@ export class HomeComponent implements OnInit {
     private categoryService: CategoryService,
     private router: Router,
     private storageService: StorageService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private viewportScroller: ViewportScroller,
   ) {}
 
   ngOnInit(): void {
+    this.viewportScroller.scrollToPosition([0, 0]);
     this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
@@ -79,6 +83,7 @@ export class HomeComponent implements OnInit {
       }
     });
   }
+
 
   // (Other methods like wishlist, addToCart, image error etc. remain the same)
 
@@ -135,8 +140,24 @@ export class HomeComponent implements OnInit {
 
     if (productIds.includes(productId)) {
       productIds = productIds.filter(id => id !== productId); // remove if exists
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
     } else {
       productIds.push(productId); // add if not exists
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']); // Navigate to wishlist on action click
+    });
     }
 
     this.storageService.set('wishlist', JSON.stringify(productIds));
@@ -262,20 +283,23 @@ setActiveCategory(categoryId: number) {
     // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Show snackBar with "View Cart" action
-  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
-    duration: 5000,
-    horizontalPosition: 'center',
-    verticalPosition: 'top',
-    panelClass: ['snackbar-success']
-  });
+    // ✅ Update the cart count immediately
+    this.storageService.updateCartCount();
 
-  // Handle "View Cart" click
-  snackBarRef.onAction().subscribe(() => {
-    this.router.navigate(['cartlist']);
-  });
-    // this.router.navigate(['cartlist']); // Only if you want immediate navigation
+    // Show snackBar with "View Cart" action
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    // Handle "View Cart" click
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['cartlist']);
+    });
   }
+
 
 
 
@@ -305,8 +329,8 @@ getDisplayProducts(item: any): any[] {
 
 // Check if "More" button should be shown
 shouldShowMore(item: any): boolean {
-  console.log("items:", item);
-  console.log("Category:", item?.category?.categoryId, "Products count:", item?.products?.length);
+  console.log("product length :", item.products.length);
+  // console.log("Category:", item?.category?.categoryId, "Products count:", item?.products?.length);
 
   const categoryId = item.category.categoryId;
   return item.products.length > 8;
@@ -321,6 +345,15 @@ shouldShowMore(item: any): boolean {
 // }
 
 
+
+scrollToCategory(categoryId?: number): void {
+  if (!categoryId) return; // Skip if undefined
+
+  const element = document.getElementById(`category-${categoryId}`);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
 
 
 
