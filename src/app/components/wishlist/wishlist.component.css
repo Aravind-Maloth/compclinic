@@ -1,16 +1,14 @@
 /* Product Grid */
 .product-grid {
   display: flex;
+  width: 100%;
   flex-wrap: wrap;
   gap: 40px;
   justify-content: center;
   padding: 50px;
 }
 
-.product-item {
-  flex: 1 1 calc(25% - 20px); /* 4 columns by default */
-  max-width: calc(25% - 20px);
-}
+
 
 /* Product Card */
 .product-card {

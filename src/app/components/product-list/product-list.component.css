@@ -10,6 +10,7 @@
 
 /* Filter Sidebar */
 
+
 .filter-sidebar {
   width: 250px;
   border-radius: 8px;
@@ -25,10 +26,11 @@
 .product-grid {
   display: flex;
   flex-wrap: wrap;
-   gap:20px;
+  gap: 20px;
   padding: 20px;
+  flex: 1;
+  min-width: 0;
 }
-
 /* Product Card */
 .product-card {
   display: flex;
@@ -57,7 +59,10 @@
   margin-top: auto; /* Pushes the buttons to the bottom */
 }
 
-
+.sidebar-hr{
+  padding: 5px;
+ margin: 0;
+}
 .product-card:hover {
   transform: translateY(-5px);
 }
@@ -161,19 +166,39 @@
 
 .product-list-container{
   display: flex;
-  gap:120px;
-margin: 50px;
+  align-items: flex-start;
+  gap:60px;
+margin: 10px;
+padding: 20px;
+width: 100%;
+
 }
 
 .sidebar {
-  width: 100%;
-  max-width: 300px;
-  padding: 20px 50px 20px 30px;
-  margin-left: 20px;
-
+  position: sticky; /* or use 'fixed' if you want it to stay always visible */
+  top: 20px;
+  width: 250px;
+  height: fit-content;
+  border-radius: 8px;
   background: #fff;
-  border-right: 1px solid #ddd;
-  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  z-index: 10;
+  max-height: 100vh;             /* Full height of the viewport */
+  overflow-y: auto;          /* Enable vertical scrollbar when needed */
+
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #64646480; /* same gray with 50% opacity using hex */
+}
+
+.price-section{
+ padding-left: 13px;
+ display: flex;
+ flex-direction: column;
+ gap:7px;
 }
 
 .breadcrumb {
@@ -185,7 +210,6 @@ margin: 50px;
 .filter-section {
 
   padding-bottom: 10px;
-  padding-top: 20px;
   margin-bottom: 10px;
 }
 .filter-header {
@@ -195,11 +219,10 @@ margin: 50px;
 }
 .filter-section h4 {
   font-size: 20px;
-  margin: 10px 0;
   font-weight: bold;
 }
 .filter-section input{
-  padding: 10px;
+  padding: 6px;
 }
 .search-box {
   max-width: 250px;
@@ -207,7 +230,7 @@ margin: 50px;
   padding: 5px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  margin-bottom: 20px;
+  margin-bottom: 5px;
 }
 
 ul {
@@ -219,7 +242,6 @@ li {
   display: flex;
   align-items: center;
   gap:2px;
-  justify-content: space-between;
   margin: 5px 0;
 }
 
@@ -294,22 +316,26 @@ select {
   flex-direction: column; /* Stack elements properly */
   align-items: flex-start; /* Align error text properly */
 }
-
+.clear-filters-container{
+  text-align: center;
+  padding: 30px
+}
 .clear-filters-btn {
-  background-color: #f5f7fa; /* Light gray background */
+  background-color: #FDB941; /* Light gray background */
   color: #1f355e; /* Dark navy text */
   padding: 8px 16px;
   border: 1px solid #e0e4e8; /* Subtle border */
   border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   transition: background 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .clear-filters-btn:hover {
-  background-color: #e0e4e8; /* Slightly darker gray */
+  background-color: #f6f9fc; /* Slightly darker gray */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
 }
 
 .clear-filters-btn:active {

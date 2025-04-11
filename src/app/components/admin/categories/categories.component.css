@@ -178,3 +178,19 @@ mat-select {
   border-color: #fdb941;
 } */
 
+
+/* styles.css or styles.scss */
+.tooltip .tooltip-inner {
+  background-color: #343a40; /* Dark background */
+  color: #fff;               /* White text */
+  font-size: 14px;           /* Adjust text size */
+  padding: 8px 12px;         /* Add padding */
+  border-radius: 8px;        /* Rounded corners */
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+/* Optional: Customize the arrow */
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+  border-top-color: #343a40;
+}
+
