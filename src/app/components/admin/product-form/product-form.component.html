@@ -64,28 +64,33 @@
              required />
     </mat-form-field>
 
-    <div>
-      <!-- <label for="">Specifications</label> -->
+<div [formGroup]="productForm">
+ <p class="specifications">Specifications</p>
+ 
+<editor 
+  formControlName="description"
+  class="editor"
+  [init]="tinymceConfig">
+</editor>
 
-    <p class="specifications">Specifications</p>
-      <editor class="editor" [init]="{
-        height:300,
-        menubar:false,
-        branding: false,
-        plugins:'list link image table code',
-        toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent',
-        statusbar: false,
-       }" formControlName="description" required>
-      </editor>
+<div *ngIf="charExceeded" style="color: red; margin-top: 5px;">
+  Restricted to 400 characters.
+</div>
 
-    </div>
+<p style="margin-top: 5px;">
+  {{ cleanEditorContentLength }}/400 characters used
+</p>
+</div>
+
+
+   <!-- end of tymc editor  -->
 
     <mat-form-field appearance="outline">
       <mat-label>Price</mat-label>
       <input
         matInput
         type="text"
-        inputmode="decimal"
+        inputmode="decimal"zz
         formControlName="price"
         (keypress)="restrictPriceInput($event)"
         (input)="sanitizeInput('price')"

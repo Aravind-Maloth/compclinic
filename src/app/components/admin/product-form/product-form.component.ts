@@ -30,6 +30,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditorModule , TINYMCE_SCRIPT_SRC} from '@tinymce/tinymce-angular';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ReactiveFormsModule } from '@angular/forms';
+import tinymce from 'tinymce';
 
 
 @Component({
@@ -82,6 +83,13 @@ export class ProductFormComponent implements OnInit {
  imageUrlNames: string[] = [];
  removedImages: string[] = [];
  previewUrls: string[] = [];
+ maxChars = 400;
+ editorContent: string = '';
+cleanEditorContentLength: number = 0;
+charExceeded: boolean = false;
+charLimitError: string = '';
+private charLimitErrorTimer: any = null;
+parsedKeyValuePairs: { key: string, value: string }[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -166,7 +174,26 @@ console.log("categoryId Value:"+this.categoryId);
 
     console.log("IU:"+this.imageUrls);
   }
-
+  // onEditorContentChange(content: Event): void {
+  //   const maxLength = 400;
+  //   console.log(content);
+    
+  //   const plainText = this.stripHtml('');
+   
+  //   if (plainText.length > maxLength) {
+  //     const trimmedText = plainText.substring(0, maxLength);
+  //     const editorInstance = tinymce.activeEditor;
+  //     if (editorInstance) {
+  //       editorInstance.setContent(trimmedText); // Set trimmed content
+  //     }
+  //   }
+  // }
+   
+  // stripHtml(html: string): string {
+  //   const div = document.createElement('div');
+  //   div.innerHTML = html;
+  //   return div.textContent || div.innerText || '';
+  // }
   onCategoryChange(categoryId: any) {
     if (!categoryId || categoryId === '0') {
       this.subcategories = []; // Clear subcategories if invalid category
@@ -482,10 +509,10 @@ console.log("categoryId Value:"+this.categoryId);
               this.loading = false;
               console.log(data);
               this.snackBar.open('Product  Added Successfully!', 'Close', {
-                duration: 3000, // Auto close after 3 sec
-                horizontalPosition: 'center', // Center horizontally
-                verticalPosition: 'top', // Center vertically
-                panelClass: ['snackbar-success'] // Custom styling (Optional)
+                duration: 3000, 
+                horizontalPosition: 'center', 
+                verticalPosition: 'top', 
+                panelClass: ['snackbar-success'] 
               });
               this.dialogRef.close(true);
 
@@ -498,18 +525,18 @@ console.log("categoryId Value:"+this.categoryId);
               if(errorMessage === 'Product already exists'){
                 console.log("if");
                 this.snackBar.open('Product already exists!', 'Close', {
-                 // Auto close after 3 sec
-                  horizontalPosition: 'center', // Center horizontally
-                  verticalPosition: 'top', // Center vertically
-                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                
+                  horizontalPosition: 'center',
+                  verticalPosition: 'top', 
+                  panelClass: ['snackbar-success'] 
                 });
               } else {
                 console.log("else");
                  this.snackBar.open(errorMessage, 'Close', {
-                  // Auto close after 3 sec
-                  horizontalPosition: 'center', // Center horizontally
-                  verticalPosition: 'top', // Center vertically
-                  panelClass: ['snackbar-success'] // Custom styling (Optional)
+                 
+                  horizontalPosition: 'center',
+                  verticalPosition: 'top', 
+                  panelClass: ['snackbar-success'] 
                 });
                 this.dialogRef.close(true);
             }
@@ -534,21 +561,21 @@ console.log("categoryId Value:"+this.categoryId);
           if(errorMessage === 'Product already exists'){
             console.log("if");
             this.snackBar.open('Product  Already Exist !', 'Close', {
-             // Auto close after 3 sec
-              horizontalPosition: 'center', // Center horizontally
-              verticalPosition: 'top', // Center vertically
+             
+              horizontalPosition: 'center',
+              verticalPosition: 'top', 
               panelClass: ['snackbar-success']
               });
           } else {
             console.log("else");
-            //  alert(errorMessage);
+          
             this.snackBar.open('Product  Updated Successfully!', 'Close', {
-              duration: 3000, // Auto close after 3 sec
-              horizontalPosition: 'center', // Center horizontally
-              verticalPosition: 'top', // Center vertically
-              panelClass: ['snackbar-success'] // Custom styling (Optional)
+              duration: 3000, 
+              horizontalPosition: 'center', 
+              verticalPosition: 'top',
+              panelClass: ['snackbar-success']
             }).afterDismissed().subscribe(() => {
-              window.location.reload(); // ✅ Will reload after snackbar disappears
+              window.location.reload(); 
             
             });
             this.dialogRef.close(true);
@@ -572,4 +599,146 @@ console.log("categoryId Value:"+this.categoryId);
       })
     );
   }
+
+ 
+ 
+  get descriptionControl() {
+    return this.productForm.get('description');
+  }
+  
+  onEditorInput(content: string): void {
+    this.editorContent = content;
+   
+  
+    const plainText = content.replace(/<[^>]+>/g, '');
+    this.cleanEditorContentLength = plainText.length;
+    this.charExceeded = this.cleanEditorContentLength > 400;
+   
+    if (!this.charExceeded) {
+      this.charLimitError = '';
+    }
+   
+    this.parseKeyValuePairs(plainText);
+  }
+   
+ 
+  parseKeyValuePairs(text: string) {
+    const regex = /([^:]+):([^:]+)(?=\s|$)/g;
+    const result: { key: string, value: string }[] = [];
+   
+    let match;
+    while ((match = regex.exec(text)) !== null) {
+      result.push({
+        key: match[1].trim(),
+        value: match[2].trim()
+      });
+    }
+   
+    this.parsedKeyValuePairs = result;
+  }
+   
+  tinymceConfig: any = {
+    height: 300,
+    menubar: false,
+    branding: false,
+    plugins: 'list link image table code',
+    toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent',
+    statusbar: false,
+    setup: (editor: any) => {
+      const allowedKeys = [
+        'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+        'Tab', 'Control', 'Meta', 'Shift', 'Alt', 'Escape'
+      ];
+   
+      editor.on('keydown', (e: KeyboardEvent) => {
+        const content = editor.getContent({ format: 'text' });
+        const length = content.length;
+   
+        if (length >= 400 && !allowedKeys.includes(e.key)) {
+          e.preventDefault(); // Block extra typing
+        }
+      });
+   
+      editor.on('paste', (e: ClipboardEvent) => {
+
+        e.preventDefault();
+       
+        const currentContent = editor.getContent({ format: 'text' });
+      
+        const currentLength = currentContent.length;
+      
+        const pasteText = e.clipboardData?.getData('text/plain') || ''; // use plain text
+      
+        const remainingLength = 399 - currentLength;
+       
+      
+        const allowedText = pasteText.substring(0, Math.max(0, remainingLength));
+       
+      
+        const safeHtml = allowedText
+      
+          .replace(/&/g, '&amp;') 
+      
+          .replace(/</g, '&lt;')
+      
+          .replace(/>/g, '&gt;')
+      
+          .replace(/\r?\n/g, '<br>'); 
+       
+        if (safeHtml.length > 0) {
+      
+          editor.insertContent(safeHtml);
+      
+        }
+       
+      
+      
+        if (pasteText.length > allowedText.length || remainingLength <= 0) {
+      
+          this.charLimitError = 'Only first 400 characters were added.';
+      
+          if (this.charLimitErrorTimer) clearTimeout(this.charLimitErrorTimer);
+      
+          this.charLimitErrorTimer = setTimeout(() => {
+      
+            this.charLimitError = '';
+      
+          }, 3000);
+      
+        }
+       
+        setTimeout(() => {
+      
+          const updatedContent = editor.getContent({ format: 'text' });
+      
+          const plainText = updatedContent.replace(/<[^>]+>/g, '');
+      
+          const trimmed = plainText.substring(0, 400);
+      
+          this.cleanEditorContentLength = trimmed.length;
+      
+          this.charExceeded = this.cleanEditorContentLength >= 400;
+      
+          this.parseKeyValuePairs(trimmed);
+      
+        });
+      
+      });
+      
+       
+   
+      editor.on('input', () => {
+        const content = editor.getContent({ format: 'text' });
+        const length = content.length;
+        this.cleanEditorContentLength = length;
+        this.charExceeded = length >= 400;
+        if (!this.charExceeded) {
+          this.charLimitError = '';
+        }
+        this.parseKeyValuePairs(content);
+      });
+    }
+  };
+
+
 }
