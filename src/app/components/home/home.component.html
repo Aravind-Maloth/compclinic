@@ -103,6 +103,18 @@
 
 <!-- this is my new category filter code -->
 
+
+
+<div class="category-names-header">
+  <div *ngFor="let item of categoryProductMap" class="category-heading-row " [attr.id]="'category-' + item.category.categoryId" >
+    <div *ngIf="item.products.length > 0">
+      <h2 class="category-names"  *ngIf="item.category?.categoryId"
+      (click)="scrollToCategory(item.category.categoryId)"
+      > {{ item.category.categoryName }}</h2>
+    </div>
+  </div>
+
+</div>
 <!-- Category Filter Section -->
 <div class="category-container">
   <!-- <div
@@ -114,17 +126,20 @@
     {{ category.categoryName }}
   </div> -->
 
-  <!-- <div class="loader-container" *ngIf="isLoading">
+  <div class="loader-container" *ngIf="isLoading">
     <div class="loader"></div>
-  </div> -->
+  </div>
 
-  <div *ngFor="let item of categoryProductMap" class="category-group ">
+
+
+  <div *ngFor="let item of categoryProductMap" class="category-group " >
+    <div *ngIf="item.products.length > 0">
     <h2 class="category-title">{{ item.category.categoryName }}</h2>
 
     <div class="product-grid ">
       <div
         class="product-card"
-        *ngFor="let product of products">
+        *ngFor="let product of getDisplayProducts(item)">
 
         <!-- Wishlist Icon -->
         <div
@@ -173,22 +188,19 @@
         More
       </button>
     </div> -->
-    <div class="more-button" *ngIf="shouldShowMore(item)">
-      <button mat-raised-button color="primary" [routerLink]="['/product-list']">
-        More
+    <div class="more-button">
+      <button mat-raised-button color="primary" *ngIf="shouldShowMore(item) && item.category?.categoryId !== undefined" (click)="goToProductPage(item.category.categoryId)">
+       More {{ item.category.categoryName }}
       </button>
+
     </div>
-
   </div>
 
 
-  <!-- Loader -->
-  <div class="loader-container" *ngIf="isLoading">
-    <div class="loader"></div>
-  </div>
 
 
-<!-- Loader -->
+
+
 
 </div>
 
@@ -219,10 +231,11 @@
           <p >
             Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
           </p>
+          <div class="read-more-cont">
           <p class="read-more">
             <a [routerLink]="'/desktoprep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
           </p>
-
+          </div>
        </div>
    </div>
 
@@ -237,9 +250,11 @@
         You have come to right place. Computer Clinic is the best service center
         for Iphone repairs located in New Jersey
        </p>
+       <div class="read-more-cont">
            <p class="read-more">
             <a [routerLink]="'/ipadrep'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
         </p>
+      </div>
        </div>
   </div>
 
@@ -254,10 +269,11 @@
          inaccessible data loss quickly and securely and will have you back up
          and running in no time.
        </p>
-       <p class="read-more">
-         <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
-       </p>
-
+       <div class="read-more-cont">
+        <p class="read-more">
+          <a [routerLink]="'/datarecovery'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
+        </p>
+       </div>
     </div>
 </div>
 
@@ -270,9 +286,11 @@
      <p >
       offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.
      </p>
+     <div class="read-more-cont">
      <p class="read-more">
       <a [routerLink]="'/networkservice'">Read more<i class='fas fa-angle-double-right arrow-icon'></i></a>
     </p>
+    </div>
   </div>
 </div>
 

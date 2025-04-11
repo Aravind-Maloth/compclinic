@@ -81,7 +81,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
     if (this.subCategory.length > 0) {
       this.filterSubcat = this.subCategory.filter(subcCats =>
         subcCats.subcategoryName && subcCats.subcategoryName.toLowerCase().includes(this.searchQuery)
-      ); 
+      );
 
       this.dataSource.data = [...this.filterSubcat]; // Ensure change detection
     }
@@ -126,14 +126,14 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   onToggleStatus(subcategory: Subcategory) {
     // Toggle the status
     subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
-
+    window.location.reload();
     // Send the entire subcategory object to the backend
     this.subcategoryService.updatecategoryStatus(subcategory)
       .subscribe(
         (response) => {
           console.log('Status updated successfully:', response);
 
-          // ✅ Re-sort the table after toggling
+          //  Re-sort the table after toggling
           this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
         },
         (error) => {

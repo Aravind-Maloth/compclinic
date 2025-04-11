@@ -43,19 +43,22 @@ export class NavbarComponent {
 
   ngOnInit(): void {
     this.isOnWishlistPage = this.router.url.includes('wishlist');
-    this.updateCartCount();
+    this.storageService.cartCount$.subscribe(count => {
+      this.cartCount = count;
+    });
+    // this.updateCartCount();
   }
 
-  updateCartCount(): void {
-    const storedProductIds = this.storageService.get('productids');
-    if (storedProductIds) {
-      const productIds: number[] = JSON.parse(storedProductIds);
-      this.cartCount = productIds.length;
-    } else {
-      this.cartCount = 0;
-    }
-  }
-  
+  // updateCartCount(): void {
+  //   const storedProductIds = this.storageService.get('productids');
+  //   if (storedProductIds) {
+  //     const productIds: number[] = JSON.parse(storedProductIds);
+  //     this.cartCount = productIds.length;
+  //   } else {
+  //     this.cartCount = 0;
+  //   }
+  // }
+
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }

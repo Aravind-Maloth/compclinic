@@ -56,7 +56,7 @@ export class ProductService {
     const params = imageUrls.reduce((acc, url) => {
       return acc.append('removedImages', url);
     }, new HttpParams());
-  
+
     return this.http.put<Product>(
       `${this.apiUrl}/api/admin/products/update/${id}`,
       formData,
@@ -88,4 +88,9 @@ export class ProductService {
   getProductsByFilters(minPrice: number, maxPrice: number, brands: number[],brandSearch:string): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/bySubcategoryAndPrice?subcategoryIds=${brands}&minPrice=${minPrice}&maxPrice=${maxPrice}&productName=${brandSearch}`);
   }
+
+  getActiveProductBySubCategoryId(subcategoryId:number | undefined):Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/subcategory/${subcategoryId}`);
+  }
+
 }

@@ -24,6 +24,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 // import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -47,7 +48,8 @@ import { Subcategory, SubcategoryService } from '../../services/subcategory.serv
     MatListModule,
     MatCardModule,
     NavbarComponent,
-    FooterComponent
+    FooterComponent,
+    MatProgressSpinnerModule
 ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
@@ -75,14 +77,12 @@ export class ProductListComponent implements OnInit {
   selectedPriceRange: { start: number, end: number | null } | null = null;
   filteredProducts: Product[] = [];
   subcategoryIds:number[] = [];
-
+  loading: boolean = false;
+  highestValue: any;
 
   showSections: { [key: string]: boolean } = {
     price: true,
-    brand: true,
-    ram: true,
-    processor: true,
-    battery: true
+    brand: true
   };
 
 
@@ -103,11 +103,11 @@ export class ProductListComponent implements OnInit {
     }
     else {
       console.log("else..")
-      
+
       this.route.queryParams.subscribe(params => {
-        this.activeCategoryId = +params['categoryId']; 
+        this.activeCategoryId = +params['categoryId'];
         console.log('Active Category ID:',+params['categoryId']);
-               
+
       });
       if (this.activeCategoryId === 0) {
         this.getAllActiveProducts();
@@ -140,7 +140,7 @@ export class ProductListComponent implements OnInit {
     if (result && result.length > 0) {
       console.log("records are there..")
       this.subcategories = result.map(subcategory => ({
-        ...subcategory, 
+        ...subcategory,
         selected: false  // Add a selected property for checkboxes
       }));
       console.log("Updated Subcategories:", this.subcategories);
@@ -229,62 +229,66 @@ export class ProductListComponent implements OnInit {
       this.priceRanges = [];
       return;
     }
-  
+
     const min = Math.floor(Math.min(...prices));
     const max = Math.ceil(Math.max(...prices));
-  
+
     this.minPrice = min;
     this.maxPrice = max;
-  
+
+    this.highestValue=max;
+
     const rangeCount = 5; // or 4, 5 depending on how many ranges you want
     const step = Math.ceil((max - min) / rangeCount);
-  
+
     this.priceRanges = [];
-  
+
     for (let i = 0; i < rangeCount; i++) {
       const start = i === 0 ? 0 : this.roundToNearest(this.minPrice + step * i, 1000);
       const end = i < rangeCount - 1
         ? this.roundToNearest(this.minPrice + step * (i + 1) - 1, 1000)
         : null;
-  
+
       const count = this.products.filter(p => {
         if (end !== null) return p.price >= start && p.price <= end;
         return p.price >= start;
       }).length;
-  
+
       if (count > 0) {
         this.priceRanges.push({ start, end, count });
       }
     }
   }
-  
+
   roundToNearest(value: number, base: number): number {
     return Math.ceil(value / base) * base;
-  }  
-  
+  }
+
   onPriceChange() {
     console.log("onPriceChange...");
-    const min = Number(this.minPrice);
-    const max = Number(this.maxPrice);
+    this.loading=true;
 
     if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
       console.log("No subcategories selected");
       const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
       this.subcategoryIds = allSubcategoryIds;
+     // this.maxValue = this.highestValue;
     }
-  
+
+
+    console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
     console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        this.minValue = this.minPrice; 
-        this.maxValue = this.maxPrice;
+        // this.minValue = this.minPrice; 
+        // this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
-          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.subcategoryIds, this.brandSearch);
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
         } else {
-          this.filterProductsByPrice(this.minPrice, this.maxPrice, this.selectedSubcategories, this.brandSearch);
+          this.filterProductsByPrice(this.minValue, this.maxValue, this.selectedSubcategories, this.brandSearch);
         }
-       
+
 }
-  
+
   resetPrices() {
     this.minPrice = this.priceOptions[0] || 0;
     this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
@@ -292,32 +296,35 @@ export class ProductListComponent implements OnInit {
 
   filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
     console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
-  
+
     this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
       if(result && result.length > 0){
+        this.loading=false;
         console.log("if because products are there..");
-      this.dataSource.data = result;
-      console.log(`Filtered Products:`, this.products);
+      this.products = result;
+      this.dataSource.data = this.products;
+      console.log(`Filtered Products:`, result);
       } else {
+        this.loading=false;
         console.log("else because no products");
         this.products=[];
-        this.noResponse ="No Products Available"; 
-        
+        this.noResponse ="No Products Available";
+
         console.log("msg:"+this.noResponse);
       }
     });
   }
-  
+
 
   onSubcategoryChange(subcategoryId: number, event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
-  
+
     if (isChecked) {
       this.selectedSubcategories.push(subcategoryId); // Add if checked
     } else {
       this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subcategoryId); // Remove if unchecked
     }
-  
+
     console.log("Selected Subcategories:", this.selectedSubcategories);
 
     this.onPriceChange();
@@ -348,9 +355,12 @@ onPriceRangeSelect(range: { start: number, end: number | null }) {
   const selectedMax = range.end ?? 0;
 
   console.log("Selected Price Range:", selectedMin, selectedMax);
-  this.minPrice = selectedMin;
-  this.maxPrice = selectedMax;
-  
+  // this.minPrice = selectedMin;
+  // this.maxPrice = selectedMax;
+
+  this.minValue = selectedMin;
+  this.maxValue = selectedMax;
+
   this.onPriceChange();
 }
 
@@ -358,7 +368,7 @@ applyFilter(event: Event) {
   console.log("input:"+(event.target as HTMLInputElement).value.trim().toLowerCase());
   this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
   console.log("search:"+this.brandSearch);
-  
+
   this.filteredProducts = this.products.filter(product =>
     product.productName && product.productName.toLowerCase().includes(this.brandSearch)
   );

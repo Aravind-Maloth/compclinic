@@ -1,56 +1,66 @@
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
+
 <app-navbar></app-navbar>
 <div class="product-list-container">
   <div class="sidebar">
-    <div class="filter-section">
-      <div class="filter-header" *ngIf="priceRanges.length">
-         <h4>Price Range</h4> 
-        <button class="toggle-btn" (click)="toggleSection('price')">
-          <mat-icon>{{ showSections['price'] ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
-      </div>
-      <hr>
-    
-      <div *ngFor="let range of priceRanges">
-        <label>
-          <input
-            type="radio"
-            name="priceRange"
-            [value]="range"
-            [(ngModel)]="selectedPriceRange"
-            (change)="onPriceRangeSelect(range)"
-          />
-          ₹{{ range.start }} -
-          {{ range.end ? ('₹' + range.end) : 'above' }}
-          ({{ range.count }})
-        </label>
-      </div>
-      
-    </div>
-    <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (input)="applyFilter($event)">
-    <div class="filter-section">
-      <div class="filter-header">
-        <h4>Brand</h4>
-        <button class="toggle-btn" (click)="toggleSection('brand')">
-          <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </button>
-      </div>
-      <hr>
-      <div *ngIf="showSections['brand']">
-        
-        <ul>
-          <li *ngFor="let subcategory of subcategories">
-            <input 
-              type="checkbox"
-              [checked]="selectedSubcategories.includes(subcategory.subcategoryId)" 
-              (change)="onSubcategoryChange(subcategory.subcategoryId, $event)"> 
-            {{ subcategory.subcategoryName }}
-          </li>
-          
-        </ul>
-        <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button> 
-      </div>
-    </div>
+          <div class="filter-section">
+                <div class="filter-header" *ngIf="priceRanges.length">
+                  <h4>Price Range</h4>
+                  <button class="toggle-btn" (click)="toggleSection('price')">
+                    <mat-icon>{{ showSections['price'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+                  </button>
+                </div>
+                  <hr class="sidebar-hr">
+
+                  <div *ngIf="showSections['price']" class="price-section">
+                      <div *ngFor="let range of priceRanges">
+                        <label>
+                          <input
+                            type="radio"
+                            name="priceRange"
+                            [value]="range"
+                            [(ngModel)]="selectedPriceRange"
+                            (change)="onPriceRangeSelect(range)"
+                          />
+                          ₹{{ range.start }} -
+                          {{ range.end ? ('₹' + range.end) : 'above' }}
+                          ({{ range.count }})
+                        </label>
+                      </div>
+                    </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-header">
+              <h4>Brand</h4>
+              <button class="toggle-btn" (click)="toggleSection('brand')">
+                <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+              </button>
+            </div>
+            <hr class="sidebar-hr">
+          <div *ngIf="showSections['brand']">
+            <input type="text" placeholder="Search" class="search-box" [(ngModel)]="brandSearch" (input)="applyFilter($event)">
+            <ul>
+              <li *ngFor="let subcategory of subcategories">
+                <input
+                  type="checkbox"
+                  [checked]="selectedSubcategories.includes(subcategory.subcategoryId)"
+                  (change)="onSubcategoryChange(subcategory.subcategoryId, $event)">
+                {{ subcategory.subcategoryName }}
+              </li>
+
+            </ul>
+            <div class="clear-filters-container">
+            <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button>
+            </div>
+          </div>
+        </div>
   </div>
+
+
+
     <div class="loader-container" *ngIf="isLoading">
       <div class="loader"></div>
     </div>
@@ -59,7 +69,7 @@
       <div *ngIf="products.length > 0; else noProducts">
     <div class="product-grid">
         <div class="product-card" *ngFor="let product of dataSource.data">
-     
+
         <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
           <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
         </div>
@@ -85,7 +95,7 @@
     </div>
     <ng-template #noProducts>
       <div class="no-products-message">
-       
+
         <p>{{ noResponse }}</p>
       </div>
     </ng-template>

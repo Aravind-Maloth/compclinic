@@ -156,7 +156,7 @@ export class ProductsComponent implements OnInit{
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
     console.log(`Updating product ${product.productId} status to: ${newStatus}`);
-
+    window.location.reload();
     this.productService.deleteProduct(product.productId, newStatus)
       .subscribe(
           () => {

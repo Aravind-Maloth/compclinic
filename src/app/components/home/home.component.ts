@@ -11,6 +11,8 @@ import { Category, CategoryService } from '../../services/category.service';
 import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ViewportScroller } from '@angular/common';
+
 
 @Component({
   selector: 'app-home',
@@ -30,7 +32,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class HomeComponent implements OnInit {
   products: Product[] = [];
   categories: Category[] = [];
-  activeCategoryId: number = 0;
+  activeCategoryId: any;
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
@@ -44,10 +46,12 @@ export class HomeComponent implements OnInit {
     private categoryService: CategoryService,
     private router: Router,
     private storageService: StorageService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private viewportScroller: ViewportScroller,
   ) {}
 
   ngOnInit(): void {
+    this.viewportScroller.scrollToPosition([0, 0]);
     this.getAllProductDetails();
     this.getAllCategories();
     this.updateWishlist();
@@ -79,6 +83,7 @@ export class HomeComponent implements OnInit {
       }
     });
   }
+
 
   // (Other methods like wishlist, addToCart, image error etc. remain the same)
 
@@ -129,13 +134,30 @@ export class HomeComponent implements OnInit {
   //   }
   // }
   toggleWishlist(productId: number) {
+    console.log("whislit id:",productId)
     let stored = this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
     if (productIds.includes(productId)) {
       productIds = productIds.filter(id => id !== productId); // remove if exists
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
     } else {
       productIds.push(productId); // add if not exists
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']); // Navigate to wishlist on action click
+    });
     }
 
     this.storageService.set('wishlist', JSON.stringify(productIds));
@@ -177,20 +199,19 @@ export class HomeComponent implements OnInit {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
 
-  setActiveCategory(categoryId: number) {
-    this.activeCategoryId = categoryId;
-    this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
-      if (result) {
-        this.products = result.slice(0, 6);  // Show only 6 initially
-        this.moreItem = result.length > 6;
-        this.filteredProducts = result; // Store full list for "More"
-      } else {
-        this.products = [];
-        this.filteredProducts = [];
-        this.moreItem = false;
-      }
-    });
-  }
+setActiveCategory(categoryId: number) {
+  this.activeCategoryId = categoryId;
+  this.productService.getProductsByCategoryId(categoryId).subscribe((result) => {
+    if (result) {
+      this.products = result;  // Show all products without limiting to 6
+      this.moreItem = false;   // No need for "More" button
+    } else {
+      this.products = [];
+      this.moreItem = false;
+    }
+  });
+}
+
 
   loadMoreProducts() {
     this.products = this.filteredProducts; // Show all
@@ -198,10 +219,30 @@ export class HomeComponent implements OnInit {
   }
 
 
-  goToProductPage() {
+  goToProductPage(categoryId: number | undefined) {
     // Navigate to a new page, passing the product data or category ID to the next page
-    this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
-    this.router.navigate(['product-list']);
+
+    console.log("activeCategoryID:"+this.activeCategoryId);
+    console.log("item:"+categoryId);
+    this.activeCategoryId = categoryId;
+    console.log("activeC:"+this.activeCategoryId);
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  }
+
+
+    console.log("activeCategoryID:"+this.activeCategoryId);
+    console.log("item:"+categoryId);
+    this.activeCategoryId = categoryId;
+    console.log("activeC:"+this.activeCategoryId);
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: this.activeCategoryId }
+    });
+  }
+
   }
 
   goToProductDetails(productid:number){
@@ -242,20 +283,23 @@ export class HomeComponent implements OnInit {
     // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Show snackBar with "View Cart" action
-  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
-    duration: 5000,
-    horizontalPosition: 'center',
-    verticalPosition: 'top',
-    panelClass: ['snackbar-success']
-  });
+    // ✅ Update the cart count immediately
+    this.storageService.updateCartCount();
 
-  // Handle "View Cart" click
-  snackBarRef.onAction().subscribe(() => {
-    this.router.navigate(['cartlist']);
-  });
-    // this.router.navigate(['cartlist']); // Only if you want immediate navigation
+    // Show snackBar with "View Cart" action
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    // Handle "View Cart" click
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['cartlist']);
+    });
   }
+
 
 
 
@@ -277,26 +321,39 @@ getImageSrc(product: Product | string): string {
 
 
 // Get products to display (max 6 unless expanded)
-// getDisplayProducts(item: any): any[] {
-//   const categoryId = item.category.categoryId;
-//   const isExpanded = this.expandedCategories[categoryId];
-//   return isExpanded ? item.products : item.products.slice(0, 6);
-// }
+getDisplayProducts(item: any): any[] {
+  const categoryId = item.category.categoryId;
+  const isExpanded = this.expandedCategories[categoryId];
+  return isExpanded ? item.products : item.products.slice(0, 8);
+}
 
 // Check if "More" button should be shown
 shouldShowMore(item: any): boolean {
+  console.log("product length :", item.products.length);
+  // console.log("Category:", item?.category?.categoryId, "Products count:", item?.products?.length);
+
   const categoryId = item.category.categoryId;
-  return item.products.length > 10 && !this.expandedCategories[categoryId];
+  return item.products.length > 8;
 }
+
 
 // On click of "More"
-expandCategory(categoryId?: number) {
-  if (categoryId != null) {
-    this.expandedCategories[categoryId] = true;
+// expandCategory(categoryId?: number) {
+//   if (categoryId != null) {
+//     this.expandedCategories[categoryId] = true;
+//   }
+// }
+
+
+
+scrollToCategory(categoryId?: number): void {
+  if (!categoryId) return; // Skip if undefined
+
+  const element = document.getElementById(`category-${categoryId}`);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
   }
 }
-
-
 
 
 

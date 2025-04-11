@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { CategoryService } from '../../services/category.service';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-wishlist',
@@ -19,7 +20,8 @@ export class WishlistComponent implements OnInit {
     private productService: ProductService,
     private categoryService: CategoryService,
     private router: Router,
-    private storageService: StorageService
+    private storageService: StorageService,
+       private snackBar: MatSnackBar,
   ) {}
   products: Product[] = [];
   loading: boolean = true;
@@ -34,29 +36,44 @@ export class WishlistComponent implements OnInit {
   loadWishlist() {
     this.loading = true;
     this.products = [];
-    const storedProductIds = this.storageService.get('wishlist');
-    if (storedProductIds) {
-      const productIds: number[] = JSON.parse(storedProductIds);
-      let loaded = 0;
-      if (productIds.length === 0) {
+
+    const stored = this.storageService.get('wishlist');
+    if (stored) {
+      const wishlist: number[] = JSON.parse(stored); // Expecting [8, 9, 10]
+      console.log("Stored Wishlist IDs:", wishlist);
+
+      if (wishlist.length === 0) {
+        console.log("Wishlist is empty.");
         this.loading = false;
       } else {
-        productIds.forEach((id) => {
-          this.productService.getProductById(id).subscribe((result) => {
+        let loaded = 0;
+        wishlist.forEach((productId) => {
+          this.productService.getProductById(productId).subscribe((result) => {
             if (result) {
               this.products.push(result);
+            } else {
+              console.warn(`Product with ID ${productId} not found.`);
             }
             loaded++;
-            if (loaded === productIds.length) {
+            if (loaded === wishlist.length) {
+              this.loading = false;
+            }
+          }, error => {
+            console.error(`Error fetching product ID ${productId}:`, error);
+            loaded++;
+            if (loaded === wishlist.length) {
               this.loading = false;
             }
           });
         });
       }
     } else {
+      console.log("No wishlist data found in localStorage.");
       this.loading = false;
     }
   }
+
+
 
 
   loadProductById(prodId: number) {
@@ -109,6 +126,20 @@ export class WishlistComponent implements OnInit {
 
     // Save the updated array back to local storage
     this.storageService.set('productids', JSON.stringify(productIds));
+    location.reload(); // Immediately reload the page
+
+      // Show snackBar with "View Cart" action
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+
+  // Handle "View Cart" click
+  snackBarRef.onAction().subscribe(() => {
+    this.router.navigate(['cartlist']);
+  });
   }
 
   isHovered = false;
@@ -135,8 +166,20 @@ export class WishlistComponent implements OnInit {
 
     if (productIds.includes(productId)) {
       productIds = productIds.filter(id => id !== productId); // remove if exists
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
     } else {
       productIds.push(productId); // add if not exists
+      const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+        duration: 5000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
     }
 
     this.storageService.set('wishlist', JSON.stringify(productIds));
