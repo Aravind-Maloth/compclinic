@@ -1,42 +1,53 @@
 <header>
   <nav class="navbar">
-      <div class="navbar-brand">Comp<span>clinic</span></div>
+      <div class="navbar-brand">
+        <a routerLink="/">  Comp<span>clinic</span></a>
+
+      </div>
       <!-- <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="Search "> -->
       <!-- Menu Icon for Mobile -->
   <div class="menu-icon" (click)="toggleMenu()">&#9776;</div>
 
+
   <!-- Navigation Links -->
   <div class="nav-links" [ngClass]="{ 'show': isMenuOpen }">
-    <a routerLink="/">Home</a>
-    <a routerLink="/about-us">About Us</a>
-    <a routerLink="/partner">Partners</a>
+    <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a>
 
-    <div class="btn-group">
-      <button type="button" class="btn btn-danger dropdown-toggle dropdown-btn" data-bs-toggle="dropdown" aria-expanded="false">
+    <a routerLink="/about-us" routerLinkActive="active-link">About Us</a>
+    <a routerLink="/partner" routerLinkActive="active-link">Partners</a>
+
+    <!-- Dropdown for Products -->
+    <div class="dropdown-container">
+      <button  [matMenuTriggerFor]="prodcutMenu"  class="btn btn-danger dropdown-toggle dropdown-btn"   [routerLinkActive]="'active-link'" >
         Products
       </button>
-      <ul class="dropdown-menu">
-        <li *ngFor="let category of categories">
-          <a class="dropdown-item" (click)="goToCategory(category.categoryId)">{{ category.categoryName }}</a>
-        </li>
-      </ul>
+      <mat-menu #prodcutMenu="matMenu" class="custom-menu">
+        <button mat-menu-item [routerLink]="'/datarecovery'" routerLinkActive="active-link">Laptops</button>
+        <button mat-menu-item [routerLink]="'/desktoprep'" routerLinkActive="active-link">Desktop</button>
+        <button mat-menu-item [routerLink]="'/ipadrep'" routerLinkActive="active-link">CPU</button>
+      </mat-menu>
     </div>
-    
+
 
     <!-- Dropdown for Services -->
-    <div class="btn-group">
-      <button type="button" class="btn btn-danger dropdown-toggle dropdown-btn" data-bs-toggle="dropdown" aria-expanded="false">
+    <div class="dropdown-container">
+      <button  [matMenuTriggerFor]="servicesMenu"  class="btn btn-danger dropdown-toggle dropdown-btn" >
         Services
+
       </button>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item" routerLink="/datarecovery">Data Recovery Service</a></li>
-        <li><a class="dropdown-item" routerLink="/desktoprep">Laptop/Desktop Service</a></li>
-        <li><a class="dropdown-item" routerLink="/ipadrep">iPad/iMac Service</a></li>
-        <li><a class="dropdown-item" routerLink="/networkservice">Networking Service</a></li>
-      </ul>
+
+      <mat-menu #servicesMenu="matMenu" class="custom-menu">
+        <button mat-menu-item [routerLink]="'/datarecovery'" routerLinkActive="active-link">Data Recovery Service</button>
+        <button mat-menu-item [routerLink]="'/desktoprep'" routerLinkActive="active-link">Laptop/Desktop Service</button>
+        <button mat-menu-item [routerLink]="'/ipadrep'" routerLinkActive="active-link">iPad/iMac Service</button>
+        <button mat-menu-item [routerLink]="'/networkservice'" routerLinkActive="active-link">Networking Service</button>
+      </mat-menu>
     </div>
 
-    <a routerLink="/contact-us">Contact Us</a>
+    <div class="nav-links" >
+    <a routerLink="/contact-us" routerLinkActive="active-link">Contact Us</a>
+    </div>
+
     <!-- <button class="btn btn-primary" routerLink="/login">Admin</button> -->
   </div>
       <div class="icons">
@@ -60,12 +71,9 @@
         </div>
 
       </div>
+      <!-- In your component HTML -->
+
+
+
   </nav>
-  <div class="category-bar">
-      <!-- <a routerLink="/product-list">💻 Laptop</a>
-      <a routerLink="/product-list">🖥️ Desktop</a>
-      <a routerLink="/product-list">📱 Tab</a>
-      <a routerLink="/product-list">📲 Mobile</a>
-      <a routerLink="/product-list">⚙️ CPU</a> -->
-  </div>
 </header>

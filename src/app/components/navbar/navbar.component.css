@@ -1,3 +1,12 @@
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white; /* or your navbar background color */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional shadow */
+}
+
 .navbar {
   padding: 10px 10px;
   background-color:white;
@@ -12,6 +21,10 @@
 }
 .navbar-brand span {
   color: #FDB941;
+}
+.navbar-brand a{
+  text-decoration: none;
+  color: black;
 }
 .search-bar {
   width: 300px;
@@ -37,15 +50,34 @@ nav {
 
 .nav-links a {
   text-decoration: none;
-  color: rgb(138, 115, 115);
+  /* color: rgb(138, 115, 115); */
+  color: black;
   font-weight: 500;
+  font-size: 16px;
   padding-top: 10px;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .nav-links a:hover {
-  color: black;
+  color: #FDB941;
   transform: scale(1.05); /* Enlarges the text slightly without affecting layout */
+}
+.nav-links a.active-link {
+  color: #FDB941;  /* Your brand yellow */
+  font-weight: 600;
+  padding-top: 8px;
+  font-size: 18px;
+  background-color: transparent;
+  position: relative;
+}
+
+.nav-links a.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
 }
 
 .menu-icon {
@@ -73,14 +105,14 @@ nav {
   transform: scale(1.1);
 }
 
-.category-bar {
+/* .category-bar {
   background-color: #FDB941;
   padding: 16px 50px;
   display: flex;
   justify-content: center;
   gap: 65px;
   transition: transform 0.2s ease, color 0.2s ease;
-}
+} */
 .category-bar a {
   text-decoration: none;
   color: black;
@@ -92,29 +124,93 @@ nav {
 }
 .category-bar a:hover{
   color: black;
+  font-weight: bold;
   transform: scale(1.05);
 }
+
 .dropdown-btn {
   background-color: transparent !important; /* Remove background */
   border: none !important; /* Remove border */
   outline: none !important; /* Remove outline */
   box-shadow: none !important; /* Remove any focus shadow */
-  color: rgb(138, 115, 115); /* Keep text color unchanged */
+  color: black;
   padding: 10px 0px;
   font-weight: 500;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .dropdown-btn:hover {
-
-  color: black;
+  color: #FDB941;
   transform: scale(1.05); /* Enlarges the text slightly without affecting layout */
+}
+.dropdown-btn a.active-link {
+  color: #FDB941;  /* Your brand yellow */
+  font-weight: 600;
+  padding-top: 8px;
+  font-size: 18px;
+  position: relative;
+}
+
+.dropdown-btn a.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+/* Style for the active state */
+.active-link {
+  color: #FDB941; /* Change this color as per your theme */
+  font-size: 18px;
+  font-weight: 600px;
+}
+
+/* Optional: If you want to style the dropdown item individually */
+.mat-menu-item.active-link {
+  background-color: #FDB941;
+  color: white;
 }
 /* .dropdown-btn:hover {
   background-color: #59b5dc !important;
   border-color: none !important;
   outline: none;
 } */
+
+.dropdown-container {
+  display: inline-block;
+}
+
+.dropdown-container button[mat-button] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: black;
+  font-weight: 500;
+  font-size: 16px;
+  padding-top: 10px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.dropdown-container button:hover {
+  color: #FDB941;
+  transform: scale(1.05); /* Enlarges the text slightly without affecting layout */
+  background-color: transparent; /* Ensures no background color change */
+  border: none;
+  outline: none;
+}
+
+.custom-menu {
+  min-width: 220px;
+}
+.custom-menu button:hover{
+  color: #FDB941;
+}
+.custom-menu .mat-menu-item {
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+
 
 .cart-icon-container {
   position: relative;

@@ -54,11 +54,11 @@ export class CartlistComponent implements OnInit {
                 this.products.push(result);
               }
               this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
-              this.calculateTotalPrice();     
+              this.calculateTotalPrice();
             }
             loadedCount++;
             if (loadedCount === productIds.length) {
-              this.isLoading = false; // ✅ Stop loader once all products loaded
+              this.isLoading = false; // Stop loader once all products loaded
             }
           }, () => {
             loadedCount++;
@@ -87,6 +87,7 @@ export class CartlistComponent implements OnInit {
     this.storageService.updateCartCount();
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
     this.calculateTotalPrice();
+    this.storageService.updateCartCount();
   }
 
   calculateTotalPrice() {
@@ -98,15 +99,15 @@ export class CartlistComponent implements OnInit {
   productDecrement(productId: number) {
     if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
       this.quantityMap[productId]--;
-  
+
       let storedProductIds = this.storageService.get('productids');
       let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-  
+
       const index = productIds.indexOf(productId);
       if (index !== -1) {
         productIds.splice(index, 1); // Remove one occurrence
       }
-  
+
       this.storageService.set('productids', JSON.stringify(productIds));
       this.storageService.updateCartCount();
     } else {

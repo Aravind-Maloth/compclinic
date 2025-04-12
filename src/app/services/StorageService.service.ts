@@ -32,7 +32,7 @@ export class StorageService {
   constructor() {
     const initialCount = this.getCartCount();
     this.cartCountSubject = new BehaviorSubject<number>(initialCount);
-    this.cartCount$ = this.cartCountSubject.asObservable(); // ✅ expose observable safely
+    this.cartCount$ = this.cartCountSubject.asObservable(); // expose observable safely
   }
 
   get(key: string): string | null {

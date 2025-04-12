@@ -16,7 +16,8 @@ import { StorageService } from '../../services/StorageService.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { SubcategoriesComponent } from '../admin/subcategories/subcategories.component';
 import { subscribe } from 'diagnostics_channel';
-
+import { MatMenuModule } from '@angular/material/menu';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -30,6 +31,8 @@ import { subscribe } from 'diagnostics_channel';
     RouterModule,
     // AdminLoginComponent,
     MatButtonModule,
+
+    MatMenuModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
@@ -115,7 +118,7 @@ export class NavbarComponent {
     this.router.navigate(['product-list'], {
       queryParams: { categoryId: categoryId }
     });
-    
+
     }
   }
 }

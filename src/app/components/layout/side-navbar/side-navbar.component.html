@@ -35,6 +35,27 @@
       </div>
     </a>
 
+     <!-- Reports Dropdown -->
+    <div class="dropdown" (click)="toggleReportsDropdown()" [class.open]="isReportsOpen">
+      <div class="admin-sidenav dropdown-toggle">
+        <mat-icon class="nav-icon">bar_chart</mat-icon>
+        <span>Reports</span>
+        <!-- <mat-icon class="dropdown-arrow">{{ isReportsOpen ? 'expand_less' : 'expand_more' }}</mat-icon> -->
+      </div>
+
+      <div class="dropdown-menu" *ngIf="isReportsOpen">
+        <a mat-list-item routerLink="/admin/neworder" routerLinkActive="active-link">
+          <span>New Orders</span>
+        </a>
+        <a mat-list-item routerLink="/admin/pending" routerLinkActive="active-link">
+          <span>Pending</span>
+        </a>
+        <a mat-list-item routerLink="/admin/delivered" routerLinkActive="active-link">
+          <span>Delivered </span>
+        </a>
+      </div>
+    </div>
+
   </mat-nav-list>
 </mat-sidenav>
 
