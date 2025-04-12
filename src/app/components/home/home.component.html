@@ -106,15 +106,17 @@
 
 
 <div class="category-names-header">
-  <div *ngFor="let item of categoryProductMap" class="category-heading-row " [attr.id]="'category-' + item.category.categoryId" >
+  <div *ngFor="let item of categoryProductMap" class="category-heading-row">
     <div *ngIf="item.products.length > 0">
-      <h2 class="category-names"  *ngIf="item.category?.categoryId"
-      (click)="scrollToCategory(item.category.categoryId)"
-      > {{ item.category.categoryName }}</h2>
+      <h2 class="category-names"
+          *ngIf="item.category?.categoryId"
+          (click)="scrollToCategory(item.category.categoryId!)">
+        {{ item.category.categoryName }}
+      </h2>
     </div>
   </div>
-
 </div>
+
 <!-- Category Filter Section -->
 <div class="category-container">
   <!-- <div
@@ -132,9 +134,14 @@
 
 
 
-  <div *ngFor="let item of categoryProductMap" class="category-group " >
+  <div *ngFor="let item of categoryProductMap" class="category-group "     [attr.id]="'category-' + item.category.categoryId">
     <div *ngIf="item.products.length > 0">
-    <h2 class="category-title">{{ item.category.categoryName }}</h2>
+      <h2 class="category-title"
+      *ngIf="item.category?.categoryId"
+      (click)="scrollToCategory(item.category.categoryId!)">
+    {{ item.category.categoryName }}
+  </h2>
+
 
     <div class="product-grid ">
       <div

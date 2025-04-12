@@ -28,7 +28,7 @@
     "@txtextcontrol/tx-ng-document-editor": "^33.0.0",
     "@txtextcontrol/tx-ng-document-viewer": "^33.0.2",
     "aos": "^2.3.4",
-    "bootstrap": "^5.3.3",
+    "bootstrap": "^5.3.5",
     "ngx-owl-carousel-o": "^19.0.0",
     "ngx-toastr": "^19.0.0",
     "rxjs": "~7.8.0",

@@ -95,7 +95,7 @@ export class ServiceCategoriesComponent implements OnInit{
     openAddServiceCategoryForm() {
       console.log('Opening add category form');
       const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-        width: '400px',
+        width: '450px',
         // height: 'auto',
         // panelClass: 'custom-dialog-container',
         disableClose: true,
@@ -122,7 +122,7 @@ export class ServiceCategoriesComponent implements OnInit{
         console.log('Opening edit serviceCategory form:', serviceCategory);
         this.storage.set('serviceCategoryId', JSON.stringify({ id: serviceCategory.id }));
         const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-          width: '400px',
+          width: '450px',
           height: '550px', // Set a fixed height
           panelClass: 'custom-dialog-container', // Apply custom styling
           disableClose: true,
