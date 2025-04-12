@@ -22,8 +22,11 @@ export class CartlistComponent implements OnInit {
   quantityMap: { [productId: number]: number } = {};
   totalPrice: number = 1;
   productPrice: number = 1;
-  tax: number = 19;
-  shipping: number = 29;
+  baseTax: number = 19;
+  baseShipping: number = 29;
+
+  tax: number = 0;
+  shipping: number = 0;
   incPrice: number = 1;
   isLoading: boolean = true; // Added loader flag
 
@@ -73,6 +76,15 @@ export class CartlistComponent implements OnInit {
   }
 
   productIncrement(productId: number) {
+
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    productIds.push(productId);
+
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    this.storageService.updateCartCount();
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
     this.calculateTotalPrice();
     this.storageService.updateCartCount();
@@ -80,14 +92,26 @@ export class CartlistComponent implements OnInit {
 
   calculateTotalPrice() {
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
+    this.tax = this.tax + this.baseTax;
+    this.shipping = this.shipping + this.baseShipping;
   }
 
   productDecrement(productId: number) {
     if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
       this.quantityMap[productId]--;
-    
+
+      let storedProductIds = this.storageService.get('productids');
+      let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+      const index = productIds.indexOf(productId);
+      if (index !== -1) {
+        productIds.splice(index, 1); // Remove one occurrence
+      }
+
+      this.storageService.set('productids', JSON.stringify(productIds));
+      this.storageService.updateCartCount();
     } else {
-      this.deleteFromCart(productId);
+      this.deleteFromCart(productId); // If quantity is 1, remove entirely
     }
     this.calculateTotalPrice();
   }
@@ -145,6 +169,8 @@ export class CartlistComponent implements OnInit {
   const cartData = {
     items: cartItems,
     total: total,
+    tax: this.tax,
+    shipping: this.shipping,
     currency: 'USD'
   };
 

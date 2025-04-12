@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 
@@ -43,13 +43,14 @@ export class ProductDetailsComponent implements OnInit {
     private storageService: StorageService,
     private router: Router,
     private snackBar: MatSnackBar,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
-    const productidfromstorage = this.storageService.get('productid');
-    if (productidfromstorage) {
-      this.productid = Number(productidfromstorage);
-    }
+    this.route.queryParams.subscribe(params => {
+      this.productid = +params['productId'];
+      console.log('Active Product ID:',+params['productId']);
+    });
 
     this.getProductDetailsById(this.productid);
 

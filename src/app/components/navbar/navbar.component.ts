@@ -13,6 +13,9 @@ import { Product, ProductService } from '../../services/product.service';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { StorageService } from '../../services/StorageService.service';
+import { Category, CategoryService } from '../../services/category.service';
+import { SubcategoriesComponent } from '../admin/subcategories/subcategories.component';
+import { subscribe } from 'diagnostics_channel';
 import { MatMenuModule } from '@angular/material/menu';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @Component({
@@ -28,7 +31,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     RouterModule,
     // AdminLoginComponent,
     MatButtonModule,
-  
+
     MatMenuModule
   ],
   templateUrl: './navbar.component.html',
@@ -38,13 +41,17 @@ export class NavbarComponent {
   products: Product[] = [];
   filteredProducts: Product[] = [];
   dataSource = new MatTableDataSource<Product>();
-  constructor(private router: Router, private storageService: StorageService) {}
+  constructor(private router: Router, private storageService: StorageService,
+              private service: CategoryService
+  ) {}
   isMenuOpen = false;
   isOnWishlistPage = false;
   isOnCartPage = false;
   cartCount: number = 0;
+  categories: Category[]=[];
 
   ngOnInit(): void {
+    this.loadCategories();
     this.isOnWishlistPage = this.router.url.includes('wishlist');
     this.storageService.cartCount$.subscribe(count => {
       this.cartCount = count;
@@ -95,5 +102,23 @@ export class NavbarComponent {
 
   }
 
+  loadCategories() {
+    this.service.getAllActiveCategories().subscribe(
+      (data) => {
+        this.categories = data;
+      },
+      (error) => {
+        console.error('Error fetching products', error);
+      }
+    );
+  }
 
+  goToCategory(categoryId: number | undefined) {
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: categoryId }
+    });
+
+    }
+  }
 }

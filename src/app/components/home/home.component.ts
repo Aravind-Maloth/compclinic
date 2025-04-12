@@ -247,9 +247,12 @@ setActiveCategory(categoryId: number) {
   }
 
   goToProductDetails(productid:number){
-    this.storageService.set('productid',productid.toString());
-    this.router.navigate(['product-details']);
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
   }
+}
 
   buyNowCart(productid:number){
     console.log("Ffrom home "+productid);
