@@ -10,7 +10,18 @@
     <a routerLink="/">Home</a>
     <a routerLink="/about-us">About Us</a>
     <a routerLink="/partner">Partners</a>
-    <a routerLink="/product-list">Products</a>
+
+    <div class="btn-group">
+      <button type="button" class="btn btn-danger dropdown-toggle dropdown-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        Products
+      </button>
+      <ul class="dropdown-menu">
+        <li *ngFor="let category of categories">
+          <a class="dropdown-item" (click)="goToCategory(category.categoryId)">{{ category.categoryName }}</a>
+        </li>
+      </ul>
+    </div>
+    
 
     <!-- Dropdown for Services -->
     <div class="btn-group">

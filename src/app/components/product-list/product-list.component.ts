@@ -102,8 +102,6 @@ export class ProductListComponent implements OnInit {
       this.searchProductsByName(selectedProductName);
     }
     else {
-      console.log("else..")
-
       this.route.queryParams.subscribe(params => {
         this.activeCategoryId = +params['categoryId'];
         console.log('Active Category ID:',+params['categoryId']);
