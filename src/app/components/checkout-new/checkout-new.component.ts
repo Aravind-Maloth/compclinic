@@ -41,6 +41,7 @@ export class CheckoutNewComponent implements OnInit {
     const cartData = localStorage.getItem('checkoutCart');
     if (cartData) {
       const parsed = JSON.parse(cartData);
+      this.cart = JSON.parse(cartData);
       this.cart = parsed.items;
     this.tax = parsed.tax || 0;
     this.shipping = parsed.shipping || 0;
@@ -67,6 +68,7 @@ export class CheckoutNewComponent implements OnInit {
   
       // 🔐 Save for later capture step
       localStorage.setItem('checkoutForm', JSON.stringify(orderPayload));
+      localStorage.setItem('checkoutCart', JSON.stringify(this.cart));
   
       this.http.post<any>('http://34.233.136.131:8080/api/paypal/create', orderPayload)
         .subscribe({
