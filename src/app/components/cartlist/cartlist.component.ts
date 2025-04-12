@@ -55,7 +55,7 @@ export class CartlistComponent implements OnInit {
             }
             loadedCount++;
             if (loadedCount === productIds.length) {
-              this.isLoading = false; // ✅ Stop loader once all products loaded
+              this.isLoading = false; // Stop loader once all products loaded
             }
           }, () => {
             loadedCount++;
@@ -75,6 +75,7 @@ export class CartlistComponent implements OnInit {
   productIncrement(productId: number) {
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
     this.calculateTotalPrice();
+    this.storageService.updateCartCount();
   }
 
   calculateTotalPrice() {
@@ -84,6 +85,7 @@ export class CartlistComponent implements OnInit {
   productDecrement(productId: number) {
     if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
       this.quantityMap[productId]--;
+    
     } else {
       this.deleteFromCart(productId);
     }

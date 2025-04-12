@@ -1,0 +1,141 @@
+.category-actions {
+  display: flex;
+  align-items: center; /* Ensures all elements align in a line */
+  justify-content: center;
+  gap: 10px; /* Adjust spacing between elements */
+}
+
+.category-actions span {
+  flex-grow: 1; /* Ensures subcategory name takes up remaining space */
+}
+
+
+.search-section{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+}
+.search-container {
+  display: flex;
+  justify-content: start;
+  margin: 0px ;
+}
+
+.search-bar {
+  min-width: 350px;
+  width: 100%;
+  height: 45px;
+  border: 1px solid #000; /* Border color */
+  border-radius: 15px; /* Fully rounded corners */
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background-color: white;
+  position: relative;
+}
+
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+  background: transparent;
+}
+
+.search-icon,
+.clear-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: black;
+}
+
+.clear-icon {
+  margin-left: 10px;
+}
+
+
+
+.custom-table {
+  width: 100%;
+  border-radius: 12px; /* Rounded corners */
+  overflow: hidden; /* Ensures border-radius is applied */
+  margin-top: 30px;
+  border: 1px solid #000 !important; /* Ensures outer border is applied */
+  border-collapse: separate; /* Prevents collapsing borders */
+  border-spacing: 0; /* Ensures no extra spacing */
+}
+
+
+.custom-table th {
+  font-weight: bold;
+  font-size: 15px;
+  background-color: #FDB941;
+}
+
+.custom-table th, .custom-table td {
+ 
+  text-align: center; /* Align content center */
+  padding: 10px; /* Adjust padding for better spacing */
+  border-bottom: none; /* Remove individual cell borders */
+}
+.custom-table td{
+  text-align: start;
+  padding-left: 15px;
+}
+/* Reduce inner row border effect */
+.custom-table tr {
+  position: relative;
+}
+
+.custom-table tr::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30px; /* Starting 20px empty */
+  right: 30px; /* Ending 20px empty */
+  height: 1px; /* Thin line */
+  background-color: #CDCDCD; /* Line color */
+}
+
+.custom-table tr:last-child::after {
+  display: none; /* Remove border for the last row */
+}
+
+
+
+.status-edit-box {
+  max-width: 140px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.status-column {
+  width: 50px; /* fixed width for consistency */;
+}
+
+.action-column {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+}
+.action-column th, .action-column td {
+  width: 100px;
+  max-width: 100px;
+  overflow: hidden;
+}
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.status-edit-box .mat-select {
+  font-size: 14px;
+  padding: 0;
+}
+.mat-select-panel {
+  width: 150px; /* Prevents the dropdown from exceeding the width */
+  overflow: hidden;
+}

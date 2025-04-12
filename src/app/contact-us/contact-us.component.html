@@ -26,18 +26,13 @@
             </div>
         </div>
 
-
-
-
-
-
        <!-- form section -->
        <div class="container">
         <div class="contact-form">
             <h2 class="form-title">Get in Touch with us</h2>
             <p>And we will get back to you.</p>
 
-            <form class="contact-form-withus">
+            <form   #contactForm="ngForm" (ngSubmit)="onSubmit()" class="contact-form-withus" >
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <input type="text" class="form-control" placeholder="First Name">
@@ -64,8 +59,16 @@
                 <div class="mb-3">
                     <textarea class="form-control" rows="4" placeholder="Message"></textarea>
                 </div>
+
+               <div class="check-box-terms">
+                  <input   class="custom-size-checkbox" type="checkbox" [(ngModel)]="agreed" name="terms" id="termsCheck" required>
+                  <label class="form-check-label" for="termsCheck">
+                    I agree to the <a href="#">Terms and Conditions</a>
+                  </label>
+                </div>
+
                 <div class="btn-container">
-                  <button type="submit" class="btn-submit">Submit</button>
+                  <button type="submit" class="btn-submit" >Submit</button>
                 </div>
             </form>
             </div>
@@ -73,11 +76,14 @@
 
       </div>
 
-
        </div>
-       <div class="map-container">
+       <!-- <div class="map-container">
         <img src="./assets/imges/map.png" class="d-block w-100 map" alt="Banner 1">
-       </div>
+       </div> -->
+       <div class="map-container" >
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1903.6245423806988!2d78.555449!3d17.39983!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9989d3000461%3A0xcc8ebf154bc79d7d!2sClient%20Server%20Solutions!5e0!3m2!1sen!2sin!4v1744452480872!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
 
 
 </div>

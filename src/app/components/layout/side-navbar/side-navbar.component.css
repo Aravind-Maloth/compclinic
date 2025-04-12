@@ -9,6 +9,7 @@ font-size: 16px;
 
   .side-navbar {
     width: 220px;
+    height: 100vh;
     background-color: black;
     color: white;
     padding: 10px;
@@ -16,6 +17,8 @@ font-size: 16px;
     position: fixed; /* Keeps it fixed */
     top: 50px;
     left: 0;
+    overflow-y: auto; /*  Enables vertical scrolling */
+    scrollbar-width: thin;
   }
 
 
@@ -27,7 +30,7 @@ font-size: 16px;
 .nav-list {
   display: flex;
   flex-direction: column;
-  gap: 25px; /* Adds spacing between nav items */
+  gap: 15px; /* Adds spacing between nav items */
 }
 
 .admin-sidenav{
@@ -80,3 +83,75 @@ font-size: 16px;
 
   }
 }
+
+/* Dropdown Wrapper */
+.dropdown {
+  cursor: pointer;
+}
+
+/* Toggler Appearance */
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.dropdown-toggle:hover {
+  background-color: #FDB941;
+}
+
+.dropdown-toggle:hover .nav-icon,
+.dropdown-toggle:hover .dropdown-arrow {
+  color: black !important;
+}
+
+/* Dropdown Content */
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+ text-align: center;
+ margin-left: 19px;
+ padding: 0;
+
+}
+
+/* Dropdown links default style */
+.dropdown-menu a {
+  color: black;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+  background-color: transparent;
+
+}
+/* Prevent background color on hover */
+.dropdown-menu a:hover {
+  background-color: transparent;
+}
+/* Dropdown links text style */
+.dropdown-menu a span {
+  font-weight: 500;
+  font-size: 15px;
+  font-family: Roboto;
+  color: black; /* Default color */
+  transition: color 0.3s ease;
+}
+
+
+/* Only change text color on hover */
+.dropdown-menu a:hover span {
+  color: #FDB941;
+  background-color: transparent;
+}
+.dropdown-menu a.active-link {
+  background-color: transparent !important;
+  color: black; /* Or red, if you want the active item to be red */
+}
+.dropdown a span:hover{
+  background-color: transparent;
+}
+
+
+

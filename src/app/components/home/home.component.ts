@@ -73,6 +73,7 @@ export class HomeComponent implements OnInit {
 
         Promise.all(requests).then(categoryProductArray => {
           this.categoryProductMap = categoryProductArray;
+          console.log("categoryProductMap:",this.categoryProductMap);
           this.isLoading = false;
         }).catch(error => {
           console.error("Error fetching category products", error);
@@ -325,6 +326,7 @@ getDisplayProducts(item: any): any[] {
   const categoryId = item.category.categoryId;
   const isExpanded = this.expandedCategories[categoryId];
   return isExpanded ? item.products : item.products.slice(0, 8);
+
 }
 
 // Check if "More" button should be shown
@@ -345,15 +347,15 @@ shouldShowMore(item: any): boolean {
 // }
 
 
-
 scrollToCategory(categoryId?: number): void {
-  if (!categoryId) return; // Skip if undefined
-
+  if (!categoryId) return;
   const element = document.getElementById(`category-${categoryId}`);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
+
+
 
 
 

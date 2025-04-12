@@ -13,7 +13,8 @@ import { Product, ProductService } from '../../services/product.service';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { StorageService } from '../../services/StorageService.service';
-
+import { MatMenuModule } from '@angular/material/menu';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -27,6 +28,8 @@ import { StorageService } from '../../services/StorageService.service';
     RouterModule,
     // AdminLoginComponent,
     MatButtonModule,
+  
+    MatMenuModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
@@ -91,4 +94,6 @@ export class NavbarComponent {
     this.router.navigate(['product-list']);
 
   }
+
+
 }

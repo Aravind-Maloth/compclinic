@@ -1,0 +1,13 @@
+.full-width-table {
+  width: 100%;
+  overflow-y: scroll;
+}
+
+.order-info-table td {
+  padding: 4px 8px;
+}
+
+.title{
+  text-align: center;
+  font-weight: 600;
+}
