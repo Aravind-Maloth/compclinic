@@ -32,6 +32,8 @@ export class CheckoutNewComponent implements OnInit {
   // ];
 
   cart: any[] = [];
+  tax: number = 0;
+  shipping: number = 0;
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -40,11 +42,14 @@ export class CheckoutNewComponent implements OnInit {
     if (cartData) {
       const parsed = JSON.parse(cartData);
       this.cart = parsed.items;
+    this.tax = parsed.tax || 0;
+    this.shipping = parsed.shipping || 0;
     }
   }
 
   getTotalAmount(): number {
-    return this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    const totalPrice = this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    return totalPrice + this.tax + this.shipping;
   }
 
   placeOrder() {
