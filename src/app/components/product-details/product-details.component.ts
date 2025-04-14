@@ -37,6 +37,10 @@ export class ProductDetailsComponent implements OnInit {
     visibleCards = 4;
     startIndex = 0;
     selectedImageUrl: string | null = null;
+    isHovered = false;
+    hoveredProductId: number = 0;
+    wishlist: any;
+
 
   constructor(
     private productService: ProductService,
@@ -53,7 +57,9 @@ export class ProductDetailsComponent implements OnInit {
       this.getProductDetailsById(this.productid);
     });
 
-    
+    this.updateWishlist();
+    window.addEventListener('storage', () => this.updateWishlist());
+
 
     // this.fetchSimilarProducts();
     // setTimeout(() => {
@@ -61,19 +67,6 @@ export class ProductDetailsComponent implements OnInit {
     // }, 3000); // Wait for API response
 
   }
-
-  isHovered = false;
-
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
-  }
-  goToProductDetails(productid:number){
-    if (productid !== undefined) {
-      this.router.navigate(['product-details'], {
-        queryParams: { productId: productid }
-      });
-  }
-}
 
 
 
@@ -113,7 +106,7 @@ export class ProductDetailsComponent implements OnInit {
             }
           );
         }
-        
+
       this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
     });
 
@@ -150,26 +143,7 @@ export class ProductDetailsComponent implements OnInit {
   }
   displayedColumns: string[] = ['property', 'value'];
 
-  generalData = [
-    {
-      property: 'Sales Package',
-      value: 'Laptop, Power Adaptor, User Guide, Warranty Documents',
-    },
-    { property: 'Model Number', value: '15-fa1351TX' },
-    { property: 'Part Number', value: 'A18QBPA' },
-    { property: 'Model Name', value: '15-fa1351TX' },
-    { property: 'Series', value: 'Victus' },
-    { property: 'Color', value: 'Performance Blue' },
-    { property: 'Battery Backup', value: 'Up to 2 Hours and 30 Minutes' },
-  ];
 
-  processorinfo = [
-    { property: 'Graphic Memory Capacity', value: '4GB' },
-    { property: 'Processor Brand', value: 'Intel' },
-    { property: 'Processor Name', value: 'Core i5' },
-    { property: 'SSD Capacity', value: '512 GB' },
-    { property: 'RAM', value: '16 GB' },
-  ];
 
   goToProductPage() {
     // Navigate to a new page, passing the product data or category ID to the next page
@@ -199,20 +173,52 @@ export class ProductDetailsComponent implements OnInit {
     this.router.navigate(['cartlist']);
   }
 
-  // addToCart(productid: number) {
-  //   console.log('Adding to cart: ' + productid);
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
+  
+  toggleWishlist(productId: number) {
+    console.log("whislit id:",productId)
+    let stored = this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
 
-  //   let cartProducts = this.storageService.get('productids');
-  //   let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId); // remove if exists
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
+    } else {
+      productIds.push(productId); // add if not exists
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
 
-  //   if (!productIds.includes(productid)) {
-  //     productIds.push(productid);
-  //     this.storageService.set('productids', JSON.stringify(productIds));
-  //     console.log('Product added.');
-  //   } else {
-  //     console.log('Product already in cart.');
-  //   }
-  // }
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']); // Navigate to wishlist on action click
+    });
+    }
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
+  }
+
+
+  updateWishlist() {
+    let stored = this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlist.includes(productId);
+  }
+
 
   addToCart(productId: number) {
     console.log("Adding to cart:", productId);
@@ -243,28 +249,22 @@ export class ProductDetailsComponent implements OnInit {
 
 
 
-fetchSimilarProducts() {
-  this.isLoading = true;
+// fetchSimilarProducts() {
+//   this.isLoading = true;
 
-  this.productService.getProducts().subscribe(
-    (products) => {
-      console.log("Fetched products:", products);
-      this.products = products.length ? products : [];
-      this.isLoading = false;
-    },
-    (error) => {
-      console.error("Error fetching products:", error);
-      this.isLoading = false;
-    }
-  );
+//   this.productService.getProducts().subscribe(
+//     (products) => {
+//       console.log("Fetched products:", products);
+//       this.products = products.length ? products : [];
+//       this.isLoading = false;
+//     },
+//     (error) => {
+//       console.error("Error fetching products:", error);
+//       this.isLoading = false;
+//     }
+//   );
 
-
-
-
-
-
-
-  }
+//   }
 
 
   get translateX() {

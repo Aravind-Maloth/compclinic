@@ -74,7 +74,7 @@ input {
 }
 
 .custom-table th, .custom-table td {
- 
+
   text-align: center; /* Align content center */
   padding: 10px; /* Adjust padding for better spacing */
   border-bottom: none; /* Remove individual cell borders */
@@ -144,7 +144,25 @@ input {
   width: 150px;
 } */
 
+
+
 .status-edit-box {
   width: 150px;
-  margin-top: -12px;
+  margin: 0;
+  padding: 0;
+}
+.status-edit-box .mat-form-field-wrapper {
+  padding: 0 !important;
+}
+
+.status-edit-box .mat-form-field-flex {
+  height: 30px;
+  align-items: center;
+}
+
+.status-edit-box .mat-select-trigger {
+  height: 24px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
 }

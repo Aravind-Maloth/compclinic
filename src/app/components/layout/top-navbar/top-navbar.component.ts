@@ -19,17 +19,25 @@ export class TopNavbarComponent {
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit() {
+    // Subscribe to the userName$ observable
     this.authService.userName$.subscribe(name => {
-      this.username = name;
+      // If name is null or undefined, try to get it from localStorage
+      if (!name) {
+        this.username = localStorage.getItem('username');
+      } else {
+        this.username = name;
+      }
     });
   }
 
   changePassword() {
-    console.log("password change..")
+    console.log("password change..");
     this.router.navigate(['/admin/change-password']);
   }
 
   logout() {
-   this.router.navigate(['/login']);
+    // Clear localStorage if necessary
+    localStorage.removeItem('username');
+    this.router.navigate(['/login']);
   }
 }

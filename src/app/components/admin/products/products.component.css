@@ -82,12 +82,11 @@
   }
   .category-actions {
     display: flex;
+    justify-content: center;
     align-items: center; /* Ensures all elements align in a line */
     gap: 7px; /* Adjust spacing between elements */
   }
-  .action-column{
-    padding-left: 40px;
-  }
+
   th.mat-header-cell, td.mat-cell {
     text-align: center;
   }
@@ -147,4 +146,3 @@
 
 
 
-  

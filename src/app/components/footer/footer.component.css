@@ -46,8 +46,9 @@
 
 }
 
-.footer-column img{
+.footer-column iframe{
   width: 100px;
+  height: 100px;
 }
 
 .footer h3 {
