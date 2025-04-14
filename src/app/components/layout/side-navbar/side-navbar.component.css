@@ -1,7 +1,6 @@
 .sidenav-container {
     height: 100vh;
     display: flex;
-    font-family: Roboto;
 font-weight: 400;
 font-size: 16px;
 
@@ -13,11 +12,13 @@ font-size: 16px;
     background-color: black;
     color: white;
     padding: 10px;
-    height: 100vh; /* Ensures full height */
     position: fixed; /* Keeps it fixed */
     top: 50px;
     left: 0;
-    overflow-y: auto; /*  Enables vertical scrolling */
+    bottom: 10; /* Add this to restrict height */
+  overflow: hidden; /* Hide overflow at sidenav level */
+  display: flex;
+  flex-direction: column;
     scrollbar-width: thin;
   }
 
@@ -28,11 +29,23 @@ font-size: 16px;
 
 
 .nav-list {
+  height: 89vh;
   display: flex;
   flex-direction: column;
   gap: 15px; /* Adds spacing between nav items */
+  overflow-y: auto; /* Make only this part scrollable */
+  padding-right: 8px; /* Optional: spacing for scrollbar */
+  max-height: calc(100vh - 50px); /* Adjust this if top offset changes */
+}
+/* Optional: scrollbar style for webkit */
+.nav-list::-webkit-scrollbar {
+  width: 6px;
 }
 
+.nav-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
 .admin-sidenav{
   display: flex;
   gap:15px;
@@ -41,7 +54,6 @@ font-size: 16px;
 
   text-decoration: none;
   color:white;
-
   padding: 10px 15px;
   border-radius: 4px;
   transition: background 0.3s ease;
@@ -70,7 +82,7 @@ font-size: 16px;
 
 .active-link {
   background: #FDB941; /* Highlight active link */
-
+   border-radius: 7px;
   font-weight: bold;
   /* border-left: 4px solid #3f51b5; */
 
@@ -114,7 +126,7 @@ font-size: 16px;
  text-align: center;
  margin-left: 19px;
  padding: 0;
-
+  margin-top: 7px;
 }
 
 /* Dropdown links default style */

@@ -2,13 +2,14 @@
   <h3 class="text-center mb-4">Add Similar Product</h3>
   <p style="color: green">{{ response }}</p>
  <!-- Product Type -->
+  
  <mat-form-field appearance="outline" class="w-100 mb-3">
   <mat-label>Product Type*</mat-label>
-  
-  <mat-select 
-    [(ngModel)]="selectedType" 
-    name="productType" 
-    required 
+
+  <mat-select
+    [(ngModel)]="selectedType"
+    name="productType"
+    required
     #productTypeRef="ngModel"
     (selectionChange)="loadSubcategories()">
     <mat-option value="">-- Select Type --</mat-option>
@@ -23,11 +24,11 @@
 <!-- Product Brand -->
 <mat-form-field appearance="outline" class="w-100 mb-3">
   <mat-label>Product Brand*</mat-label>
-  <mat-select 
-    [(ngModel)]="selectedBrand" 
-    name="productBrand" 
-    [disabled]="!selectedType" 
-    required 
+  <mat-select
+    [(ngModel)]="selectedBrand"
+    name="productBrand"
+    [disabled]="!selectedType"
+    required
     #productBrandRef="ngModel"
     (selectionChange)="loadProducts()">
     <mat-option value="">-- Select Brand --</mat-option>
@@ -41,11 +42,11 @@
 <!-- Product Name -->
 <mat-form-field appearance="outline" class="w-100 mb-3">
   <mat-label>Product Name*</mat-label>
-  <mat-select 
-    [(ngModel)]="selectedProductName" 
-    name="productName" 
-    [disabled]="!selectedBrand" 
-    required 
+  <mat-select
+    [(ngModel)]="selectedProductName"
+    name="productName"
+    [disabled]="!selectedBrand"
+    required
     #productNameRef="ngModel" (selectionChange)="loadSimilarProducts()">
     <mat-option value="">-- Select Product --</mat-option>
     <mat-option *ngFor="let name of productNames" [value]="name.productId">{{ name.productName }}</mat-option>
@@ -58,7 +59,7 @@
 
   <div class="mb-3">
     <div *ngIf="similarProductList.length > 0; else editMode">
-    <label class="mb-2"><strong>Similar Products*</strong></label>
+    <label class="mb-2"><strong>Select Similar Products to Display </strong></label>
     <div *ngFor="let product of similarProductList" class="d-flex align-items-center mb-1">
       <mat-checkbox
         [value]="product.productId.toString()"

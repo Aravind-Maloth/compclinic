@@ -1,3 +1,4 @@
+<div class="admin-sidebar-options">
 <mat-sidenav mode="side" opened class="side-navbar">
   <mat-nav-list class="nav-list">
     <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
@@ -30,7 +31,7 @@
 
     <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link">
       <div class="admin-sidenav">
-        <mat-icon class="nav-icon">shopping_cart</mat-icon>
+        <mat-icon class="nav-icon">shopping_bag</mat-icon>
         <span>Similar Products</span>
       </div>
     </a>
@@ -43,7 +44,7 @@
     </a>
 
      <!-- Reports Dropdown -->
-    <div class="dropdown" (click)="toggleReportsDropdown()" [class.open]="isReportsOpen">
+    <div class="dropdown" (click)="toggleReportsDropdown()" [class.open]="isReportsOpen" routerLinkActive="active-link">
       <div class="admin-sidenav dropdown-toggle">
         <mat-icon class="nav-icon">bar_chart</mat-icon>
         <span>Reports</span>
