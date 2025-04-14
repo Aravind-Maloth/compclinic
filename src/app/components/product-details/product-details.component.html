@@ -122,7 +122,7 @@
 
 
           <!-- Product Image -->
-          <div class="product-image" >
+          <div class="product-image" (click)="goToProductDetails(product.productId)">
             <img [src]="getImageSrc(product.imageUrls?.[0])" alt="Product Image" />
           </div>
 
