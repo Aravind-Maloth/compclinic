@@ -380,3 +380,12 @@ select {
   justify-content: center;
   z-index: 1000;
 }
+.clamp-text {
+  display: -webkit-box;           /* Required for -webkit-line-clamp */
+  -webkit-line-clamp: 2;          /* Limit to 2 lines */
+  line-clamp: 2;                  /* Standard property (limited support) */
+  -webkit-box-orient: vertical;   /* Required for clamping to work */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

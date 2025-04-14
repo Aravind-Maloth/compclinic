@@ -43,8 +43,8 @@
                 <img [src]="getImageSrc(product)" alt="{{ product.productName }}" (error)="setDefaultImage($event)" />
                 <div class="product-details">
                   <p>{{product.productName }}</p>
-                  <!-- <p [innerHTML]="product.description"></p> -->
-                  <span class="product-id">#{{ product.productId }}</span>
+                  <p class="description" [innerHTML]="product.shortDescription"></p>
+                  <!-- <span class="product-id">#{{ product.productId }}</span> -->
                 </div>
               </td>
               <td class="product-quantity">

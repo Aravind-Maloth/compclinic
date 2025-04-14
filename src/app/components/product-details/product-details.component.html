@@ -88,7 +88,7 @@
 
 
   <div class="carousel-container">
-    <button mat-icon-button class="nav-button prev-btn" (click)="prevSlide()">
+    <button *ngIf="products.length > 4" mat-icon-button class="nav-button prev-btn" (click)="prevSlide()">
       <mat-icon>chevron_left</mat-icon>
     </button>
 
@@ -98,26 +98,37 @@
     </div>
 
 
-
     <div *ngIf="!isLoading"   class="carousel-wrapper">
 
 
       <div   class="carousel"  [style.transform]="'translateX(' + translateX + '%)'">
 
         <div class="product-card" *ngFor="let product of products" >
-          <!-- Love Icon -->
-          <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-            <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
-          </div>
+          <!-- Wishlist Icon -->
+          <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </div>
+
 
           <!-- Product Image -->
-          <div class="product-image" (click)="goToProductDetails(product.productId)">
+          <div class="product-image" >
             <img [src]="getImageSrc(product.imageUrls?.[0])" alt="Product Image" />
           </div>
 
           <!-- Description -->
           <div class="product-description">
-            <h3 class="productNameText" (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
+            <h3 class="productNameText" >{{ product.productName }}</h3>
             <p class="description">{{ product.shortDescription}}</p>
             <h4 class="priceText">${{ product.price }}</h4>
           </div>
@@ -133,11 +144,9 @@
       </div>
     </div>
 
-    <button mat-icon-button class="nav-button next-btn" (click)="nextSlide()">
+    <button *ngIf="products.length > 4" mat-icon-button class="nav-button next-btn" (click)="nextSlide()">
       <mat-icon>chevron_right</mat-icon>
     </button>
-  </div>
-
 
 
 
