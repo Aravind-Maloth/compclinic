@@ -149,8 +149,14 @@
   opacity: 0.8;
 }
 .specifications {
-  margin-top: 20px;
-  margin-bottom: 50px;
+  margin: 10px auto;
+  text-align: start;
+}
+.product-info p{
+  color: #6C6C6C;
+}
+.center-text{
+  text-align: start;
 }
 .mat-icon{
   color: rgb(250, 149, 149);
@@ -282,7 +288,7 @@ h6 {
 
 .product-details-hr {
   width: 90%;
-  margin: auto; /* Centers the HR */
+  margin: 50px auto; /* Centers the HR */
   display: block;
 }
 
@@ -291,7 +297,7 @@ h6 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 70px;
+  padding-top: 10px;
 
 }
 .view-similar-products h2{
@@ -511,10 +517,26 @@ h6 {
 }
 .priceText{
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .selected {
   border: 2px solid #007bff;
   opacity: 0.8;
+}
+.spec-list {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.spec-list strong {
+  display: inline-block;
+  width: 120px;
+  font-weight: 600;
+}
+
+.specifications {
+  max-width: 500px;
+  margin: auto;
 }

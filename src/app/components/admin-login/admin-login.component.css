@@ -15,6 +15,7 @@
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 450px;
+  height: 470px;
   text-align: center;
 }
 
@@ -32,20 +33,19 @@
   background-color: orange;
 
 }
-.mat-mdc-text-field-wrapper{
- margin-bottom: 20px;
-}
 
+mat-form-field{
+  padding-bottom: 15px;
+}
 
 .brand-title {
   margin-top: 0px;
   font-family: sans-serif;
   font-weight: 700;
-  font-size: 35px;
+  font-size: 30px;
   line-height: 28px;
   letter-spacing: 5%;
-  margin: 20px;
- padding-bottom: 20px;
+ padding-bottom: 10px;
 }
 
 .highlight {
@@ -53,6 +53,9 @@
 
 }
 
+.admin-login-input{
+  margin-top: 25px;
+}
 .full-width {
   width: 90%;
 }
@@ -62,16 +65,21 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.9rem;
+  padding-left: 13px;
+
 }
 .login-btn{
   cursor: pointer;
   color: black;
   width: 80%;
   padding: 10px;
-  margin: 25px;
+  margin: 18px;
   font-size: 18px;
  }
 .login-btn:hover{
   background-color: orange;
 }
 
+.error-message{
+  color: red;
+}

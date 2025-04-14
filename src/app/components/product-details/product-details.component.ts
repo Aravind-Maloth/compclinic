@@ -233,28 +233,22 @@ export class ProductDetailsComponent implements OnInit {
 
 
 
-fetchSimilarProducts() {
-  this.isLoading = true;
+// fetchSimilarProducts() {
+//   this.isLoading = true;
 
-  this.productService.getProducts().subscribe(
-    (products) => {
-      console.log("Fetched products:", products);
-      this.products = products.length ? products : [];
-      this.isLoading = false;
-    },
-    (error) => {
-      console.error("Error fetching products:", error);
-      this.isLoading = false;
-    }
-  );
+//   this.productService.getProducts().subscribe(
+//     (products) => {
+//       console.log("Fetched products:", products);
+//       this.products = products.length ? products : [];
+//       this.isLoading = false;
+//     },
+//     (error) => {
+//       console.error("Error fetching products:", error);
+//       this.isLoading = false;
+//     }
+//   );
 
-
-
-
-
-
-
-  }
+//   }
 
 
   get translateX() {
