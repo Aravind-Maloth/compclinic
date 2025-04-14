@@ -106,7 +106,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
       if (result) {
