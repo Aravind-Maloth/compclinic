@@ -25,7 +25,7 @@ export class CartlistComponent implements OnInit {
   productPrice: number = 1;
   baseTax: number = 19;
   baseShipping: number = 29;
-
+  type:string ='';
   tax: number = 0;
   shipping: number = 0;
   incPrice: number = 1;
@@ -55,7 +55,8 @@ export class CartlistComponent implements OnInit {
                 this.products.push(result);
               }
               this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
-              this.calculateTotalPrice();
+              this.type = 'add';
+              this.calculateTotalPrice(this.type);
             }
             loadedCount++;
             if (loadedCount === productIds.length) {
@@ -87,14 +88,28 @@ export class CartlistComponent implements OnInit {
 
     this.storageService.updateCartCount();
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
-    this.calculateTotalPrice();
+    this.type = 'add';
+
+    this.calculateTotalPrice(this.type);
     this.storageService.updateCartCount();
   }
 
-  calculateTotalPrice() {
+  calculateTotalPrice(type:String) {
+    console.log("type:"+this.type);
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
+    if(type !== '' && type==='add'){
+      console.log("if");
     this.tax = this.tax + this.baseTax;
     this.shipping = this.shipping + this.baseShipping;
+    console.log("this.tax:"+this.tax);
+    console.log("this.shipping:"+this.shipping);
+    } else if(type !== '' && type==='sub'){
+      console.log("else");
+      this.tax = this.tax - this.baseTax;
+      this.shipping = this.shipping - this.baseShipping;
+      console.log("this.tax:"+this.tax);
+    console.log("this.shipping:"+this.shipping);
+      }
   }
 
   productDecrement(productId: number) {
@@ -114,7 +129,8 @@ export class CartlistComponent implements OnInit {
     } else {
       this.deleteFromCart(productId); // If quantity is 1, remove entirely
     }
-    this.calculateTotalPrice();
+    this.type = 'sub';
+    this.calculateTotalPrice(this.type);
   }
 
   deleteFromCart(productId: number) {
@@ -126,7 +142,7 @@ export class CartlistComponent implements OnInit {
     productIds = productIds.filter(id => id !== productId);
     this.storageService.set('productids', JSON.stringify(productIds));
 
-    this.calculateTotalPrice();
+    this.calculateTotalPrice("deleteFromCart");
   }
 
   getImageSrc(product: Product | string | null): string {

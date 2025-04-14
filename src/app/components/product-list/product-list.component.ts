@@ -104,15 +104,24 @@ export class ProductListComponent implements OnInit {
     else {
       this.route.queryParams.subscribe(params => {
         this.activeCategoryId = +params['categoryId'];
-        console.log('Active Category ID:',+params['categoryId']);
-
+        console.log('Active Category IDss:',+this.activeCategoryId);
+        if (this.activeCategoryId === 0) {
+          console.log("if");
+          this.getAllActiveProducts();
+        } else {
+          console.log("else");
+          this.getSubCategoriesByCategory(this.activeCategoryId);
+          this.getAllProductsByCategory(this.activeCategoryId);
+        }
       });
-      if (this.activeCategoryId === 0) {
-        this.getAllActiveProducts();
-      } else {
-        this.getSubCategoriesByCategory(this.activeCategoryId);
-        this.getAllProductsByCategory(this.activeCategoryId);
-      }
+      // if (this.activeCategoryId === 0) {
+      //   console.log("if");
+      //   this.getAllActiveProducts();
+      // } else {
+      //   console.log("else");
+      //   this.getSubCategoriesByCategory(this.activeCategoryId);
+      //   this.getAllProductsByCategory(this.activeCategoryId);
+      // }
     }
   }
 
@@ -150,7 +159,7 @@ export class ProductListComponent implements OnInit {
   }
 
   getAllProductsByCategory(catId: number) {
-
+console.log("getAllProductsByCategory...")
     this.productService.getProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
@@ -227,41 +236,58 @@ export class ProductListComponent implements OnInit {
       this.priceRanges = [];
       return;
     }
-
+  
     const min = Math.floor(Math.min(...prices));
     const max = Math.ceil(Math.max(...prices));
-
+  
     this.minPrice = min;
     this.maxPrice = max;
-
-    this.highestValue=max;
-
-    const rangeCount = 5; // or 4, 5 depending on how many ranges you want
+    this.highestValue = max;
+  
+    const uniquePrices = Array.from(new Set(prices)).sort((a, b) => a - b);
+  
+    // If all prices are same or range is too small, show a single range
+    if (uniquePrices.length === 1 || max - min < 1000) {
+      this.priceRanges = [{
+        start: 0,
+        end: null,
+        count: prices.length
+      }];
+      return;
+    }
+  
+    // Dynamically decide how many ranges we want (max 4–6 ranges)
+    let rangeCount = Math.min(6, uniquePrices.length);
     const step = Math.ceil((max - min) / rangeCount);
-
+  
     this.priceRanges = [];
-
+    let usedRanges = new Set<string>();
+  
     for (let i = 0; i < rangeCount; i++) {
-      const start = i === 0 ? 0 : this.roundToNearest(this.minPrice + step * i, 1000);
+      const start = i === 0 ? 0 : this.roundToNearest(min + step * i, 1000);
       const end = i < rangeCount - 1
-        ? this.roundToNearest(this.minPrice + step * (i + 1) - 1, 1000)
+        ? this.roundToNearest(min + step * (i + 1) - 1, 1000)
         : null;
-
+  
+      const rangeKey = `${start}-${end ?? 'above'}`;
+      if (usedRanges.has(rangeKey)) continue; // skip duplicate ranges
+      usedRanges.add(rangeKey);
+  
       const count = this.products.filter(p => {
         if (end !== null) return p.price >= start && p.price <= end;
         return p.price >= start;
       }).length;
-
+  
       if (count > 0) {
         this.priceRanges.push({ start, end, count });
       }
     }
   }
-
+  
   roundToNearest(value: number, base: number): number {
     return Math.ceil(value / base) * base;
   }
-
+  
   onPriceChange() {
     console.log("onPriceChange...");
     this.loading=true;
@@ -335,15 +361,17 @@ onSearchChange(searchValue: string) {
 }
 
 clearFilters() {
-  this.minPrice = this.priceOptions[0] || 0;
-  this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
-  this.minValue = this.minPrice;
-  this.maxValue = this.maxPrice;
+  // this.minPrice = this.priceOptions[0] || 0;
+  // this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  // this.minValue = this.minPrice;
+  // this.maxValue = this.maxPrice;
+  // this.errorMessage = '';
   this.selectedSubcategories = []; // Clear selected subcategories
   this.brandSearch = '';
   this.errorMessage = '';
 
-  this.getAllActiveProducts();
+  this.getSubCategoriesByCategory(this.activeCategoryId);
+  this.getAllProductsByCategory(this.activeCategoryId);
 }
 
 onPriceRangeSelect(range: { start: number, end: number | null }) {
