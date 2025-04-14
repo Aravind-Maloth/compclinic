@@ -6,7 +6,7 @@
           type="text"
           [(ngModel)]="searchQuery"
           (input)="applyFilter($event)"
-          placeholder="Search Product Types ..."
+          placeholder="Search Product Brands ..."
         />
         <mat-icon *ngIf="!searchQuery" class="search-icon">search</mat-icon>
         <mat-icon *ngIf="searchQuery" class="clear-icon" (click)="clearSearch()">close</mat-icon>

@@ -149,8 +149,14 @@
   opacity: 0.8;
 }
 .specifications {
-  margin-top: 20px;
-  margin-bottom: 50px;
+  margin: 10px auto;
+  text-align: start;
+}
+.product-info p{
+  color: #6C6C6C;
+}
+.center-text{
+  text-align: start;
 }
 .mat-icon{
   color: rgb(250, 149, 149);
@@ -282,7 +288,7 @@ h6 {
 
 .product-details-hr {
   width: 90%;
-  margin: auto; /* Centers the HR */
+  margin: 50px auto; /* Centers the HR */
   display: block;
 }
 
@@ -291,7 +297,7 @@ h6 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 70px;
+  padding-top: 10px;
 
 }
 .view-similar-products h2{
@@ -346,6 +352,7 @@ h6 {
 .carousel-wrapper {
   width: 80%;
   overflow: hidden;
+  padding-top: 15px;
 }
 
 .carousel {
@@ -441,9 +448,7 @@ h6 {
   font-weight: bold;
   margin: 10px 0;
 }
-.description{
-  font-size: 15px;
-}
+
 .mt-4 {
   margin-top: -0.5rem !important;
 }
@@ -511,10 +516,51 @@ h6 {
 }
 .priceText{
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .selected {
   border: 2px solid #007bff;
   opacity: 0.8;
+}
+.spec-list {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.spec-list strong {
+  display: inline-block;
+  width: 120px;
+  font-weight: 600;
+}
+
+.specifications {
+  max-width: 500px;
+  margin: auto;
+}
+
+.wishlist-icon {
+  cursor: pointer;
+  color: gray;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-icon.in-wishlist {
+  color: red;
+}
+
+.wishlist-icon.hovered {
+  transform: scale(1.2);
+}
+
+
+.description {
+  font-size: 15px;
+  display: -webkit-box;           /* Required for -webkit-line-clamp */
+  -webkit-line-clamp: 2;          /* Limit to 2 lines */
+  line-clamp: 2;                  /* Standard property (limited support) */
+  -webkit-box-orient: vertical;   /* Required for clamping to work */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

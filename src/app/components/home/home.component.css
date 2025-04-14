@@ -7,7 +7,7 @@
 /* Ensure images fit properly */
 .carousel-item img {
   width: 100%;
-  height: auto;
+  height: 440px;
   border-radius: 0;
   object-fit: cover; /* Ensures full image coverage */
 
