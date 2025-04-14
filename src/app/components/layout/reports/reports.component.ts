@@ -93,7 +93,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
 
   save(row: any) {
    
-    this.service.updateOrderStatus(row.orderId, this.editRow.status).subscribe({
+    this.service.updateOrderStatus(row.purchaseOrderId, this.editRow.status).subscribe({
       next: (res) => {
         console.log('Order status updated successfully');
         // this.editRow = null;
