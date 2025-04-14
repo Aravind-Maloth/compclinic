@@ -79,7 +79,7 @@ export class ProductListComponent implements OnInit {
   subcategoryIds:number[] = [];
   loading: boolean = false;
   highestValue: any;
-
+  productId:any;
   showSections: { [key: string]: boolean } = {
     price: true,
     brand: true
@@ -202,8 +202,10 @@ console.log("getAllProductsByCategory...")
   }
 
   goToProductDetails(productid: number) {
-    this.storageService.set('productid', productid.toString());
-    this.router.navigate(['product-details']);
+
+    this.router.navigate(['product-details'], {
+      queryParams: { productId: productid }
+    });
   }
 
   buyNowCart(productid:number){
