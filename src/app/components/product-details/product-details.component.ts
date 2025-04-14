@@ -67,6 +67,7 @@ export class ProductDetailsComponent implements OnInit {
   toggleHeart(state: boolean) {
     this.isHovered = state;
   }
+  
   goToProductDetails(productid:number){
     if (productid !== undefined) {
       this.router.navigate(['product-details'], {
@@ -74,8 +75,6 @@ export class ProductDetailsComponent implements OnInit {
       });
   }
 }
-
-
 
   setActiveCategory(categoryid: number) {
     this.activeCategoryId = categoryid;

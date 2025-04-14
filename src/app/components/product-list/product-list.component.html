@@ -69,8 +69,8 @@
     <div class="product-grid">
         <div class="product-card" *ngFor="let product of dataSource.data">
 
-        <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-          <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+        <div class="love-icon" (mouseenter)="toggleHeart(product.productId,true)" (mouseleave)="toggleHeart(product.productId,false)" (click)="toggleWishlist(product.productId)">
+          <mat-icon >{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
         </div>
 
         <div class="product-image" (click)="goToProductDetails(product.productId)">
@@ -85,7 +85,7 @@
 
             <div class="product-buttons">
               <button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-              <button mat-icon-button class="cart-button">
+              <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
                 <mat-icon>shopping_cart</mat-icon>
               </button>
           </div>
