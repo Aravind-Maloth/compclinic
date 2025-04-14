@@ -67,8 +67,10 @@ export class DashboardReportsComponent implements OnInit {
     });
 
     this.productService.getActiveProductCount().subscribe(count => {
+      if (!isNaN(count)) {
       this.activeProductCount = count;
       this.updateChartData();
+      }
     });
   }
 

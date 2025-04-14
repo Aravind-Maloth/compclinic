@@ -466,6 +466,11 @@ console.log("categoryId Value:"+this.categoryId);
         this.imageErrorMessage = "You must upload at least one file to proceed."
         return;
       }
+    } else {
+      if (this.imageUrls.length ===0 && this.selectedFiles.length === 0) {
+        this.imageErrorMessage = "You must upload at least one file to proceed."
+        return;
+      }
     }
 
 

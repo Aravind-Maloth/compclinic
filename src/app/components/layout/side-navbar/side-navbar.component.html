@@ -28,6 +28,13 @@
       </div>
     </a>
 
+    <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link">
+      <div class="admin-sidenav">
+        <mat-icon class="nav-icon">shopping_cart</mat-icon>
+        <span>Similar Products</span>
+      </div>
+    </a>
+
     <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">miscellaneous_services</mat-icon>
@@ -44,13 +51,13 @@
       </div>
 
       <div class="dropdown-menu" *ngIf="isReportsOpen">
-        <a mat-list-item routerLink="/admin/neworder" routerLinkActive="active-link">
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'new' }" routerLinkActive="active-link">
           <span>New Orders</span>
         </a>
-        <a mat-list-item routerLink="/admin/pending" routerLinkActive="active-link">
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'pending' }"routerLinkActive="active-link">
           <span>Pending</span>
         </a>
-        <a mat-list-item routerLink="/admin/delivered" routerLinkActive="active-link">
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'delivered' }" routerLinkActive="active-link">
           <span>Delivered </span>
         </a>
       </div>

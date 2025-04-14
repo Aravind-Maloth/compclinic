@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
 import { NavbarComponent } from '../navbar/navbar.component';
+import { StorageService } from '../../services/StorageService.service';
 
 @Component({
   selector: 'app-success',
@@ -34,9 +35,12 @@ export class SuccessComponent  implements OnInit{
   isLoading: boolean = true;
   isCancelled: boolean = false;
   cartItems:any;
-  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
+  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
+              private storageService: StorageService
+  ) {}
 
   ngOnInit(): void {
+    
     this.route.queryParams.subscribe((params) => {
       const token = params['token'];
       const status = params['status'];
@@ -106,6 +110,7 @@ export class SuccessComponent  implements OnInit{
         this.isLoading = false;
       }
     });
+    this.storageService.set('productids', '');
   }
   
 }

@@ -19,6 +19,7 @@ import { AddServiceComponent } from './components/admin/add-service/add-service.
 import { ServiceCategoriesComponent } from './components/admin/service-categories/service-categories.component';
 import { SuccessComponent } from './components/success/success.component';
 import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
+import { SimilarProductsComponent } from './components/admin/similar-products/similar-products.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -45,6 +46,7 @@ export const routes: Routes = [
      { path: 'service-category', component: ServiceCategoryComponent },
      { path: 'service-categories', component: ServiceCategoriesComponent },
       { path: 'add-service', component: AddServiceComponent },
+      { path: 'similarProducts', component: SimilarProductsComponent },
     ],
   },
   { path: '**', redirectTo: 'admin', pathMatch: 'full' },
