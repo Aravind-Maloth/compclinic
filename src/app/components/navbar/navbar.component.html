@@ -18,9 +18,18 @@
 
     <!-- Dropdown for Products -->
     <div class="dropdown-container">
-      <button  [matMenuTriggerFor]="prodcutMenu"  class="btn btn-danger dropdown-toggle dropdown-btn"   [routerLinkActive]="'active-link'" >
-        Products
-      </button>
+      <!-- Button to trigger the dropdown menu -->
+<button [matMenuTriggerFor]="productMenu" class="btn btn-danger dropdown-toggle dropdown-btn">
+  Products
+</button>
+
+<!-- Dropdown menu -->
+<mat-menu #productMenu="matMenu">
+  <button mat-menu-item *ngFor="let category of categories" (click)="goToCategory(category.categoryId)">
+    {{ category.categoryName }}
+  </button>
+</mat-menu>
+
       <mat-menu #prodcutMenu="matMenu" class="custom-menu">
         <button mat-menu-item [routerLink]="'/datarecovery'" routerLinkActive="active-link">Laptops</button>
         <button mat-menu-item [routerLink]="'/desktoprep'" routerLinkActive="active-link">Desktop</button>

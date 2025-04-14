@@ -33,10 +33,6 @@ export class ProductService {
     return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
   }
 
-
-
-
-
   /** Fetch all products */
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products`);
@@ -77,6 +73,10 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/getProductsByCategory/${categoryid}`);
   }
 
+  getProductsBySubcategoryId(subcategoryid:number):Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/getProductsBySubCategory/${subcategoryid}`);
+  }
+
   getActiveProductByName(productName:string):Observable<Product[]>{
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/getActiveProductByName/${productName}`);
   }
@@ -93,4 +93,22 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products/subcategory/${subcategoryId}`);
   }
 
+  getAllOrders(status:string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/reports/status/${status.toUpperCase()}`);
+  }
+
+  updateOrderStatus(orderId: string, status: string): Observable<any> {
+    console.log("updateOrderStatus.");
+    const url = `${this.apiUrl}/api/purchaseOrders/status/${orderId}?status=${status}`;
+    console.log("API: " + url);
+  
+    return this.http.put(url, {}, {
+      responseType: 'text' as 'json'
+    });
+   
+  }
+  
+  getSimilarProducts(productId: number ): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/api/similar-products/${productId}`);
+  }
 }

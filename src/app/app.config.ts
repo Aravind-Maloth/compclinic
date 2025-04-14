@@ -35,6 +35,7 @@ import { ServiceCategoriesComponent } from './components/admin/service-categorie
 import { SuccessComponent } from './components/success/success.component';
 import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
 import { ReportsComponent } from './components/layout/reports/reports.component';
+import { SimilarProductsComponent } from './components/admin/similar-products/similar-products.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -69,9 +70,10 @@ const routes: Routes = [
       { path: 'service-category', component: ServiceCategoryComponent },
      { path: 'service-categories', component: ServiceCategoriesComponent },
       { path: 'add-service', component: AddServiceComponent },
-      {path:'neworder',component:ReportsComponent},
-      {path:'pending',component:ReportsComponent},
-      {path:'delivered',component:ReportsComponent}
+      {path:'reports',component:ReportsComponent},
+      {path:'similarProducts',component:SimilarProductsComponent},
+      // {path:'pending',component:ReportsComponent},
+      // {path:'delivered',component:ReportsComponent}
       ],
   },
   { path: '**', redirectTo: '', pathMatch: 'full' }, // Redirect unknown routes to home

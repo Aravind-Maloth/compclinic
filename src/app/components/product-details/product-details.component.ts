@@ -50,9 +50,10 @@ export class ProductDetailsComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.productid = +params['productId'];
       console.log('Active Product ID:',+params['productId']);
+      this.getProductDetailsById(this.productid);
     });
 
-    this.getProductDetailsById(this.productid);
+    
 
     // this.fetchSimilarProducts();
     // setTimeout(() => {
@@ -67,9 +68,12 @@ export class ProductDetailsComponent implements OnInit {
     this.isHovered = state;
   }
   goToProductDetails(productid:number){
-    this.storageService.set('productid',productid.toString());
-    this.router.navigate(['product-details']);
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
   }
+}
 
 
 
@@ -99,11 +103,17 @@ export class ProductDetailsComponent implements OnInit {
         this.product = null;
       }
 
-      if (this.product?.subcategoryId) {
-        this.getProductBySubcategoryId(this.product.subcategoryId);
-      } else {
-        console.warn('subcategoryId is null or undefined');
-      }
+      if (this.product?.productId) {
+          this.productService.getSimilarProducts(this.product.productId).subscribe(
+            (data) => {
+              this.products = data;
+            },
+            (error) => {
+              console.error('Error fetching products', error);
+            }
+          );
+        }
+        
       this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
     });
 
