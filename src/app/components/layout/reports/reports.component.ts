@@ -12,6 +12,10 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductOrderDetailsComponent } from '../product-order-details/product-order-details.component';
+import { ActivatedRoute, NavigationStart, Route, Router } from '@angular/router';
+import { ProductService } from '../../../services/product.service';
+
+import { filter } from 'rxjs/operators';
 @Component({
   selector: 'app-reports',
   standalone: true,
@@ -32,20 +36,36 @@ import { ProductOrderDetailsComponent } from '../product-order-details/product-o
   styleUrl: './reports.component.css'
 })
 export class ReportsComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = ['order', 'product', 'payment', 'status', 'actions'];
+  displayedColumns: string[] = ['order', 'product', 'payment', 'paymentDate', 'status', 'actions'];
   dataSource = new MatTableDataSource<any>();
   editRow: any = null;
-  statusOptions: string[] = ['Delivered', 'Shipped', 'Processing', 'Pending'];
+  statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED'];
+  reportType: string = '';
+  isDropdownOpen: boolean = false; 
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  constructor(private dialog: MatDialog) {}
+
+  constructor(
+    private dialog: MatDialog,
+    private route: ActivatedRoute,
+    private service: ProductService,
+    private router: Router
+  ) {}
+
   ngOnInit(): void {
-    this.dataSource.data = [
-      { order: '001', product: 'Product A', payment: 'Paid', status: 'Delivered' },
-      { order: '002', product: 'Product B', payment: 'Pending', status: 'Shipped' },
-      { order: '003', product: 'Product C', payment: 'Paid', status: 'Processing' }
-    ];
+    this.route.queryParams.subscribe(params => {
+      this.reportType = params['type'];
+      this.loadOrders(); 
+    });
+
+    this.router.events
+    .pipe(filter(event => event instanceof NavigationStart))
+    .subscribe(() => {
+      if (this.editRow) {
+        this.editRow = null;
+      }
+    });
   }
 
   ngAfterViewInit(): void {
@@ -53,39 +73,51 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  edit(row: any) {
-  this.editRow = { ...row }; // shallow copy to avoid modifying original directly
-}
-
-save(row: any) {
-  const index = this.dataSource.data.findIndex(item => item.order === row.order);
-  if (index > -1) {
-    this.dataSource.data[index].status = this.editRow.status;
-    this.dataSource._updateChangeSubscription(); // force update
+  loadOrders() {
+    this.service.getAllOrders(this.reportType).subscribe(
+      (data) => {
+        this.dataSource.data = data;
+      },
+      (error) => {
+        console.error('Error fetching products', error);
+      }
+    );
   }
-  this.editRow = null;
+
+  enableEdit(element: any) {
+    this.editRow = {
+      orderId: element.orderId,
+      status: element.status
+    };
+  }
+
+  save(row: any) {
+   
+    this.service.updateOrderStatus(row.orderId, this.editRow.status).subscribe({
+      next: (res) => {
+        console.log('Order status updated successfully');
+        // this.editRow = null;
+        this.loadOrders(); // Refresh table if needed
+      },
+      error: (err) => {
+        console.error('Error updating status:', err);
+      }
+    });
+  }
+  
+
+  cancel() {
+    this.editRow = null;
+  }
+
+  openProductDetails(element: any): void {
+    this.dialog.open(ProductOrderDetailsComponent, {
+      width: '750px',
+      height: '360px',
+      data: element
+    });
+  }
+
+  
 }
 
-cancel() {
-  this.editRow = null;
-}
-openProductDetails(element: any): void {
-  this.dialog.open(ProductOrderDetailsComponent, {
-    width: '750px',
-    height:'360px',
-    data: {
-      order: 'ORD-123',
-      product: 'John Doe',
-      payment: 'Credit Card',
-      status: 'Shipped',
-      products: [
-        { image: 'assets/images/prod1.jpg', name: 'Keyboard', quantity: 2, price: 50 },
-        { image: 'assets/images/prod2.jpg', name: 'Mouse', quantity: 1, price: 25 }
-      ]
-    },
-  });
-}
-
-
-
-}

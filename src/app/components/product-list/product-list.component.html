@@ -15,21 +15,20 @@
                   <hr class="sidebar-hr">
 
                   <div *ngIf="showSections['price']" class="price-section">
-                      <div *ngFor="let range of priceRanges">
-                        <label>
-                          <input
-                            type="radio"
-                            name="priceRange"
-                            [value]="range"
-                            [(ngModel)]="selectedPriceRange"
-                            (change)="onPriceRangeSelect(range)"
-                          />
-                          ₹{{ range.start }} -
-                          {{ range.end ? ('₹' + range.end) : 'above' }}
-                          ({{ range.count }})
-                        </label>
-                      </div>
+                    <div *ngFor="let range of priceRanges">
+                      <label>
+                        <input
+                          type="radio"
+                          name="priceRange"
+                          [value]="range"
+                          [(ngModel)]="selectedPriceRange"
+                          (change)="onPriceRangeSelect(range)"
+                        />
+                        ₹{{ range.start }} - ₹{{ range.end ?? highestValue }}
+                        ({{ range.count }})
+                      </label>
                     </div>
+                  </div>
           </div>
 
           <div class="filter-section">

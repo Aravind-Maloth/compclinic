@@ -139,3 +139,12 @@ input {
   width: 150px; /* Prevents the dropdown from exceeding the width */
   overflow: hidden;
 }
+
+/* .status-edit-box {
+  width: 150px;
+} */
+
+.status-edit-box {
+  width: 150px;
+  margin-top: -12px;
+}
