@@ -392,6 +392,50 @@ select {
 }
 
 
+/* Make sure this is in the component's .css or .scss file */
+
+.love-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.wishlist-icon {
+  color: gray;
+  font-size: 24px;
+  transition: color 0.3s ease;
+}
+
+.wishlist-icon.in-wishlist,
+.wishlist-icon.hovered {
+  color: red;
+}
+
+
+
+/* Make sure this is in the component's .css or .scss file */
+
+.love-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.wishlist-icon {
+  color: gray;
+  font-size: 24px;
+  transition: color 0.3s ease;
+}
+
+.wishlist-icon.in-wishlist,
+.wishlist-icon.hovered {
+  color: red;
+}
+
+
+
 .loader-container {
   display: flex;
   justify-content: center;

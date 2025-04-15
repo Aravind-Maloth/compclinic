@@ -16,15 +16,15 @@
       </div>
   </div>
   <div class="footer-column">
-      <h3>Products</h3>
-      <div class="footer-list">
-        <a routerLink="/product-list">Laptops</a>
-        <a routerLink="/product-list">Desktops</a>
-        <a routerLink="/product-list">IPAD</a>
-        <a routerLink="/product-list">Tabs</a>
-        <a routerLink="/product-list">Mobiles</a>
-      </div>
+    <h3>Products</h3>
+    <div class="footer-list">
+      <a *ngFor="let category of categories.slice(0, 5)" (click)="goToCategory(category.categoryId)">
+        {{ category.categoryName }}
+      </a>
+    </div>
   </div>
+  
+  
   <div class="footer-column">
       <h3>Services</h3>
       <div class="servic-footer-list">

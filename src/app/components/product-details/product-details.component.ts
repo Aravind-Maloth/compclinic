@@ -67,8 +67,14 @@ export class ProductDetailsComponent implements OnInit {
     // }, 3000); // Wait for API response
 
   }
-
-
+  
+  goToProductDetails(productid:number){
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
+  }
+}
 
   setActiveCategory(categoryid: number) {
     this.activeCategoryId = categoryid;
