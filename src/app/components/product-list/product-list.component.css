@@ -273,6 +273,12 @@ select {
   border-radius: 5px;
 }
 
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
 
 
 
