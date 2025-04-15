@@ -3,7 +3,7 @@
     <div class="form-card">
       <h2 *ngIf="isAddMode; else editMode">Add Product Type</h2>
       <ng-template #editMode>
-        <h2>Edit Product Tpye</h2>
+        <h2>Edit Product Type</h2>
       </ng-template>
 
       <p *ngIf="errorMessage" [ngStyle]="{'color': messageStatus === 'success' ? 'green' : 'red'}">

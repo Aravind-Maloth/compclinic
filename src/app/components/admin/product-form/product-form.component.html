@@ -67,19 +67,17 @@
 <div [formGroup]="productForm">
  <p class="specifications">Specifications</p>
 
+
 <editor
   formControlName="description"
   class="editor"
   [init]="tinymceConfig">
 </editor>
-
-<div *ngIf="charExceeded" style="color: red; margin-top: 5px;">
-  Restricted to 400 characters.
+<div *ngIf="charExceeded"  >
+   <p class="restricted-char">  Restricted to 400 characters. </p>
 </div>
 
-<p style="margin-top: 5px;">
-  {{ cleanEditorContentLength }}/400 characters used
-</p>
+
 </div>
 
 

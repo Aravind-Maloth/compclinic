@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
 import { Product, ProductService } from '../../../services/product.service';
 import { SimilarProducts, SimilarproductsService } from '../../../services/similarproducts.service';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-similar-products',
@@ -27,13 +27,13 @@ import { SimilarProducts, SimilarproductsService } from '../../../services/simil
 })
 
 export class SimilarProductsComponent implements OnInit{
-  
+
 @ViewChild('productTypeField') productTypeField!: NgModel;
   productTypes: Category[] = [];
   productBrands: Subcategory[] = [];
   productNames: Product[] = [];
   similarProductList: Product[] = [];
-  
+
   response:any;
   selectedType : any;
   selectedBrand:any;
@@ -50,16 +50,17 @@ export class SimilarProductsComponent implements OnInit{
   constructor(private service: CategoryService,
               private  subcategoryService: SubcategoryService,
               private productService: ProductService,
-              private similarProductsservice: SimilarproductsService
+              private similarProductsservice: SimilarproductsService,
+              private snackBar: MatSnackBar
   ){}
 
   ngOnInit(){
     this.loadCategories();
 
-    
+
   }
   onProductTypeChange() {
-    
+
   }
 
   onProductBrandChange() {
@@ -94,31 +95,36 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
       productName: false,
     };
     this.validationError = false;
-  
+
     // Field-level validation
     let isValid = true;
-  
+
     if (!this.selectedType) {
       this.fieldErrors.productType = true;
       isValid = false;
     }
-  
+
     if (!this.selectedBrand) {
       this.fieldErrors.productBrand = true;
       isValid = false;
     }
-  
+
     if (!this.selectedProductName) {
       this.fieldErrors.productName = true;
       isValid = false;
     }
-  
+
     if (this.selectedCheckboxes.length === 0) {
       this.validationError = true;
       isValid = false;
     }
-  
+
     if (!isValid) {
+      this.snackBar.open('Please fill all required fields.', 'Close', {
+
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
       return; // Stop execution if invalid
     }
     const adminId = localStorage.getItem('adminId') ;
@@ -131,16 +137,27 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
         productId: this.selectedProductName,
         similarProductIds : this.selectedCheckboxes,
         createdBy: parseInt(adminId ?? '0'),
-       
+
       };
 
       this.similarProductsservice.addSimilarProducts(similarproducts).subscribe(
         (data) => {
           console.log('Response:' + data);
+          this.snackBar.open('Similar products saved successfully!', 'Close', {
+            duration: 5000,
+            horizontalPosition: 'center',
+             verticalPosition: 'top',
+          });
+          location.reload()
           this.onCancel();
           this.response = data
         },
         (error) => {
+          this.snackBar.open('Failed to save similar products. Try again.', 'Close', {
+
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
           console.error('Error fetching categories', error);
         }
       )
@@ -157,14 +174,14 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
     this.productNames = [];
     this.similarProductList = [];
     this.validationError = false;
-  
+
     // reset field-level validation flags
     this.fieldErrors = {
       productType: false,
       productBrand: false,
       productName: false,
     };
-  
+
     // reset touched states visually (for mat-selects)
     const selects = document.querySelectorAll('mat-select');
     selects.forEach((select: any) => {
@@ -177,7 +194,7 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
     this.productTypeField.control.markAsPristine();
   this.productTypeField.control.markAsUntouched();
   this.productTypeField.control.updateValueAndValidity();
-  }   
+  }
 
   loadCategories() {
     console.log('Entered into load categories');
@@ -203,7 +220,7 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
         this.productBrands = data;
       });
 
-      
+
     }
 
     loadProducts() {
@@ -215,21 +232,21 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
           console.log("data:"+data)
           this.productNames = data;
         });
-  
-        
+
+
       }
-  
+
       loadSimilarProducts() {
         if (this.selectedProductName !== 0 && this.selectedProductName !== '') {
           this.productService.getProductsByCategoryId(this.selectedType).subscribe(
             (data) => {
               console.log('Response:', data);
-      
+
               // Filter out the product that matches selectedProductName
               this.similarProductList = data.filter(
                 (product: Product) => product.productId !== this.selectedProductName
               );
-      
+
               console.log('Filtered Products Data:', this.similarProductList);
             },
             (error) => {
@@ -238,6 +255,6 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
           );
         }
       }
-      
+
 }
 

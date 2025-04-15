@@ -180,7 +180,7 @@
 
         <!-- Buttons -->
         <div class="product-buttons">
-          <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+          <button mat-button class="buy-now" (click)="goToCheckout($event)">Buy Now</button>
           <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
             <mat-icon>shopping_cart</mat-icon>
           </button>
