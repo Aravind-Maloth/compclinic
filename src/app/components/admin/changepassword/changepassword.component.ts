@@ -63,7 +63,9 @@ export class ChangepasswordComponent implements OnInit{
       return;
     }
 
-    this.loginService.changePassword(currentPassword, newPassword, 1).subscribe(
+    const adminId = localStorage.getItem('adminId');
+    const id = adminId ? parseInt(adminId, 10) : 0 ;
+    this.loginService.changePassword(currentPassword, newPassword,id).subscribe(
       (data) => {
         console.log("Success response:", data);
         //alert(data.message);

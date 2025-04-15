@@ -91,6 +91,8 @@ button[color="primary"] {
   background-color: #4CAF50; /* Green */
   color: white;
   border: none;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 button[color="primary"]:hover {
@@ -102,6 +104,8 @@ button[color="warn"] {
   background-color:gray; /* Red */
   color: white;
   border: none;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 button[color="warn"]:hover {
