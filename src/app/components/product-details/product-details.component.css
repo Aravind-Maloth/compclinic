@@ -43,7 +43,7 @@
 .main-image img {
   max-width: 478px;
   width: 100%; /* Ensure the image is responsive */
-  height: 360px;
+  height: 358px;
   display: block;
 }
 
@@ -158,9 +158,7 @@
 .center-text{
   text-align: start;
 }
-.mat-icon{
-  color: rgb(250, 149, 149);
-}
+
 .specifications table {
   width: 100%;
   border-collapse: collapse;
@@ -169,6 +167,38 @@
 .specifications td {
   padding: 8px;
   border-bottom: 1px solid #ddd;
+}
+
+
+
+/* Buy Now Button */
+.buynow {
+  background-color: #271903;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  max-width:160px;
+  width: 100%;
+  transition: background 0.3s ease-in-out;
+}
+
+.buynow:hover {
+  background-color: #e68900;
+}
+
+/* Cart Icon Button */
+.cartbutton {
+  background-color: #889098;
+  color: white;
+  border-radius: 10px;
+  padding: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.cartbutton:hover {
+  background-color: orange;
 }
 
 @media (max-width: 900px) {
@@ -380,7 +410,6 @@ h6 {
   padding: 0 30px 0 30px;
 }
 .mat-icon[_ngcontent-ng-c2905917995] {
-  color: rgb(250, 149, 149);
   font-size: 30px;
 }
 .product-card {
@@ -536,7 +565,6 @@ h6 {
 }
 
 .specifications {
-  max-width: 500px;
   margin: auto;
 }
 
@@ -554,6 +582,41 @@ h6 {
   transform: scale(1.2);
 }
 
+.wishlist-icon {
+  cursor: pointer;
+}
+
+.filled-heart {
+  color: red; /* Change to red when the heart is filled or hovered */
+}
+
+.wishlist-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #333;
+  background-color: white;
+  border-radius: 50%; /* Perfect circle */
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  z-index: 2; /* Ensures it stays on top of the image */
+  transition: color 0.2s ease;
+}
+
+
+.wishlist-icon.filled-heart {
+  color: red; /* Change to red when the heart is filled or hovered */
+}
+
+.wishlist-icon:hover {
+  color: red; /* When hovered, make the icon red */
+}
 
 .description {
   font-size: 15px;

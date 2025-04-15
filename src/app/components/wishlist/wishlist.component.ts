@@ -187,22 +187,32 @@ export class WishlistComponent implements OnInit {
     window.dispatchEvent(new Event('storage')); // Notify other components
   }
 
-  buyNowCart(productid: number) {
-    console.log('Ffrom home ' + productid);
+  goToCheckout(event: Event): void {
+    event.preventDefault();  // Prevent default action
 
-    // Retrieve existing cart data
-    let cartProducts = this.storageService.get('productids');
+    // Calculate total price
+    const total = this.products.reduce((acc, p) => acc + p.price, 0);
 
-    // Parse it or create a new array if null
-    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+    // Prepare cart items
+    const cartItems = this.products.map(p => ({
+      name: p.productName,
+      sku: p.productId,
+      price: p.price,
+    }));
 
-    // Add the new product to the array
-    productIds.push(productid);
+    const cartData = {
+      items: cartItems,
+      total: total,
+      tax: 10,
+      currency: 'USD'
+    };
 
-    // Save the updated array back to local storage
-    this.storageService.set('productids', JSON.stringify(productIds));
+    // Save full cart for later use in checkout
+    localStorage.setItem('checkoutCart', JSON.stringify(cartData));
 
-    // Navigate to cart page
-    this.router.navigate(['cartlist']);
+    // Navigate to checkout page
+    this.router.navigateByUrl('/checkout-new');
   }
+
+
 }

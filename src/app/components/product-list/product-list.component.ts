@@ -25,6 +25,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -85,13 +86,16 @@ export class ProductListComponent implements OnInit {
     brand: true
   };
 
+  wishlist: number[] = [];
+  hoveredProductId: number | null | undefined;
 
   constructor(
     private productService: ProductService,
     private subcategoryService: SubcategoryService,
     private route: ActivatedRoute,
     private storageService: StorageService,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
@@ -123,22 +127,70 @@ export class ProductListComponent implements OnInit {
       //   this.getAllProductsByCategory(this.activeCategoryId);
       // }
     }
+    this.updateWishlist();
   }
 
   getAllActiveProducts() {
+    this.isLoading = true;
     this.productService.getActiveProducts().subscribe((result) => {
+      this.isLoading = false;
       if (result) {
         this.products = result;
-        console.log(this.products);
+        this.dataSource.data = result;
         this.updatePriceOptions();
       } else {
         this.products = [];
-        this.noResponse ="No Products Available";
+        this.noResponse = "No Products Available";
       }
+    }, error => {
+      this.isLoading = false;
     });
   }
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
+
+
+
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
+
+  toggleWishlist(productId: number) {
+    let stored = this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId);
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
+    } else {
+      productIds.push(productId);
+      const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+        duration: 5000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
+
+      snackBarRef.onAction().subscribe(() => {
+        this.router.navigate(['/wishlist']);
+      });
+    }
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // refresh list
+    window.dispatchEvent(new Event('storage'));
+  }
+
+  updateWishlist() {
+    let stored = this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlist.includes(productId);
   }
 
   getSubCategoriesByCategory(catId:number){
@@ -238,16 +290,16 @@ console.log("getAllProductsByCategory...")
       this.priceRanges = [];
       return;
     }
-  
+
     const min = Math.floor(Math.min(...prices));
     const max = Math.ceil(Math.max(...prices));
-  
+
     this.minPrice = min;
     this.maxPrice = max;
     this.highestValue = max;
-  
+
     const uniquePrices = Array.from(new Set(prices)).sort((a, b) => a - b);
-  
+
     // If all prices are same or range is too small, show a single range
     if (uniquePrices.length === 1 || max - min < 1000) {
       this.priceRanges = [{
@@ -257,39 +309,39 @@ console.log("getAllProductsByCategory...")
       }];
       return;
     }
-  
+
     // Dynamically decide how many ranges we want (max 4–6 ranges)
     let rangeCount = Math.min(6, uniquePrices.length);
     const step = Math.ceil((max - min) / rangeCount);
-  
+
     this.priceRanges = [];
     let usedRanges = new Set<string>();
-  
+
     for (let i = 0; i < rangeCount; i++) {
       const start = i === 0 ? 0 : this.roundToNearest(min + step * i, 1000);
       const end = i < rangeCount - 1
         ? this.roundToNearest(min + step * (i + 1) - 1, 1000)
         : null;
-  
+
       const rangeKey = `${start}-${end ?? 'above'}`;
       if (usedRanges.has(rangeKey)) continue; // skip duplicate ranges
       usedRanges.add(rangeKey);
-  
+
       const count = this.products.filter(p => {
         if (end !== null) return p.price >= start && p.price <= end;
         return p.price >= start;
       }).length;
-  
+
       if (count > 0) {
         this.priceRanges.push({ start, end, count });
       }
     }
   }
-  
+
   roundToNearest(value: number, base: number): number {
     return Math.ceil(value / base) * base;
   }
-  
+
   onPriceChange() {
     console.log("onPriceChange...");
     this.loading=true;
@@ -305,7 +357,7 @@ console.log("getAllProductsByCategory...")
     console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
     console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        // this.minValue = this.minPrice; 
+        // this.minValue = this.minPrice;
         // this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
           this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
@@ -407,4 +459,30 @@ applyFilter(event: Event) {
 }
 
 
+goToCheckout(event: Event): void {
+  event.preventDefault();  // Prevent default action
+
+  // Calculate total price
+  const total = this.products.reduce((acc, p) => acc + p.price, 0);
+
+  // Prepare cart items
+  const cartItems = this.products.map(p => ({
+    name: p.productName,
+    sku: p.productId,
+    price: p.price,
+  }));
+
+  const cartData = {
+    items: cartItems,
+    total: total,
+    tax: 10,
+    currency: 'USD'
+  };
+
+  // Save full cart for later use in checkout
+  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+  // Navigate to checkout page
+  this.router.navigateByUrl('/checkout-new');
+}
 }

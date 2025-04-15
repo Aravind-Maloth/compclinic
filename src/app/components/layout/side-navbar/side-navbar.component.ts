@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component ,ElementRef, HostListener} from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { RouterModule } from '@angular/router';
@@ -22,7 +22,17 @@ import { MatExpansionModule } from '@angular/material/expansion';
 export class SideNavbarComponent {
   isReportsOpen = false;
 
+  constructor(private _eref: ElementRef) {}
+
   toggleReportsDropdown() {
     this.isReportsOpen = !this.isReportsOpen;
   }
+   // Listen for clicks on the whole document
+   @HostListener('document:click', ['$event'])
+   handleClickOutside(event: Event) {
+     if (!this._eref.nativeElement.contains(event.target)) {
+       this.isReportsOpen = false;
+     }
+   }
+   
 }

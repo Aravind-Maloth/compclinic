@@ -24,7 +24,7 @@
                           [(ngModel)]="selectedPriceRange"
                           (change)="onPriceRangeSelect(range)"
                         />
-                        ₹{{ range.start }} - ₹{{ range.end ?? highestValue }}
+                        ${{ range.start }} - ${{ range.end ?? highestValue }}
                         ({{ range.count }})
                       </label>
                     </div>
@@ -59,19 +59,33 @@
   </div>
 
 
+  <div *ngIf="loading" class="loader-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
 
-    <div class="loader-container" *ngIf="isLoading">
-      <div class="loader"></div>
-    </div>
 
-    <div *ngIf="!isLoading">
-      <div *ngIf="products.length > 0; else noProducts">
-    <div class="product-grid">
+
+
+      <div   *ngIf="products.length > 0; else noProducts">
+    <div class="product-grid" >
         <div class="product-card" *ngFor="let product of dataSource.data">
 
-        <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-          <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+          <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
         </div>
+
+
 
         <div class="product-image" (click)="goToProductDetails(product.productId)">
           <img [src]="getImageSrc(product)" alt="Product Image" />
@@ -84,7 +98,7 @@
         </div>
 
             <div class="product-buttons">
-              <button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+              <button class="buy-now" (click)="goToCheckout($event)">Buy Now</button>
               <button mat-icon-button class="cart-button">
                 <mat-icon>shopping_cart</mat-icon>
               </button>
@@ -98,6 +112,5 @@
         <p>{{ noResponse }}</p>
       </div>
     </ng-template>
-</div>
 </div>
 <app-footer></app-footer>

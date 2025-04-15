@@ -30,13 +30,14 @@ import { ViewportScroller } from '@angular/common';
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements OnInit {
-  products: Product[] = [];
   categories: Category[] = [];
   activeCategoryId: any;
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
   hoveredProductId: number = 0;
+  products: any[] = [];
+
   wishlist: any;
   expandedCategories: { [categoryId: number]: boolean } = {};
   categoryProductMap: { category: Category, products: Product[] }[] = [];
@@ -123,6 +124,7 @@ export class HomeComponent implements OnInit {
   toggleHeart(productId: number, isHovered: boolean) {
     this.hoveredProductId = isHovered ? productId : 0;
   }
+
   // addToWishlist(productId: number) {
   //   let stored = this.storageService.get('wishlist');
   //   let productIds: number[] = stored ? JSON.parse(stored) : [];
@@ -356,12 +358,36 @@ scrollToCategory(categoryId?: number): void {
   if (element) {
     element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+
 }
 
+goToCheckout(event: Event): void {
+  event.preventDefault();  // Prevent default action
 
+  // Calculate total price
+  const total = this.products.reduce((acc, p) => acc + p.price, 0);
 
+  // Prepare cart items
+  const cartItems = this.products.map(p => ({
+    name: p.productName,
+    sku: p.productId,
+    price: p.price,
+  }));
 
+  const cartData = {
+    items: cartItems,
+    total: total,
+    tax: 10,
+    currency: 'USD'
+  };
 
+  // Save full cart for later use in checkout
+  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+  // Navigate to checkout page
+  this.router.navigateByUrl('/checkout-new');
+}
 
 
 }

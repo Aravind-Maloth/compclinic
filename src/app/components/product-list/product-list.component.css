@@ -78,7 +78,9 @@
 
 .love-icon mat-icon {
   color: red;
-  font-size: 20px;
+  cursor: pointer;
+  font-size: 22px;
+  transition: color 0.2s ease;
 }
 
 /* Product Image */
@@ -218,7 +220,7 @@ width: 100%;
   align-items: center;
 }
 .filter-section h4 {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: bold;
 }
 .filter-section input{
@@ -389,3 +391,26 @@ select {
   text-overflow: ellipsis;
 }
 
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  padding-top: 50px;
+}
+
+.loader {
+  border: 10px solid #f3f3f3;
+  border-top: 10px solid #3498db;
+  border-radius: 50%;
+
+  width: 100px;
+  height: 100px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
