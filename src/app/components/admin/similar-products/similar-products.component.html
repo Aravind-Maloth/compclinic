@@ -2,9 +2,9 @@
   <h3 class="text-center mb-4">Add Similar Product</h3>
   <p style="color: green">{{ response }}</p>
  <!-- Product Type -->
-  
+
  <mat-form-field appearance="outline" class="w-100 mb-3">
-  <mat-label>Product Type*</mat-label>
+  <mat-label>Product Type</mat-label>
 
   <mat-select
     [(ngModel)]="selectedType"
@@ -23,7 +23,7 @@
 
 <!-- Product Brand -->
 <mat-form-field appearance="outline" class="w-100 mb-3">
-  <mat-label>Product Brand*</mat-label>
+  <mat-label>Product Brand</mat-label>
   <mat-select
     [(ngModel)]="selectedBrand"
     name="productBrand"
@@ -41,7 +41,7 @@
 
 <!-- Product Name -->
 <mat-form-field appearance="outline" class="w-100 mb-3">
-  <mat-label>Product Name*</mat-label>
+  <mat-label>Product Name</mat-label>
   <mat-select
     [(ngModel)]="selectedProductName"
     name="productName"
@@ -57,21 +57,24 @@
 </mat-form-field>
 
 
-  <div class="mb-3">
-    <div *ngIf="similarProductList.length > 0; else editMode">
-    <label class="mb-2"><strong>Select Similar Products to Display </strong></label>
-    <div *ngFor="let product of similarProductList" class="d-flex align-items-center mb-1">
-      <mat-checkbox
-        [value]="product.productId.toString()"
-        (change)="onCheckboxChange($event)"
-        [checked]="selectedCheckboxes.includes(product.productId)">
-        {{ product.productName }}
-      </mat-checkbox>
+    <div class="mb-3">
+      <div *ngIf="similarProductList.length > 0; else editMode">
+      <label class="mb-2"><strong>Select Similar Products to Display </strong></label>
+      <div *ngFor="let product of similarProductList" class="d-flex align-items-center mb-1">
+        <mat-checkbox
+          [value]="product.productId.toString()"
+          (change)="onCheckboxChange($event)"
+          [checked]="selectedCheckboxes.includes(product.productId)">
+          {{ product.productName }}
+        </mat-checkbox>
+      </div>
     </div>
-</div>
+
+
 <ng-template #editMode>
-  <p>No Similar Products Found..</p>
+  <p >No Similar Products Found..</p>
 </ng-template>
+
 <div *ngIf="validationError" class="text-danger mt-2">Please select at least one similar product.</div>
 
 </div>

@@ -116,9 +116,9 @@ input {
 }
 
 .action-column {
-  width: 100px;
-  min-width: 100px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .action-column th, .action-column td {
   width: 100px;

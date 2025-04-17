@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Subcategory, SubcategoryService } from '../../../services/subcategory.service';
 import { Product, ProductService } from '../../../services/product.service';
 import { SimilarProducts, SimilarproductsService } from '../../../services/similarproducts.service';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-similar-products',
@@ -27,13 +27,13 @@ import { SimilarProducts, SimilarproductsService } from '../../../services/simil
 })
 
 export class SimilarProductsComponent implements OnInit{
-  
+
 @ViewChild('productTypeField') productTypeField!: NgModel;
   productTypes: Category[] = [];
   productBrands: Subcategory[] = [];
   productNames: Product[] = [];
   similarProductList: Product[] = [];
-  
+
   response:any;
   selectedType : any;
   selectedBrand:any;
@@ -52,16 +52,17 @@ export class SimilarProductsComponent implements OnInit{
   constructor(private service: CategoryService,
               private  subcategoryService: SubcategoryService,
               private productService: ProductService,
-              private similarProductsservice: SimilarproductsService
+              private similarProductsservice: SimilarproductsService,
+              private snackBar: MatSnackBar
   ){}
 
   ngOnInit(){
     this.loadCategories();
 
-    
+
   }
   onProductTypeChange() {
-    
+
   }
 
   onProductBrandChange() {
@@ -141,7 +142,7 @@ export class SimilarProductsComponent implements OnInit{
     this.productNames = [];
     this.similarProductList = [];
     this.validationError = false;
-  
+
     // reset field-level validation flags
     this.fieldErrors = {
       productType: false,
@@ -160,7 +161,7 @@ export class SimilarProductsComponent implements OnInit{
     this.productTypeField.control.markAsPristine();
   this.productTypeField.control.markAsUntouched();
   this.productTypeField.control.updateValueAndValidity();
-  }   
+  }
 
   loadCategories() {
     console.log('Entered into load categories');
@@ -186,7 +187,7 @@ export class SimilarProductsComponent implements OnInit{
         this.productBrands = data;
       });
 
-      
+
     }
 
     loadProducts() {
@@ -198,10 +199,10 @@ export class SimilarProductsComponent implements OnInit{
           console.log("data:"+data)
           this.productNames = data;
         });
-  
-        
+
+
       }
-  
+
       loadSimilarProducts() {
         if (this.selectedProductName !== 0 && this.selectedProductName !== '') {
           this.selectedCheckboxes = [];
@@ -225,6 +226,6 @@ export class SimilarProductsComponent implements OnInit{
           );
         }
       }
-      
+
 }
 

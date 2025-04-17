@@ -38,7 +38,12 @@
   color: darkred; /* Optional: Make it darker on hover */
 }
 
+.restricted-char{
+  color: red;
+  margin: 0;
+  text-align: end;
 
+}
 /* Ensure inner content scrolls properly */
 .product-card {
   width: 100%;
@@ -316,7 +321,7 @@ button[color="warn"]:hover {
   padding-left: 10px;
 }
 .editor{
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 /* .image-preview-grid {

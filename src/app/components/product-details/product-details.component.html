@@ -22,20 +22,31 @@
                 </div> -->
                 <div class="product-img-add-buy">
                   <div class="main-image">
-                    <img
-        [src]="selectedImageUrl || (product?.imageUrls?.[0] || 'assets/default-image.png')"
-        alt="Product Image"
-        (error)="setDefaultImage($event)"
-      />
-      <div class="love-icon">
-        <mat-icon>favorite_border</mat-icon>
-    </div>
-  </div>
+                      <img
+                        [src]="selectedImageUrl || (product?.imageUrls?.[0] || 'assets/default-image.png')"
+                        alt="Product Image"
+                        (error)="setDefaultImage($event)"
+                      />
 
-                <div class="actions">
+                      <mat-icon
+                      class="wishlist-icon"
+                      *ngIf="product?.productId as pid"
+                      [ngClass]="{
+                        'in-wishlist': isInWishlist(pid),
+                        'hovered': hoveredProductId === pid,
+                        'filled-heart': isInWishlist(pid) || hoveredProductId === pid
+                      }"
+                      (mouseenter)="hoveredProductId = pid"
+                      (mouseleave)="hoveredProductId = 0"
+                      (click)="toggleWishlist(pid)">
+                      {{ isInWishlist(pid) || hoveredProductId === pid ? 'favorite' : 'favorite_border' }}
+                    </mat-icon>
+                 </div>
 
-                  <button class="add-to-cart" (click)="addToCart(productid)">Add to Cart 🛒</button>
-                  <button class="buy-now" (click)="buyNowCart(productid)">Buy now →</button>
+                <div class="actions"  *ngIf="product">
+
+                  <button class="add-to-cart" (click)="addToCart(product.productId)">Add to Cart 🛒</button>
+                  <button class="buy-now" (click)="goToCheckout($event)">Buy now →</button>
 
 
 
@@ -135,8 +146,8 @@
 
           <!-- Buttons -->
           <div class="product-buttons">
-            <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-            <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
+            <button mat-button class="buynow" (click)="goToCheckout($event)">Buy Now</button>
+            <button mat-icon-button class="cartbutton" (click)="addToCart(product.productId)">
               <mat-icon>shopping_cart</mat-icon>
             </button>
           </div>

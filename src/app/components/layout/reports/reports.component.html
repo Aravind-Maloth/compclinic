@@ -74,9 +74,9 @@
 
 
 <!-- Actions Column -->
-<ng-container matColumnDef="actions">
+<ng-container matColumnDef="actions" >
   <th mat-header-cell *matHeaderCellDef>Actions</th>
-  <td mat-cell *matCellDef="let element">
+  <td mat-cell *matCellDef="let element" class="action-column">
     <ng-container *ngIf="editRow?.orderId === element.orderId; else defaultActions">
       <button mat-icon-button color="primary" (click)="save(element)" [disabled]="editStatusValue === editRow.orderStatus" title="Save">
         <mat-icon>check</mat-icon>

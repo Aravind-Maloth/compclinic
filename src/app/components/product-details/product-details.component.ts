@@ -182,7 +182,8 @@ export class ProductDetailsComponent implements OnInit {
   toggleHeart(productId: number, isHovered: boolean) {
     this.hoveredProductId = isHovered ? productId : 0;
   }
-  
+
+
   toggleWishlist(productId: number) {
     console.log("whislit id:",productId)
     let stored = this.storageService.get('wishlist');
@@ -221,12 +222,13 @@ export class ProductDetailsComponent implements OnInit {
     this.wishlist = stored ? JSON.parse(stored) : [];
   }
 
-  isInWishlist(productId: number): boolean {
-    return this.wishlist.includes(productId);
-  }
+isInWishlist(productId: number | undefined): boolean {
+  if (typeof productId !== 'number') return false;
+  return this.wishlist.includes(productId);
+}
 
 
-  addToCart(productId: number) {
+  addToCart(productId : number) {
     console.log("Adding to cart:", productId);
 
     // Get existing product IDs from storage
@@ -293,4 +295,31 @@ export class ProductDetailsComponent implements OnInit {
     this.selectedImageUrl = url;
   }
 
+
+  goToCheckout(event: Event): void {
+    event.preventDefault();  // Prevent default action
+
+    // Calculate total price
+    const total = this.products.reduce((acc, p) => acc + p.price, 0);
+
+    // Prepare cart items
+    const cartItems = this.products.map(p => ({
+      name: p.productName,
+      sku: p.productId,
+      price: p.price,
+    }));
+
+    const cartData = {
+      items: cartItems,
+      total: total,
+      tax: 10,
+      currency: 'USD'
+    };
+
+    // Save full cart for later use in checkout
+    localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+    // Navigate to checkout page
+    this.router.navigateByUrl('/checkout-new');
+  }
 }
