@@ -6,6 +6,7 @@ export interface SimilarProducts {
   id?: number;
   productId?:number;
   similarProductIds?: number[];
+  deletesimilarProductIds?: number[];
   createdBy?:number;
 }
 

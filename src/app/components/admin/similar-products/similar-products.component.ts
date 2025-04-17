@@ -39,6 +39,8 @@ export class SimilarProductsComponent implements OnInit{
   selectedBrand:any;
   selectedProductName : any;
   selectedCheckboxes: any[] = [];
+  existingSimilarIds: number[] = []; 
+
 
   validationError = false;
   fieldErrors = {
@@ -85,87 +87,53 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   onSave() {
-
-const controls: any = document.querySelectorAll('mat-select');
-controls.forEach((control: any) => control.focus()); // hack to trigger touched
-
+    const controls: any = document.querySelectorAll('mat-select');
+    controls.forEach((control: any) => control.focus());
+  
     this.fieldErrors = {
       productType: false,
       productBrand: false,
       productName: false,
     };
     this.validationError = false;
-
-    // Field-level validation
+  
     let isValid = true;
+  
+    if (!this.selectedType) { this.fieldErrors.productType = true; isValid = false; }
+    if (!this.selectedBrand) { this.fieldErrors.productBrand = true; isValid = false; }
+    if (!this.selectedProductName) { this.fieldErrors.productName = true; isValid = false; }
+    if (this.selectedCheckboxes.length === 0) { this.validationError = true; isValid = false; }
+  
+    if (!isValid) return;
+  
+    const adminId = parseInt(localStorage.getItem('adminId') ?? '0');
+  console.log("existingSimilarIds:"+this.existingSimilarIds);
+  console.log("selectedCheckboxes:"+this.selectedCheckboxes);
 
-    if (!this.selectedType) {
-      this.fieldErrors.productType = true;
-      isValid = false;
-    }
-
-    if (!this.selectedBrand) {
-      this.fieldErrors.productBrand = true;
-      isValid = false;
-    }
-
-    if (!this.selectedProductName) {
-      this.fieldErrors.productName = true;
-      isValid = false;
-    }
-
-    if (this.selectedCheckboxes.length === 0) {
-      this.validationError = true;
-      isValid = false;
-    }
-
-    if (!isValid) {
-      this.snackBar.open('Please fill all required fields.', 'Close', {
-
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-      });
-      return; // Stop execution if invalid
-    }
-    const adminId = localStorage.getItem('adminId') ;
-    // if (!this.selectedType || !this.selectedBrand || !this.selectedProductName || this.selectedCheckboxes.length === 0) {
-    //   this.validationError = true;
-    // } else {
-    //   this.validationError = false;
-
-      const similarproducts: SimilarProducts = {
-        productId: this.selectedProductName,
-        similarProductIds : this.selectedCheckboxes,
-        createdBy: parseInt(adminId ?? '0'),
-
-      };
-
-      this.similarProductsservice.addSimilarProducts(similarproducts).subscribe(
-        (data) => {
-          console.log('Response:' + data);
-          this.snackBar.open('Similar products saved successfully!', 'Close', {
-            duration: 5000,
-            horizontalPosition: 'center',
-             verticalPosition: 'top',
-          });
-          location.reload()
-          this.onCancel();
-          this.response = data
-        },
-        (error) => {
-          this.snackBar.open('Failed to save similar products. Try again.', 'Close', {
-
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          });
-          console.error('Error fetching categories', error);
-        }
-      )
-  // }
+    const toAdd = this.selectedCheckboxes.filter(id => !this.existingSimilarIds.includes(id));
+    const toDelete = this.existingSimilarIds.filter(id => !this.selectedCheckboxes.includes(id));
+    console.log("toAdd:"+toAdd);
+    console.log("toDelete:"+toDelete);
+    const payload = {
+      productId: this.selectedProductName,
+      similarProductIds: toAdd,
+      deletesimilarProductIds: toDelete,
+      createdBy: adminId
+    };
+  
+    this.similarProductsservice.addSimilarProducts(payload).subscribe(
+      (data) => {
+        this.response = data;
+        this.onCancel();
+      },
+      (error) => {
+        console.error('Error saving similar products', error);
+      }
+    );
   }
+  
 
   onCancel() {
-    // reset fields
     this.selectedType = '';
     this.selectedBrand = '';
     this.selectedProductName = '';
@@ -182,8 +150,7 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
       productName: false,
     };
 
-    // reset touched states visually (for mat-selects)
-    const selects = document.querySelectorAll('mat-select');
+      const selects = document.querySelectorAll('mat-select');
     selects.forEach((select: any) => {
       const control = select.__ngContext__?.find?.((ctx: any) => ctx?.touched !== undefined);
       if (control) {
@@ -238,20 +205,24 @@ controls.forEach((control: any) => control.focus()); // hack to trigger touched
 
       loadSimilarProducts() {
         if (this.selectedProductName !== 0 && this.selectedProductName !== '') {
-          this.productService.getProductsByCategoryId(this.selectedType).subscribe(
-            (data) => {
-              console.log('Response:', data);
-
-              // Filter out the product that matches selectedProductName
-              this.similarProductList = data.filter(
-                (product: Product) => product.productId !== this.selectedProductName
+          this.selectedCheckboxes = [];
+          this.existingSimilarIds = [];
+      
+          this.productService.getSimilarProducts(this.selectedProductName).subscribe(
+            (data: Product[]) => {
+              this.existingSimilarIds = data.map(p => p.productId);
+              this.selectedCheckboxes = [...this.existingSimilarIds]; // default check
+      
+              this.productService.getProductsByCategoryId(this.selectedType).subscribe(
+                (allProducts: Product[]) => {
+                  this.similarProductList = allProducts.filter(
+                    (product: Product) => product.productId !== this.selectedProductName
+                  );
+                },
+                (error) => console.error('Error fetching products', error)
               );
-
-              console.log('Filtered Products Data:', this.similarProductList);
             },
-            (error) => {
-              console.error('Error fetching categories', error);
-            }
+            (error) => console.error('Error fetching similar products', error)
           );
         }
       }
