@@ -27,26 +27,8 @@
         alt="Product Image"
         (error)="setDefaultImage($event)"
       />
-      <div
-      class="love-icon"
-      (mouseenter)="toggleHeart(product?.productId, true)"
-      (mouseleave)="toggleHeart(product?.productId, false)"
-      (click)="toggleWishlist(product?.productId)"
-           >
-      <mat-icon
-        class="wishlist-icon"
-        [ngClass]="{
-          'in-wishlist': isInWishlist(product?.productId),
-          'hovered': hoveredProductId === product?.productId
-        }"
-      >
-        {{
-          isInWishlist(product?.productId) ||
-          hoveredProductId === product?.productId
-            ? 'favorite'
-            : 'favorite_border'
-        }}
-      </mat-icon>
+      <div class="love-icon">
+        <mat-icon>favorite_border</mat-icon>
     </div>
   </div>
 

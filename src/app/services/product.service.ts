@@ -94,12 +94,12 @@ export class ProductService {
   }
 
   getAllOrders(status:string): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/reports/status/${status.toUpperCase()}`);
+    return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports/status/${status.toUpperCase()}`);
   }
 
-  updateOrderStatus(orderId: string, status: string): Observable<any> {
+  updateOrderStatus(orderId: string, status: string,adminId:number): Observable<any> {
     console.log("updateOrderStatus.");
-    const url = `${this.apiUrl}/api/purchaseOrders/status/${orderId}?status=${status}`;
+    const url = `${this.apiUrl}/api/payment-records/status/${orderId}?status=${status}&adminId=${adminId}`;
     console.log("API: " + url);
   
     return this.http.put(url, {}, {
@@ -110,5 +110,10 @@ export class ProductService {
   
   getSimilarProducts(productId: number ): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/similar-products/${productId}`);
+  }
+
+  getOrdersById(orderId:number): Observable<any> {
+    console.log("IDDD:"+orderId)
+    return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/reports/order/${orderId}`);
   }
 }
