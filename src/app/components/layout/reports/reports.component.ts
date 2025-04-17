@@ -101,7 +101,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   const id = localStorage.getItem('adminId');
   const adminId = parseInt(id ?? '0'); 
    console.log("os:"+row.purchaseOrderId)
-    this.service.updateOrderStatus(row.paymentRecordId, this.editRow.orderStatus,adminId).subscribe({
+    this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
       next: (res) => {
         console.log('Order status updated successfully');
         // this.editRow = null;

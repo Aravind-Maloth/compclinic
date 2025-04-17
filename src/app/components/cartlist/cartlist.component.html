@@ -71,9 +71,8 @@
         <div class="product-cart-order-details">
           <p><span class="label">Subtotal</span> <span class="value">${{ totalPrice }}</span></p>
           <p class="light-text"><span class="label">Estimated Tax</span> <span class="value">${{ tax }}</span></p>
-          <p class="light-text"><span class="label">Estimated Shipping & Handling</span> <span class="value">${{ shipping }}</span></p>
           <hr />
-          <h4><span class="label">Total</span> <span class="value">${{ totalPrice + tax + shipping }}</span></h4>
+          <h4><span class="label">Total</span> <span class="value">${{ totalPrice + tax }}</span></h4>
 
           <button type="button" class="checkout-btn" (click)="goToCheckout($event)">Checkout</button>
         </div>
