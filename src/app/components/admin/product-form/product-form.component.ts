@@ -241,17 +241,31 @@ console.log("categoryId Value:"+this.categoryId);
 
   loadCategories() {
     console.log('Entered into load categories');
-    this.categoryService.getActiveCategories().subscribe(
+    if(this.isAddMode)
+    {
+          this.categoryService.getActiveCategories().subscribe(
       (data) => {
         console.log('Response:' + data);
         this.categories = data;
-        console.log('Categories Data:' + this.categories);
+        console.log('Active Categories Data:' + this.categories);
       },
       (error) => {
-        console.error('Error fetching categories', error);
+        console.error('Error fetching active categories', error);
+      }
+    );
+  } else{
+    this.categoryService.getCategories().subscribe(
+      (data) => {
+        this.categories = data;
+        console.log('All categories:', this.categories);
+      },
+      (error) => {
+        console.error('Error fetching all categories', error);
       }
     );
   }
+  }
+  
 
   getCategoryId(subcategoryId: number) {
     this.subcategoryService.getSubcategory(subcategoryId).subscribe(
@@ -285,15 +299,46 @@ console.log("categoryId Value:"+this.categoryId);
     );
   }
 
-  loadSubcategories(categoryId: any) {
-    console.log(categoryId);
+  // loadSubcategories(categoryId: any) {
+  //   console.log(categoryId);
 
-    this.subcategoryService
-      .getActiveSubCategories(categoryId)
-      .subscribe((data) => {
-        this.subcategories = data;
-      });
+  //   this.subcategoryService
+  //     .getActiveSubCategories(categoryId)
+  //     .subscribe((data) => {
+  //       this.subcategories = data;
+  //     });
+  // } 
+
+  loadSubcategories(categoryId?: number) {
+    console.log('Entered into loadSubcategories');
+  
+    if (this.isAddMode) {
+      // Load only active subcategories for the selected category in Add mode
+      if(categoryId != undefined)
+      this.subcategoryService.getActiveSubCategories(categoryId).subscribe(
+        (data) => {
+          this.subcategories = data;
+          console.log('Active Subcategories:', this.subcategories);
+        },
+        (error) => {
+          console.error('Error fetching active subcategories', error);
+        }
+      );
+    } else {
+      // Load all subcategories for Edit mode
+      this.subcategoryService.getSubcategories().subscribe(
+        (data) => {
+          this.subcategories = data;
+          console.log('All Subcategories:', this.subcategories);
+        },
+        (error) => {
+          console.error('Error fetching all subcategories', error);
+        }
+      );
+    }
   }
+  
+  
 
   onFilesSelected(event: any) {
     this.imageErrorMessage = "";
