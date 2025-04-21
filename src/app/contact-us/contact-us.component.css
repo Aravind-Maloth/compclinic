@@ -48,9 +48,8 @@
   flex-wrap: nowrap; /* Prevent wrapping */
   gap: 40px; /* Space between elements */
   font-family: sans-serif;
-
-
 }
+
 .contact-us-data h4{
   padding-bottom: 20px;
   width: 100%;
@@ -155,9 +154,27 @@ iframe{
 
 /* Responsive Design */
 
+@media (min-width:993px) and (max-width:1200px){
+  .info-container {
+    margin: 10px auto;
+  }
+  .container{
+    display: flex;
+    flex-direction: column;
 
+  }
+}
 
 @media (max-width: 992px) {
+  .info-container{
+    margin: 0 auto;
+  }
+  .container{
+    display: flex;
+    flex-direction: column;
+
+  }
+
   .hero-text {
     font-size: 1.8rem;
   }
@@ -167,25 +184,50 @@ iframe{
 }
 
 @media (max-width: 768px) {
+  .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+  }
   .hero-text {
     font-size: 1.5rem;
   }
   .map{
     max-width: 700px;
   }
-
+  .map-container{
+    width: 95%;
+  }
+  .iframe{
+    width: 70%;
+    height: 270px;
+  }
 
 }
 
 @media (max-width: 576px) {
   .hero-text {
-    font-size: 0.8rem;
+    font-size: 1rem;
+    width: 100%;
+    padding: 0 10px;
   }
-  .container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+ .container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap:10px;
+ }
+  .info-container,
+  .form-container {
+    width: 100%;
   }
 
+  .btn-submit {
+    width: 100%;
+  }
 
+  iframe {
+    height: 300px;
+  }
 }

@@ -19,9 +19,9 @@ export class WishlistComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
-    private router: Router,
     private storageService: StorageService,
        private snackBar: MatSnackBar,
+       protected router: Router
   ) {}
   products: Product[] = [];
   loading: boolean = true;

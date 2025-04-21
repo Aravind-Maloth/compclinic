@@ -74,7 +74,7 @@ export class SuccessComponent  implements OnInit{
         this.http.post<any>('http://34.233.136.131:8080/api/paypal/capture', capturePayload)
           .subscribe({
             next: (res) => {
-              console.log('✅ PayPal Capture Response:', res);
+              console.log('PayPal Capture Response:', res);
               this.orderId = res.orderId;
               this.paymentStatus = res.status;
               this.payerEmail = res.payerEmail;

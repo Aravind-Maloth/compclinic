@@ -12,7 +12,14 @@ import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ViewportScroller } from '@angular/common';
-
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+} from '@angular/animations';
 
 @Component({
   selector: 'app-home',
@@ -28,6 +35,16 @@ import { ViewportScroller } from '@angular/common';
 ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
+  animations:[
+    trigger('zoomIn', [
+      transition(':enter', [
+        style({ transform: 'scale(0.5)', opacity: 0 }),
+        animate('500ms ease-out', style({ transform: 'scale(1)', opacity: 1 })),
+      ]),
+    ]),
+
+  ]
+
 })
 export class HomeComponent implements OnInit {
   categories: Category[] = [];
@@ -51,6 +68,7 @@ export class HomeComponent implements OnInit {
     private viewportScroller: ViewportScroller,
   ) {}
 
+  
   ngOnInit(): void {
     this.viewportScroller.scrollToPosition([0, 0]);
     this.getAllProductDetails();

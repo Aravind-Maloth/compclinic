@@ -429,7 +429,10 @@ h6 {
 }
 
 .product-description {
-  flex-grow: 1; /* Allows content to take up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .product-buttons {
@@ -486,11 +489,9 @@ h6 {
   color: #555;
   max-width:225px;
   height: auto;
-  padding-top: 15px;
 }
 .product-description h4 {
   font-size: 18px;
-  color: green;
   margin: 10px 0;
 }
 /* Product Buttons */
