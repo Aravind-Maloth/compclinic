@@ -37,6 +37,7 @@ export class HomeComponent implements OnInit {
   filteredProducts: any[] = [];
   hoveredProductId: number = 0;
   products: any[] = [];
+  product: any;
 
   wishlist: any;
   expandedCategories: { [categoryId: number]: boolean } = {};
@@ -361,31 +362,24 @@ scrollToCategory(categoryId?: number): void {
 
 }
 
-goToCheckout(event: Event): void {
-  event.preventDefault();  // Prevent default action
+goToCheckout(productId: number): void {
+  this.productService.getProductById(productId).subscribe((result) => {
+    
+    this.product = result;  
+   
+    const cartItem = {
+      name: this.product.productName,
+      sku: this.product.productId,
+      price: this.product.price * 1.06625
 
-  // Calculate total price
-  const total = this.products.reduce((acc, p) => acc + p.price, 0);
+    };
+   
+    localStorage.setItem('checkoutId', JSON.stringify(cartItem));
 
-  // Prepare cart items
-  const cartItems = this.products.map(p => ({
-    name: p.productName,
-    sku: p.productId,
-    price: p.price,
-  }));
-
-  const cartData = {
-    items: cartItems,
-    total: total,
-    tax: 10,
-    currency: 'USD'
-  };
-
-  // Save full cart for later use in checkout
-  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
-
-  // Navigate to checkout page
-  this.router.navigateByUrl('/checkout-new');
+    this.router.navigate(['checkout-new'], {
+      queryParams: { navigate: 'Home' }
+    });
+  });
 }
 
 
