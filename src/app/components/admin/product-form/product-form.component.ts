@@ -241,6 +241,7 @@ console.log("categoryId Value:"+this.categoryId);
 
   loadCategories() {
     console.log('Entered into load categories');
+    // Load Active Categories for add product 
     if(this.isAddMode)
     {
           this.categoryService.getActiveCategories().subscribe(
@@ -254,6 +255,7 @@ console.log("categoryId Value:"+this.categoryId);
       }
     );
   } else{
+    //load all categories for edit product
     this.categoryService.getCategories().subscribe(
       (data) => {
         this.categories = data;
