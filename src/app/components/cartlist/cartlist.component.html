@@ -69,11 +69,9 @@
       <div class="order-summary">
         <p class="order-summary-header">Order Summary</p>
         <div class="product-cart-order-details">
-          <p><span class="label">Subtotal</span> <span class="value">${{ totalPrice }}</span></p>
-          <p class="light-text"><span class="label">Estimated Tax</span> <span class="value">${{ tax }}</span></p>
-          <hr />
-          <h4><span class="label">Total</span> <span class="value">${{ totalPrice + tax }}</span></h4>
-
+          <h4><span class="label">Subtotal</span> <span class="value">${{ totalPrice.toFixed(2) }}</span></h4>
+          <h4><span class="label">Tax ({{ tax }}%)</span> <span class="value">${{ (totalPrice * (tax / 100)).toFixed(2) }}</span></h4>
+          <h4><span class="label">Total</span> <span class="value">${{ (totalPrice + (totalPrice * (tax / 100))).toFixed(2) }}</span></h4>
           <button type="button" class="checkout-btn" (click)="goToCheckout($event)">Checkout</button>
         </div>
 
