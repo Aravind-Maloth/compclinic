@@ -58,9 +58,14 @@
   }
 
   .addCat {
-    background-color: rgb(120, 213, 120) !important;
+    background-color: black !important;
     margin-bottom: 20px;
+    color: rgb(255, 239, 239);
   }
+  .mat-mdc-raised-button:not(:disabled) {
+    color: white;
+  }
+
 
 
 

@@ -6,10 +6,16 @@
     <div class="loader"></div>
   </div>
 
+<div *ngIf="!loading && products.length === 0"  class="empty-message">
+  <p >
+    Your wishlist is empty! Start adding your favorite items.</p>
+    <div class="continue-shopping-btn">
+    <button mat-flat-button color="primary" (click)="router.navigate(['/shop'])">
+      Continue Shopping
+    </button>
+    </div>
 
-  <p *ngIf="!loading && products.length === 0" class="empty-message">
-    Your wishlist is empty! Start adding your favorite items.
-  </p>
+</div>
 
  <div *ngIf="!loading && products.length > 0" class="product-grid">
 
@@ -35,8 +41,9 @@
     </div>
     <!-- Product Info -->
     <div class="product-description">
-      <p [innerHTML]="product.description"></p>
-      <p class="price">${{ product.price }}</p>
+      <h4 > {{ product.productName }}</h4>
+      <p [innerHTML]="product.shortDescription"></p>
+      <h4 class="price">${{ product.price }}</h4>
     </div>
     <!-- Buttons -->
     <div class="product-buttons">

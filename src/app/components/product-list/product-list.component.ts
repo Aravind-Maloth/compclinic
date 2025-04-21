@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Product, ProductService } from '../../services/product.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StorageService } from '../../services/StorageService.service';
@@ -87,9 +87,13 @@ export class ProductListComponent implements OnInit {
     price: true,
     brand: true
   };
+isMobileView = false;
 
   wishlist: number[] = [];
   hoveredProductId: number | null | undefined;
+
+  sidebarVisible = true;
+  lastScrollTop = 0;
 
   constructor(
     private productService: ProductService,
@@ -130,6 +134,8 @@ export class ProductListComponent implements OnInit {
       // }
     }
     this.updateWishlist();
+    this.checkScreenSize();
+    window.addEventListener('resize', this.checkScreenSize.bind(this));
   }
 
   getAllActiveProducts() {
@@ -520,4 +526,37 @@ goToCheckout(event: Event): void {
   // Navigate to checkout page
   this.router.navigateByUrl('/checkout-new');
 }
+
+
+
+
+checkScreenSize() {
+  this.isMobileView = window.innerWidth <= 518;
+}
+
+// Sample dialog logic
+openFilterDialog(section: string) {
+  // You can use MatDialog to open a modal with that filter section
+  console.log(`Open filter dialog for ${section}`);
+}
+
+@HostListener('window:scroll', [])
+onScroll(): void {
+  const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (currentScroll > this.lastScrollTop && window.innerWidth <= 518) {
+    // scrolling down
+    this.sidebarVisible = false;
+  } else if (currentScroll < this.lastScrollTop && window.innerWidth <= 518) {
+    // scrolling up
+    this.sidebarVisible = false;
+  }
+
+  this.lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+}
+
+toggleSidebar() {
+  this.sidebarVisible = true;
+}
+
 }

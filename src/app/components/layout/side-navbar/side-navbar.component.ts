@@ -34,5 +34,9 @@ export class SideNavbarComponent {
        this.isReportsOpen = false;
      }
    }
-   
+
+   closeReportsDropdown() {
+    this.isReportsOpen = false;
+  }
+
 }
