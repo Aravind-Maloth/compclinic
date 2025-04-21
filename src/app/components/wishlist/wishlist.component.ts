@@ -214,5 +214,11 @@ export class WishlistComponent implements OnInit {
     this.router.navigateByUrl('/checkout-new');
   }
 
-
+  goToProductDetails(productid:number){
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
+    }
+  }
 }
