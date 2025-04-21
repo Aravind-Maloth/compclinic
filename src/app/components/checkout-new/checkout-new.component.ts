@@ -63,7 +63,7 @@ export class CheckoutNewComponent implements OnInit {
   getTotalAmount(input: string): number {
     if (input === 'cartList') {
       const totalPrice = this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
-      return totalPrice + this.tax + this.shipping;  
+      return totalPrice+(totalPrice*this.tax/100 ) + this.shipping;  
     } else {
       if (this.cart.length > 0) {
         const item = this.cart[0]; 
