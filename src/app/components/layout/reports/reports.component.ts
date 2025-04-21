@@ -36,12 +36,13 @@ import { filter } from 'rxjs/operators';
   styleUrl: './reports.component.css'
 })
 export class ReportsComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = ['order', 'product', 'payment', 'paymentDate', 'status', 'actions'];
+  displayedColumns: string[] = ['order', 'product', 'payment', 'quantity','paymentDate', 'status', 'actions'];
   dataSource = new MatTableDataSource<any>();
   editRow: any = null;
   statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED'];
   reportType: string = '';
   isDropdownOpen: boolean = false; 
+  editStatusValue: string = '';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -87,13 +88,20 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   enableEdit(element: any) {
     this.editRow = {
       orderId: element.orderId,
-      status: element.status
+      paymentRecordId: element.paymentRecordId,
+      orderStatus: element.orderStatus // store original status
     };
+    this.editStatusValue = element.orderStatus; // bind this to dropdown
   }
+  
 
   save(row: any) {
-   
-    this.service.updateOrderStatus(row.purchaseOrderId, this.editRow.status).subscribe({
+
+    
+  const id = localStorage.getItem('adminId');
+  const adminId = parseInt(id ?? '0'); 
+   console.log("os:"+row.purchaseOrderId)
+    this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
       next: (res) => {
         console.log('Order status updated successfully');
         // this.editRow = null;

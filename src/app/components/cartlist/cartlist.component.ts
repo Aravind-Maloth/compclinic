@@ -23,11 +23,9 @@ export class CartlistComponent implements OnInit {
   quantityMap: { [productId: number]: number } = {};
   totalPrice: number = 1;
   productPrice: number = 1;
-  baseTax: number = 19;
-  baseShipping: number = 29;
   type:string ='';
-  tax: number = 0;
-  shipping: number = 0;
+  tax: number = 6.625;
+  
   incPrice: number = 1;
   isLoading: boolean = true; // Added loader flag
 
@@ -99,16 +97,10 @@ export class CartlistComponent implements OnInit {
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
     if(type !== '' && type==='add'){
       console.log("if");
-    this.tax = this.tax + this.baseTax;
-    this.shipping = this.shipping + this.baseShipping;
     console.log("this.tax:"+this.tax);
-    console.log("this.shipping:"+this.shipping);
     } else if(type !== '' && type==='sub'){
       console.log("else");
-      this.tax = this.tax - this.baseTax;
-      this.shipping = this.shipping - this.baseShipping;
       console.log("this.tax:"+this.tax);
-    console.log("this.shipping:"+this.shipping);
       }
   }
 
@@ -187,7 +179,6 @@ export class CartlistComponent implements OnInit {
     items: cartItems,
     total: total,
     tax: this.tax,
-    shipping: this.shipping,
     currency: 'USD'
   };
 
@@ -195,7 +186,9 @@ export class CartlistComponent implements OnInit {
   localStorage.setItem('checkoutCart', JSON.stringify(cartData));
 
     // Using navigateByUrl to directly navigate to the checkout page
-    this.router.navigateByUrl('/checkout-new');
+    this.router.navigate(['checkout-new'], {
+      queryParams: { navigate: 'cartList' }
+    });
   }
 
 }

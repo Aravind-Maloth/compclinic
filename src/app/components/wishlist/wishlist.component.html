@@ -36,7 +36,7 @@
     </div>
 
     <!-- Product Image -->
-     <div class="product-image">
+     <div class="product-image" (click)="goToProductDetails(product.productId)">
       <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
     </div>
     <!-- Product Info -->
