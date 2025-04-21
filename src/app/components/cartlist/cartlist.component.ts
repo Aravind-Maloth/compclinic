@@ -186,7 +186,9 @@ export class CartlistComponent implements OnInit {
   localStorage.setItem('checkoutCart', JSON.stringify(cartData));
 
     // Using navigateByUrl to directly navigate to the checkout page
-    this.router.navigateByUrl('/checkout-new');
+    this.router.navigate(['checkout-new'], {
+      queryParams: { navigate: 'cartList' }
+    });
   }
 
 }
