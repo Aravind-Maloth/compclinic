@@ -6,7 +6,7 @@
     width: 450px; /* Increased width */
     margin: 50px auto; /* Centering the card with margin */
   }
-  
+
   .checkout-card h2 {
     text-align: center;
     color: #333;
@@ -14,11 +14,11 @@
     margin-bottom: 20px;
     font-family: 'Roboto', sans-serif; /* Changing font family */
   }
-  
+
   .checkout-card .form-group {
     margin-bottom: 20px;
   }
-  
+
   .checkout-card label {
     display: flex;
     align-items: center;
@@ -26,12 +26,12 @@
     color: #333;
     font-family: 'Roboto', sans-serif;
   }
-  
+
   .checkout-card label i {
     margin-right: 8px;
     color: #FF9900; /* PayPal-like color */
   }
-  
+
   .checkout-card .form-control {
     width: 100%;
     padding: 12px;
@@ -40,18 +40,18 @@
     border: 1px solid #ddd;
     font-family: 'Roboto', sans-serif;
   }
-  
+
   .checkout-card .form-control:focus {
     border-color: #FF9900;
     outline: none;
   }
-  
+
   .checkout-card .error-message {
     color: red;
     font-size: 14px;
     font-family: 'Roboto', sans-serif;
   }
-  
+
   .checkout-card .btn-paypal {
     width: 100%;
     background-color: #FF9900;
@@ -65,19 +65,19 @@
     font-weight: bold;
     font-family: 'Roboto', sans-serif;
   }
-  
+
   .checkout-card .btn-paypal i {
     margin-right: 8px;
   }
-  
+
   .checkout-card .btn-paypal:disabled {
     background-color: #ccc;
     cursor: not-allowed;
   }
-  
+
   /* this is css for only cart items */
-  
-  
+
+
   .checkout-card h3 {
     margin-top: 30px;
     color: #333;
@@ -86,48 +86,130 @@
     border-bottom: 2px solid #eee;
     padding-bottom: 10px;
   }
-  
+
   .cart-item {
     display: flex;
     align-items: flex-start;
     margin-top: 15px;
   }
-  
+
   .cart-icon {
     margin-right: 12px;
     color: #007bff;
     font-size: 24px;
     padding-top: 4px;
   }
-  
+
   .cart-details {
     flex-grow: 1;
   }
-  
+
   .cart-name {
     font-weight: 500;
     font-size: 16px;
     color: #333;
     margin-bottom: 2px;
   }
-  
+
   .cart-meta {
     font-size: 14px;
     color: #555;
   }
-  
+
   .checkout-card hr {
     border: none;
     border-top: 1px solid #eee;
     margin: 12px 0;
   }
-  
+
   .cart-total {
     margin-top: 10px;
+    margin-bottom: 10px;
     font-size: 18px;
     color: #000;
     font-weight: bold;
     text-align: right;
   }
-  
-  
+
+  @media (max-width: 1024px) {
+    .checkout-card {
+      width: 90%;
+      margin: 40px auto;
+      padding: 25px;
+    }
+
+    .checkout-card h2 {
+      font-size: 22px;
+    }
+
+    .checkout-card .form-control {
+      font-size: 15px;
+      padding: 10px;
+    }
+
+    .checkout-card .btn-paypal {
+      font-size: 16px;
+      padding: 12px;
+    }
+
+    .checkout-card h3 {
+      font-size: 18px;
+    }
+
+    .cart-name {
+      font-size: 15px;
+    }
+
+    .cart-meta {
+      font-size: 13px;
+    }
+
+    .cart-total {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .checkout-card {
+      width: 95%;
+      padding: 20px;
+      margin: 30px auto;
+    }
+
+    .checkout-card h2 {
+      font-size: 20px;
+    }
+
+    .checkout-card label,
+    .checkout-card .form-control {
+      font-size: 14px;
+    }
+
+    .checkout-card .btn-paypal {
+      font-size: 15px;
+      padding: 10px;
+    }
+
+    .cart-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cart-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .cart-name {
+      font-size: 14px;
+    }
+
+    .cart-meta {
+      font-size: 12px;
+    }
+
+    .cart-total {
+      text-align: left;
+      font-size: 15px;
+    }
+  }
