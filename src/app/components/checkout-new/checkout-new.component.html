@@ -9,10 +9,10 @@
       <label for="firstName">
         <i class="fas fa-user"></i> Your Name
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="firstName" 
-        name="firstName" 
+      <input
+        type="text"
+        [(ngModel)]="firstName"
+        name="firstName"
         id="firstName"
         required
         minlength="2"
@@ -29,10 +29,10 @@
       <label for="email">
         <i class="fas fa-envelope"></i> Email ID
       </label>
-      <input 
-        type="email" 
-        [(ngModel)]="email" 
-        name="email" 
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
         id="email"
         required
         email
@@ -44,15 +44,15 @@
         <small *ngIf="emailField.errors?.['email']">Please enter a valid email address.</small>
       </div>
     </div>
- 
+
     <div class="form-group">
       <label for="phone">
         <i class="fas fa-phone-alt"></i> Phone Number
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="phone" 
-        name="phone" 
+      <input
+        type="text"
+        [(ngModel)]="phone"
+        name="phone"
         id="phone"
         required
         pattern="^[0-9]{10}$"
@@ -82,14 +82,14 @@
       </div>
       <hr />
     </div>
-    
+
     <div class="cart-total">
       <strong>Total Amount:</strong> ${{ getTotalAmount(navigate === 'cartList' ? 'cartList' : 'Home') }}
     </div>
-    
-    <button 
-      type="submit" 
-      class="btn btn-paypal" 
+
+    <button
+      type="submit"
+      class="btn btn-paypal"
       [disabled]="checkoutForm.invalid"
     >
       <i class="fab fa-paypal"></i> Pay with PayPal
