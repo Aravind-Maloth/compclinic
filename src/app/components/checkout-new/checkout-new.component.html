@@ -74,15 +74,17 @@
       <div class="cart-details">
         <div class="cart-name">{{ item.name }}</div>
         <div class="cart-meta">
-          {{ navigate === 'cartList' ? item.price + ' x ' + item.quantity : item.price }}
+          Price: {{ navigate === 'cartList' ? item.price + ' x ' + item.quantity : item.price }}
         </div>
-        
+        <div class="cart-meta">
+          Tax: {{ navigate === 'cartList' ? getTax(item.price,item.quantity)  : item.tax }}
+        </div>
       </div>
       <hr />
     </div>
     
     <div class="cart-total">
-      <strong>Total:</strong> ${{ getTotalAmount(navigate === 'cartList' ? 'cartList' : 'Home') }}
+      <strong>Total Amount:</strong> ${{ getTotalAmount(navigate === 'cartList' ? 'cartList' : 'Home') }}
     </div>
     
     <button 
