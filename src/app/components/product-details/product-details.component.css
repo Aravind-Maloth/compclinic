@@ -198,11 +198,6 @@
   background-color: orange;
 }
 
-@media (max-width: 900px) {
-  .product-container {
-    flex-direction: column;
-  }
-}
 
 .fw-bold{
   padding: 10px 8px;
@@ -627,4 +622,124 @@ h6 {
   -webkit-box-orient: vertical;   /* Required for clamping to work */
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* @media (max-width:992px){
+
+} */
+@media (max-width: 992px) {
+  .product-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width:576px){
+  .product-container{
+    padding-top: 24px;
+    gap:25px;
+  }
+  .main-image{
+    max-width: 305px;
+    height: 311px;
+    padding: 13px;
+  }
+  .main-image img{
+    max-width: 280px;
+    height: 283px;
+  }
+  .product-all-views img{
+    max-width: 77px;
+    height: 71px;
+    padding-top: 0;
+  }
+  .add-to-cart{
+    padding: 0 6px;
+    font-size: 15px;
+  }
+  .buy-now{
+    padding: 5px 21px;
+    font-size: 15px;
+  }
+  .productNameText{
+    font-size: 28px;
+  }
+  .product-details-hr{
+    width: 87%;
+    margin: 27px auto;
+  }
+  .view-similar-products h2{
+    font-size: 34px;
+  }
+  .view-similar-products p{
+    font-size: 15px;
+  }
+  .nav-button{
+    padding: 0 0 0 12px;
+  }
+
+}
+
+@media (max-width:433px){
+  .product-details-imgs{
+    gap:13px;
+  }
+  .productNameText{
+    font-size: 23px;
+  }
+  .priceText{
+    font-size: 18px;
+  }
+  .product-info{
+    font-size: 15px;
+  }
+  .spec-list{
+    font-size: 14px;
+  }
+  .view-similar-products h2{
+    font-size: 28px;
+  }
+  .view-similar-products p{
+    font-size: 12px;
+  }
+  .product-card{
+    min-width: 267px;
+    margin: 11px 6px 40px;
+
+  }
+  .buy-now{
+    max-width: 140px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width:330px){
+  .product-container{
+    gap: 5px;
+  }
+   .main-image{
+    height: 230px;
+   }
+  .main-image img{
+    height: 208px;
+  }
+  .product-all-views img{
+    height: 59px;
+  }
+  .add-to-cart{
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  .buy-now{
+    font-size: 12px;
+  }
+  .view-similar-products p{
+    font-size: 9px;
+  }
+  .product-card {
+    min-width: 267px;
+    margin: 1px 4px 18px;
+}
+.buy-now{
+  max-width: 130px;
+}
 }
