@@ -2,7 +2,14 @@
 
 <app-navbar></app-navbar>
 <div class="product-list-container">
-  <div class="sidebar">
+
+<!-- Filter Icon (only visible on small screens and when sidebar is hidden) -->
+<div class="filter-toggle-icon" *ngIf="!sidebarVisible" (click)="toggleSidebar()">
+  <mat-icon>filter_list</mat-icon>
+</div>
+
+
+  <div class="sidebar" [ngClass]="{ 'hidden': !sidebarVisible }">
           <div class="filter-section">
                 <div class="filter-header" *ngIf="priceRanges.length">
                   <h4>Price Range</h4>
@@ -33,7 +40,7 @@
             <div class="filter-header">
               <h4>Brand</h4>
               <button class="toggle-btn" (click)="toggleSection('brand')">
-                <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+                <mat-icon>{{ showSections['brand'] ? 'expand_less' : 'expand_more' }}</mat-icon>
               </button>
             </div>
             <hr class="sidebar-hr">
@@ -49,10 +56,12 @@
               </li>
 
             </ul>
-            <div class="clear-filters-container">
+
+          </div>
+          <div class="clear-filters-container">
+            <button class="clear-filters-btn apply-filter" (click)="clearFilters()">Apply Filters</button>
             <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button>
             </div>
-          </div>
         </div>
   </div>
 

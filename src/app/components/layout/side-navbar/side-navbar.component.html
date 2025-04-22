@@ -1,42 +1,43 @@
 <div class="admin-sidebar-options">
-<mat-sidenav mode="side" opened class="side-navbar">
-  <mat-nav-list class="nav-list">
-    <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-      <div class="admin-sidenav">
-        <mat-icon class="nav-icon">dashboard</mat-icon>
-        <span>Dashboard</span>
-      </div>
-    </a>
+ <mat-sidenav mode="side" opened class="side-navbar">
+      <mat-nav-list class="nav-list">
+        <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+          <div class="admin-sidenav">
+            <mat-icon class="nav-icon">dashboard</mat-icon>
+            <span>Dashboard</span>
+          </div>
+        </a>
 
-    <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link">
+        <!-- Correct this -->
+    <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">category</mat-icon>
         <span>Product Types</span>
       </div>
     </a>
 
-    <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link">
+    <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">branding_watermark</mat-icon>
         <span>Product Brands</span>
       </div>
     </a>
 
-    <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link">
+    <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link" (click)="closeReportsDropdown()">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">shopping_cart</mat-icon>
         <span>Products</span>
       </div>
     </a>
 
-    <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link">
+    <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link" (click)="closeReportsDropdown()">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">shopping_bag</mat-icon>
         <span>Similar Products</span>
       </div>
     </a>
 
-    <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link">
+    <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
       <div class="admin-sidenav">
         <mat-icon class="nav-icon">miscellaneous_services</mat-icon>
         <span>Service Type</span>

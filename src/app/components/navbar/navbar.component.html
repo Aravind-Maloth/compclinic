@@ -1,16 +1,22 @@
 <header>
   <nav class="navbar">
-      <div class="navbar-brand">
-        <a routerLink="/">  Comp<span>clinic</span></a>
+
+      <div class="navbar-brand" >
+        <a routerLink="/" class="comp-name">  Comp<span>clinic</span></a>
 
       </div>
       <!-- <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="Search "> -->
       <!-- Menu Icon for Mobile -->
-  <div class="menu-icon" (click)="toggleMenu()">&#9776;</div>
+
 
 
   <!-- Navigation Links -->
-  <div class="nav-links" [ngClass]="{ 'show': isMenuOpen }">
+  <div class="nav-links" #navLinks [ngClass]="{ 'show': isMenuOpen }"   @navItemAnimation >
+
+    <button class="close-nav-btn" (click)="isMenuOpen = false">
+      ✖
+    </button>
+
     <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a>
 
     <a routerLink="/about-us" routerLinkActive="active-link">About Us</a>
@@ -53,9 +59,12 @@
       </mat-menu>
     </div>
 
-    <div class="nav-links" >
+
     <a routerLink="/contact-us" routerLinkActive="active-link">Contact Us</a>
-    </div>
+
+    <!-- <div class="nav-links" >
+    <a routerLink="/contact-us" routerLinkActive="active-link">Contact Us</a>
+    </div> -->
 
     <!-- <button class="btn btn-primary" routerLink="/login">Admin</button> -->
   </div>
@@ -78,10 +87,13 @@
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
         </div>
+        <div class="menu-icon" (click)="toggleMenu()">
+          <span *ngIf="!isMenuOpen">&#9776;</span> <!-- Hamburger icon -->
+
+        </div>
 
       </div>
       <!-- In your component HTML -->
-
 
 
   </nav>

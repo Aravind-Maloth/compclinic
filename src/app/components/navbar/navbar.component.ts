@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -18,6 +18,15 @@ import { SubcategoriesComponent } from '../admin/subcategories/subcategories.com
 import { subscribe } from 'diagnostics_channel';
 import { MatMenuModule } from '@angular/material/menu';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+} from '@angular/animations';
+
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -36,6 +45,26 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
+  animations: [
+    trigger('navItemAnimation', [
+      transition(':enter', [
+        query(
+          '.nav-links a, .dropdown-container, .close-nav-btn',
+          [
+            style({ opacity: 0, transform: 'translateX(100px)' }),
+            stagger(100, [
+              animate(
+                '600ms ease-out',
+                style({ opacity: 1, transform: 'translateX(0)' })
+              ),
+            ]),
+          ],
+          { optional: true }
+        ),
+      ]),
+    ]),
+  ],
+  
 })
 export class NavbarComponent {
   products: Product[] = [];
@@ -68,6 +97,15 @@ export class NavbarComponent {
   //     this.cartCount = 0;
   //   }
   // }
+
+  @ViewChild('navLinks') navLinks!: ElementRef;
+
+  onDocumentClick(event: MouseEvent): void {
+    const clickedInside = this.navLinks.nativeElement.contains(event.target);
+    if (!clickedInside && this.isMenuOpen) {
+      this.isMenuOpen = false;
+    }
+  }
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
@@ -121,4 +159,8 @@ export class NavbarComponent {
 
     }
   }
+
+
+
+
 }

@@ -80,13 +80,19 @@
   color: #555;
   max-width:225px;
   height: auto;
+  display: -webkit-box;           /* Required for -webkit-line-clamp */
+  -webkit-line-clamp: 2;          /* Limit to 2 lines */
+  line-clamp: 2;                  /* Standard property (limited support) */
+  -webkit-box-orient: vertical;   /* Required for clamping to work */
+  overflow: hidden;
+  text-overflow: ellipsis;
 
 }
 
 .product-description h4 {
   font-size: 18px;
-  color: green;
   margin: 10px 0;
+  font-weight: 600;
 }
 
 /* Product Buttons */
@@ -159,13 +165,30 @@
 }
 
 
-.empty-message {
+.empty-message p{
   text-align: center;
   font-size: 18px;
-  margin-top: 2rem;
   color: #888;
+  margin: 2rem;
 }
-
+.continue-shopping-btn{
+  text-align: center;
+  margin-bottom: 60px;
+}
+.empty-message button {
+  margin-top: 20px;
+  background-color: #FDB941;
+  color: white;
+  padding: 10px;
+  font-weight: 600px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0px 2px 9px black;
+}
+.empty-message button:hover{
+  box-shadow: 0px 2px 9px rgb(84, 84, 250);
+  ;
+}
 .loader-container {
   display: flex;
   justify-content: center;
