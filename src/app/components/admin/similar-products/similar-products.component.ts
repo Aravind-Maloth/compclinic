@@ -28,7 +28,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 export class SimilarProductsComponent implements OnInit{
 
-@ViewChild('productTypeField') productTypeField!: NgModel;
   productTypes: Category[] = [];
   productBrands: Subcategory[] = [];
   productNames: Product[] = [];
@@ -37,7 +36,7 @@ export class SimilarProductsComponent implements OnInit{
   response:any;
   selectedType : any;
   selectedBrand:any;
-  selectedProductName : any;
+  selectedProductName: any | undefined = ''; 
   selectedCheckboxes: any[] = [];
   existingSimilarIds: number[] = []; 
 
@@ -49,6 +48,11 @@ export class SimilarProductsComponent implements OnInit{
     productName: false,
   };
 
+  isExists: boolean= false;
+  @ViewChild('productTypeField') productTypeField!: NgModel;
+  @ViewChild('productBrandRef') productBrandField!: NgModel;
+  @ViewChild('productNameRef') productNameField!: NgModel;
+  
   constructor(private service: CategoryService,
               private  subcategoryService: SubcategoryService,
               private productService: ProductService,
@@ -102,7 +106,7 @@ export class SimilarProductsComponent implements OnInit{
     if (!this.selectedType) { this.fieldErrors.productType = true; isValid = false; }
     if (!this.selectedBrand) { this.fieldErrors.productBrand = true; isValid = false; }
     if (!this.selectedProductName) { this.fieldErrors.productName = true; isValid = false; }
-    if (this.selectedCheckboxes.length === 0) { this.validationError = true; isValid = false; }
+    if (this.selectedProductName !== undefined && this.selectedProductName !== '' && this.selectedCheckboxes.length === 0) { this.validationError = true; isValid = false; }
   
     if (!isValid) return;
   
@@ -142,25 +146,24 @@ export class SimilarProductsComponent implements OnInit{
     this.productNames = [];
     this.similarProductList = [];
     this.validationError = false;
-
-    // reset field-level validation flags
+  
     this.fieldErrors = {
       productType: false,
       productBrand: false,
       productName: false,
     };
-
-      const selects = document.querySelectorAll('mat-select');
-    selects.forEach((select: any) => {
-      const control = select.__ngContext__?.find?.((ctx: any) => ctx?.touched !== undefined);
-      if (control) {
-        control.touched = false;
-      }
-    });
-
+  
     this.productTypeField.control.markAsPristine();
-  this.productTypeField.control.markAsUntouched();
-  this.productTypeField.control.updateValueAndValidity();
+    this.productTypeField.control.markAsUntouched();
+    this.productTypeField.control.updateValueAndValidity();
+  
+    this.productBrandField.control.markAsPristine();
+    this.productBrandField.control.markAsUntouched();
+    this.productBrandField.control.updateValueAndValidity();
+  
+    this.productNameField.control.markAsPristine();
+    this.productNameField.control.markAsUntouched();
+    this.productNameField.control.updateValueAndValidity();
   }
 
   loadCategories() {
@@ -179,7 +182,10 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   loadSubcategories() {
+    this.isExists= false;
     this.selectedCheckboxes=[];
+    this.productNames = [];
+    this.similarProductList = [];
     if(this.selectedType !=='' && this.selectedType !== 0){}
     this.subcategoryService
       .getActiveSubCategories(this.selectedType)
@@ -191,7 +197,10 @@ export class SimilarProductsComponent implements OnInit{
     }
 
     loadProducts() {
+      this.isExists= false;
       this.productNames=[];
+      this.selectedCheckboxes=[];
+      this.similarProductList = [];
       if(this.selectedBrand !== '' && this.selectedBrand !== 0){}
       this.productService
         .getActiveProductBySubCategoryId(this.selectedBrand)
@@ -218,6 +227,7 @@ export class SimilarProductsComponent implements OnInit{
                   this.similarProductList = allProducts.filter(
                     (product: Product) => product.productId !== this.selectedProductName
                   );
+                  this.isExists = true;
                 },
                 (error) => console.error('Error fetching products', error)
               );
