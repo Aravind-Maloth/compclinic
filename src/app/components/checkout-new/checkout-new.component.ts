@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FooterComponent } from '../footer/footer.component';
 import { NavbarComponent } from '../navbar/navbar.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 declare var paypal: any;
 
@@ -14,7 +15,7 @@ declare var paypal: any;
     CommonModule,
     RouterModule,
     FormsModule,
-    FooterComponent, 
+    FooterComponent,
     NavbarComponent
   ],
   templateUrl: './checkout-new.component.html',
@@ -31,14 +32,14 @@ export class CheckoutNewComponent implements OnInit {
   navigate:any;
 
   constructor(private http: HttpClient, private router: Router,
-     private route: ActivatedRoute
+     private route: ActivatedRoute,  private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.navigate = params['navigate'];
     });
-  
+
     if (this.navigate === 'cartList') {
       const cartData = localStorage.getItem('checkoutCart');
       if (cartData) {
@@ -47,29 +48,29 @@ export class CheckoutNewComponent implements OnInit {
         this.tax = parsed.tax || 0;
         this.shipping = parsed.shipping || 0;
       }
-  
+
       this.getTotalAmount("cartList");
-  
+
     } else {
       const cartItem = localStorage.getItem('checkoutId');
       if (cartItem) {
-        this.cart = [JSON.parse(cartItem)]; 
+        this.cart = [JSON.parse(cartItem)];
       }
       this.getTotalAmount("Home");
     }
   }
-  
+
 
   getTotalAmount(input: string): number {
     if (input === 'cartList') {
       const totalPrice = this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
-      return totalPrice+(totalPrice*this.tax/100 ) + this.shipping;  
+      return totalPrice+(totalPrice*this.tax/100 ) + this.shipping;
     } else {
       if (this.cart.length > 0) {
-        const item = this.cart[0]; 
-        return item.price; 
+        const item = this.cart[0];
+        return item.price;
       }
-      return 0; 
+      return 0;
     }
   }
 
@@ -85,11 +86,11 @@ export class CheckoutNewComponent implements OnInit {
           currency: 'USD'
         }
       };
-  
-      
+
+
       localStorage.setItem('checkoutForm', JSON.stringify(orderPayload));
       localStorage.setItem('checkoutCart', JSON.stringify(this.cart));
-  
+
       this.http.post<any>('http://34.233.136.131:8080/api/paypal/create', orderPayload)
         .subscribe({
           next: (res) => {
@@ -97,16 +98,28 @@ export class CheckoutNewComponent implements OnInit {
             if (approvalLink) {
               window.location.href = approvalLink;
             } else {
-              alert('Failed to generate PayPal approval URL.');
+              // alert('Failed to generate PayPal approval URL.');
+              this.snackBar.open('Failed to generate PayPal approval URL.', 'Dismiss', {
+                horizontalPosition: 'center',
+                verticalPosition: 'top',
+              });
             }
           },
           error: (error) => {
-            alert('Something went wrong while creating the PayPal order.');
+            // alert('Something went wrong while creating the PayPal order.');
+            this.snackBar.open('Please fill in all the required fields.Something went wrong while creating the PayPal order.', 'Dismiss', {
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+            });
           }
         });
     } else {
-      alert('Please fill in all the required fields.');
+      // alert('Please fill in all the required fields.');
+      this.snackBar.open('Please fill in all the required fields.', 'Dismiss', {
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
     }
   }
-  
+
 }
