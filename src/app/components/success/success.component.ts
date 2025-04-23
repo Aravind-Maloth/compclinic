@@ -90,7 +90,8 @@ export class SuccessComponent  implements OnInit{
               .subscribe({
                 next: (data) => {
                   console.log("✅ Ordered items loaded:", data);
-                  this.cartItems = data || [];
+                  this.amount=data?.amount;
+                  this.cartItems = data?.items || [];
                 },
                 error: (err) => {
                   console.error('❌ Failed to load cart items:', err);

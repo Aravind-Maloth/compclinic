@@ -127,7 +127,13 @@ export class SimilarProductsComponent implements OnInit{
   
     this.similarProductsservice.addSimilarProducts(payload).subscribe(
       (data) => {
-        this.response = data;
+        
+        this.snackBar.open(data, 'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-success']
+        });
         this.onCancel();
       },
       (error) => {
