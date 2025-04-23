@@ -98,6 +98,7 @@ font-size: 15px;
 }
 .mat-mdc-raised-button:not(:disabled) {
   color: white;
+  z-index: 0;
 }
 
 
@@ -197,3 +198,31 @@ mat-select {
   border-top-color: #343a40;
 }
 
+
+/* === Media Queries === */
+@media (min-width: 768px) {
+  .search-bar{
+    min-width: 285px;
+    height: 38px;
+  }
+  hr{
+    margin: 0;
+  }
+}
+
+@media (max-width: 530px) {
+  .search-category-top-bar{
+    display: flex;
+    flex-direction: column;
+  }
+  .search-bar {
+    min-width: 275px;
+    height: 35px;
+  }
+  hr{
+    margin: 0;
+  }
+
+
+
+}

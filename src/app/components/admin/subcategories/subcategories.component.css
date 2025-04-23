@@ -9,6 +9,18 @@
     flex-grow: 1; /* Ensures subcategory name takes up remaining space */
   }
 
+  ::ng-deep .custom-dialog-container .mat-dialog-container {
+    padding: 16px; /* or reduce further */
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2); /* Optional */
+    background-color: transparent;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .wrapper {
+    background-color: transparent;
+  }
 
   .search-section{
     display: flex;
@@ -61,6 +73,7 @@
   }
   .mat-mdc-raised-button:not(:disabled) {
     color: white;
+    z-index: 0;
   }
 
 
@@ -110,5 +123,47 @@
   .custom-table tr:last-child::after {
     display: none; /* Remove border for the last row */
   }
+  .mat-mdc-dialog-surface {
+    background-color: transparent;
+  }
 
 
+/* === Media Queries === */
+@media (max-width: 768px) {
+  .search-bar{
+    min-width: 285px;
+    height: 38px;
+  }
+  hr{
+    margin: 0;
+  }
+  .mat-mdc-dialog-surface {
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 530px) {
+  .search-section{
+    display: flex;
+    flex-direction: column;
+  }
+  .search-bar {
+    min-width: 250px;
+    height: 35px;
+    margin-top: 20px;
+  }
+  hr{
+    margin: 0;
+  }
+  .addCat{
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  button{
+    width: 48%;
+  }
+  .mat-mdc-dialog-surface {
+    background-color: transparent;
+  }
+
+}

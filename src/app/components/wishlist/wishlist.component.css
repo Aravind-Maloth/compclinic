@@ -1,7 +1,7 @@
 /* Product Grid */
 .product-grid {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 40px;
   padding: 50px;
@@ -56,18 +56,19 @@
   color: #555;
   max-width: 225px;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.6em;
+  line-height: 3.5em;
   white-space: normal;
   margin: 0 auto;
 }
 
 .product-description h4 {
   font-size: 18px;
-  margin: 10px 0;
+  margin: 0px 0;
   font-weight: 600;
 }
 
@@ -76,7 +77,7 @@
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-top: auto;
+  margin:4px;
 }
 
 /* Buy Now Button */
