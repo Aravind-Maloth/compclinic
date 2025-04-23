@@ -131,4 +131,16 @@ export class CheckoutNewComponent implements OnInit {
      const totalPrice = price * quantity * 6.625/100;
      return parseFloat(totalPrice.toFixed(2)); 
   }
+
+  formatPhoneNumber(): void {
+    // Remove any non-digit characters
+    let formattedPhone = this.phone.replace(/\D/g, '');
+
+    // Check if the phone number is already in the E.164 format
+    if (formattedPhone.length === 10) {
+      // Prefix with +91 for India (or change the country code based on your use case)
+      this.phone = `+91${formattedPhone}`;
+    }
+  }
+
 }

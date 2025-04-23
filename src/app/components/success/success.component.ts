@@ -35,6 +35,8 @@ export class SuccessComponent  implements OnInit{
   isLoading: boolean = true;
   isCancelled: boolean = false;
   cartItems:any;
+  showItems = false;
+  
   constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
               private storageService: StorageService
   ) {}
@@ -88,7 +90,8 @@ export class SuccessComponent  implements OnInit{
               .subscribe({
                 next: (data) => {
                   console.log("✅ Ordered items loaded:", data);
-                  this.cartItems = data || [];
+                  this.amount=data?.amount;
+                  this.cartItems = data?.items || [];
                 },
                 error: (err) => {
                   console.error('❌ Failed to load cart items:', err);
@@ -112,5 +115,9 @@ export class SuccessComponent  implements OnInit{
     });
     this.storageService.set('productids', '0');
   }
-
+  
+  toggleItems() {
+    this.showItems = !this.showItems;
+  }
+  
 }

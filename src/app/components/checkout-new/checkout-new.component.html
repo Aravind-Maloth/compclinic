@@ -49,16 +49,17 @@
       <label for="phone">
         <i class="fas fa-phone-alt"></i> Phone Number
       </label>
-      <input
-        type="text"
-        [(ngModel)]="phone"
-        name="phone"
-        id="phone"
-        required
-        pattern="^[0-9]{10}$"
-        class="form-control"
-        #phoneField="ngModel"
-      />
+      <input 
+      type="text" 
+      [(ngModel)]="phone" 
+      name="phone" 
+      id="phone"
+      required
+      pattern="^\+91[0-9]{10}$" 
+      class="form-control"
+      #phoneField="ngModel"
+      (ngModelChange)="formatPhoneNumber()"
+    />
       <div *ngIf="phoneField.invalid && phoneField.touched" class="error-message">
         <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
         <small *ngIf="phoneField.errors?.['pattern']">Please enter a valid 10-digit phone number.</small>
