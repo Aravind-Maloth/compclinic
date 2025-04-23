@@ -385,11 +385,16 @@ goToCheckout(productId: number): void {
     
     this.product = result;  
    
+    const taxRate = 0.06625;
+    const taxValue = this.product.price * taxRate;
+    const totalPriceValue =this.product.price * (1.06625);
+    
     const cartItem = {
       name: this.product.productName,
       sku: this.product.productId,
-      price: this.product.price * 1.06625
-
+      price: this.product.price,
+      tax: taxValue.toFixed(2),
+      totalPrice: totalPriceValue.toFixed(2)
     };
    
     localStorage.setItem('checkoutId', JSON.stringify(cartItem));
