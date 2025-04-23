@@ -33,6 +33,8 @@ export class SuccessComponent  implements OnInit{
   phone: string = '';
   isLoading: boolean = true;
   isCancelled: boolean = false;
+  cartItems:any;
+  showItems = false;
 
   constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
 
@@ -90,6 +92,10 @@ export class SuccessComponent  implements OnInit{
         this.isLoading = false;
       }
     });
+  }
+  
+  toggleItems() {
+    this.showItems = !this.showItems;
   }
   
 }
