@@ -99,6 +99,7 @@ font-size: 15px;
 .mat-mdc-raised-button:not(:disabled) {
   color: white;
   z-index: 0;
+  font-size: 12px;
 }
 
 
@@ -121,7 +122,7 @@ font-size: 15px;
  display: flex;
  justify-content: space-between;
  gap:10px;
- padding-top: 50px;
+ padding-top: 30px;
 }
 .search-section{
   display: flex;
@@ -208,12 +209,22 @@ mat-select {
   hr{
     margin: 0;
   }
-}
 
+}
+@media (max-width:767) {
+  .search-category-top-bar{
+    padding-top: 20px;
+  }
+  .mat-mdc-raised-button:not(:disabled) {
+    font-size: 12px;
+  }
+
+}
 @media (max-width: 530px) {
   .search-category-top-bar{
     display: flex;
     flex-direction: column;
+    padding-top: 0;
   }
   .search-bar {
     min-width: 275px;
@@ -223,6 +234,6 @@ mat-select {
     margin: 0;
   }
 
-
-
 }
+
+

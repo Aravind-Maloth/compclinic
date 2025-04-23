@@ -1,0 +1,102 @@
+<!-- Toggle Button (only on mobile) -->
+<!-- Toggle Button (only on mobile) -->
+<button class="sidenav-toggle-button" *ngIf="isMobile" (click)="toggleSidebar()">
+  {{ sidebarOpened ? '✕' : '☰' }}
+</button>
+
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav
+    [mode]="isMobile ? 'over' : 'side'"
+    [(opened)]="sidebarOpened"
+    class="side-navbar"
+    (backdropClick)="sidebarOpened = false"
+  >
+    <mat-nav-list class="nav-list">
+      <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">dashboard</mat-icon>
+          <span>Dashboard</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">category</mat-icon>
+          <span>Product Types</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">branding_watermark</mat-icon>
+          <span>Product Brands</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">shopping_cart</mat-icon>
+          <span>Products</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">shopping_bag</mat-icon>
+          <span>Similar Products</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+        <div class="admin-sidenav">
+          <mat-icon class="nav-icon">miscellaneous_services</mat-icon>
+          <span>Service Type</span>
+        </div>
+      </a>
+
+    <!-- Reports Dropdown -->
+    <div class="custom-dropdown" (click)="toggleReportsDropdown()" [class.open]="isReportsOpen">
+      <div class="custom-dropdown-toggle">
+        <mat-icon class="nav-icon">bar_chart</mat-icon>
+        <span>Reports</span>
+      </div>
+      <div class="custom-dropdown-menu" *ngIf="isReportsOpen">
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'NEW' }" routerLinkActive="custom-active-link">
+          <span>New Orders</span>
+        </a>
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'PENDING' }" routerLinkActive="custom-active-link">
+          <span>Pending</span>
+        </a>
+        <a mat-list-item routerLink="/admin/reports" [queryParams]="{ type: 'DELIVERED' }" routerLinkActive="custom-active-link">
+          <span>Delivered</span>
+        </a>
+      </div>
+    </div>
+
+    </mat-nav-list>
+  </mat-sidenav>
+</mat-sidenav-container>
+
+
+
+
+
+<!-- <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="side-navbar">
+      <mat-nav-list >
+        <a mat-list-item routerLink="/admin/admindashboard" routerLinkActive="active-link">
+          <mat-icon>dashboard</mat-icon> Dashboard
+        </a><hr>
+        <a mat-list-item routerLink="/admin/categories" routerLinkActive="active-link">
+          <mat-icon>category</mat-icon> Product Types
+        </a><hr>
+        <a mat-list-item routerLink="/admin/subcategories" routerLinkActive="active-link">
+          <mat-icon>branding_watermark</mat-icon>  Product Brands
+        </a><hr>
+        <a mat-list-item routerLink="/admin/products" routerLinkActive="active-link">
+          <mat-icon>shopping_cart</mat-icon> Products
+        </a><hr>
+      </mat-nav-list>
+    </mat-sidenav>
+  </mat-sidenav-container> -->
