@@ -87,30 +87,36 @@ mat-checkbox {
 .text-success {
   color: #2e7d32;
 }
+
+.simialr-actions{
+  display: flex;
+  flex-direction: row;
+  gap:10px;
+}
 button[color="primary"] {
-  background-color: #4CAF50; /* Green */
-  color: white;
+  background-color: #FDB941;
+  color: black;
   border: none;
   font-size: 17px;
   font-weight: 500;
 }
 
-button[color="primary"]:hover {
-  background-color: #45a049;
-}
+
 
 /* Warning Button (Cancel) */
 button[color="warn"] {
-  background-color:gray; /* Red */
+  background-color: #4d4a4a;
   color: white;
   border: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
 }
 
-button[color="warn"]:hover {
-  background-color: #cc9c9c;
-}
+
+
+
+
+
 /* Responsive tweaks */
 @media (max-width: 576px) {
   .container {
@@ -123,6 +129,7 @@ button[color="warn"]:hover {
   }
 
   .justify-content-end {
+    flex-direction: row;
     justify-content: center;
   }
 }

@@ -73,14 +73,17 @@ button {
 }
 
 /* Primary Button (Add/Save) */
-button[color="primary"] {
-    background-color: #4CAF50; /* Green */
-    color: white;
-    border: none;
+
+
+button[color=primary] {
+  background-color: #FDB941;
+  color: black;
+  border: none;
 }
 
-button[color="primary"]:hover {
-    background-color: #45a049;
+button[color=warn] {
+  background-color: #4d4a4a;
+  color: white;
 }
 
 /* Warning Button (Cancel) */
@@ -90,9 +93,7 @@ button[color="warn"] {
     border: none;
 }
 
-button[color="warn"]:hover {
-    background-color: #cc9c9c;
-}
+
 
 .mat-mdc-dialog-surface {
   background-color: transparent;

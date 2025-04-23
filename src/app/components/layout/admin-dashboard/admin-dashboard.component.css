@@ -9,8 +9,14 @@ app-side-navbar {
 
 .dashboard-content {
   flex-grow: 1; /* Ensures the content takes the remaining space */
-  padding: 20px; /* Adjust for spacing */
   display: flex;
   flex-direction: column;
   padding-top: 60px;
+  width: 100%;
+  max-width: 1000px;
+}
+@media screen and (max-wdith:768px) {
+  .dashboard-content{
+    width:100%;
+  }
 }

@@ -139,3 +139,10 @@
     font-size: 18px;
   }
 }
+
+@media (max-width:834px){
+  .logo {
+    font-size: 21px;
+    padding-left: 60px;
+}
+}
