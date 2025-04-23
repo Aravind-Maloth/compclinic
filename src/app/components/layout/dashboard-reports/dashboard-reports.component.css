@@ -20,17 +20,18 @@
 .dashboard-grid-container {
   display: flex;
   justify-content: center;
-  gap: 40px;
   flex-wrap: wrap;
-  margin-top: 30px;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  width: 100%;
 }
 
 /* Individual Dashboard Items */
+/* Individual Dashboard Items */
 .dashboard-grid-item {
-  max-width: 200px;
   width: 100%;
+  max-width: 220px;
   height: 145px;
-  max-height: 100%;
   padding-top: 17px;
   display: flex;
   flex-direction: column;
@@ -90,9 +91,9 @@
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   max-width: 900px; */
-  margin-top: 150px;
+  margin-top: 40px;
   margin-bottom: 100px;
-  padding-left: 50px;
+  padding-left: 0px;
 }
 
 .chart-title {
@@ -163,21 +164,21 @@ ngx-charts-bar-vertical {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1024px) {
+@media  (max-width: 1024px) {
   .dashboard-grid-container {
     justify-content: center;
-    flex-wrap: wrap;
+    flex-direction: row;
   }
   .dashboard-grid-item {
     width: 45%;
   }
+  .chart-wrapper{
+    margin-top: 10px;
+    margin-bottom: 20px;
+    padding-left: 10px;
+  }
+  .chart-box{
+    padding: 0;
+  }
 }
 
-@media (min-width: 1024px) {
-  .dashboard-grid-container {
-    justify-content: space-evenly;
-  }
-  .dashboard-grid-item {
-    width: 320px;
-  }
-}

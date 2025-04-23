@@ -15,7 +15,7 @@
           <span class="highlight">Budget</span>-friendly <br> prices.
         </h2>
         <p>Save big, work smart, get laptop today!</p>
-        <a routerLink="/product-list" class="btn btn-light">Shop now</a>
+        <a class="btn btn-light" (click)="goToProductPage(3)">Shop now</a>
       </div>
     </div>
 
@@ -105,16 +105,21 @@
 
 
 
-<div class="category-names-header">
-  <div *ngFor="let item of categoryProductMap" class="category-heading-row " [attr.id]="'category-' + item.category.categoryId" >
-    <div *ngIf="item.products.length > 0">
-      <h2 class="category-names"  *ngIf="item.category?.categoryId"
-      (click)="scrollToCategory(item.category.categoryId)"
-      > {{ item.category.categoryName }}</h2>
+<div class="category-names-wrapper">
+  <div class="category-names-header">
+    <div *ngFor="let item of categoryProductMap" class="category-heading-row">
+      <div *ngIf="item.products.length > 0">
+        <h2 class="category-names"
+            *ngIf="item.category?.categoryId"
+            (click)="scrollToCategory(item.category.categoryId!)">
+          {{ item.category.categoryName }}
+        </h2>
+      </div>
     </div>
   </div>
-
 </div>
+
+
 <!-- Category Filter Section -->
 <div class="category-container">
   <!-- <div
@@ -132,9 +137,14 @@
 
 
 
-  <div *ngFor="let item of categoryProductMap" class="category-group " >
+  <div *ngFor="let item of categoryProductMap" class="category-group "     [attr.id]="'category-' + item.category.categoryId">
     <div *ngIf="item.products.length > 0">
-    <h2 class="category-title">{{ item.category.categoryName }}</h2>
+      <h2 class="category-title"
+      *ngIf="item.category?.categoryId"
+      (click)="scrollToCategory(item.category.categoryId!)">
+    {{ item.category.categoryName }}
+  </h2>
+
 
     <div class="product-grid ">
       <div
@@ -164,16 +174,16 @@
 
         <!-- Description -->
         <div class="product-description">
-          <h3 (click)="goToProductDetails(product.productId)">
+          <h4 (click)="goToProductDetails(product.productId)">
             {{ product.productName }}
-          </h3>
+          </h4>
           <p [innerHTML]="product.shortDescription"></p>
           <h4>${{ product.price }}</h4>
         </div>
 
         <!-- Buttons -->
         <div class="product-buttons">
-          <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
+          <button mat-button class="buy-now" (click)="goToCheckout(product.productId)">Buy Now</button>
           <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
             <mat-icon>shopping_cart</mat-icon>
           </button>
@@ -216,17 +226,17 @@
 </div> -->
 <hr class="product-details-hr">
 <div class="heading">Our Services</div>
-<p style="color: black; text-align: center">
+<p style="color: black; text-align: center" class="service-disc">
   Computer Clinic is Your Local One-stop Computer Repair Shop
 </p>
 
 <!-- Service Cards -->
-<div class="services-grid">
-   <div class="home-img-card-cont">
+<div class="services-grid"  >
+   <div class="home-img-card-cont"  @zoomIn>
        <div class="img-card">
          <img src="./assets/imges/img_17.jpg" alt="Data Recovery" />
        </div>
-       <div class="card-data">
+       <div class="card-data" >
           <h2>Desktop/Laptops Repairs </h2>
           <p >
             Our commitment to world class customer service has made us the most respected on-site computer repair and support provider in our service area. Most important we guarantee our work!
@@ -239,8 +249,8 @@
        </div>
    </div>
 
-   <div class="home-img-card-cont">
-    <div class="img-card">
+   <div class="home-img-card-cont"   @zoomIn>
+    <div class="img-card" >
       <img src="./assets/imges/img_15.jpg" alt="Desktop Services" />
     </div>
     <div class="card-data">
@@ -258,11 +268,11 @@
        </div>
   </div>
 
-  <div class="home-img-card-cont">
-    <div class="img-card">
+  <div class="home-img-card-cont"  @zoomIn>
+    <div class="img-card" >
       <img src="./assets/imges/img_14.jpg" alt="Data Recovery" />
     </div>
-    <div class="card-data">
+    <div class="card-data" >
        <h2>Data Recovery</h2>
        <p >
          We’ve recovered from all types of deleted, corrupt, missing, or
@@ -277,11 +287,11 @@
     </div>
 </div>
 
-<div class="home-img-card-cont">
-  <div class="img-card">
+<div class="home-img-card-cont"  @zoomIn>
+  <div class="img-card"  >
     <img src="./assets/imges/img_16.jpg" alt="Data Recovery" />
   </div>
-  <div class="card-data">
+  <div class="card-data" >
      <h2>Networking</h2>
      <p >
       offers a comprehensive portfolio of LAN/WAN solutions to address all facets of the network lifecycle including integration, operation and ongoing management.

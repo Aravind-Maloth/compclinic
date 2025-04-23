@@ -1,0 +1,128 @@
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+h3.text-center {
+  font-weight: 600;
+  color: #333;
+}
+
+
+
+mat-form-field {
+  width: 70%;
+  font-size: 13px;
+}
+/* center them or align to the left */
+.container mat-form-field {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+.mat-form-field-infix {
+  padding: 4px 8px !important;
+  min-height: 36px !important;
+}
+
+.mat-select-trigger {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.mat-select {
+  min-height: 36px !important;
+}
+
+
+label strong {
+  font-size: 15px;
+  color: #444;
+}
+
+mat-checkbox {
+  font-size: 14px;
+  color: #333;
+  margin-left: 4px;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.mb-1,
+.mb-2,
+.mb-3,
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.me-2 {
+  margin-right: 0.75rem;
+}
+
+.text-danger {
+  color: #d32f2f;
+}
+
+.text-success {
+  color: #2e7d32;
+}
+button[color="primary"] {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  border: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+button[color="primary"]:hover {
+  background-color: #45a049;
+}
+
+/* Warning Button (Cancel) */
+button[color="warn"] {
+  background-color:gray; /* Red */
+  color: white;
+  border: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+button[color="warn"]:hover {
+  background-color: #cc9c9c;
+}
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .d-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .justify-content-end {
+    justify-content: center;
+  }
+}

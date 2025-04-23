@@ -39,17 +39,17 @@
   width: 90%;
   max-width: 800px;
   margin: 0 auto;
-  padding-top: 50px;
+  padding-top: 40px;
 }
 
 /* Our Service Title */
 .our-service {
   text-align: center;
-    padding-top: 70px;
+    padding-top: 30px;
     font-family: sans-serif;
     font-weight: bold;
     font-size: 40px;
-    line-height: 52px;
+    line-height: 23px;
     color :#FDB941;
 }
 
@@ -57,9 +57,11 @@
 .services {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 40px;
   justify-content: center;
   padding: 40px 20px;
+  margin-bottom: 30px;
+
 }
 
 .services-card {
@@ -127,7 +129,7 @@
   .services-card div p {
     font-family: sans-serif;
     font-weight: 400;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 18px;
 
   }
@@ -149,6 +151,9 @@
   .hero-text {
     font-size: 1.5rem;
   }
+  .data-recvory-text{
+    font-size: 18px;
+  }
 
   .services {
     flex-direction: column;
@@ -164,7 +169,7 @@
 
   .services-card img {
     max-width: 100%;
-    height: auto;
+    height: 270px;
   }
 
   .services-card div {
@@ -182,14 +187,20 @@
   .hero-text {
     font-size: 0.8rem;
   }
+ .hero-text span{
+  padding-left: 7px;
+ }
 
-  .data-recovery-text {
-    font-size: 1.2rem;
-    padding: 20px;
+  .data-recvory-text{
+    font-size: 15px;
+    padding-top: 32px;
+
   }
 
   .our-service {
     font-size: 1.7rem;
+    padding-top: 28px;
+    line-height: 10px;
   }
 
   .services {

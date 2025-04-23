@@ -4,7 +4,6 @@
 }
 
 app-side-navbar {
-  width: 250px; /* Adjust as needed */
   flex-shrink: 0; /* Prevent sidebar from shrinking */
 }
 

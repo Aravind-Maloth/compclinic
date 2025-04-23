@@ -1,10 +1,15 @@
-<div *ngIf="loading" class="loader-overlay">
-  <mat-spinner></mat-spinner>
-</div>
+
 
 <app-navbar></app-navbar>
 <div class="product-list-container">
-  <div class="sidebar">
+
+<!-- Filter Icon (only visible on small screens and when sidebar is hidden) -->
+<div class="filter-toggle-icon" *ngIf="!sidebarVisible" (click)="toggleSidebar()">
+  <mat-icon>filter_list</mat-icon>
+</div>
+
+
+  <div class="sidebar" [ngClass]="{ 'hidden': !sidebarVisible }">
           <div class="filter-section">
                 <div class="filter-header" *ngIf="priceRanges.length">
                   <h4>Price Range</h4>
@@ -15,28 +20,27 @@
                   <hr class="sidebar-hr">
 
                   <div *ngIf="showSections['price']" class="price-section">
-                      <div *ngFor="let range of priceRanges">
-                        <label>
-                          <input
-                            type="radio"
-                            name="priceRange"
-                            [value]="range"
-                            [(ngModel)]="selectedPriceRange"
-                            (change)="onPriceRangeSelect(range)"
-                          />
-                          ₹{{ range.start }} -
-                          {{ range.end ? ('₹' + range.end) : 'above' }}
-                          ({{ range.count }})
-                        </label>
-                      </div>
+                    <div *ngFor="let range of priceRanges">
+                      <label>
+                        <input
+                          type="radio"
+                          name="priceRange"
+                          [value]="range"
+                          [(ngModel)]="selectedPriceRange"
+                          (change)="onPriceRangeSelect(range)"
+                        />
+                        ${{ range.start }} - ${{ range.end ?? highestValue }}
+                        ({{ range.count }})
+                      </label>
                     </div>
+                  </div>
           </div>
 
           <div class="filter-section">
             <div class="filter-header">
               <h4>Brand</h4>
               <button class="toggle-btn" (click)="toggleSection('brand')">
-                <mat-icon>{{ showSections['ram'] ? 'expand_less' : 'expand_more' }}</mat-icon>
+                <mat-icon>{{ showSections['brand'] ? 'expand_less' : 'expand_more' }}</mat-icon>
               </button>
             </div>
             <hr class="sidebar-hr">
@@ -52,27 +56,47 @@
               </li>
 
             </ul>
-            <div class="clear-filters-container">
+
+          </div>
+          <div class="clear-filters-container">
+            <button class="clear-filters-btn apply-filter" (click)="clearFilters()">Apply Filters</button>
             <button class="clear-filters-btn" (click)="clearFilters()">Clear Filters</button>
             </div>
-          </div>
         </div>
   </div>
 
 
 
-    <div class="loader-container" *ngIf="isLoading">
-      <div class="loader"></div>
-    </div>
+  <div *ngIf="isLoading" class="spinner-container">
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="50"
+      color="primary"
+    ></mat-progress-spinner>
+  </div>
 
-    <div *ngIf="!isLoading">
-      <div *ngIf="products.length > 0; else noProducts">
-    <div class="product-grid">
+
+
+      <div   *ngIf="!isLoading && products.length > 0; else noProducts">
+    <div class="product-grid" >
         <div class="product-card" *ngFor="let product of dataSource.data">
 
-        <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-          <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
+          <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
         </div>
+
+
 
         <div class="product-image" (click)="goToProductDetails(product.productId)">
           <img [src]="getImageSrc(product)" alt="Product Image" />
@@ -80,13 +104,13 @@
 
         <div class="product-description">
           <h3 (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-          <p>{{ product.shortDescription }}</p>
+          <p class="clamp-text">{{ product.shortDescription }}</p>
           <h4>${{ product.price }}</h4>
         </div>
 
             <div class="product-buttons">
-              <button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-              <button mat-icon-button class="cart-button">
+              <button class="buy-now" (click)="goToCheckout($event)">Buy Now</button>
+              <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
                 <mat-icon>shopping_cart</mat-icon>
               </button>
           </div>
@@ -99,6 +123,5 @@
         <p>{{ noResponse }}</p>
       </div>
     </ng-template>
-</div>
 </div>
 <app-footer></app-footer>

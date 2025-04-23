@@ -1,0 +1,86 @@
+<div class="container p-4">
+  <h3 class="text-center mb-4">Add Similar Product</h3>
+  <p style="color: green">{{ response }}</p>
+ <!-- Product Type -->
+
+ <mat-form-field appearance="outline" class="w-100 mb-3">
+  <mat-label>Product Type</mat-label>
+
+  <mat-select
+    [(ngModel)]="selectedType"
+    name="productType"
+    required
+    #productTypeField="ngModel"
+    (selectionChange)="loadSubcategories()">
+    <mat-option value="">-- Select Type --</mat-option>
+    <mat-option *ngFor="let type of productTypes" [value]="type.categoryId">{{ type.categoryName }}</mat-option>
+  </mat-select>
+  <mat-error *ngIf="fieldErrors.productType || (productTypeField.invalid && productTypeField.touched)">
+    Product Type is required
+  </mat-error>
+</mat-form-field>
+
+<mat-form-field appearance="outline" class="w-100 mb-3">
+  <mat-label>Product Brand</mat-label>
+  <mat-select
+    [(ngModel)]="selectedBrand"
+    name="productBrand"
+    [disabled]="!selectedType"
+    required
+    #productBrandRef="ngModel"
+    (selectionChange)="loadProducts()">
+    <mat-option value="">-- Select Brand --</mat-option>
+    <mat-option *ngFor="let brand of productBrands" [value]="brand.subcategoryId">{{ brand.subcategoryName }}</mat-option>
+  </mat-select>
+  <mat-error *ngIf="fieldErrors.productBrand || (productBrandRef.invalid && productBrandRef.touched)">
+    Product Brand is required
+  </mat-error>
+</mat-form-field>
+
+<!-- Product Name -->
+<mat-form-field appearance="outline" class="w-100 mb-3">
+  <mat-label>Product Name</mat-label>
+  <mat-select
+    [(ngModel)]="selectedProductName"
+    name="productName"
+    [disabled]="!selectedBrand"
+    required
+    #productNameRef="ngModel" (selectionChange)="loadSimilarProducts()">
+    <mat-option value="">-- Select Product --</mat-option>
+    <mat-option *ngFor="let name of productNames" [value]="name.productId">{{ name.productName }}</mat-option>
+  </mat-select>
+  <mat-error *ngIf="fieldErrors.productName || (productNameRef.invalid && productNameRef.touched)">
+    Product Name is required
+  </mat-error>
+</mat-form-field>
+
+
+    <div class="mb-3">
+      <div *ngIf="isExists">
+      <div *ngIf="similarProductList.length > 0; else editMode">
+      <label class="mb-2"><strong>Select Similar Products to Display </strong></label>
+      <div *ngFor="let product of similarProductList" class="d-flex align-items-center mb-1">
+        <mat-checkbox
+          [value]="product.productId.toString()"
+          (change)="onCheckboxChange($event)"
+          [checked]="selectedCheckboxes.includes(product.productId)">
+          {{ product.productName }}
+        </mat-checkbox>
+      </div>
+    </div>
+
+
+<ng-template #editMode>
+  <p >No Similar Products Found..</p>
+</ng-template>
+
+<div *ngIf="validationError" class="text-danger mt-2">Please select at least one similar product.</div>
+</div>
+</div>
+
+
+  <div class="d-flex justify-content-end mt-4">
+    <button mat-stroked-button color="warn" class="me-2" (click)="onCancel()">Cancel</button>
+    <button mat-flat-button color="primary" (click)="onSave()">Save</button>
+  </div>
+</div>

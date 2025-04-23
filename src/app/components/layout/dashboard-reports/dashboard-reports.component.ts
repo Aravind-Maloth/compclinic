@@ -35,7 +35,6 @@ export class DashboardReportsComponent implements OnInit {
 
   // Chart Data
   chartData: any[] = [];
-  view: [number, number] = [700, 400]; // Chart size
 
 
   constructor(
@@ -67,8 +66,10 @@ export class DashboardReportsComponent implements OnInit {
     });
 
     this.productService.getActiveProductCount().subscribe(count => {
+      if (!isNaN(count)) {
       this.activeProductCount = count;
       this.updateChartData();
+      }
     });
   }
 

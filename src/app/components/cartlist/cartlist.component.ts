@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
+
 @Component({
   selector: 'app-cartlist',
   standalone: true,
@@ -22,8 +23,9 @@ export class CartlistComponent implements OnInit {
   quantityMap: { [productId: number]: number } = {};
   totalPrice: number = 1;
   productPrice: number = 1;
-  tax: number = 19;
-  shipping: number = 29;
+  type:string ='';
+  tax: number = 6.625;
+  
   incPrice: number = 1;
   isLoading: boolean = true; // Added loader flag
 
@@ -51,11 +53,12 @@ export class CartlistComponent implements OnInit {
                 this.products.push(result);
               }
               this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
-              this.calculateTotalPrice();
+              this.type = 'add';
+              this.calculateTotalPrice(this.type);
             }
             loadedCount++;
             if (loadedCount === productIds.length) {
-              this.isLoading = false; // ✅ Stop loader once all products loaded
+              this.isLoading = false; // Stop loader once all products loaded
             }
           }, () => {
             loadedCount++;
@@ -73,21 +76,53 @@ export class CartlistComponent implements OnInit {
   }
 
   productIncrement(productId: number) {
+
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    productIds.push(productId);
+
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    this.storageService.updateCartCount();
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
-    this.calculateTotalPrice();
+    this.type = 'add';
+
+    this.calculateTotalPrice(this.type);
+    this.storageService.updateCartCount();
   }
 
-  calculateTotalPrice() {
+  calculateTotalPrice(type:String) {
+    console.log("type:"+this.type);
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
+    if(type !== '' && type==='add'){
+      console.log("if");
+    console.log("this.tax:"+this.tax);
+    } else if(type !== '' && type==='sub'){
+      console.log("else");
+      console.log("this.tax:"+this.tax);
+      }
   }
 
   productDecrement(productId: number) {
     if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
       this.quantityMap[productId]--;
+
+      let storedProductIds = this.storageService.get('productids');
+      let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+      const index = productIds.indexOf(productId);
+      if (index !== -1) {
+        productIds.splice(index, 1); // Remove one occurrence
+      }
+
+      this.storageService.set('productids', JSON.stringify(productIds));
+      this.storageService.updateCartCount();
     } else {
-      this.deleteFromCart(productId);
+      this.deleteFromCart(productId); // If quantity is 1, remove entirely
     }
-    this.calculateTotalPrice();
+    this.type = 'sub';
+    this.calculateTotalPrice(this.type);
   }
 
   deleteFromCart(productId: number) {
@@ -99,7 +134,7 @@ export class CartlistComponent implements OnInit {
     productIds = productIds.filter(id => id !== productId);
     this.storageService.set('productids', JSON.stringify(productIds));
 
-    this.calculateTotalPrice();
+    this.calculateTotalPrice("deleteFromCart");
   }
 
   getImageSrc(product: Product | string | null): string {
@@ -143,6 +178,7 @@ export class CartlistComponent implements OnInit {
   const cartData = {
     items: cartItems,
     total: total,
+    tax: this.tax,
     currency: 'USD'
   };
 
@@ -150,7 +186,9 @@ export class CartlistComponent implements OnInit {
   localStorage.setItem('checkoutCart', JSON.stringify(cartData));
 
     // Using navigateByUrl to directly navigate to the checkout page
-    this.router.navigateByUrl('/checkout-new');
+    this.router.navigate(['checkout-new'], {
+      queryParams: { navigate: 'cartList' }
+    });
   }
 
 }

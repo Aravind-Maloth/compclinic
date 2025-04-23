@@ -5,15 +5,14 @@
   <h2>Fill details for Payment</h2>
 
   <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
-    <!-- First Name -->
     <div class="form-group">
       <label for="firstName">
         <i class="fas fa-user"></i> Your Name
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="firstName" 
-        name="firstName" 
+      <input
+        type="text"
+        [(ngModel)]="firstName"
+        name="firstName"
         id="firstName"
         required
         minlength="2"
@@ -26,15 +25,14 @@
       </div>
     </div>
 
-    <!-- Email -->
     <div class="form-group">
       <label for="email">
         <i class="fas fa-envelope"></i> Email ID
       </label>
-      <input 
-        type="email" 
-        [(ngModel)]="email" 
-        name="email" 
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
         id="email"
         required
         email
@@ -47,15 +45,14 @@
       </div>
     </div>
 
-    <!-- Phone -->
     <div class="form-group">
       <label for="phone">
         <i class="fas fa-phone-alt"></i> Phone Number
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="phone" 
-        name="phone" 
+      <input
+        type="text"
+        [(ngModel)]="phone"
+        name="phone"
         id="phone"
         required
         pattern="^[0-9]{10}$"
@@ -76,20 +73,23 @@
       </div>
       <div class="cart-details">
         <div class="cart-name">{{ item.name }}</div>
-        <div class="cart-meta">${{ item.price }} x {{ item.quantity }}</div>
+        <div class="cart-meta">
+          Price: {{ navigate === 'cartList' ? item.price + ' x ' + item.quantity : item.price }}
+        </div>
+        <div class="cart-meta">
+          Tax: {{ navigate === 'cartList' ? getTax(item.price,item.quantity)  : item.tax }}
+        </div>
       </div>
       <hr />
     </div>
-    
-    <div class="cart-total">
-      <strong>Total:</strong> ${{ getTotalAmount() }}
-    </div>
-    
 
-    <!-- Submit Button -->
-    <button 
-      type="submit" 
-      class="btn btn-paypal" 
+    <div class="cart-total">
+      <strong>Total Amount:</strong> ${{ getTotalAmount(navigate === 'cartList' ? 'cartList' : 'Home') }}
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-paypal"
       [disabled]="checkoutForm.invalid"
     >
       <i class="fab fa-paypal"></i> Pay with PayPal

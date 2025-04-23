@@ -66,31 +66,30 @@
 
 <div [formGroup]="productForm">
  <p class="specifications">Specifications</p>
- 
-<editor 
+
+
+<editor
   formControlName="description"
   class="editor"
   [init]="tinymceConfig">
 </editor>
-
-<div *ngIf="charExceeded" style="color: red; margin-top: 5px;">
-  Restricted to 400 characters.
+<div *ngIf="charExceeded"  >
+   <p class="restricted-char">  Restricted to 400 characters. </p>
 </div>
 
-<p style="margin-top: 5px;">
-  {{ cleanEditorContentLength }}/400 characters used
-</p>
+
 </div>
 
 
    <!-- end of tymc editor  -->
 
     <mat-form-field appearance="outline">
-      <mat-label>Price</mat-label>
+      <mat-label>Price in Dollars($)</mat-label>
+      <!-- <span matPrefix class="dollar-prefix">$&nbsp;</span> -->
       <input
         matInput
         type="text"
-        inputmode="decimal"zz
+        inputmode="decimal"
         formControlName="price"
         (keypress)="restrictPriceInput($event)"
         (input)="sanitizeInput('price')"
@@ -106,7 +105,7 @@
         Price should be greater than 0
       </mat-error>
     </mat-form-field>
-    
+
     <mat-form-field appearance="outline">
       <mat-label>Stock</mat-label>
       <input
@@ -127,7 +126,7 @@
       <mat-error *ngIf="productForm.controls['stock'].hasError('min')">
         Stock should be greater than 0
       </mat-error>
-    </mat-form-field> 
+    </mat-form-field>
 
     <p style="color: red;">{{ imageErrorMessage }}</p>
 
@@ -137,14 +136,14 @@
         <button type="button" class="remove-btn" (click)="onRemoveImage(i)">X</button>
       </div>
     </div>
-    
+
     <div class="image-preview-grid" *ngIf="previewUrls.length > 0">
       <div *ngFor="let preview of previewUrls; let i = index" class="image-box">
         <img [src]="preview" alt="Preview Image" class="preview-img" />
         <button type="button" class="remove-btn" (click)="removeFile(i)">X</button>
       </div>
     </div>
-    
+
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
       <p class="upload-instruction">Upload only JPEG or PNG images (Max size: 2MB)</p>
@@ -152,7 +151,7 @@
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
-    
+
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">
         {{ isAddMode ? "Save Product" : "Update Product" }}

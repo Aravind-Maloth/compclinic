@@ -12,7 +12,14 @@ import { StorageService } from '../../services/StorageService.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ViewportScroller } from '@angular/common';
-
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+} from '@angular/animations';
 
 @Component({
   selector: 'app-home',
@@ -28,15 +35,27 @@ import { ViewportScroller } from '@angular/common';
 ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
+  animations:[
+    trigger('zoomIn', [
+      transition(':enter', [
+        style({ transform: 'scale(0.5)', opacity: 0 }),
+        animate('500ms ease-out', style({ transform: 'scale(1)', opacity: 1 })),
+      ]),
+    ]),
+
+  ]
+
 })
 export class HomeComponent implements OnInit {
-  products: Product[] = [];
   categories: Category[] = [];
   activeCategoryId: any;
   moreItem: boolean = false;
   isLoading: boolean = false;
   filteredProducts: any[] = [];
   hoveredProductId: number = 0;
+  products: any[] = [];
+  product: any;
+
   wishlist: any;
   expandedCategories: { [categoryId: number]: boolean } = {};
   categoryProductMap: { category: Category, products: Product[] }[] = [];
@@ -50,6 +69,7 @@ export class HomeComponent implements OnInit {
     private viewportScroller: ViewportScroller,
   ) {}
 
+  
   ngOnInit(): void {
     this.viewportScroller.scrollToPosition([0, 0]);
     this.getAllProductDetails();
@@ -73,6 +93,7 @@ export class HomeComponent implements OnInit {
 
         Promise.all(requests).then(categoryProductArray => {
           this.categoryProductMap = categoryProductArray;
+          console.log("categoryProductMap:",this.categoryProductMap);
           this.isLoading = false;
         }).catch(error => {
           console.error("Error fetching category products", error);
@@ -105,7 +126,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-
   getAllCategories() {
     this.categoryService.getActiveCategories().subscribe((result) => {
       if (result) {
@@ -122,6 +142,7 @@ export class HomeComponent implements OnInit {
   toggleHeart(productId: number, isHovered: boolean) {
     this.hoveredProductId = isHovered ? productId : 0;
   }
+
   // addToWishlist(productId: number) {
   //   let stored = this.storageService.get('wishlist');
   //   let productIds: number[] = stored ? JSON.parse(stored) : [];
@@ -246,9 +267,12 @@ setActiveCategory(categoryId: number) {
   }
 
   goToProductDetails(productid:number){
-    this.storageService.set('productid',productid.toString());
-    this.router.navigate(['product-details']);
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
   }
+}
 
   buyNowCart(productid:number){
     console.log("Ffrom home "+productid);
@@ -325,6 +349,7 @@ getDisplayProducts(item: any): any[] {
   const categoryId = item.category.categoryId;
   const isExpanded = this.expandedCategories[categoryId];
   return isExpanded ? item.products : item.products.slice(0, 8);
+
 }
 
 // Check if "More" button should be shown
@@ -345,18 +370,40 @@ shouldShowMore(item: any): boolean {
 // }
 
 
-
 scrollToCategory(categoryId?: number): void {
-  if (!categoryId) return; // Skip if undefined
-
+  if (!categoryId) return;
   const element = document.getElementById(`category-${categoryId}`);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+
 }
 
+goToCheckout(productId: number): void {
+  this.productService.getProductById(productId).subscribe((result) => {
+    
+    this.product = result;  
+   
+    const taxRate = 0.06625;
+    const taxValue = this.product.price * taxRate;
+    const totalPriceValue =this.product.price * (1.06625);
+    
+    const cartItem = {
+      name: this.product.productName,
+      sku: this.product.productId,
+      price: this.product.price,
+      tax: taxValue.toFixed(2),
+      totalPrice: totalPriceValue.toFixed(2)
+    };
+   
+    localStorage.setItem('checkoutId', JSON.stringify(cartItem));
 
-
+    this.router.navigate(['checkout-new'], {
+      queryParams: { navigate: 'Home' }
+    });
+  });
+}
 
 
 }

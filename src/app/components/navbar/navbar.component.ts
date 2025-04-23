@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -13,6 +13,19 @@ import { Product, ProductService } from '../../services/product.service';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { StorageService } from '../../services/StorageService.service';
+import { Category, CategoryService } from '../../services/category.service';
+import { SubcategoriesComponent } from '../admin/subcategories/subcategories.component';
+import { subscribe } from 'diagnostics_channel';
+import { MatMenuModule } from '@angular/material/menu';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+  query,
+  stagger,
+} from '@angular/animations';
 
 @Component({
   selector: 'app-navbar',
@@ -27,21 +40,47 @@ import { StorageService } from '../../services/StorageService.service';
     RouterModule,
     // AdminLoginComponent,
     MatButtonModule,
+
+    MatMenuModule
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
+  animations: [
+    trigger('navItemAnimation', [
+      transition(':enter', [
+        query(
+          '.nav-links a, .dropdown-container, .close-nav-btn',
+          [
+            style({ opacity: 0, transform: 'translateX(100px)' }),
+            stagger(100, [
+              animate(
+                '600ms ease-out',
+                style({ opacity: 1, transform: 'translateX(0)' })
+              ),
+            ]),
+          ],
+          { optional: true }
+        ),
+      ]),
+    ]),
+  ],
+  
 })
 export class NavbarComponent {
   products: Product[] = [];
   filteredProducts: Product[] = [];
   dataSource = new MatTableDataSource<Product>();
-  constructor(private router: Router, private storageService: StorageService) {}
+  constructor(private router: Router, private storageService: StorageService,
+              private service: CategoryService
+  ) {}
   isMenuOpen = false;
   isOnWishlistPage = false;
   isOnCartPage = false;
   cartCount: number = 0;
+  categories: Category[]=[];
 
   ngOnInit(): void {
+    this.loadCategories();
     this.isOnWishlistPage = this.router.url.includes('wishlist');
     this.storageService.cartCount$.subscribe(count => {
       this.cartCount = count;
@@ -58,6 +97,15 @@ export class NavbarComponent {
   //     this.cartCount = 0;
   //   }
   // }
+
+  @ViewChild('navLinks') navLinks!: ElementRef;
+
+  onDocumentClick(event: MouseEvent): void {
+    const clickedInside = this.navLinks.nativeElement.contains(event.target);
+    if (!clickedInside && this.isMenuOpen) {
+      this.isMenuOpen = false;
+    }
+  }
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
@@ -91,4 +139,28 @@ export class NavbarComponent {
     this.router.navigate(['product-list']);
 
   }
+
+  loadCategories() {
+    this.service.getAllActiveCategories().subscribe(
+      (data) => {
+        this.categories = data;
+      },
+      (error) => {
+        console.error('Error fetching products', error);
+      }
+    );
+  }
+
+  goToCategory(categoryId: number | undefined) {
+    if (categoryId !== undefined) {
+    this.router.navigate(['product-list'], {
+      queryParams: { categoryId: categoryId }
+    });
+
+    }
+  }
+
+
+
+
 }

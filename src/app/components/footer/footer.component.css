@@ -1,13 +1,15 @@
 .footer {
   background-image: url('/assets/imges/footer.png');
   background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
   color: #fff;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
+
   padding: 25px 0 0 60px;
-  max-height: 350px;
-  height: 100%;
+  height: auto;
 }
 
 
@@ -15,13 +17,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin: 0 auto;
-  /* max-width: 1500px;  */
-  height: 100%;
-  width: 100%;
+  gap: 30px;
   padding: 20px 80px 20px 20px;
-
 }
+
 
 .footer-list {
   display: flex;
@@ -32,6 +31,11 @@
   display: flex;
   flex-direction: column;
 
+}
+
+.footer-column {
+
+  box-sizing: border-box;
 }
 .footer-column h2{
   padding-left: 20px;
@@ -46,8 +50,9 @@
 
 }
 
-.footer-column img{
-  width: 100px;
+.footer-column iframe{
+  width: 180px;
+  height: 130px;
 }
 
 .footer h3 {
@@ -85,41 +90,50 @@
   color: #ccc;
 }
 
-/* Responsive Styles */
-@media (max-width: 1200px) {
-  .footer-cont {
-    justify-content: center;
-    gap: 20px;
-  }
-}
 
-@media (max-width: 900px) {
-  .footer-cont {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    text-align: center;
+
+/* Responsive layout below 900px */
+
+@media (max-width:480px){
+  .footer {
+    padding: 20px;
+    max-height: none;
   }
-  .footer-column {
-    min-width: auto;
+  .footer-column{
+    margin-bottom: 0;
+  }
+  .footer-cont {
+    flex-direction: row;
+    flex-wrap: wrap; /* Allow columns to wrap */
+    justify-content: start;
     padding: 10px;
+    gap: 15px;
   }
-  .map {
-    max-width: 120px;
+  .footer-column h2,
+  .footer-column h3 {
+    padding-left: 0;
+    text-align: start;
+    font-size: 15px;
+    padding-bottom: 2px;
   }
-  .footer-bottom h2{
-    padding-left: 20px;
+  .footer a,.footer p{
+    font-size: 12px;
   }
-}
-
-@media (max-width: 600px) {
-  .footer-cont {
-    grid-template-columns: 1fr;
+  .footer-column div{
+    text-align: start;
   }
-  .footer-column {
-    text-align: center;
+  .footer-list,
+  .servic-footer-list,
+  .service-footer-column {
+    align-items: start;
+    text-align: start;
+    gap:6px;
   }
-  .map {
-    max-width: 100px;
-  }
+ .footer-column iframe{
+  max-width: 100px;
+  height: 100px;
+ }
+ .footer-bottom p{
+  font-size: 12px;
+ }
 }

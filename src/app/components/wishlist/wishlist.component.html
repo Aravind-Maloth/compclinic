@@ -6,10 +6,16 @@
     <div class="loader"></div>
   </div>
 
+<div *ngIf="!loading && products.length === 0"  class="empty-message">
+  <p >
+    Your wishlist is empty! Start adding your favorite items.</p>
+    <div class="continue-shopping-btn">
+    <button mat-flat-button color="primary" (click)="router.navigate(['/shop'])">
+      Continue Shopping
+    </button>
+    </div>
 
-  <p *ngIf="!loading && products.length === 0" class="empty-message">
-    Your wishlist is empty! Start adding your favorite items.
-  </p>
+</div>
 
  <div *ngIf="!loading && products.length > 0" class="product-grid">
 
@@ -30,17 +36,18 @@
     </div>
 
     <!-- Product Image -->
-     <div class="product-image">
+     <div class="product-image" (click)="goToProductDetails(product.productId)">
       <img [src]="getImageSrc(product)" alt="Product Image" (error)="setDefaultImage($event)" />
     </div>
     <!-- Product Info -->
     <div class="product-description">
-      <p [innerHTML]="product.description"></p>
-      <p class="price">${{ product.price }}</p>
+      <h4 > {{ product.productName }}</h4>
+      <p [innerHTML]="product.shortDescription"></p>
+      <h4 class="price">${{ product.price }}</h4>
     </div>
     <!-- Buttons -->
     <div class="product-buttons">
-      <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy now</button>
+      <button mat-button class="buy-now" (click)="goToCheckout($event)">Buy now</button>
       <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
         <mat-icon>shopping_cart</mat-icon>
       </button>

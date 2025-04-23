@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
 import { NavbarComponent } from '../navbar/navbar.component';
+import { StorageService } from '../../services/StorageService.service';
 
 @Component({
   selector: 'app-success',
@@ -12,14 +13,14 @@ import { NavbarComponent } from '../navbar/navbar.component';
   imports: [
     CommonModule,
     RouterModule,
-    FooterComponent, 
+    FooterComponent,
     NavbarComponent
-    
+
   ],
   templateUrl: './success.component.html',
   styleUrls: ['./success.component.css'],
 
-  
+
 })
 export class SuccessComponent  implements OnInit{
   orderId: string = '';
@@ -35,11 +36,14 @@ export class SuccessComponent  implements OnInit{
   isCancelled: boolean = false;
   cartItems:any;
   showItems = false;
-
-  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
+  
+  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
+              private storageService: StorageService
+  ) {}
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
+
+    this.route.queryParams.subscribe((params) => {
       const token = params['token'];
       const status = params['status'];
 
@@ -58,16 +62,21 @@ export class SuccessComponent  implements OnInit{
         this.phone = formData.phone;
 
         const capturePayload = {
-          token: token,
+          orderId: token,
           firstName: formData.firstName,
           email: formData.email,
-          phone: formData.phone
+          phone: formData.phone,
+          cart: formData.cart || {
+            items: JSON.parse(localStorage.getItem('checkoutCart') || '[]'),
+            total: 0,
+            currency: 'USD'
+          }
         };
 
         this.http.post<any>('http://34.233.136.131:8080/api/paypal/capture', capturePayload)
           .subscribe({
             next: (res) => {
-              console.log('✅ PayPal Capture Response:', res);
+              console.log('PayPal Capture Response:', res);
               this.orderId = res.orderId;
               this.paymentStatus = res.status;
               this.payerEmail = res.payerEmail;
@@ -76,6 +85,17 @@ export class SuccessComponent  implements OnInit{
               this.paymentTime = res.paymentTime;
               this.isLoading = false;
 
+              this.http
+              .get<any>(`http://34.233.136.131:8080/api/paypal/order/${res.orderId}`)
+              .subscribe({
+                next: (data) => {
+                  console.log("✅ Ordered items loaded:", data);
+                  this.cartItems = data || [];
+                },
+                error: (err) => {
+                  console.error('❌ Failed to load cart items:', err);
+                },
+              });
               // Clean up stored form
               localStorage.removeItem('checkoutForm');
               localStorage.removeItem('checkoutCart');
@@ -84,7 +104,7 @@ export class SuccessComponent  implements OnInit{
               console.error('❌ Capture Error:', err);
               this.paymentStatus = 'FAILED';
               this.isLoading = false;
-            }
+            },
           });
       } else {
         console.warn("❌ No token or checkoutForm in localStorage");
@@ -92,6 +112,7 @@ export class SuccessComponent  implements OnInit{
         this.isLoading = false;
       }
     });
+    this.storageService.set('productids', '0');
   }
   
   toggleItems() {

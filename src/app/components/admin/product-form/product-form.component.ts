@@ -177,9 +177,9 @@ console.log("categoryId Value:"+this.categoryId);
   // onEditorContentChange(content: Event): void {
   //   const maxLength = 400;
   //   console.log(content);
-    
+
   //   const plainText = this.stripHtml('');
-   
+
   //   if (plainText.length > maxLength) {
   //     const trimmedText = plainText.substring(0, maxLength);
   //     const editorInstance = tinymce.activeEditor;
@@ -188,7 +188,7 @@ console.log("categoryId Value:"+this.categoryId);
   //     }
   //   }
   // }
-   
+
   // stripHtml(html: string): string {
   //   const div = document.createElement('div');
   //   div.innerHTML = html;
@@ -241,17 +241,33 @@ console.log("categoryId Value:"+this.categoryId);
 
   loadCategories() {
     console.log('Entered into load categories');
-    this.categoryService.getActiveCategories().subscribe(
+    // Load Active Categories for add product 
+    if(this.isAddMode)
+    {
+          this.categoryService.getActiveCategories().subscribe(
       (data) => {
         console.log('Response:' + data);
         this.categories = data;
-        console.log('Categories Data:' + this.categories);
+        console.log('Active Categories Data:' + this.categories);
       },
       (error) => {
-        console.error('Error fetching categories', error);
+        console.error('Error fetching active categories', error);
+      }
+    );
+  } else{
+    //load all categories for edit product
+    this.categoryService.getCategories().subscribe(
+      (data) => {
+        this.categories = data;
+        console.log('All categories:', this.categories);
+      },
+      (error) => {
+        console.error('Error fetching all categories', error);
       }
     );
   }
+  }
+  
 
   getCategoryId(subcategoryId: number) {
     this.subcategoryService.getSubcategory(subcategoryId).subscribe(
@@ -285,15 +301,46 @@ console.log("categoryId Value:"+this.categoryId);
     );
   }
 
-  loadSubcategories(categoryId: any) {
-    console.log(categoryId);
+  // loadSubcategories(categoryId: any) {
+  //   console.log(categoryId);
 
-    this.subcategoryService
-      .getActiveSubCategories(categoryId)
-      .subscribe((data) => {
-        this.subcategories = data;
-      });
+  //   this.subcategoryService
+  //     .getActiveSubCategories(categoryId)
+  //     .subscribe((data) => {
+  //       this.subcategories = data;
+  //     });
+  // } 
+
+  loadSubcategories(categoryId?: number) {
+    console.log('Entered into loadSubcategories');
+  
+    if (this.isAddMode) {
+      // Load only active subcategories for the selected category in Add mode
+      if(categoryId != undefined)
+      this.subcategoryService.getActiveSubCategories(categoryId).subscribe(
+        (data) => {
+          this.subcategories = data;
+          console.log('Active Subcategories:', this.subcategories);
+        },
+        (error) => {
+          console.error('Error fetching active subcategories', error);
+        }
+      );
+    } else {
+      // Load all subcategories for Edit mode
+      this.subcategoryService.getSubcategories().subscribe(
+        (data) => {
+          this.subcategories = data;
+          console.log('All Subcategories:', this.subcategories);
+        },
+        (error) => {
+          console.error('Error fetching all subcategories', error);
+        }
+      );
+    }
   }
+  
+  
 
   onFilesSelected(event: any) {
     this.imageErrorMessage = "";
@@ -409,8 +456,8 @@ console.log("categoryId Value:"+this.categoryId);
       return;
     }
 
-    if(description.length > 255){
-      this.errorMessage = 'Specifications allows only 255 characters..';
+    if(description.length > 401){
+      this.errorMessage = 'Specifications allows only 400 characters..';
     }
 
 
@@ -466,6 +513,11 @@ console.log("categoryId Value:"+this.categoryId);
         this.imageErrorMessage = "You must upload at least one file to proceed."
         return;
       }
+    } else {
+      if (this.imageUrls.length ===0 && this.selectedFiles.length === 0) {
+        this.imageErrorMessage = "You must upload at least one file to proceed."
+        return;
+      }
     }
 
 
@@ -509,10 +561,10 @@ console.log("categoryId Value:"+this.categoryId);
               this.loading = false;
               console.log(data);
               this.snackBar.open('Product  Added Successfully!', 'Close', {
-                duration: 3000, 
-                horizontalPosition: 'center', 
-                verticalPosition: 'top', 
-                panelClass: ['snackbar-success'] 
+                duration: 3000,
+                horizontalPosition: 'center',
+                verticalPosition: 'top',
+                panelClass: ['snackbar-success']
               });
               this.dialogRef.close(true);
 
@@ -525,18 +577,18 @@ console.log("categoryId Value:"+this.categoryId);
               if(errorMessage === 'Product already exists'){
                 console.log("if");
                 this.snackBar.open('Product already exists!', 'Close', {
-                
+
                   horizontalPosition: 'center',
-                  verticalPosition: 'top', 
-                  panelClass: ['snackbar-success'] 
+                  verticalPosition: 'top',
+                  panelClass: ['snackbar-success']
                 });
               } else {
                 console.log("else");
                  this.snackBar.open(errorMessage, 'Close', {
-                 
+
                   horizontalPosition: 'center',
-                  verticalPosition: 'top', 
-                  panelClass: ['snackbar-success'] 
+                  verticalPosition: 'top',
+                  panelClass: ['snackbar-success']
                 });
                 this.dialogRef.close(true);
             }
@@ -561,22 +613,22 @@ console.log("categoryId Value:"+this.categoryId);
           if(errorMessage === 'Product already exists'){
             console.log("if");
             this.snackBar.open('Product  Already Exist !', 'Close', {
-             
+
               horizontalPosition: 'center',
-              verticalPosition: 'top', 
+              verticalPosition: 'top',
               panelClass: ['snackbar-success']
               });
           } else {
             console.log("else");
-          
+
             this.snackBar.open('Product  Updated Successfully!', 'Close', {
-              duration: 3000, 
-              horizontalPosition: 'center', 
+              duration: 3000,
+              horizontalPosition: 'center',
               verticalPosition: 'top',
               panelClass: ['snackbar-success']
             }).afterDismissed().subscribe(() => {
-              window.location.reload(); 
-            
+              window.location.reload();
+
             });
             this.dialogRef.close(true);
         }
@@ -600,32 +652,32 @@ console.log("categoryId Value:"+this.categoryId);
     );
   }
 
- 
- 
+
+
   get descriptionControl() {
     return this.productForm.get('description');
   }
-  
+
   onEditorInput(content: string): void {
     this.editorContent = content;
-   
-  
+
+
     const plainText = content.replace(/<[^>]+>/g, '');
     this.cleanEditorContentLength = plainText.length;
     this.charExceeded = this.cleanEditorContentLength > 400;
-   
+
     if (!this.charExceeded) {
       this.charLimitError = '';
     }
-   
+
     this.parseKeyValuePairs(plainText);
   }
-   
- 
+
+
   parseKeyValuePairs(text: string) {
     const regex = /([^:]+):([^:]+)(?=\s|$)/g;
     const result: { key: string, value: string }[] = [];
-   
+
     let match;
     while ((match = regex.exec(text)) !== null) {
       result.push({
@@ -633,10 +685,10 @@ console.log("categoryId Value:"+this.categoryId);
         value: match[2].trim()
       });
     }
-   
+
     this.parsedKeyValuePairs = result;
   }
-   
+
   tinymceConfig: any = {
     height: 300,
     menubar: false,
@@ -649,84 +701,84 @@ console.log("categoryId Value:"+this.categoryId);
         'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
         'Tab', 'Control', 'Meta', 'Shift', 'Alt', 'Escape'
       ];
-   
+
       editor.on('keydown', (e: KeyboardEvent) => {
         const content = editor.getContent({ format: 'text' });
         const length = content.length;
-   
+
         if (length >= 400 && !allowedKeys.includes(e.key)) {
           e.preventDefault(); // Block extra typing
         }
       });
-   
+
       editor.on('paste', (e: ClipboardEvent) => {
 
         e.preventDefault();
-       
+
         const currentContent = editor.getContent({ format: 'text' });
-      
+
         const currentLength = currentContent.length;
-      
+
         const pasteText = e.clipboardData?.getData('text/plain') || ''; // use plain text
-      
+
         const remainingLength = 399 - currentLength;
-       
-      
+
+
         const allowedText = pasteText.substring(0, Math.max(0, remainingLength));
-       
-      
+
+
         const safeHtml = allowedText
-      
-          .replace(/&/g, '&amp;') 
-      
+
+          .replace(/&/g, '&amp;')
+
           .replace(/</g, '&lt;')
-      
+
           .replace(/>/g, '&gt;')
-      
-          .replace(/\r?\n/g, '<br>'); 
-       
+
+          .replace(/\r?\n/g, '<br>');
+
         if (safeHtml.length > 0) {
-      
+
           editor.insertContent(safeHtml);
-      
+
         }
-       
-      
-      
+
+
+
         if (pasteText.length > allowedText.length || remainingLength <= 0) {
-      
+
           this.charLimitError = 'Only first 400 characters were added.';
-      
+
           if (this.charLimitErrorTimer) clearTimeout(this.charLimitErrorTimer);
-      
+
           this.charLimitErrorTimer = setTimeout(() => {
-      
+
             this.charLimitError = '';
-      
+
           }, 3000);
-      
+
         }
-       
+
         setTimeout(() => {
-      
+
           const updatedContent = editor.getContent({ format: 'text' });
-      
+
           const plainText = updatedContent.replace(/<[^>]+>/g, '');
-      
+
           const trimmed = plainText.substring(0, 400);
-      
+
           this.cleanEditorContentLength = trimmed.length;
-      
+
           this.charExceeded = this.cleanEditorContentLength >= 400;
-      
+
           this.parseKeyValuePairs(trimmed);
-      
+
         });
-      
+
       });
-      
-       
-   
+
+
+
       editor.on('input', () => {
         const content = editor.getContent({ format: 'text' });
         const length = content.length;
@@ -739,6 +791,8 @@ console.log("categoryId Value:"+this.categoryId);
       });
     }
   };
+
+
 
 
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Product, ProductService } from '../../services/product.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StorageService } from '../../services/StorageService.service';
@@ -25,6 +25,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subcategory, SubcategoryService } from '../../services/subcategory.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 // import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -79,19 +80,28 @@ export class ProductListComponent implements OnInit {
   subcategoryIds:number[] = [];
   loading: boolean = false;
   highestValue: any;
+  productId:any;
+
 
   showSections: { [key: string]: boolean } = {
     price: true,
     brand: true
   };
+isMobileView = false;
 
+  wishlist: number[] = [];
+  hoveredProductId: number | null | undefined;
+
+  sidebarVisible = true;
+  lastScrollTop = 0;
 
   constructor(
     private productService: ProductService,
     private subcategoryService: SubcategoryService,
     private route: ActivatedRoute,
     private storageService: StorageService,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
@@ -102,37 +112,55 @@ export class ProductListComponent implements OnInit {
       this.searchProductsByName(selectedProductName);
     }
     else {
-      console.log("else..")
-
       this.route.queryParams.subscribe(params => {
         this.activeCategoryId = +params['categoryId'];
-        console.log('Active Category ID:',+params['categoryId']);
-
+        console.log('Active Category IDss:',+this.activeCategoryId);
+        if (this.activeCategoryId === 0) {
+          console.log("if");
+          this.getAllActiveProducts();
+        } else {
+          console.log("else");
+          this.getSubCategoriesByCategory(this.activeCategoryId);
+          this.getAllProductsByCategory(this.activeCategoryId);
+        }
       });
-      if (this.activeCategoryId === 0) {
-        this.getAllActiveProducts();
-      } else {
-        this.getSubCategoriesByCategory(this.activeCategoryId);
-        this.getAllProductsByCategory(this.activeCategoryId);
-      }
+      // if (this.activeCategoryId === 0) {
+      //   console.log("if");
+      //   this.getAllActiveProducts();
+      // } else {
+      //   console.log("else");
+      //   this.getSubCategoriesByCategory(this.activeCategoryId);
+      //   this.getAllProductsByCategory(this.activeCategoryId);
+      // }
     }
+    this.updateWishlist();
+    this.checkScreenSize();
+    window.addEventListener('resize', this.checkScreenSize.bind(this));
   }
 
   getAllActiveProducts() {
+    this.isLoading = true;
     this.productService.getActiveProducts().subscribe((result) => {
+      this.isLoading = false;
       if (result) {
         this.products = result;
-        console.log(this.products);
+        this.dataSource.data = result;
         this.updatePriceOptions();
       } else {
         this.products = [];
-        this.noResponse ="No Products Available";
+        this.noResponse = "No Products Available";
       }
+    }, error => {
+      this.isLoading = false;
     });
   }
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
+
+
+
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
   }
+
 
   getSubCategoriesByCategory(catId:number){
     console.log("getSubCategoriesByCategory:"+catId)
@@ -152,7 +180,7 @@ export class ProductListComponent implements OnInit {
   }
 
   getAllProductsByCategory(catId: number) {
-
+console.log("getAllProductsByCategory...")
     this.productService.getProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
@@ -195,8 +223,10 @@ export class ProductListComponent implements OnInit {
   }
 
   goToProductDetails(productid: number) {
-    this.storageService.set('productid', productid.toString());
-    this.router.navigate(['product-details']);
+
+    this.router.navigate(['product-details'], {
+      queryParams: { productId: productid }
+    });
   }
 
   buyNowCart(productid:number){
@@ -235,19 +265,36 @@ export class ProductListComponent implements OnInit {
 
     this.minPrice = min;
     this.maxPrice = max;
+    this.highestValue = max;
 
-    this.highestValue=max;
+    const uniquePrices = Array.from(new Set(prices)).sort((a, b) => a - b);
 
-    const rangeCount = 5; // or 4, 5 depending on how many ranges you want
+    // If all prices are same or range is too small, show a single range
+    if (uniquePrices.length === 1 || max - min < 1000) {
+      this.priceRanges = [{
+        start: 0,
+        end: null,
+        count: prices.length
+      }];
+      return;
+    }
+
+    // Dynamically decide how many ranges we want (max 4–6 ranges)
+    let rangeCount = Math.min(6, uniquePrices.length);
     const step = Math.ceil((max - min) / rangeCount);
 
     this.priceRanges = [];
+    let usedRanges = new Set<string>();
 
     for (let i = 0; i < rangeCount; i++) {
-      const start = i === 0 ? 0 : this.roundToNearest(this.minPrice + step * i, 1000);
+      const start = i === 0 ? 0 : this.roundToNearest(min + step * i, 1000);
       const end = i < rangeCount - 1
-        ? this.roundToNearest(this.minPrice + step * (i + 1) - 1, 1000)
+        ? this.roundToNearest(min + step * (i + 1) - 1, 1000)
         : null;
+
+      const rangeKey = `${start}-${end ?? 'above'}`;
+      if (usedRanges.has(rangeKey)) continue; // skip duplicate ranges
+      usedRanges.add(rangeKey);
 
       const count = this.products.filter(p => {
         if (end !== null) return p.price >= start && p.price <= end;
@@ -279,7 +326,7 @@ export class ProductListComponent implements OnInit {
     console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
     console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        // this.minValue = this.minPrice; 
+        // this.minValue = this.minPrice;
         // this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
           this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
@@ -337,15 +384,17 @@ onSearchChange(searchValue: string) {
 }
 
 clearFilters() {
-  this.minPrice = this.priceOptions[0] || 0;
-  this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
-  this.minValue = this.minPrice;
-  this.maxValue = this.maxPrice;
+  // this.minPrice = this.priceOptions[0] || 0;
+  // this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
+  // this.minValue = this.minPrice;
+  // this.maxValue = this.maxPrice;
+  // this.errorMessage = '';
   this.selectedSubcategories = []; // Clear selected subcategories
   this.brandSearch = '';
   this.errorMessage = '';
 
-  this.getAllActiveProducts();
+  this.getSubCategoriesByCategory(this.activeCategoryId);
+  this.getAllProductsByCategory(this.activeCategoryId);
 }
 
 onPriceRangeSelect(range: { start: number, end: number | null }) {
@@ -378,5 +427,136 @@ applyFilter(event: Event) {
   }
 }
 
+addToCart(productId: number) {
+  console.log("Adding to cart:", productId);
+
+  let storedProductIds = this.storageService.get('productids');
+  let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+
+  productIds.push(productId);
+
+  this.storageService.set('productids', JSON.stringify(productIds));
+
+  this.storageService.updateCartCount();
+
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+}
+
+toggleWishlist(productId: number) {
+  console.log("wishlist id:", productId)
+  let stored = this.storageService.get('wishlist');
+  let productIds: number[] = stored ? JSON.parse(stored) : [];
+
+  const isAlreadyInWishlist = productIds.includes(productId);
+
+  if (isAlreadyInWishlist) {
+    productIds = productIds.filter(id => id !== productId);
+    this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+      duration: 4000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-warning']
+    });
+
+    // 👉 Reset hover on removal
+    if (this.hoveredProductId === productId) {
+      this.hoveredProductId = 0;
+    }
+
+  } else {
+    productIds.push(productId);
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']);
+    });
+
+    //  Add hover when added to wishlist
+    this.hoveredProductId = productId;
+  }
+
+  this.storageService.set('wishlist', JSON.stringify(productIds));
+  this.updateWishlist();
+  window.dispatchEvent(new Event('storage'));
+}
+
+
+updateWishlist() {
+  let stored = this.storageService.get('wishlist');
+  this.wishlist = stored ? JSON.parse(stored) : [];
+}
+
+isInWishlist(productId: number): boolean {
+  return this.wishlist.includes(productId);
+}
+goToCheckout(event: Event): void {
+  event.preventDefault();  // Prevent default action
+
+  // Calculate total price
+  const total = this.products.reduce((acc, p) => acc + p.price, 0);
+
+  // Prepare cart items
+  const cartItems = this.products.map(p => ({
+    name: p.productName,
+    sku: p.productId,
+    price: p.price,
+  }));
+
+  const cartData = {
+    items: cartItems,
+    total: total,
+    tax: 10,
+    currency: 'USD'
+  };
+
+  // Save full cart for later use in checkout
+  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+  // Navigate to checkout page
+  this.router.navigateByUrl('/checkout-new');
+}
+
+
+
+
+checkScreenSize() {
+  this.isMobileView = window.innerWidth <= 518;
+}
+
+// Sample dialog logic
+openFilterDialog(section: string) {
+  // You can use MatDialog to open a modal with that filter section
+  console.log(`Open filter dialog for ${section}`);
+}
+
+@HostListener('window:scroll', [])
+onScroll(): void {
+  const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+  if (currentScroll > this.lastScrollTop && window.innerWidth <= 518) {
+    // scrolling down
+    this.sidebarVisible = false;
+  } else if (currentScroll < this.lastScrollTop && window.innerWidth <= 518) {
+    // scrolling up
+    this.sidebarVisible = false;
+  }
+
+  this.lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+}
+
+toggleSidebar() {
+  this.sidebarVisible = true;
+}
 
 }

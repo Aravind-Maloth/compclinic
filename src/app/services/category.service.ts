@@ -37,6 +37,10 @@ export class CategoryService {
     return this.http.get<Category[]>(`${this.baseUrl}/api/categories`);
   }
 
+  getAllActiveCategories(): Observable<Category[]> {
+    return this.http.get<Category[]>(`${this.baseUrl}/api/categories/activeCategoriesWithProducts`);
+  }
+
   getActiveCategories(): Observable<Category[]> {
     return this.http.get<Category[]>(`${this.baseUrl}/api/categories/active`);
   }
