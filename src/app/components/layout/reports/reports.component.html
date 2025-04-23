@@ -17,28 +17,28 @@
 
     <!-- Order Column -->
     <ng-container matColumnDef="order">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Order ID</th>
+      <th mat-header-cell *matHeaderCellDef >Order ID</th>
       <td mat-cell *matCellDef="let element">{{ element.orderId }}</td>
     </ng-container>
 
     <!-- Product Column -->
     <ng-container matColumnDef="product">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Customer Name</th>
+      <th mat-header-cell *matHeaderCellDef >Customer Name</th>
       <td mat-cell *matCellDef="let element">{{ element.firstName }}</td>
     </ng-container>
 
     <ng-container matColumnDef="payment">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Amount</th>
+      <th mat-header-cell *matHeaderCellDef >Total Amount</th>
       <td mat-cell *matCellDef="let element">{{ element.totalAmount }}</td>
     </ng-container>
 
     <ng-container matColumnDef="quantity">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Quantity</th>
+      <th mat-header-cell *matHeaderCellDef >Total Quantity</th>
       <td mat-cell *matCellDef="let element">{{ element.totalQuantity }}</td>
     </ng-container>
 
     <ng-container matColumnDef="paymentDate">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header>Payment Date</th>
+      <th mat-header-cell *matHeaderCellDef >Payment Date</th>
       <td mat-cell *matCellDef="let element">{{ element.createdAt | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
     </ng-container>
 
@@ -46,7 +46,7 @@
 
 <!-- Status Column -->
 <ng-container matColumnDef="status">
-  <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+  <th mat-header-cell *matHeaderCellDef >Status</th>
   <td mat-cell *matCellDef="let element">
     <ng-container *ngIf="element.orderStatus === 'DELIVERED'; else editableStatusBlock">
       {{ element.orderStatus }}
