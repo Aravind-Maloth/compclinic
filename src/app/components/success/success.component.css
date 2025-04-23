@@ -80,3 +80,92 @@
     }
   }
   
+
+  /* share pannel css */
+
+  .social-btn {
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    color: white;
+  }
+  
+  .social-btn.facebook {
+    background-color: #1877f2;
+  }
+  
+  .social-btn.facebook:hover {
+    background-color: #0e63d3;
+  }
+  
+  .social-btn.whatsapp {
+    background-color: #25d366;
+  }
+  
+  .social-btn.whatsapp:hover {
+    background-color: #1dbd5c;
+  }
+
+
+  .view-items-btn {
+    font-weight: 500;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+  }
+  .view-items-btn:hover {
+    background-color: #0d6efd;
+    color: #fff;
+  }
+  
+  .purchased-items-section {
+    text-align: left;
+    animation: fadeIn 0.3s ease-in-out;
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+  }
+  
+  .purchased-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+  }
+  
+  .purchased-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .purchased-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 12px 20px;
+    border-radius: 10px;
+  }
+  
+  .purchased-cell {
+    color: #333;
+    font-size: 15px;
+  }
+  
+  .purchased-cell.total {
+    color: #000;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  

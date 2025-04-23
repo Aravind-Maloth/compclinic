@@ -394,7 +394,8 @@ goToCheckout(productId: number): void {
       sku: this.product.productId,
       price: this.product.price,
       tax: taxValue.toFixed(2),
-      totalPrice: totalPriceValue.toFixed(2)
+      totalPrice: totalPriceValue.toFixed(2),
+      quantity:1
     };
    
     localStorage.setItem('checkoutId', JSON.stringify(cartItem));
