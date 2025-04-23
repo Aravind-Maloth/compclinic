@@ -209,3 +209,12 @@ padding-top: 10px;
     height: 270px;
   }
 }
+
+@media (max-width:467px){
+  .services-card{
+    max-width: 290px;
+  }
+  .hero-section img{
+    height: 150px;
+  }
+}

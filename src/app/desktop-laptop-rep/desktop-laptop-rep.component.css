@@ -236,4 +236,7 @@ padding-top: 10px;
   .services-card{
     max-width: 290px;
   }
+  .hero-section img{
+    height: 150px;
+  }
 }
