@@ -21,6 +21,8 @@
   font-weight: 500;
   font-size: 50px;
   line-height: 70px;
+  width: 100%;
+  max-width: fit-content;
 }
 .hero-text span {
   color: orange;

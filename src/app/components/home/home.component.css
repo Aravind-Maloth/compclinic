@@ -292,6 +292,39 @@ line-height: 54px;
 }
 
 
+.category-names-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.category-names-header {
+  display: flex;
+  flex-wrap: nowrap; /* Keep in one line for horizontal scroll */
+  gap: 4px;
+  padding: 10px;
+  justify-content: center;
+  text-align: center;
+  min-width: fit-content;
+}
+
+.category-heading-row {
+  flex: 0 0 auto; /* Prevents shrinking */
+}
+
+.category-names {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.category-names:hover {
+  background-color: #e0e0e0;
+  color: #e68900;
+}
 
 
 
@@ -311,16 +344,7 @@ line-height: 54px;
   margin-bottom: 30px;
 }
 
-.category-names {
-  font-size: 18px;
-  font-weight: bold;
-  text-align: center;
-  position: relative;
-  display: inline-block;
-  color: #8B8B8B;
-  padding: 8px;
 
-}
 
 
 
@@ -375,7 +399,7 @@ line-height: 54px;
   display: flex;
   justify-content: center;
   gap: 10px;
- margin: 0;
+ margin: 4px;
 }
 
 
@@ -441,7 +465,7 @@ line-height: 54px;
 
 .product-description h4 {
   font-size: 18px;
-  margin: 10px 0;
+  margin: 0px 0;
   font-weight: 600;
 }
 .product-price h4 {
@@ -501,12 +525,7 @@ line-height: 54px;
   max-width: 270px;
   height: auto;
  }
- .category-names-header{
-  display: flex;
-  justify-content: center;
-  gap:25px;
-  text-align: center;
-}
+
  .card-data{
   font-size: 16px;
   border: 2px solid white;
@@ -800,7 +819,7 @@ line-height: 54px;
   .category-names-header{
     display: flex;
     justify-content: center;
-    gap:10px;
+    gap:4px;
     padding-top: 10px;
     text-align: center;
   }
@@ -867,6 +886,7 @@ line-height: 54px;
   }
 }
 @media (min-width:481px) and (max-width:599px){
+
   .carousel-item img{
     height:222px;
   }
@@ -922,7 +942,7 @@ line-height: 54px;
 .category-names-header {
   display: flex;
   justify-content: flex-start;
-  gap: 25px;
+  gap: 4px;
   padding-left: 35px;
   padding-top: 27px;
   text-align: center;
@@ -981,7 +1001,7 @@ line-height: 54px;
   .category-names-header{
     display: flex;
     justify-content: center;
-    gap:10px;
+    gap:4px;
     padding-top: 10px;
     text-align: center;
   }

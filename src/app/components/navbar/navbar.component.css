@@ -283,7 +283,7 @@ nav {
     top: 0;
     right: -100%; /* hide initially */
     width: 34%;
-    height: 100vh;
+    height: 90vh;
     background: white;
     padding: 22px 29px;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
@@ -340,7 +340,7 @@ nav {
    .nav-links{
      width:50%;
      gap:8px;
-     height: 60vh;
+     height: 70vh;
      padding: 0px 29px;
    }
    .mat-mdc-menu-item{
