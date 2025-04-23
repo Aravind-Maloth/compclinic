@@ -105,17 +105,20 @@
 
 
 
-<div class="category-names-header">
-  <div *ngFor="let item of categoryProductMap" class="category-heading-row">
-    <div *ngIf="item.products.length > 0">
-      <h2 class="category-names"
-          *ngIf="item.category?.categoryId"
-          (click)="scrollToCategory(item.category.categoryId!)">
-        {{ item.category.categoryName }}
-      </h2>
+<div class="category-names-wrapper">
+  <div class="category-names-header">
+    <div *ngFor="let item of categoryProductMap" class="category-heading-row">
+      <div *ngIf="item.products.length > 0">
+        <h2 class="category-names"
+            *ngIf="item.category?.categoryId"
+            (click)="scrollToCategory(item.category.categoryId!)">
+          {{ item.category.categoryName }}
+        </h2>
+      </div>
     </div>
   </div>
 </div>
+
 
 <!-- Category Filter Section -->
 <div class="category-container">

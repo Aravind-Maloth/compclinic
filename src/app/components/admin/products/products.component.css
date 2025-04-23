@@ -64,6 +64,7 @@
   }
   .mat-mdc-raised-button:not(:disabled) {
     color: white;
+    z-index: 0;
   }
 
 
@@ -149,5 +150,45 @@
     display: none; /* Remove border for the last row */
   }
 
+
+/* === Media Queries === */
+@media (max-width: 768px) {
+  .search-bar{
+    min-width: 285px;
+    height: 38px;
+  }
+  hr{
+    margin: 0;
+  }
+  .dashboard-content{
+    padding: 0;
+  }
+
+
+}
+
+@media (max-width: 530px) {
+  .search-section{
+    display: flex;
+    flex-direction: column;
+  }
+  .search-bar {
+    min-width: 250px;
+    height: 35px;
+    margin-top: 20px;
+  }
+  hr{
+    margin: 0;
+  }
+  .addCat{
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  button{
+    width: 48%;
+  }
+
+
+}
 
 

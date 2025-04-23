@@ -1,5 +1,4 @@
 .sidenav-container {
-    height: 100vh;
     display: flex;
 font-weight: 400;
 font-size: 16px;
@@ -164,6 +163,28 @@ font-size: 16px;
 .dropdown a span:hover{
   background-color: transparent;
 }
+.sidenav-toggle-button {
+  position: fixed;
+  top: 59px;
+  left: 12px;
+  z-index: 1001; /* Make sure it's above the sidenav */
+  background-color: #FDB941;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sidenav-toggle-button:hover {
+  background-color: #e6a500;
+  transform: scale(1.05);
+}
+
+
 
 
 

@@ -104,7 +104,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
 
 
   openAddSubCategoryDialog() {
-    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true });
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true ,  panelClass: 'custom-dialog-container'});
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
@@ -114,7 +114,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   }
 
   openEditCategoryForm(subcategory: Subcategory) {
-    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true, data: subcategory });
+    const dialogRef = this.dialog.open(SubCategoryFormComponent, { width: '500px', height: 'auto', disableClose: true, data: subcategory,  panelClass: 'custom-dialog-container' });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
