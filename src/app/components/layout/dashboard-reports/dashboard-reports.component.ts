@@ -39,9 +39,9 @@ export class DashboardReportsComponent implements OnInit {
   barPadding = 150;
 
 
-  activeNewOrderCount = 0;
-pendingOrderCount   = 0;
-deliveredOrderCount = 0;
+  newOrderCount = 0;
+  pendingOrderCount   = 0; 
+  deliveredOrderCount = 0;
 
 
   constructor(
@@ -96,6 +96,16 @@ ngOnInit(): void {
       this.updateChartData();
       }
     });
+
+    this.productService.getReportsCount().subscribe((data) => {
+        this.newOrderCount = data?.newOrders;
+        this.pendingOrderCount = data?.pendingOrders;
+        this.deliveredOrderCount = data?.deliveredOrders;
+        console.log("newOrderCount:"+this.newOrderCount);
+      },
+      (error) => {
+        console.error('Error fetching reports', error);
+      });
   }
 
   updateChartData(): void {
@@ -106,12 +116,11 @@ ngOnInit(): void {
     ];
   }
 
-  navigateTo(event: Event, path: string) {
+  navigateTo(event: Event, path: string, type?: string) {
     event.stopPropagation();
-    this.router.navigate([`/admin/${path}`]);
+    const navigationExtras = type ? { queryParams: { type } } : {};
+    this.router.navigate([`/admin/${path}`], navigationExtras);
   }
-
-
 
 
   customColorScheme = {
