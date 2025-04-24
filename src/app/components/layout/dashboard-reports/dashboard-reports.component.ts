@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CategoryService } from '../../../services/category.service';
 import { SubcategoryService } from '../../../services/subcategory.service';
 import { ProductService } from '../../../services/product.service';
@@ -32,9 +32,16 @@ export class DashboardReportsComponent implements OnInit {
   activeSubcategoryCount: number = 0;
   activeProductCount: number = 0;
   isDashboardView: boolean = true;
+  chartView: [number, number] = [760, 450];
 
   // Chart Data
   chartData: any[] = [];
+  barPadding = 150;
+
+
+  activeNewOrderCount = 0;
+pendingOrderCount   = 0;
+deliveredOrderCount = 0;
 
 
   constructor(
@@ -50,9 +57,27 @@ export class DashboardReportsComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    this.loadCounts();
+  @HostListener('window:resize', ['$event'])
+onResize() {
+  const w = window.innerWidth;
+  if (w < 480){
+    this.chartView = [w - 60, 240];
+    this.barPadding = 20;   // <-- new
+  } else if (w < 768){
+    this.chartView = [w - 80, 320];
+    this.barPadding = 40;
+  } else if (w < 1024){
+    this.chartView = [w - 120, 380];
+    this.barPadding = 60;
+  } else {
+    this.chartView = [760, 450];
+    this.barPadding = 150;
   }
+}
+ngOnInit(): void {
+  this.onResize();   // set initial chart size
+  this.loadCounts(); // fetch counts & build the chart
+}
 
   loadCounts(): void {
     this.categoryService.getActiveCategoryCount().subscribe(count => {

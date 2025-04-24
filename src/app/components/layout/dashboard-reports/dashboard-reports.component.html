@@ -20,7 +20,27 @@
       <p class="category-count">{{ activeProductCount }}</p>
     </div>
 
-  </div>
+
+    <div class="dashboard-grid-item orders-new"
+    (click)="navigateTo($event, 'orders/new')">
+ <i class="fas fa-receipt dash-icon"></i>
+ <h2>Active <br>New Orders</h2>
+ <p class="category-count">{{ activeNewOrderCount }}</p>
+</div>
+
+<div class="dashboard-grid-item orders-pending"
+    (click)="navigateTo($event, 'orders/pending')">
+ <i class="fas fa-hourglass-half dash-icon"></i>
+ <h2>Pending <br>Orders</h2>
+ <p class="category-count">{{ pendingOrderCount }}</p>
+</div>
+
+<div class="dashboard-grid-item orders-delivered"
+    (click)="navigateTo($event, 'orders/delivered')">
+ <i class="fas fa-truck dash-icon"></i>
+ <h2>Delivered <br>Orders</h2>
+ <p class="category-count">{{ deliveredOrderCount }}</p>
+</div>
 
   <!-- Graph Section -->
   <div *ngIf="isDashboardView" class="chart-wrapper">
@@ -34,9 +54,9 @@
         [showXAxisLabel]="true"
         [showYAxisLabel]="true"
         [yAxisLabel]="'Count'"
-        [barPadding]="150"
+        [barPadding]="barPadding"
         [animations]="true"
-        [view]="[760, 450]"
+        [view]="chartView"
 
       >
       </ngx-charts-bar-vertical>

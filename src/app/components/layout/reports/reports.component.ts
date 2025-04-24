@@ -14,6 +14,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ProductOrderDetailsComponent } from '../product-order-details/product-order-details.component';
 import { ActivatedRoute, NavigationStart, Route, Router } from '@angular/router';
 import { ProductService } from '../../../services/product.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { filter } from 'rxjs/operators';
 @Component({
@@ -41,7 +42,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   editRow: any = null;
   statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED'];
   reportType: string = '';
-  isDropdownOpen: boolean = false; 
+  isDropdownOpen: boolean = false;
   editStatusValue: string = '';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -51,13 +52,15 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private service: ProductService,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar,
+
   ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.reportType = params['type'];
-      this.loadOrders(); 
+      this.loadOrders();
     });
 
     this.router.events
@@ -93,26 +96,32 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     };
     this.editStatusValue = element.orderStatus; // bind this to dropdown
   }
-  
+
 
   save(row: any) {
-
-    
   const id = localStorage.getItem('adminId');
-  const adminId = parseInt(id ?? '0'); 
+  const adminId = parseInt(id ?? '0');
    console.log("os:"+row.purchaseOrderId)
     this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
       next: (res) => {
         console.log('Order status updated successfully');
+        this.snackBar.open('Order status updated successfully', 'Dismiss', {
+          duration: 4000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-warning']
+        });
+
         // this.editRow = null;
-        this.loadOrders(); // Refresh table if needed
+        this.loadOrders();
+        // this.loadOrders(); // Refresh table if needed
       },
       error: (err) => {
         console.error('Error updating status:', err);
       }
     });
   }
-  
+
 
   cancel() {
     this.editRow = null;
@@ -126,6 +135,6 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     });
   }
 
-  
+
 }
 
