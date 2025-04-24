@@ -38,6 +38,12 @@ export class DashboardReportsComponent implements OnInit {
   chartData: any[] = [];
   barPadding = 150;
 
+
+  activeNewOrderCount = 0;
+pendingOrderCount   = 0;
+deliveredOrderCount = 0;
+
+
   constructor(
     private categoryService: CategoryService,
     private subcategoryService: SubcategoryService,
