@@ -116,4 +116,8 @@ export class ProductService {
     console.log("IDDD:"+orderId)
     return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/reports/order/${orderId}`);
   }
+
+  getReportsCount(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/api/payment-records/order-status-summary`);
+  }
 }

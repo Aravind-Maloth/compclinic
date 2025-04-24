@@ -4,7 +4,7 @@
 
 <mat-card class="product-card">
   <div class="close-form">
-    <button  (click)="closeDialog()">
+    <button (click)="closeDialog()">
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -23,12 +23,10 @@
         (ngModelChange)="onCategoryChange($event)"
         required
       >
-
         <mat-option
           *ngFor="let category of categories"
           [value]="category.categoryId"
-          >{{ category.categoryName }}</mat-option
-        >
+        >{{ category.categoryName }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -37,6 +35,7 @@
       <mat-select
         formControlName="subcategoryId"
         [disabled]="!categoryId || subcategories.length === 0"
+        required
       >
         <mat-option *ngIf="subcategories.length === 0" disabled
           >No Product Brands available</mat-option
@@ -64,28 +63,20 @@
              required />
     </mat-form-field>
 
-<div [formGroup]="productForm">
- <p class="specifications">Specifications</p>
-
-
-<editor
-  formControlName="description"
-  class="editor"
-  [init]="tinymceConfig">
-</editor>
-<div *ngIf="charExceeded"  >
-   <p class="restricted-char">  Restricted to 400 characters. </p>
-</div>
-
-
-</div>
-
-
-   <!-- end of tymc editor  -->
+    <div [formGroup]="productForm">
+      <p class="specifications">Specifications</p>
+      <editor
+        formControlName="description"
+        class="editor"
+        [init]="tinymceConfig">
+      </editor>
+      <div *ngIf="charExceeded">
+        <p class="restricted-char">Restricted to 400 characters.</p>
+      </div>
+    </div>
 
     <mat-form-field appearance="outline">
       <mat-label>Price in Dollars($)</mat-label>
-      <!-- <span matPrefix class="dollar-prefix">$&nbsp;</span> -->
       <input
         matInput
         type="text"
@@ -147,7 +138,6 @@
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
       <p class="upload-instruction">Upload only JPEG or PNG images (Max size: 2MB)</p>
-
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
