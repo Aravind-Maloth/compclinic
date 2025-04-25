@@ -46,7 +46,7 @@
                 <div class="actions"  *ngIf="product">
 
                   <button class="add-to-cart" (click)="addToCart(product.productId)">Add to Cart 🛒</button>
-                  <button class="buy-now" (click)="goToCheckout($event)">Buy now →</button>
+                  <button class="buy-now" (click)="goToCheckout(product.productId)">Buy now →</button>
 
 
 
@@ -146,7 +146,7 @@
 
           <!-- Buttons -->
           <div class="product-buttons">
-            <button mat-button class="buynow" (click)="goToCheckout($event)">Buy Now</button>
+            <button mat-button class="buynow" (click)="goToCheckout(product.productId)">Buy Now</button>
             <button mat-icon-button class="cartbutton" (click)="addToCart(product.productId)">
               <mat-icon>shopping_cart</mat-icon>
             </button>

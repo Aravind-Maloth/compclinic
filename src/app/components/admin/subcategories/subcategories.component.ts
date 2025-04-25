@@ -126,7 +126,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   onToggleStatus(subcategory: Subcategory) {
     // Toggle the status
     subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
-    window.location.reload();
+    //window.location.reload();
     // Send the entire subcategory object to the backend
     this.subcategoryService.updatecategoryStatus(subcategory)
       .subscribe(
