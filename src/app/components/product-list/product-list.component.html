@@ -109,7 +109,7 @@
         </div>
 
             <div class="product-buttons">
-              <button class="buy-now" (click)="goToCheckout($event)">Buy Now</button>
+              <button class="buy-now" (click)="goToCheckout(product.productId)">Buy Now</button>
               <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
                 <mat-icon>shopping_cart</mat-icon>
               </button>

@@ -41,6 +41,13 @@
         </div>
       </a>
 
+        <a mat-list-item routerLink="/admin/tax" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+          <div class="admin-sidenav">
+            <mat-icon class="nav-icon">paid</mat-icon>
+            <span>Tax</span>
+          </div>
+        </a>
+
       <a mat-list-item routerLink="/admin/similarProducts" routerLinkActive="active-link" (click)="closeReportsDropdown()">
         <div class="admin-sidenav">
           <mat-icon class="nav-icon">shopping_bag</mat-icon>

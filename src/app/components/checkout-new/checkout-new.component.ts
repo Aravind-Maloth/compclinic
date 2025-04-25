@@ -22,6 +22,8 @@ declare var paypal: any;
   styleUrl: './checkout-new.component.css'
 })
 export class CheckoutNewComponent implements OnInit {
+  address: string = '';
+  countryCode: string = '+91';
   firstName = '';
   email = '';
   phone = '';
@@ -84,7 +86,8 @@ export class CheckoutNewComponent implements OnInit {
       const orderPayload = {
         firstName: this.firstName,
         email: this.email,
-        phone: this.phone,
+        phone: this.countryCode + this.phone,
+        address: this.address,
         cart: {
           items: this.cart,
           total: this.navigate ==='Home' ? this.getTotalAmount("Home") : this.getTotalAmount("cartList"),

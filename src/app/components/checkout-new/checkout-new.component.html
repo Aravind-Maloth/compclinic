@@ -47,22 +47,49 @@
 
     <div class="form-group">
       <label for="phone">
-        <i class="fas fa-phone-alt"></i> Phone Number
+        <i class="fas fa-phone-alt text-warning me-1"></i> Phone Number
       </label>
-      <input 
-      type="text" 
-      [(ngModel)]="phone" 
-      name="phone" 
-      id="phone"
-      required
-      pattern="^\+91[0-9]{10}$" 
-      class="form-control"
-      #phoneField="ngModel"
-      (ngModelChange)="formatPhoneNumber()"
-    />
-      <div *ngIf="phoneField.invalid && phoneField.touched" class="error-message">
+      <div class="phone-wrapper d-flex align-items-center">
+        <select [(ngModel)]="countryCode" name="countryCode" required>
+          <option value="+91">IN +91</option>
+          <option value="+1">US +1</option>
+          <option value="+44">UK +44</option>
+          <option value="+61">AUS +61</option>
+          <option value="+971">UAE +971</option>
+        </select>
+        <input
+          type="text"
+          [(ngModel)]="phone"
+          name="phone"
+          id="phone"
+          required
+          pattern="[0-9]{10}"
+          #phoneField="ngModel"
+        />
+      </div>
+      <div *ngIf="phoneField.invalid && phoneField.touched" class="text-danger mt-1" style="font-size: 0.85rem;">
         <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
-        <small *ngIf="phoneField.errors?.['pattern']">Please enter a valid 10-digit phone number.</small>
+        <small *ngIf="phoneField.errors?.['pattern']">Enter a valid 10-digit number.</small>
+      </div>
+    </div>
+   
+   <div class="form-group">
+      <label for="address">
+        <i class="fas fa-map-marker-alt"></i> Delivery Address
+      </label>
+      <textarea
+        id="address"
+        name="address"
+        [(ngModel)]="address"
+        class="form-control"
+        required
+        minlength="10"
+        rows="3"
+        #addressField="ngModel"
+      ></textarea>
+      <div *ngIf="addressField.invalid && addressField.touched" class="error-message">
+        <small *ngIf="addressField.errors?.['required']">Address is required.</small>
+        <small *ngIf="addressField.errors?.['minlength']">Address must be at least 40 characters long.</small>
       </div>
     </div>
 
