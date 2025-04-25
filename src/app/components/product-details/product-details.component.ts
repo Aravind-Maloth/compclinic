@@ -296,30 +296,29 @@ isInWishlist(productId: number | undefined): boolean {
   }
 
 
-  goToCheckout(event: Event): void {
-    event.preventDefault();  // Prevent default action
-
-    // Calculate total price
-    const total = this.products.reduce((acc, p) => acc + p.price, 0);
-
-    // Prepare cart items
-    const cartItems = this.products.map(p => ({
-      name: p.productName,
-      sku: p.productId,
-      price: p.price,
-    }));
-
-    const cartData = {
-      items: cartItems,
-      total: total,
-      tax: 10,
-      currency: 'USD'
-    };
-
-    // Save full cart for later use in checkout
-    localStorage.setItem('checkoutCart', JSON.stringify(cartData));
-
-    // Navigate to checkout page
-    this.router.navigateByUrl('/checkout-new');
+  goToCheckout(productId: number): void {
+    this.productService.getProductById(productId).subscribe((result) => {
+      
+      this.product = result;  
+     
+      const taxRate = 0.06625;
+      const taxValue = this.product.price * taxRate;
+      const totalPriceValue =this.product.price * (1.06625);
+      
+      const cartItem = {
+        name: this.product.productName,
+        sku: this.product.productId,
+        price: this.product.price,
+        tax: taxValue.toFixed(2),
+        totalPrice: totalPriceValue.toFixed(2),
+        quantity:1
+      };
+     
+      localStorage.setItem('checkoutId', JSON.stringify(cartItem));
+  
+      this.router.navigate(['checkout-new'], {
+        queryParams: { navigate: 'Home' }
+      });
+    });
   }
 }
