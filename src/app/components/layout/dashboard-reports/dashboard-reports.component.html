@@ -22,21 +22,21 @@
 
 
     <div class="dashboard-grid-item orders-new"
-    (click)="navigateTo($event, 'orders/new')">
+    (click)="navigateTo($event, 'reports','NEW')">
  <i class="fas fa-receipt dash-icon"></i>
  <h2>New Orders</h2>
- <p class="category-count">{{ activeNewOrderCount }}</p>
+ <p class="category-count">{{ newOrderCount }}</p>
 </div>
 
 <div class="dashboard-grid-item orders-pending"
-    (click)="navigateTo($event, 'orders/pending')">
+    (click)="navigateTo($event, 'reports','PENDING')">
  <i class="fas fa-hourglass-half dash-icon"></i>
  <h2>Pending <br>Orders</h2>
  <p class="category-count">{{ pendingOrderCount }}</p>
 </div>
 
 <div class="dashboard-grid-item orders-delivered"
-    (click)="navigateTo($event, 'orders/delivered')">
+    (click)="navigateTo($event, 'reports','DELIVERED')">
  <i class="fas fa-truck dash-icon"></i>
  <h2>Delivered <br>Orders</h2>
  <p class="category-count">{{ deliveredOrderCount }}</p>

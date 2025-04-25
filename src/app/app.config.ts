@@ -36,6 +36,7 @@ import { SuccessComponent } from './components/success/success.component';
 import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
 import { ReportsComponent } from './components/layout/reports/reports.component';
 import { SimilarProductsComponent } from './components/admin/similar-products/similar-products.component';
+import { TaxComponent } from './components/tax/tax.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -72,6 +73,7 @@ const routes: Routes = [
       { path: 'add-service', component: AddServiceComponent },
       {path:'reports',component:ReportsComponent},
       {path:'similarProducts',component:SimilarProductsComponent},
+      {path:'tax',component:TaxComponent},
       // {path:'pending',component:ReportsComponent},
       // {path:'delivered',component:ReportsComponent}
       ],
