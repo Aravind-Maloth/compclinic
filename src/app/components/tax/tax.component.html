@@ -1,0 +1,45 @@
+<div class="tax-settings-container" *ngIf="!loading; else loadingTemplate">
+  <h2>Tax Details</h2>
+
+  <form [formGroup]="taxForm" (ngSubmit)="submitTaxRate()">
+  
+    <mat-form-field appearance="outline" class="tax-input">
+      <mat-label>Tax Rate (%)</mat-label>
+      <input matInput formControlName="taxRate" type="text" [disabled]="!isEditing" />
+      <mat-error *ngIf="taxForm.get('taxRate')?.hasError('required')">
+        Tax rate is required.
+      </mat-error>
+      
+      <mat-error *ngIf="taxForm.get('taxRate')?.hasError('notANumber')">
+        Enter a valid number.
+      </mat-error>
+      
+      <mat-error *ngIf="taxForm.get('taxRate')?.hasError('negative')">
+        Negative values are not allowed.
+      </mat-error>
+      
+      <mat-error *ngIf="taxForm.get('taxRate')?.hasError('notDecimal')">
+        Enter a decimal number with up to 4 decimal places (e.g., 6.625).
+      </mat-error>
+      
+      <mat-error *ngIf="taxForm.get('taxRate')?.hasError('tooHigh')">
+        Tax rate must be less than 100.
+      </mat-error>
+      
+    </mat-form-field>
+
+    <mat-error *ngIf="taxForm.get('taxRate')?.hasError('pattern')">
+      Enter a decimal number less than 100 with 1 to 4 decimal places (e.g., 6.625).
+    </mat-error>
+    <div class="actions">
+      <button *ngIf="!isEditing" mat-stroked-button color="primary" type="button" (click)="enableEdit()">Edit</button>
+      <button *ngIf="isEditing" mat-raised-button color="primary" type="submit">Submit</button>
+    </div>
+  </form>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loader-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
+</ng-template>
