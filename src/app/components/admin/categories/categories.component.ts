@@ -142,7 +142,7 @@ export class CategoriesComponent implements OnInit {
     const newStatus = category.status === 1 ? 0 : 1;
     category.status= newStatus;
     console.log(`Updating category ${category.categoryId} status to: ${newStatus}`);
-    window.location.reload();
+    // window.location.reload();
     this.categoryService.deleteCategory(category)
       .subscribe(
         () => {

@@ -66,6 +66,7 @@ export class SuccessComponent  implements OnInit{
           firstName: formData.firstName,
           email: formData.email,
           phone: formData.phone,
+          address : formData.address,
           cart: formData.cart || {
             items: JSON.parse(localStorage.getItem('checkoutCart') || '[]'),
             total: 0,

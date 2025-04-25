@@ -213,3 +213,36 @@
       font-size: 15px;
     }
   }
+  .phone-wrapper {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #f0f6ff;
+    height: 44px;
+    display: flex;
+  }
+ 
+  .phone-wrapper select {
+    border: none;
+    background-color: #fff;
+    padding: 0 10px;
+    font-size: 0.95rem;
+    height: 100%;
+    border-right: 1px solid #ccc;
+    width: 110px;
+    outline: none;
+  }
+ 
+  .phone-wrapper input {
+    border: none;
+    padding: 0 10px;
+    font-size: 1rem;
+    flex: 1;
+    height: 100%;
+    background-color: transparent;
+    outline: none;
+  }
+ 
+  .phone-wrapper input:focus {
+    background-color: #eaf4ff;
+  }
