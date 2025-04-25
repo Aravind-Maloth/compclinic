@@ -24,7 +24,7 @@ export class CartlistComponent implements OnInit {
   totalPrice: number = 1;
   productPrice: number = 1;
   type:string ='';
-  tax: number = 6.625;
+  tax: number = 0;
   
   incPrice: number = 1;
   isLoading: boolean = true; // Added loader flag
@@ -73,6 +73,8 @@ export class CartlistComponent implements OnInit {
     } else {
       this.isLoading = false;
     }
+    
+    this.fetchTaxRate();
   }
 
   productIncrement(productId: number) {
@@ -191,4 +193,16 @@ export class CartlistComponent implements OnInit {
     });
   }
 
+  fetchTaxRate() {
+    this.productService.getTaxInfo().subscribe(
+      (data) => {
+        console.log("Data:", data);
+        const taxData = data?.[0]; // Get the first object from the array        
+          this.tax = taxData.value;
+        },
+      (err) => {
+        console.log('error:', err);
+      }
+    );
+  }
 }
