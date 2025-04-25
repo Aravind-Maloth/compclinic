@@ -20,6 +20,7 @@ import {
   query,
   stagger,
 } from '@angular/animations';
+import { error } from 'console';
 
 @Component({
   selector: 'app-home',
@@ -59,7 +60,7 @@ export class HomeComponent implements OnInit {
   wishlist: any;
   expandedCategories: { [categoryId: number]: boolean } = {};
   categoryProductMap: { category: Category, products: Product[] }[] = [];
-
+  taxValue:any;
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
@@ -77,7 +78,7 @@ export class HomeComponent implements OnInit {
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
     this.fetchCategoriesAndProducts();
-
+    this.fetchTaxRate();
   }
 
   fetchCategoriesAndProducts() {
@@ -385,9 +386,9 @@ goToCheckout(productId: number): void {
     
     this.product = result;  
    
-    const taxRate = 0.06625;
+    const taxRate = this.taxValue/100;
     const taxValue = this.product.price * taxRate;
-    const totalPriceValue =this.product.price * (1.06625);
+    const totalPriceValue =this.product.price * (1 + taxRate);
     
     const cartItem = {
       name: this.product.productName,
@@ -397,7 +398,7 @@ goToCheckout(productId: number): void {
       totalPrice: totalPriceValue.toFixed(2),
       quantity:1
     };
-   
+   console.log("cartItemData:"+cartItem)
     localStorage.setItem('checkoutId', JSON.stringify(cartItem));
 
     this.router.navigate(['checkout-new'], {
@@ -406,5 +407,16 @@ goToCheckout(productId: number): void {
   });
 }
 
-
+ fetchTaxRate() {
+    this.productService.getTaxInfo().subscribe(
+      (data) => {
+        const taxData = data?.[0]; // Get the first object from the array
+          this.taxValue = taxData.value;
+        }
+      ,
+      (err) => {
+        console.log('error:', err);
+      }
+    );
+  }
 }

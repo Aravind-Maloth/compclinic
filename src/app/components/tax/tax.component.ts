@@ -132,8 +132,9 @@ export class TaxComponent {
     response => {
       this.snackBar.open('Tax rate added successfully.', 'Close', { duration: 3000 });
       this.isEditing = false;
-      this.taxForm.get('taxRate')?.disable(); // Disable after success
-  
+      this.taxForm.get('taxRate')?.disable();
+      this.previousValue = newTaxRate
+      this.taxId = response.id;
       setTimeout(() => {
         //window.location.reload();
       }, 3000);
