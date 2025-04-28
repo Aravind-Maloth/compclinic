@@ -134,7 +134,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
           console.log('Status updated successfully:', response);
 
           //  Re-sort the table after toggling
-          this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
+          //this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
         },
         (error) => {
           console.error('Error updating subcategory status:', error);

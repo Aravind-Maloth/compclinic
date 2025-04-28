@@ -6,13 +6,13 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class AuthService {
   private userNameSubject = new BehaviorSubject<string | null>(null);
+  private reportTypeSubject = new BehaviorSubject<string>(''); 
   userName$ = this.userNameSubject.asObservable();
+  reportType = this.reportTypeSubject.asObservable();
 
   setUserName(name: string) {
-    console.log("username:"+name);
     localStorage.setItem('username', name);
     this.userNameSubject.next(name);
-    console.log("userNameSubject:"+this.userNameSubject);
   }
 
   getUserName(): string | null {
@@ -23,5 +23,13 @@ export class AuthService {
   clearUser() {
     this.userNameSubject.next(null);
     localStorage.removeItem('username');
+  }
+
+  setReportType(value: string) {
+    this.reportTypeSubject.next(value);
+  }
+
+  getReportType(): string {
+    return this.reportTypeSubject.value;
   }
 }

@@ -17,6 +17,8 @@ import { ProductService } from '../../../services/product.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { filter } from 'rxjs/operators';
+import { AuthService } from '../../../services/auth.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-reports',
   standalone: true,
@@ -31,7 +33,8 @@ import { filter } from 'rxjs/operators';
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
-    MatSelectModule
+    MatSelectModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './reports.component.html',
   styleUrl: './reports.component.css'
@@ -44,6 +47,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   reportType: string = '';
   isDropdownOpen: boolean = false;
   editStatusValue: string = '';
+  loading: boolean = false;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -54,15 +58,24 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     private service: ProductService,
     private router: Router,
     private snackBar: MatSnackBar,
+    private authService: AuthService
 
   ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.reportType = params['type'];
-      this.loadOrders();
-    });
+      const typeFromParams = params['type'];
 
+    if (typeFromParams) {
+      this.authService.setReportType(typeFromParams);
+    }
+      console.log("aa:"+this.authService.getReportType)
+      this.authService.reportType.subscribe(type => {
+        console.log('New Report Type:', type);
+        this.loadOrders(type); // pass updated type
+      });
+    });
+     console.log("RR:"+this.reportType);
     this.router.events
     .pipe(filter(event => event instanceof NavigationStart))
     .subscribe(() => {
@@ -77,8 +90,10 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  loadOrders() {
-    this.service.getAllOrders(this.reportType).subscribe(
+  loadOrders(reportType: string) {
+    console.log("loadOrders..."+reportType);
+   // this.reportType = this.authService.getReportType();
+    this.service.getAllOrders(reportType).subscribe(
       (data) => {
         this.dataSource.data = data;
       },
@@ -92,35 +107,38 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.editRow = {
       orderId: element.orderId,
       paymentRecordId: element.paymentRecordId,
-      orderStatus: element.orderStatus // store original status
+      orderStatus: element.orderStatus 
     };
     this.editStatusValue = element.orderStatus; // bind this to dropdown
   }
 
 
   save(row: any) {
-  const id = localStorage.getItem('adminId');
-  const adminId = parseInt(id ?? '0');
-   console.log("os:"+row.purchaseOrderId)
-    this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
-      next: (res) => {
-        console.log('Order status updated successfully');
-        this.snackBar.open('Order status updated successfully', 'Dismiss', {
-          duration: 4000,
-          horizontalPosition: 'center',
-          verticalPosition: 'top',
-          panelClass: ['snackbar-warning']
-        });
-
-        // this.editRow = null;
-        this.loadOrders();
-        // this.loadOrders(); // Refresh table if needed
-      },
-      error: (err) => {
-        console.error('Error updating status:', err);
-      }
-    });
-  }
+    this.loading= true;
+    const id = localStorage.getItem('adminId');
+    const adminId = parseInt(id ?? '0');
+     console.log("os:"+row.purchaseOrderId)
+      this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
+        next: (res) => {
+          
+          console.log('Order status updated successfully');
+          this.snackBar.open('Order status updated successfully', 'Dismiss', {
+            duration: 4000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-warning']
+          });
+  
+          const reportType = this.authService.getReportType();
+            this.loadOrders(reportType);
+            this.loading= false;
+         
+        },
+        error: (err) => {
+          console.error('Error updating status:', err);
+        }
+      });
+    }
 
 
   cancel() {
