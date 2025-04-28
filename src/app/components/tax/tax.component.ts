@@ -64,8 +64,6 @@ export class TaxComponent {
   
         const taxData = data?.[0]; // Get the first object from the array
   
-        console.log('data.value:', taxData?.value);
-  
         if (!taxData) {
           //this.previousValue = 0;
         } else {
@@ -73,13 +71,11 @@ export class TaxComponent {
   
           const taxValue = parseFloat(taxData.value); // Convert string to number
           this.previousValue = taxValue;
-          console.log("PV:", this.previousValue);
   
           this.taxForm.patchValue({ taxRate: taxData.value }); 
         }
   
         this.loading = false;
-        console.log("tax:"+this.previousValue)
       },
       (err) => {
         this.snackBar.open('Failed to load tax rate.', 'Close', { duration: 3000 });
@@ -118,7 +114,6 @@ export class TaxComponent {
 
     const adminIdString = localStorage.getItem('adminId');
     const adminId = adminIdString ? parseInt(adminIdString, 10) : 0;
-    console.log(".."+this.previousValue)
     if ( this.previousValue === undefined) {
       
   console.log("If.."+this.previousValue)
@@ -153,8 +148,6 @@ export class TaxComponent {
         updatedBy: adminId !== 0 ? adminId : 0
       };
       
-      console.log("previous value..."+this.previousValue);
-      console.log("Else..")
       
       this.service.updateTax(this.taxId, taxData).subscribe(
         response => {
