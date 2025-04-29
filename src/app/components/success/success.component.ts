@@ -91,6 +91,8 @@ export class SuccessComponent  implements OnInit{
               .subscribe({
                 next: (data) => {
                   console.log("✅ Ordered items loaded:", data);
+                  this.paymentTime = data?.updatedAt;
+                  console.log("✅ Time:", data?.updatedAt);
                   this.amount=data?.amount;
                   this.cartItems = data?.items || [];
                 },
