@@ -45,8 +45,8 @@
 
                 <div class="actions"  *ngIf="product">
 
-                  <button class="add-to-cart" (click)="addToCart(product.productId)">Add to Cart 🛒</button>
-                  <button class="buy-now" (click)="goToCheckout(product.productId)">Buy now →</button>
+                  <button class="add-to-cart" (click)="addToCart(product.productId)" [disabled]="product.stock <= 0">Add to Cart 🛒</button>
+                  <button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy now →</button>
 
 
 
@@ -59,7 +59,12 @@
   <!-- Right Side: Product Details -->
   <div class="product-info">
     <h1 class="productNameText">{{ product?.productName }}</h1>
-    <h2 class="price"><span class="priceText">Price : </span>${{ product?.price }}</h2>
+    <div *ngIf="product && product.stock > 0; else unavailableBlock">
+    <h2 class="price"><span class="priceText">Price : </span>${{ product.price }}</h2>
+  </div>
+  <ng-template #unavailableBlock>
+    <h3 class="text-danger">Currently Unavailable</h3>
+  </ng-template>
     <!-- <p class="description">{{ product?.description }}</p> -->
     <p [innerHTML]="product?.shortDescription"></p>
 
