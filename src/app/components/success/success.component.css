@@ -153,3 +153,49 @@
   margin: 581px auto ;
 }
 }
+
+.share-panel {
+  margin-top: 15px;
+  padding: 20px;
+  background: #f9f9f9;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+  display: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.share-panel.open {
+  display: block;
+}
+.d-flex {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.btn {
+  min-width: 180px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.whatsapp-btn {
+  background-color: #25D366;
+  color: white;
+}
+.email-btn {
+  background-color: #007BFF;
+  color: white;
+}
+.print-btn {
+  background-color: #495057; /* Premium dark gray */
+  color: white;
+}
+.btn i {
+  margin-right: 8px;
+}

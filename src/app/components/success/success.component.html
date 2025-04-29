@@ -22,7 +22,7 @@
         <div class="order-value">{{ paymentStatus }}</div>
 
         <span>Payment Date:</span>
-        <div class="order-value">{{ paymentTime | date: 'medium' }}</div>
+        <div class="order-value">{{ paymentTime | date: 'dd-MM-yyyy HH:mm:ss' }}</div>
 
         <span>Payer Email:</span>
         <div class="order-value">{{ payerEmail }}</div>
@@ -44,7 +44,7 @@
       <div class="purchased-row">
         <div class="purchased-cell name">{{ item.productName }}</div>
         <div class="purchased-cell qty">Qty: {{ item.quantity }}</div>
-        <div class="purchased-cell price">Unit: ${{ item.price }}</div>
+        <div class="purchased-cell price">Unit Price: ${{ item.price }}</div>
         <div class="purchased-cell total fw-bold">Total: ${{ item.price * item.quantity }}</div>
       </div>
       <hr *ngIf="!last" />
