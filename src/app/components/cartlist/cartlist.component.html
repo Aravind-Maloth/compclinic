@@ -51,7 +51,7 @@
                  <div class="product-quantities">
                     <button (click)="productDecrement(product.productId)"><mat-icon>remove</mat-icon></button>
                     <span> {{ quantityMap[product.productId] || 1 }} </span>
-                    <button (click)="productIncrement(product.productId)" ><mat-icon>add</mat-icon></button>
+                    <button (click)="productIncrement(product.stock,product.productId)" ><mat-icon>add</mat-icon></button>
                  </div>
               </td>
               <td>${{product.price}} </td>

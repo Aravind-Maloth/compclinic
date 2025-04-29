@@ -152,6 +152,7 @@ export class SimilarProductsComponent implements OnInit{
     this.productNames = [];
     this.similarProductList = [];
     this.validationError = false;
+    this.isExists = false;
   
     this.fieldErrors = {
       productType: false,

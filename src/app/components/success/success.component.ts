@@ -36,6 +36,7 @@ export class SuccessComponent  implements OnInit{
   isCancelled: boolean = false;
   cartItems:any;
   showItems = false;
+  isShareOpen = false;
 
   constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
               private storageService: StorageService
@@ -123,4 +124,71 @@ export class SuccessComponent  implements OnInit{
     this.showItems = !this.showItems;
   }
 
+  toggleShare() {
+
+    this.isShareOpen = !this.isShareOpen;
+
+  }
+ 
+buildMessage(): string {
+
+    let message = `🎉 Payment Successful!\n\n`;
+
+    message += `👤 Name: ${this.payerName}\n`;
+
+    message += `📧 Email: ${this.payerEmail}\n`;
+
+    message += `📅 Date: ${new Date(this.paymentTime).toLocaleString()}\n`;
+
+    message += `💵 Amount: $${this.amount}\n`;
+
+    message += `🧾 Order ID: ${this.orderId}\n\n`;
+
+    if (this.cartItems && this.cartItems.length > 0) {
+
+      this.cartItems.forEach((item: any) => {
+
+      });
+
+    }
+
+
+    return message;
+
+  }
+
+
+  shareOnWhatsApp() {
+
+    const message = this.buildMessage();
+
+    const encoded = encodeURIComponent(message.trim());
+
+    const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+    const shareUrl = isMobile
+
+      ? `https://wa.me/?text=${encoded}`
+
+      : `https://web.whatsapp.com/send?text=${encoded}`;
+
+    window.open(shareUrl, '_blank');
+
+  }
+
+  shareViaGmail() {
+
+    const recipient = this.payerEmail;
+
+    const subject = '🧾 Your Payment Receipt - Order Confirmation';
+
+    const body = this.buildMessage();
+
+    const mailtoUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.open(mailtoUrl, '_blank');
+
+  }
+
+ 
 }
