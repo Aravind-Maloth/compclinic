@@ -15,7 +15,8 @@ import { ProductOrderDetailsComponent } from '../product-order-details/product-o
 import { ActivatedRoute, NavigationStart, Route, Router } from '@angular/router';
 import { ProductService } from '../../../services/product.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../../../services/auth.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -34,7 +35,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatPaginatorModule,
     MatSortModule,
     MatSelectModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatDatepickerModule,
+    MatInputModule,
+    MatNativeDateModule,
   ],
   templateUrl: './reports.component.html',
   styleUrl: './reports.component.css'
@@ -43,11 +47,12 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['order', 'product', 'payment', 'quantity','paymentDate', 'status', 'actions'];
   dataSource = new MatTableDataSource<any>();
   editRow: any = null;
-  statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED'];
+  statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED','ALL'];
   reportType: string = '';
   isDropdownOpen: boolean = false;
   editStatusValue: string = '';
   loading: boolean = false;
+  selectedStatus: string = '';
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -91,23 +96,45 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   }
 
   loadOrders(reportType: string) {
+    this.reportType = reportType;
     console.log("loadOrders..."+reportType);
-   // this.reportType = this.authService.getReportType();
-    this.service.getAllOrders(reportType).subscribe(
-      (data) => {
-        this.dataSource.data = data;
-      },
-      (error) => {
-        console.error('Error fetching products', error);
-      }
-    );
+
+    if (reportType === 'ALL') {
+      this.service.getAllOrders('').subscribe(  // Pass empty string or null to get all
+        (data) => {
+          this.dataSource.data = data;
+        },
+        (error) => {
+          console.error('Error fetching all orders', error);
+        }
+      );
+    } else {
+      this.service.getAllOrders(reportType).subscribe(
+        (data) => {
+          this.dataSource.data = data;
+        },
+        (error) => {
+          console.error('Error fetching filtered orders', error);
+        }
+      );
+    }
+  }
+
+  filterByStatus() {
+    const allData = this.dataSource.data; // assuming all data is already loaded
+
+    if (this.selectedStatus) {
+      this.dataSource.data = allData.filter(order => order.orderStatus === this.selectedStatus);
+    } else {
+      this.loadOrders('ALL'); // reload full data if cleared
+    }
   }
 
   enableEdit(element: any) {
     this.editRow = {
       orderId: element.orderId,
       paymentRecordId: element.paymentRecordId,
-      orderStatus: element.orderStatus 
+      orderStatus: element.orderStatus
     };
     this.editStatusValue = element.orderStatus; // bind this to dropdown
   }
@@ -120,7 +147,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
      console.log("os:"+row.purchaseOrderId)
       this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
         next: (res) => {
-          
+
           console.log('Order status updated successfully');
           this.snackBar.open('Order status updated successfully', 'Dismiss', {
             duration: 4000,
@@ -128,11 +155,11 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             verticalPosition: 'top',
             panelClass: ['snackbar-warning']
           });
-  
+
           const reportType = this.authService.getReportType();
             this.loadOrders(reportType);
             this.loading= false;
-         
+
         },
         error: (err) => {
           console.error('Error updating status:', err);
