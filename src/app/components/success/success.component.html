@@ -56,7 +56,25 @@
 
       <a routerLink="/" class="btn btn-primary mt-3">Back to Home</a>
 
+      <div class="mt-3">
+        <button class="btn btn-outline-secondary share-btn" (click)="toggleShare()">
+          <i class="fas fa-share-alt"></i> Share Receipt
+        </button>
+      </div>
 
+<!-- Share Options Panel -->
+<div class="share-panel mt-3" [class.open]="isShareOpen" *ngIf="isShareOpen">
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+  <button class="btn whatsapp-btn" (click)="shareOnWhatsApp()">
+  <i class="fab fa-whatsapp me-2"></i> Share via WhatsApp
+  </button>
+  <button class="btn email-btn" (click)="shareViaGmail()">
+  <i class="fas fa-envelope me-2"></i> Send via Gmail
+  </button>
+   
+            
+  </div>
+  </div>
 
     </div>
   </ng-container>
