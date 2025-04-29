@@ -1,18 +1,48 @@
 <div *ngIf="loading" class="loader-overlay">
   <mat-spinner></mat-spinner>
 </div>
+    <div class="filter-section">
+      <div class="search-section">
+        <div class="search-container">
+          <div class="search-bar">
+            <input type="text" placeholder="Search Product Types ..." disabled />
+            <mat-icon class="search-icon">search</mat-icon>
+          </div>
+        </div>
 
-<div class="search-section">
-  <div class="search-container">
-    <div class="search-bar">
-      <input type="text" placeholder="Search Product Types ..." disabled />
-      <mat-icon class="search-icon">search</mat-icon>
+        <div class="date-filter">
+          <label for="fromDate">From Date</label>
+          <input type="date" id="fromDate" name="fromDate">
+        </div>
+
+        <div class="date-filter">
+          <label for="toDate">To Date</label>
+          <input type="date" id="toDate" name="toDate">
+        </div>
+
+        <div *ngIf="reportType?.toLowerCase() === 'all'" class="status-filter">
+          <!-- <label for="statusSelect">Filter by Status</label> -->
+          <select id="statusSelect" [(ngModel)]="selectedStatus" (change)="filterByStatus()">
+            <option value="">Filter by Status</option>
+            <option *ngFor="let status of statusOptions" [value]="status" [disabled]="status === 'ALL'">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+
+          <div class="">
+                 <!-- Filter Button -->
+           <button  color="primary" class="filter-button">
+            Apply Filters
+          </button>
+
+          </div>
+
+      </div>
+
+
     </div>
-  </div>
-
-
-</div>
-
 <hr style="color: #A0A0A0; border:1px solid;width: 100%;">
 
 
@@ -88,7 +118,9 @@
       <button mat-icon-button *ngIf="element.orderStatus !== 'DELIVERED'" (click)="enableEdit(element)" title="Edit Status">
         <mat-icon>edit</mat-icon>
       </button>
-
+      <button mat-icon-button color="primary" (click)="openProductDetails(element.orderId)" title="View More">
+        <mat-icon>info</mat-icon> <!-- Changed from 'visibility' to 'info' -->
+      </button>
     </ng-container>
 
   </td>

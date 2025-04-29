@@ -5,6 +5,7 @@
   min-height: unset !important; /* Removes inherited min-height */
 }
 
+
 .title {
     text-align: center;
     font-size: 24px;
@@ -154,6 +155,9 @@
 
 /* === Media Queries === */
 @media (max-width: 768px) {
+  table{
+    width:100%;
+  }
   .search-bar{
     min-width: 285px;
     height: 38px;
@@ -163,6 +167,14 @@
   }
   .dashboard-content{
     padding: 0;
+  }
+  .mat-mdc-paginator-container {
+    display: flex;
+    justify-content: space-between; /* Ensure space between paginator elements */
+    width: 100% !important; /* Ensure full width of the container */
+    padding: 7px 16px;
+    min-height: var(--mat-paginator-container-size, 56px);
+    box-sizing: border-box; /* Ensure padding doesn't affect overall width */
   }
 
 
