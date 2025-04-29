@@ -36,7 +36,7 @@ export class SuccessComponent  implements OnInit{
   isCancelled: boolean = false;
   cartItems:any;
   showItems = false;
-  
+
   constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
               private storageService: StorageService
   ) {}
@@ -116,9 +116,9 @@ export class SuccessComponent  implements OnInit{
     });
     this.storageService.set('productids', '0');
   }
-  
+
   toggleItems() {
     this.showItems = !this.showItems;
   }
-  
+
 }

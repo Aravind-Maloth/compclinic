@@ -66,16 +66,16 @@ export class CheckoutNewComponent implements OnInit {
   getTotalAmount(input: string): number {
     if (input === 'cartList') {
       const totalPrice = this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
-      const totalValue  = totalPrice+(totalPrice*this.tax/100 ) + this.shipping; 
-      return totalValue.toFixed(2);  
+      const totalValue  = totalPrice+(totalPrice*this.tax/100 ) + this.shipping;
+      return totalValue.toFixed(2);
     } else if (input === 'tax') {
       const totalPrice = this.cart.reduce((total, item) => total + item.price * item.quantity, 0);
       const total = totalPrice*6.625/100;
-      return parseFloat(total.toFixed(2));  
+      return parseFloat(total.toFixed(2));
     } else {
       if (this.cart.length > 0) {
-        const item = this.cart[0]; 
-        return item.totalPrice; 
+        const item = this.cart[0];
+        return item.totalPrice;
       }
       return 0;
     }
@@ -99,7 +99,7 @@ export class CheckoutNewComponent implements OnInit {
       localStorage.setItem('checkoutForm', JSON.stringify(orderPayload));
       localStorage.setItem('checkoutCart', JSON.stringify(this.cart));
 
-      this.http.post<any>('http://34.233.136.131:8080/api/paypal/create', orderPayload)
+      this.http.post<any>('http://localhost:8080/api/paypal/create', orderPayload)
         .subscribe({
           next: (res) => {
             const approvalLink = res.approvalUrl;
@@ -129,10 +129,10 @@ export class CheckoutNewComponent implements OnInit {
       });
     }
   }
-  
+
   getTax(price: number,quantity:number): number{
      const totalPrice = price * quantity * 6.625/100;
-     return parseFloat(totalPrice.toFixed(2)); 
+     return parseFloat(totalPrice.toFixed(2));
   }
 
   formatPhoneNumber(): void {

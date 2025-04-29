@@ -24,7 +24,7 @@ export interface Product {
 })
 export class ProductService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://localhost:8080';
 
   constructor(private http: HttpClient) {}
 
@@ -101,13 +101,13 @@ export class ProductService {
     console.log("updateOrderStatus.");
     const url = `${this.apiUrl}/api/payment-records/status/${orderId}?status=${status}&adminId=${adminId}`;
     console.log("API: " + url);
-  
+
     return this.http.put(url, {}, {
       responseType: 'text' as 'json'
     });
-   
+
   }
-  
+
   getSimilarProducts(productId: number ): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/similar-products/${productId}`);
   }
