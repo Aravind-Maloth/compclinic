@@ -53,7 +53,7 @@ export class TaxComponent {
         this.customTaxValidator()
       ]]
     });
-  
+
     this.fetchTaxRate();
   }
 
@@ -61,66 +61,77 @@ export class TaxComponent {
     this.service.getTaxInfo().subscribe(
       (data) => {
         console.log("Data:", data);
-  
+
         const taxData = data?.[0]; // Get the first object from the array
-  
-        console.log('data.value:', taxData?.value);
-  
+
         if (!taxData) {
           //this.previousValue = 0;
         } else {
           this.taxId = taxData.id;
-  
+
           const taxValue = parseFloat(taxData.value); // Convert string to number
           this.previousValue = taxValue;
-          console.log("PV:", this.previousValue);
-  
-          this.taxForm.patchValue({ taxRate: taxData.value }); 
+
+          this.taxForm.patchValue({ taxRate: taxData.value });
         }
-  
+
         this.loading = false;
-        console.log("tax:"+this.previousValue)
       },
       (err) => {
-        this.snackBar.open('Failed to load tax rate.', 'Close', { duration: 3000 });
+        this.snackBar.open('Failed to load tax rate.', 'Close', {
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-success']
+        });
         this.loading = false;
       }
     );
   }
-  
+
 
   enableEdit() {
     this.isEditing = true;
     this.taxForm.get('taxRate')?.enable();
   }
-  
+
 
   submitTaxRate() {
     const taxRateValue = this.taxForm.get('taxRate')?.value;
 
     if (this.taxForm.invalid) {
-      this.snackBar.open('Enter a valid tax rate between 0 and 100 with up to 4 decimal places.', 'Close', { duration: 3000 });
+      this.snackBar.open('Enter a valid tax rate between 0 and 100 with up to 4 decimal places.', 'Close', {
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
       return;
     }
-  
+
     const newTaxRate = parseFloat(taxRateValue);
-  
+
     if (isNaN(newTaxRate) || newTaxRate < 0 || newTaxRate >= 100) {
-      this.snackBar.open('Tax rate must be a positive number less than 100.', 'Close', { duration: 3000 });
+      this.snackBar.open('Tax rate must be a positive number less than 100.', 'Close', {
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
       return;
     }
-  
+
     const decimalPart = taxRateValue.toString().split('.')[1];
     if (decimalPart && decimalPart.length > 4) {
-      this.snackBar.open('Tax rate can have a maximum of 4 decimal places.', 'Close', { duration: 3000 });
+      this.snackBar.open('Tax rate can have a maximum of 4 decimal places.', 'Close', {
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
       return;
     }
 
     const adminIdString = localStorage.getItem('adminId');
     const adminId = adminIdString ? parseInt(adminIdString, 10) : 0;
-    console.log(".."+this.previousValue)
     if ( this.previousValue === undefined) {
-      
+
   console.log("If.."+this.previousValue)
 
   const taxData = {
@@ -130,7 +141,12 @@ export class TaxComponent {
   };
   this.service.addTax(taxData).subscribe(
     response => {
-      this.snackBar.open('Tax rate added successfully.', 'Close', { duration: 3000 });
+      this.snackBar.open('Tax rate added successfully..', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success']
+      });
       this.isEditing = false;
       this.taxForm.get('taxRate')?.disable();
       this.previousValue = newTaxRate
@@ -143,8 +159,8 @@ export class TaxComponent {
       console.error('Error adding tax rate', error);
     }
   );
-  
-     
+
+
     } else {
 
       const taxData = {
@@ -152,31 +168,38 @@ export class TaxComponent {
         value: newTaxRate,
         updatedBy: adminId !== 0 ? adminId : 0
       };
-      
-      console.log("previous value..."+this.previousValue);
-      console.log("Else..")
-      
+
+
       this.service.updateTax(this.taxId, taxData).subscribe(
         response => {
-          this.snackBar.open('Tax rate updated successfully.', 'Close', { duration: 3000 });
+          this.snackBar.open('Tax rate updated successfully.', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-success']
+          });
           this.isEditing = false;
           this.taxForm.get('taxRate')?.disable();
-      
+
           setTimeout(() => {
            // window.location.reload();
           }, 3000);
         },
         error => {
           console.error('Error updating tax rate', error);
-          this.snackBar.open(error.error?.text || 'Error updating tax rate', 'Close', { duration: 3000 });
+             this.snackBar.open('Error updating tax rate', 'Close', {
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-success']
+          });
           this.loading = false;
-      
+
           setTimeout(() => {
             window.location.reload();
           }, 1000);
         }
       );
-      
+
      // this.fetchTaxRate();
     }
   }
@@ -185,10 +208,10 @@ export class TaxComponent {
     return (control: FormControl) => {
       const value = control.value;
       if (value === null || value === '') return null;
-  
+
       const num = Number(value);
       const regex = /^\d{1,2}\.\d{1,4}$/;
-  
+
       if (isNaN(num)) {
         return { notANumber: true };
       }
@@ -201,9 +224,9 @@ export class TaxComponent {
       if (num >= 100) {
         return { tooHigh: true };
       }
-  
+
       return null;
     };
   }
-  
+
 }
