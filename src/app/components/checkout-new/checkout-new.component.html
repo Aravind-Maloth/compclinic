@@ -45,31 +45,41 @@
       </div>
     </div>
 
-    <div class="form-group">
-      <label for="phone">
+    <div class="form-group mb-3">
+      <label for="phone" class="form-label">
         <i class="fas fa-phone-alt text-warning me-1"></i> Phone Number
       </label>
-      <div class="phone-wrapper d-flex align-items-center">
-        <select [(ngModel)]="countryCode" name="countryCode" required>
-          <option value="+91">IN +91</option>
-          <option value="+1">US +1</option>
-          <option value="+44">UK +44</option>
-          <option value="+61">AUS +61</option>
-          <option value="+971">UAE +971</option>
+   
+      <div class="d-flex phone-container">
+        <select
+          class="form-select country-select"
+          [(ngModel)]="countryCode"
+          name="countryCode"
+          (change)="validatePhone()"
+          required
+        >
+          <option value="+91">India (+91)</option>
+          <option value="+1">United States (+1)</option>
         </select>
+   
         <input
-          type="text"
+          type="tel"
           [(ngModel)]="phone"
           name="phone"
           id="phone"
           required
-          pattern="[0-9]{10}"
           #phoneField="ngModel"
+          (input)="validatePhone()"
+          class="form-control phone-input"
+          maxlength="20"
+          pattern="[0-9 ()-]*"
+          inputmode="numeric"
+          placeholder="Enter phone number"
         />
       </div>
-      <div *ngIf="phoneField.invalid && phoneField.touched" class="text-danger mt-1" style="font-size: 0.85rem;">
-        <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
-        <small *ngIf="phoneField.errors?.['pattern']">Enter a valid 10-digit number.</small>
+   
+      <div *ngIf="phoneError" class="text-danger mt-1" style="font-size: 0.85rem;">
+        <small>{{ phoneError }}</small>
       </div>
     </div>
    
@@ -116,12 +126,12 @@
     </div>
 
     <button
-      type="submit"
-      class="btn btn-paypal"
-      [disabled]="checkoutForm.invalid"
-    >
-      <i class="fab fa-paypal"></i> Pay with PayPal
-    </button>
+    type="submit"
+    class="btn btn-paypal"
+    [disabled]="checkoutForm.invalid || !paypalEnabled"
+  >
+    <i class="fab fa-paypal"></i> Pay with PayPal
+  </button>
   </form>
 </div>
 <app-footer></app-footer>
