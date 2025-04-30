@@ -1,4 +1,6 @@
-
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
 
 <app-navbar></app-navbar>
 <div class="product-list-container">
@@ -65,19 +67,7 @@
         </div>
   </div>
 
-
-
-  <div *ngIf="isLoading" class="spinner-container">
-    <mat-progress-spinner
-      mode="indeterminate"
-      diameter="50"
-      color="primary"
-    ></mat-progress-spinner>
-  </div>
-
-
-
-      <div   *ngIf="!isLoading && products.length > 0; else noProducts">
+      <div *ngIf="products.length > 0; else noProducts">
     <div class="product-grid" >
         <div class="product-card" *ngFor="let product of dataSource.data">
 
