@@ -77,8 +77,12 @@ export class CartlistComponent implements OnInit {
     this.fetchTaxRate();
   }
 
-  productIncrement(productId: number) {
+  productIncrement(stock:number, productId: number) {
 
+    if (this.quantityMap[productId] === stock) {
+      alert("Cannot add quantity to cart because it exceeds the stock count.");
+      return;
+    }
     let storedProductIds = this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
 

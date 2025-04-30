@@ -82,7 +82,7 @@
 
 
   <div class="d-flex justify-content-end mt-4 simialr-actions">
-    <button mat-flat-button color="primary" (click)="onSave()">Save</button>
+    <button mat-flat-button color="primary"  (click)="onSave()" [disabled]="similarProductList.length === 0">Save</button>
     <button mat-stroked-button color="warn" class="me-2" (click)="onCancel()">Cancel</button>
   </div>
 </div>

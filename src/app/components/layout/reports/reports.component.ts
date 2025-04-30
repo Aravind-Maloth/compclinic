@@ -53,6 +53,8 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   editStatusValue: string = '';
   loading: boolean = false;
   selectedStatus: string = '';
+  searchQuery: string = '';
+  originalOrders: any[] = [];
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -104,6 +106,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       this.service.getAllOrders('').subscribe(  // Pass empty string or null to get all
         (data) => {
           this.loading = false;
+          this.originalOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
@@ -115,6 +118,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       this.service.getAllOrders(reportType).subscribe(
         (data) => {
           this.loading = false;
+          this.originalOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
@@ -185,6 +189,25 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     });
   }
 
-
+  applyFilter(event: Event) {
+    const query = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.searchQuery = query;
+    console.log("!:"+this.searchQuery);
+    console.log("OO:"+this.originalOrders);
+   
+    if (!query) {
+      // Reset to original list if search is empty
+      this.dataSource.data = this.originalOrders;
+    } else {
+      // Filter from original list (not from already filtered data)
+      this.dataSource.data = this.originalOrders.filter((order: any) => {
+        return order.orderId.toString().toLowerCase().includes(query);
+      });
+    }
+ 
+    if (this.paginator) {
+      this.paginator.firstPage();
+    }
+  }  
 }
 
