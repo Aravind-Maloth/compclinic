@@ -8,6 +8,7 @@ import { ApiResponse, Category, CategoryService } from '../../../services/catego
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-category-form',
@@ -20,6 +21,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatIconModule,
     MatDialogModule,
     MatCardModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './category-form.component.html',
   styleUrl: './category-form.component.css'
@@ -34,9 +36,7 @@ export class CategoryFormComponent {
   status: number = 0;
   errorMessage: string = '';
   messageStatus: string = "";  // Add this property
-
-
-
+  loading: boolean = false;
 
   constructor(
     private categoryService: CategoryService,
@@ -75,6 +75,7 @@ export class CategoryFormComponent {
 
 
   saveCategory() {
+  this.loading = true;
     console.log("Saving category...");
 
     this.categoryName = this.categoryName?.trim();
@@ -137,7 +138,7 @@ export class CategoryFormComponent {
       this.categoryService.addCategory(newCategory).subscribe(
         (response: string) => {
           console.log("Raw API Response:", response);
-
+          this.loading = false;
           try {
             const parsedResponse = JSON.parse(response); // Convert string to JSON
 
@@ -165,6 +166,7 @@ export class CategoryFormComponent {
           }
         },
         (error) => {
+          this.loading = false;
           console.error("Error saving category:", error);
           this.errorMessage = "An error occurred while saving the category.";
           this.messageStatus = "error";
@@ -203,7 +205,7 @@ export class CategoryFormComponent {
       this.categoryService.updateCategory(updatedCategory).subscribe(
         (response: string) => {
           console.log("Raw API Response:", response);
-
+          this.loading = false;
           try {
             const parsedResponse = JSON.parse(response); // Convert string to JSON
 
@@ -232,6 +234,7 @@ export class CategoryFormComponent {
           }
         },
         (error) => {
+          this.loading = false;
           console.error("Error updating category:", error);
           this.errorMessage = "An error occurred while updating the category.";
           this.messageStatus = "error";

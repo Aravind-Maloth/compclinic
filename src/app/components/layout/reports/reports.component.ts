@@ -98,26 +98,31 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   }
 
   loadOrders(reportType: string) {
+    this.loading = true;
     this.reportType = reportType;
     console.log("loadOrders..."+reportType);
 
     if (reportType === 'ALL') {
       this.service.getAllOrders('').subscribe(  // Pass empty string or null to get all
         (data) => {
+          this.loading = false;
           this.originalOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
+          this.loading = false;
           console.error('Error fetching all orders', error);
         }
       );
     } else {
       this.service.getAllOrders(reportType).subscribe(
         (data) => {
+          this.loading = false;
           this.originalOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
+          this.loading = false;
           console.error('Error fetching filtered orders', error);
         }
       );

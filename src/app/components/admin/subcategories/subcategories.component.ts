@@ -14,6 +14,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 @Component({
@@ -29,7 +30,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     FormsModule,
     MatTableModule,
     MatPaginatorModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './subcategories.component.html',
   styleUrl: './subcategories.component.css'
@@ -41,6 +43,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   filterSubcat : Subcategory[] =[];
   subCategory: Subcategory[]=[];
   searchQuery: string = '';
+  loading: Boolean = false;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -58,8 +61,10 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   }
 
   loadSubcategories() {
+    this.loading = true;
     this.subcategoryService.getSubcategories().subscribe(
       (data) => {
+        this.loading = false;
         this.subCategory = data;
         this.filterSubcat =[...this.subCategory];
         this.dataSource.data = data;
@@ -68,6 +73,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
         console.log("data:",data)
         },
       (error) => {
+        this.loading = false;
         console.error('Error fetching subcategories', error);
       }
     );
@@ -124,7 +130,7 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
   }
 
   onToggleStatus(subcategory: Subcategory) {
-    // Toggle the status
+    this.loading = true;
     subcategory.updateSubProductStatus = subcategory.updateSubProductStatus === 1 ? 0 : 1;
     //window.location.reload();
     // Send the entire subcategory object to the backend
@@ -132,11 +138,12 @@ export class SubcategoriesComponent implements OnInit, AfterViewInit {
       .subscribe(
         (response) => {
           console.log('Status updated successfully:', response);
-
+          this.loading = false;
           //  Re-sort the table after toggling
           //this.dataSource.data = [...this.dataSource.data].sort((a, b) => b.updateSubProductStatus - a.updateSubProductStatus);
         },
         (error) => {
+          this.loading = false;
           console.error('Error updating subcategory status:', error);
 
           this.snackBar.open('Failed to update status. Please try again.', 'Close', {
