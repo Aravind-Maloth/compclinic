@@ -37,9 +37,10 @@ import { ProductService } from '../../services/product.service';
 export class TaxComponent {
   taxForm!: FormGroup;
   isEditing = false;
-  loading = false;;
+  loading :boolean =  false;;
   previousValue : any;
   taxId: number=0;
+
   constructor(
     private fb: FormBuilder,
     private service: ProductService,
@@ -58,6 +59,7 @@ export class TaxComponent {
   }
 
   fetchTaxRate() {
+    this.loading = true;
     this.service.getTaxInfo().subscribe(
       (data) => {
         console.log("Data:", data);
@@ -78,6 +80,7 @@ export class TaxComponent {
         this.loading = false;
       },
       (err) => {
+        console.log("error...")
         this.snackBar.open('Failed to load tax rate.', 'Close', {
           horizontalPosition: 'center',
           verticalPosition: 'top',
@@ -96,6 +99,7 @@ export class TaxComponent {
 
 
   submitTaxRate() {
+    this.loading =true;
     const taxRateValue = this.taxForm.get('taxRate')?.value;
 
     if (this.taxForm.invalid) {
@@ -141,6 +145,7 @@ export class TaxComponent {
   };
   this.service.addTax(taxData).subscribe(
     response => {
+      this.loading =false;
       this.snackBar.open('Tax rate added successfully..', 'Close', {
         duration: 3000,
         horizontalPosition: 'center',
@@ -156,6 +161,7 @@ export class TaxComponent {
       }, 3000);
     },
     error => {
+      this.loading =false;
       console.error('Error adding tax rate', error);
     }
   );
@@ -172,6 +178,7 @@ export class TaxComponent {
 
       this.service.updateTax(this.taxId, taxData).subscribe(
         response => {
+          this.loading =false;
           this.snackBar.open('Tax rate updated successfully.', 'Close', {
             duration: 3000,
             horizontalPosition: 'center',
@@ -186,8 +193,10 @@ export class TaxComponent {
           }, 3000);
         },
         error => {
+          console.log("error:"+JSON.stringify(error));
+          this.loading =false;
           console.error('Error updating tax rate', error);
-             this.snackBar.open('Error updating tax rate', 'Close', {
+             this.snackBar.open(error.error.text, 'Close', {
             horizontalPosition: 'center',
             verticalPosition: 'top',
             panelClass: ['snackbar-success']

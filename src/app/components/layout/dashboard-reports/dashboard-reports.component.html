@@ -1,5 +1,7 @@
 <div class="main-contents">
-  <!-- Grid Section -->
+  <div *ngIf="loading" class="loader-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
   <div *ngIf="isDashboardView" class="dashboard-grid-container">
     <div class="dashboard-grid-item category" (click)="navigateTo($event, 'categories')">
       <i class="fas fa-layer-group dash-icon"></i>

@@ -11,6 +11,7 @@ import { Subcategory, SubcategoryService } from '../../../services/subcategory.s
 import { Product, ProductService } from '../../../services/product.service';
 import { SimilarProducts, SimilarproductsService } from '../../../services/similarproducts.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-similar-products',
@@ -20,7 +21,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
             MatSelectModule,
             MatInputModule,
             MatCheckboxModule,
-            MatButtonModule
+            MatButtonModule,
+            MatProgressSpinnerModule
   ],
   templateUrl: './similar-products.component.html',
   styleUrl: './similar-products.component.css'
@@ -49,6 +51,8 @@ export class SimilarProductsComponent implements OnInit{
   };
 
   isExists: boolean= false;
+  loading: Boolean = false;
+
   @ViewChild('productTypeField') productTypeField!: NgModel;
   @ViewChild('productBrandRef') productBrandField!: NgModel;
   @ViewChild('productNameRef') productNameField!: NgModel;
@@ -65,9 +69,6 @@ export class SimilarProductsComponent implements OnInit{
 
 
   }
-  onProductTypeChange() {
-
-  }
 
   onProductBrandChange() {
     this.selectedProductName = '';
@@ -76,7 +77,7 @@ export class SimilarProductsComponent implements OnInit{
 
   onCheckboxChange(event: MatCheckboxChange) {
     console.log("value:"+event.source.value)
-    const value = +event.source.value; // correct way to get the value
+    const value = +event.source.value;
     if (event.checked) {
       if (!this.selectedCheckboxes.includes(value)) {
         this.selectedCheckboxes.push(value);
@@ -91,6 +92,7 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   onSave() {
+    this.loading = true;
     const controls: any = document.querySelectorAll('mat-select');
     controls.forEach((control: any) => control.focus());
   
@@ -127,7 +129,7 @@ export class SimilarProductsComponent implements OnInit{
   
     this.similarProductsservice.addSimilarProducts(payload).subscribe(
       (data) => {
-        
+        this.loading = false;
         this.snackBar.open(data, 'Close', {
           duration: 3000,
           horizontalPosition: 'center',
@@ -137,6 +139,7 @@ export class SimilarProductsComponent implements OnInit{
         this.onCancel();
       },
       (error) => {
+        this.loading = false;
         console.error('Error saving similar products', error);
       }
     );
@@ -173,14 +176,17 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   loadCategories() {
+    this.loading = true;
     console.log('Entered into load categories');
     this.service.getActiveCategories().subscribe(
       (data) => {
+        this.loading = false;
         console.log('Response:' + data);
         this.productTypes = data;
         console.log('Categories Data:' + this.productTypes);
       },
       (error) => {
+        this.loading = false;
         console.error('Error fetching categories', error);
       }
     );
@@ -188,6 +194,7 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   loadSubcategories() {
+    this.loading = true;
     this.isExists= false;
     this.selectedCheckboxes=[];
     this.productNames = [];
@@ -196,13 +203,13 @@ export class SimilarProductsComponent implements OnInit{
     this.subcategoryService
       .getActiveSubCategories(this.selectedType)
       .subscribe((data) => {
+        this.loading = false;
         this.productBrands = data;
       });
-
-
     }
 
     loadProducts() {
+      this.loading = true;
       this.isExists= false;
       this.productNames=[];
       this.selectedCheckboxes=[];
@@ -211,6 +218,7 @@ export class SimilarProductsComponent implements OnInit{
       this.productService
         .getActiveProductBySubCategoryId(this.selectedBrand)
         .subscribe((data) => {
+          this.loading = false;
           console.log("data:"+data)
           this.productNames = data;
         });
@@ -219,6 +227,7 @@ export class SimilarProductsComponent implements OnInit{
       }
 
       loadSimilarProducts() {
+        this.loading = true;
         if (this.selectedProductName !== 0 && this.selectedProductName !== '') {
           this.selectedCheckboxes = [];
           this.existingSimilarIds = [];
@@ -234,11 +243,18 @@ export class SimilarProductsComponent implements OnInit{
                     (product: Product) => product.productId !== this.selectedProductName
                   );
                   this.isExists = true;
+                  this.loading = false;
                 },
-                (error) => console.error('Error fetching products', error)
+                (error) => {
+                  this.loading = false;
+                  console.error('Error fetching products', error)
+                }
               );
             },
-            (error) => console.error('Error fetching similar products', error)
+            (error) => {
+              this.loading = false;
+              console.error('Error fetching similar products', error)
+            }
           );
         }
       }
