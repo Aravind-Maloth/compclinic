@@ -389,3 +389,9 @@ button[color=warn] {
     text-align: center;
   }
 }
+
+/* Gayathri */
+::ng-deep .custom-editor-border {
+  border: 1px solid #6c757d !important; 
+  border-radius: 6px;
+}

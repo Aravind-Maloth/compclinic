@@ -625,6 +625,10 @@ export class ProductFormComponent implements OnInit {
     toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent',
     statusbar: false,
     setup: (editor: any) => {
+      editor.on('init', () => {
+        const container = editor.getContainer();  // gayathri
+        container.classList.add('custom-editor-border'); //gayathri
+      });
       const allowedKeys = [
         'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
         'Tab', 'Control', 'Meta', 'Shift', 'Alt', 'Escape'
