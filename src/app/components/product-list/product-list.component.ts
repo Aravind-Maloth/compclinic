@@ -164,6 +164,7 @@ isMobileView = false;
 
 
   getSubCategoriesByCategory(catId:number){
+    this.loading = true;
     console.log("getSubCategoriesByCategory:"+catId)
   this.subcategoryService.getActiveSubCategories(catId).subscribe((result) => {
     if (result && result.length > 0) {
@@ -177,11 +178,13 @@ isMobileView = false;
       this.subcategories = [];
       this.noResponse ="No Products Available";
     }
+    this.loading = false;
     });
   }
 
   getAllProductsByCategory(catId: number) {
 console.log("getAllProductsByCategory...")
+this.loading = true;
     this.productService.getProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
@@ -193,11 +196,12 @@ console.log("getAllProductsByCategory...")
         this.products = [];
         this.noResponse ="No Products Available";
       }
+      this.loading = false;
     });
     this.storageService.remove('activeCategoryId');
   }
 
-  getProductsBySubcategory() {}
+  //getProductsBySubcategory() {}
 
   searchProductsByName(prodName: string) {
     this.productService.getActiveProductByName(prodName).subscribe((result) => {
@@ -255,6 +259,7 @@ console.log("getAllProductsByCategory...")
   }
 
   updatePriceOptions() {
+    this.loading = true;
     const prices = this.dataSource.data.map(p => p.price);
     if (prices.length === 0) {
       this.priceRanges = [];
@@ -306,6 +311,7 @@ console.log("getAllProductsByCategory...")
         this.priceRanges.push({ start, end, count });
       }
     }
+    this.loading = false;
   }
 
   roundToNearest(value: number, base: number): number {

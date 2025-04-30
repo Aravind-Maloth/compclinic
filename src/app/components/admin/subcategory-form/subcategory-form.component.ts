@@ -18,6 +18,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-category-form',
@@ -33,6 +34,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatOptionModule,
     MatIconModule,
     MatCardModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './subcategory-form.component.html',
   styleUrls: ['./subcategory-form.component.css'],
@@ -44,6 +46,7 @@ export class SubCategoryFormComponent implements OnInit {
   isAddMode: boolean = true;
   status: number = 0;
   errorMessage: string = '';
+  loading: Boolean = false;
 
   constructor(
     private subCategoryService: SubcategoryService,
@@ -89,14 +92,17 @@ export class SubCategoryFormComponent implements OnInit {
   }
 
   loadCategories() {
+    this.loading = true;
     console.log('Entered into load categories');
     this.categoryService.getActiveCategories().subscribe(
       (data) => {
+        this.loading = false;
         console.log('Response:' + data);
         this.categories = data;
         console.log('Categories Data:' + this.categories);
       },
       (error) => {
+        this.loading = false;
         console.error('Error fetching categories', error);
       }
     );
@@ -106,7 +112,7 @@ export class SubCategoryFormComponent implements OnInit {
   }
 
   saveSubCategory() {
-
+    this.loading = true;
     this.errorMessage = ""; // Clear any previous error messages
     console.log("subcategoryName:", this.subcategoryName);
     console.log("categoryId:", this.categoryId);
@@ -157,6 +163,7 @@ export class SubCategoryFormComponent implements OnInit {
 
       this.subCategoryService.addSubcategory(newSubcategory).subscribe(
         (response: any) => {
+          this.loading = false;
           console.log("Response from API:", response);
 
           // Check if response is a string and parse it
@@ -195,6 +202,7 @@ export class SubCategoryFormComponent implements OnInit {
           this.dialogRef.close(true);
         },
         (error) => {
+          this.loading = false;
           console.error("Error adding subcategory:", error);
 
           // Extract error message properly

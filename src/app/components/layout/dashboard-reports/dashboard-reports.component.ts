@@ -10,6 +10,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { TopNavbarComponent } from '../top-navbar/top-navbar.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-dashboard-reports',
@@ -20,7 +21,8 @@ import { Color, ScaleType } from '@swimlane/ngx-charts';
     MatIconModule,
     MatToolbarModule,
     NgxChartsModule,
-    RouterModule
+    RouterModule,
+    MatProgressSpinnerModule
 ],
   templateUrl: './dashboard-reports.component.html',
   styleUrl: './dashboard-reports.component.css'
@@ -33,16 +35,12 @@ export class DashboardReportsComponent implements OnInit {
   activeProductCount: number = 0;
   isDashboardView: boolean = true;
   chartView: [number, number] = [760, 450];
-
-  // Chart Data
   chartData: any[] = [];
   barPadding = 150;
-
-
   newOrderCount = 0;
   pendingOrderCount   = 0; 
   deliveredOrderCount = 0;
-
+  loading: Boolean = false;
 
   constructor(
     private categoryService: CategoryService,
@@ -80,6 +78,7 @@ ngOnInit(): void {
 }
 
   loadCounts(): void {
+    this.loading = true;
     this.categoryService.getActiveCategoryCount().subscribe(count => {
       this.activeCategoryCount = count;
       this.updateChartData();
@@ -102,8 +101,10 @@ ngOnInit(): void {
         this.pendingOrderCount = data?.pendingOrders;
         this.deliveredOrderCount = data?.deliveredOrders;
         console.log("newOrderCount:"+this.newOrderCount);
+        this.loading = false;
       },
       (error) => {
+        this.loading = false;
         console.error('Error fetching reports', error);
       });
   }
