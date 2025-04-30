@@ -1,4 +1,8 @@
-<div class="tax-settings-container" *ngIf="!loading; else loadingTemplate">
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div class="tax-settings-container">
   <h2>Tax Details</h2>
 
   <form [formGroup]="taxForm" (ngSubmit)="submitTaxRate()">
@@ -38,8 +42,3 @@
   </form>
 </div>
 
-<ng-template #loadingTemplate>
-  <div class="loader-overlay">
-    <mat-spinner></mat-spinner>
-  </div>
-</ng-template>
