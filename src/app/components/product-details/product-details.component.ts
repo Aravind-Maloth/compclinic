@@ -9,6 +9,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 @Component({
@@ -20,6 +21,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatIconModule,
     MatCardModule,
     MatTableModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
@@ -33,7 +35,6 @@ export class ProductDetailsComponent implements OnInit {
   activeCategoryId: any;
    products: Product[] = [];
     moreItem: boolean = false;
-    loading: boolean = true; // Show loader initially
     visibleCards = 4;
     startIndex = 0;
     selectedImageUrl: string | null = null;
@@ -59,8 +60,7 @@ export class ProductDetailsComponent implements OnInit {
 
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
-
-
+    
     // this.fetchSimilarProducts();
     // setTimeout(() => {
     //   console.log("Products after fetching:", this.products);
@@ -93,6 +93,7 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   getProductDetailsById(productsId: number) {
+    this.isLoading = true;
     console.log(productsId);
     this.productService.getProductById(productsId).subscribe((result) => {
       if (result) {
@@ -106,6 +107,7 @@ export class ProductDetailsComponent implements OnInit {
           this.productService.getSimilarProducts(this.product.productId).subscribe(
             (data) => {
               this.products = data;
+              this.isLoading = false;
             },
             (error) => {
               console.error('Error fetching products', error);
