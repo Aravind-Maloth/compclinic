@@ -213,36 +213,28 @@
       font-size: 15px;
     }
   }
-  .phone-wrapper {
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    overflow: hidden;
-    background-color: #f0f6ff;
-    height: 44px;
+
+  .phone-container {
     display: flex;
+    gap: 0; /* no gap between select and input */
+    padding-left: 0.5rem;  /* Reduced left spacing */
+    padding-right: 1rem;   /* Increased right spacing */
   }
- 
-  .phone-wrapper select {
-    border: none;
-    background-color: #fff;
-    padding: 0 10px;
-    font-size: 0.95rem;
-    height: 100%;
-    border-right: 1px solid #ccc;
-    width: 110px;
-    outline: none;
+  
+  .country-select {
+    min-width: 180px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+    padding-right: 2rem;  /* Slightly more space for dropdown arrow */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
- 
-  .phone-wrapper input {
-    border: none;
-    padding: 0 10px;
-    font-size: 1rem;
-    flex: 1;
-    height: 100%;
-    background-color: transparent;
-    outline: none;
+  
+  .phone-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    padding-left: 0.5rem;  /* Optional: adjust input padding */
   }
- 
-  .phone-wrapper input:focus {
-    background-color: #eaf4ff;
-  }
+  

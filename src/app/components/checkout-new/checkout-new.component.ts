@@ -22,7 +22,9 @@ declare var paypal: any;
   styleUrl: './checkout-new.component.css'
 })
 export class CheckoutNewComponent implements OnInit {
+  paypalEnabled: boolean = false;
   address: string = '';
+  phoneError: string = '';
   countryCode: string = '+91';
   firstName = '';
   email = '';
@@ -135,15 +137,35 @@ export class CheckoutNewComponent implements OnInit {
      return parseFloat(totalPrice.toFixed(2));
   }
 
-  formatPhoneNumber(): void {
-    // Remove any non-digit characters
-    let formattedPhone = this.phone.replace(/\D/g, '');
-
-    // Check if the phone number is already in the E.164 format
-    if (formattedPhone.length === 10) {
-      // Prefix with +91 for India (or change the country code based on your use case)
-      this.phone = `+91${formattedPhone}`;
+  validatePhone() {
+    console.log("validatePhone");
+    if (!this.phone) {
+      this.phoneError = 'Phone number is required.';
+      this.paypalEnabled = false;
+      return;
+    }
+ 
+    const cleanPhone = this.phone.replace(/\D/g, '');  // Remove everything except digits
+    console.log("countrycode:"+this.countryCode);
+    if (this.countryCode === '+91') {
+      if (/^[6-9]\d{9}$/.test(cleanPhone)) {
+        this.phoneError = '';
+        this.paypalEnabled = true;   // Correct Indian number
+      } else {
+        this.phoneError = 'Enter a valid 10-digit Indian mobile number starting with 6-9.';
+        this.paypalEnabled = false;
+      }
+    } else if (this.countryCode === '+1') {
+      if (/^[2-9]\d{2}[2-9]\d{6}$/.test(cleanPhone)) {
+        this.phoneError = '';
+        this.paypalEnabled = true;   // Correct US number
+      } else {
+        this.phoneError = 'Enter a valid 10-digit US phone number.';
+        this.paypalEnabled = false;
+      }
+    } else {
+      this.phoneError = 'Invalid country code selected.';
+      this.paypalEnabled = false;
     }
   }
-
 }
