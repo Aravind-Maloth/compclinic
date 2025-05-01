@@ -47,7 +47,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['order', 'product', 'payment', 'quantity','paymentDate', 'status', 'actions'];
   dataSource = new MatTableDataSource<any>();
   editRow: any = null;
-  statusOptions: string[] = ['NEW', 'PENDING', 'DELIVERED','ALL'];
+  statusOptions: string[] = ['NEW', 'PENDING', 'CANCELLED','DELIVERED','ALL'];
   reportType: string = '';
   isDropdownOpen: boolean = false;
   editStatusValue: string = '';
@@ -55,7 +55,11 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   selectedStatus: string = '';
   searchQuery: string = '';
   originalOrders: any[] = [];
-
+  fromDate: string = '';
+  toDate: string = '';
+  dateError: string = '';
+  reportAll: string = 'all';
+  filteredOrders: any;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
@@ -70,19 +74,23 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit(): void {
+    this.selectedStatus='';
+    this.fromDate = '';
+    this.toDate = '';
     this.route.queryParams.subscribe(params => {
       const typeFromParams = params['type'];
 
     if (typeFromParams) {
       this.authService.setReportType(typeFromParams);
     }
-      console.log("aa:"+this.authService.getReportType)
-      this.authService.reportType.subscribe(type => {
-        console.log('New Report Type:', type);
-        this.loadOrders(type); // pass updated type
-      });
+
+    const reportType = typeFromParams || localStorage.getItem('reportType');
+
+    if (reportType) {
+      
+      this.loadOrders(reportType);
+    }
     });
-     console.log("RR:"+this.reportType);
     this.router.events
     .pipe(filter(event => event instanceof NavigationStart))
     .subscribe(() => {
@@ -98,15 +106,21 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   }
 
   loadOrders(reportType: string) {
+    this.searchQuery = '';
+    this.fromDate = '';
+    this.toDate = '';
+    this.dateError = '';
     this.loading = true;
     this.reportType = reportType;
     console.log("loadOrders..."+reportType);
 
-    if (reportType === 'ALL') {
-      this.service.getAllOrders('').subscribe(  // Pass empty string or null to get all
+    if (reportType === 'All') {
+      this.service.getAllOrderReports().subscribe(  
         (data) => {
+          this.selectedStatus = 'ALL';
           this.loading = false;
           this.originalOrders = data;
+          this.filteredOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
@@ -119,6 +133,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         (data) => {
           this.loading = false;
           this.originalOrders = data;
+          this.filteredOrders = data;
           this.dataSource.data = data;
         },
         (error) => {
@@ -129,23 +144,13 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
   }
 
-  filterByStatus() {
-    const allData = this.dataSource.data; // assuming all data is already loaded
-
-    if (this.selectedStatus) {
-      this.dataSource.data = allData.filter(order => order.orderStatus === this.selectedStatus);
-    } else {
-      this.loadOrders('ALL'); // reload full data if cleared
-    }
-  }
-
   enableEdit(element: any) {
     this.editRow = {
       orderId: element.orderId,
       paymentRecordId: element.paymentRecordId,
       orderStatus: element.orderStatus
     };
-    this.editStatusValue = element.orderStatus; // bind this to dropdown
+    this.editStatusValue = element.orderStatus;
   }
 
 
@@ -165,7 +170,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             panelClass: ['snackbar-warning']
           });
 
-          const reportType = this.authService.getReportType();
+          const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '' ;
             this.loadOrders(reportType);
             this.loading= false;
 
@@ -190,24 +195,84 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   }
 
   applyFilter(event: Event) {
-    const query = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.searchQuery = query;
-    console.log("!:"+this.searchQuery);
-    console.log("OO:"+this.originalOrders);
-   
-    if (!query) {
-      // Reset to original list if search is empty
-      this.dataSource.data = this.originalOrders;
+    this.searchQuery = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.applyFilterWithQuery();
+  }  
+
+  applyFilterWithQuery(): void {
+    if (!this.filteredOrders) return;
+  
+    if (!this.searchQuery) {
+      this.dataSource.data = this.filteredOrders;
     } else {
-      // Filter from original list (not from already filtered data)
-      this.dataSource.data = this.originalOrders.filter((order: any) => {
-        return order.orderId.toString().toLowerCase().includes(query);
-      });
+      this.dataSource.data = this.filteredOrders.filter((order: any) =>
+        order.orderId.toString().toLowerCase().includes(this.searchQuery)
+      );
     }
- 
+  
     if (this.paginator) {
       this.paginator.firstPage();
     }
-  }  
+  }
+  applyFilters(): void {
+    this.dateError = '';
+    
+    const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
+    if(reportType ==='All' && this.selectedStatus !=='ALL'){
+   
+      if ((this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
+        this.dateError = 'Please select both From Date and To Date.';
+        return;
+      }
+      
+    } else {
+    if ((!this.fromDate && !this.toDate) || (this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
+      this.dateError = 'Please select both From Date and To Date.';
+      return;
+    }
+  }
+  
+  if (this.fromDate && this.toDate) {
+      const from = new Date(this.fromDate);
+      const to = new Date(this.toDate);
+
+      if (from > to) {
+        this.dateError = 'From Date cannot be after To Date.';
+        return;
+      }
+    }
+  
+  
+  this.filterDataByDateRange(); 
+  }
+
+  filterDataByDateRange(): void {
+    const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
+    if(reportType !=='All'){
+      this.selectedStatus = reportType;
+    } 
+    const formattedFromDate = this.fromDate ? this.fromDate + 'T00:00:00' : '';
+    const formattedToDate = this.toDate ? this.toDate + 'T23:59:59' : '';
+    this.service.getOrdersByDateAndStatus(this.selectedStatus,formattedFromDate,formattedToDate).subscribe(
+      (data)=>{
+        this.filteredOrders = data;
+        this.dataSource.data = data;
+        this.applyFilterWithQuery();
+      },
+      (error)=>{
+        console.log("error:"+error);
+      }
+    )
+  }
+
+  clearFilters(): void{
+    this.searchQuery = '';
+    this.fromDate = '';
+    this.toDate = '';
+    this.dateError = '';
+    const reportType = this.authService.getReportType() !=='' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
+    this.loadOrders(reportType);
+  }
+
 }
 
