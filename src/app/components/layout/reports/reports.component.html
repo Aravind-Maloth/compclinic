@@ -15,19 +15,26 @@
       </div>
     </div>
 
-    <input
+    <div class="date-filter">
+      <label for="fromDate">From Date</label>
+      <input
   type="date"
   id="fromDate"
   name="fromDate"
   [(ngModel)]="fromDate"
 />
+    </div>
+    
+    <div class="date-filter">
+      <label for="toDate">To Date</label>
+      <input
+      type="date"
+      id="toDate"
+      name="toDate"
+      [(ngModel)]="toDate"
+    />
+    </div>
 
-<input
-  type="date"
-  id="toDate"
-  name="toDate"
-  [(ngModel)]="toDate"
-/>
 
     <div *ngIf="reportType?.toLowerCase() === 'all'" class="status-filter">
       <select
