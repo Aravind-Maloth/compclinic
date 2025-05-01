@@ -97,6 +97,10 @@ export class ProductService {
     return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports/status/${status.toUpperCase()}`);
   }
 
+  getAllOrderReports(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports`);
+  }
+
   updateOrderStatus(orderId: string, status: string,adminId:number): Observable<any> {
     console.log("updateOrderStatus.");
     const url = `${this.apiUrl}/api/payment-records/status/${orderId}?status=${status}&adminId=${adminId}`;
@@ -132,5 +136,9 @@ export class ProductService {
 
   updateTax(taxId: number,taxInfo:any): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/api/configs/${taxId}`, taxInfo);
+  }
+
+  getOrdersByDateAndStatus(status: string, fromDate: string, toDate: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports/status-date-range?status=${status}&start=${fromDate}&end=${toDate}`);
   }
 }

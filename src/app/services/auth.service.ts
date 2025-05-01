@@ -26,6 +26,7 @@ export class AuthService {
   }
 
   setReportType(value: string) {
+    localStorage.setItem('reportType', value);
     this.reportTypeSubject.next(value);
   }
 
