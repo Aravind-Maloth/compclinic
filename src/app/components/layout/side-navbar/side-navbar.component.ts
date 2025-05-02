@@ -2,9 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule, UrlSegment } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-side-navbar',
@@ -24,11 +25,24 @@ export class SideNavbarComponent implements OnInit {
   isReportsOpen = false;
   isMobile = false;
   sidebarOpened = true;
+  activeReportType: string = '';
 
-  constructor(private _eref: ElementRef) {}
+  constructor(
+    private _eref: ElementRef,
+    private route: ActivatedRoute,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.checkScreenSize();
+
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        const currentUrlTree = this.router.parseUrl(this.router.url);
+        const queryType = currentUrlTree.queryParams['type'];
+        this.activeReportType = queryType?.toUpperCase() || '';
+      });
   }
 
   @HostListener('window:resize', [])
@@ -38,25 +52,56 @@ export class SideNavbarComponent implements OnInit {
 
   checkScreenSize(): void {
     this.isMobile = window.innerWidth <= 834;
-    this.sidebarOpened = !this.isMobile; // Close sidebar on mobile by default
+    this.sidebarOpened = !this.isMobile;
   }
 
   toggleSidebar(): void {
     this.sidebarOpened = !this.sidebarOpened;
   }
 
-  toggleReportsDropdown(): void {
+  toggleReportsDropdown(event: MouseEvent): void {
+    event.stopPropagation();
     this.isReportsOpen = !this.isReportsOpen;
   }
+  
+closeReportsDropdown(): void {
+  this.isReportsOpen = false;
+}
 
-  closeReportsDropdown(): void {
-    this.isReportsOpen = false;
-  }
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event): void {
     if (!this._eref.nativeElement.contains(event.target)) {
       this.isReportsOpen = false;
+    }
+  }
+
+  selectReportType(type: string): void {
+    this.activeReportType = type;
+    this.closeReportsDropdown();
+  }
+  
+
+  isReportActive(type: string): boolean {
+    return this.activeReportType === type.toUpperCase();
+  }
+
+  isAnyReportActive(): boolean {
+    return ['NEW', 'PENDING', 'DELIVERED', 'ALL'].includes(this.activeReportType);
+  }
+
+  getReportLabel(type: string): string {
+    switch (type?.toUpperCase()) {
+      case 'NEW':
+        return 'New Orders';
+      case 'PENDING':
+        return 'Pending Orders';
+      case 'DELIVERED':
+        return 'Delivered Orders';
+      case 'ALL':
+        return 'All Orders';
+      default:
+        return 'Reports';
     }
   }
 }
