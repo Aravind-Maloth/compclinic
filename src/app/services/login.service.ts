@@ -11,7 +11,7 @@ export class LoginService {
   constructor(private http: HttpClient) {}
 
   login(credentials: { email: string; password: string }): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/api/admins` , credentials);
+    return this.http.post<any>(`${this.apiUrl}/api/admins/login` , credentials);
   }
 
   changePassword(currentPassword: string, newPassword: string, createdBy: number): Observable<{ message: string }> {
@@ -19,9 +19,6 @@ export class LoginService {
     return this.http.post<{ message: string }>(`${this.apiUrl}/api/admins/changePassword`, body);
   }
 
-  logout() {
-    localStorage.removeItem('adminToken'); // Remove token from local storage
-  }
 
   isAuthenticated(): boolean {
     return !!localStorage.getItem('adminToken'); // Check if token exists
