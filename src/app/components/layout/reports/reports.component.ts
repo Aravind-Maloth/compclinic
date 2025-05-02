@@ -206,8 +206,9 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       this.dataSource.data = this.filteredOrders;
     } else {
       this.dataSource.data = this.filteredOrders.filter((order: any) =>
-        order.orderId.toString().toLowerCase().includes(this.searchQuery)
-      );
+      order.orderId.toString().toLowerCase().includes(this.searchQuery) ||
+      order.firstName.toString().toLowerCase().includes(this.searchQuery) 
+    );
     }
   
     if (this.paginator) {
@@ -218,14 +219,30 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.dateError = '';
     
     const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
+
     if(reportType ==='All' && this.selectedStatus !=='ALL'){
    
+      if(this.selectedStatus === ''){
+        this.dateError = 'Please Select Status';
+        return;
+      }
       if ((this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
         this.dateError = 'Please select both From Date and To Date.';
         return;
       }
       
-    } else {
+    } else if(reportType ==='All' && this.selectedStatus ==='ALL'){
+      console.log("else if.......s")
+    if ((this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
+      this.dateError = 'Please select both From Date and To Date.';
+      return;
+    }
+    if(!this.fromDate && !this.toDate){
+    this.dataSource.data  = this.originalOrders;
+    return;
+    }
+  }
+  else {
     if ((!this.fromDate && !this.toDate) || (this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
       this.dateError = 'Please select both From Date and To Date.';
       return;
