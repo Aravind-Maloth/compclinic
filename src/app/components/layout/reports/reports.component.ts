@@ -114,7 +114,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.reportType = reportType;
     console.log("loadOrders..."+reportType);
 
-    if (reportType === 'All') {
+    if (reportType === 'ALL') {
       this.service.getAllOrderReports().subscribe(  
         (data) => {
           this.selectedStatus = 'ALL';
