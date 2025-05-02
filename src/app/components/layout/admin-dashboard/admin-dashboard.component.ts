@@ -1,12 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SideNavbarComponent } from '../side-navbar/side-navbar.component';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { TopNavbarComponent } from '../top-navbar/top-navbar.component';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
+  standalone: true,
   selector: 'app-admin-dashboard',
   imports: [
     CommonModule,

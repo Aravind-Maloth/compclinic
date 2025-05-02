@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AuthService } from '../../services/auth.service';
 import { StorageService } from '../../services/StorageService.service';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
   selector: 'app-admin-login',
@@ -51,11 +52,27 @@ export class AdminLoginComponent {
     if (this.loginForm.valid) {
       this.loginService.login(this.loginForm.value).subscribe(
         (response) => {
+          const token = response.token;
+          localStorage.setItem('adminToken', token);
           localStorage.setItem('adminId', response.adminId);
           localStorage.setItem('adminName', response.name);
-          this.router.navigate(['/admin']);
-          console.log('Login Success:', response.name);
-          this.authService.setUserName(response.name);
+  
+          try {
+            const decoded: any = jwtDecode(token);
+            const role = decoded.role;
+  
+            if (role === 'ROLE_ADMIN') {
+              this.authService.setUserName(response.name);
+              this.router.navigate(['/admin']);
+              console.log('Login Success:', response.name);
+            } else {
+              this.errorMessage = 'Access denied. Admins only.';
+              localStorage.clear(); // Clear saved data
+            }
+          } catch (error) {
+            this.errorMessage = 'Invalid token.';
+            localStorage.clear(); // Clear on decode failure
+          }
         },
         (error) => {
           this.errorMessage = 'Invalid credentials. Please try again.';

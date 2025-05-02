@@ -96,8 +96,7 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
     this.router.navigate(['/admin/change-password']);
   }
 
-  logout() {
-    localStorage.removeItem('username');
-    this.router.navigate(['/login']);
-  }
+logout(): void {
+  this.authService.logout(); //  centralized logout
+}
 }
