@@ -35,9 +35,7 @@ export class TopNavbarComponent {
     this.router.navigate(['/admin/change-password']);
   }
 
-  logout() {
-    // Clear localStorage if necessary
-    localStorage.removeItem('username');
-    this.router.navigate(['/login']);
-  }
+logout(): void {
+  this.authService.logout(); //  centralized logout
+}
 }

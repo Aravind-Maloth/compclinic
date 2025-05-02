@@ -6,7 +6,7 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HomeComponent } from './components/home/home.component';
 import { AboutusComponent } from './components/aboutus/aboutus.component';
 import { ServicesComponent } from './components/services/services.component';
@@ -37,6 +37,8 @@ import { CheckoutNewComponent } from './components/checkout-new/checkout-new.com
 import { ReportsComponent } from './components/layout/reports/reports.component';
 import { SimilarProductsComponent } from './components/admin/similar-products/similar-products.component';
 import { TaxComponent } from './components/tax/tax.component';
+import { authInterceptor } from './interceptors/auth.interceptor';
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -57,7 +59,7 @@ const routes: Routes = [
     { path: 'success', component: SuccessComponent },
     { path: 'checkout-new', component:CheckoutNewComponent},
   {
-    path: 'admin',
+    path: 'admin',canActivate: [authGuard],
     component: AdminDashboardComponent,
     children: [
 
@@ -85,11 +87,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withHashLocation()),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
-    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule),
-    provideRouter(routes)
+    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule)
 
   ],
 };
