@@ -42,11 +42,10 @@
         [(ngModel)]="selectedStatus"
         
       >
-        <option value="">Filter by Status</option>
+        <option value="">Select Status</option>
         <option
           *ngFor="let status of statusOptions"
           [value]="status"
-          [disabled]="status === 'ALL'"
         >
           {{ status }}
         </option>
