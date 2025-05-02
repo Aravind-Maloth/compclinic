@@ -477,6 +477,7 @@ export class ProductFormComponent implements OnInit {
 
     this.loading = true;
     this.errorMessage = '';
+    const adminId = parseInt(localStorage.getItem('adminId') ?? '0');
     const product: Product = {
       productId: 0,
       productName: this.productForm.value.productName,
@@ -486,7 +487,7 @@ export class ProductFormComponent implements OnInit {
       stock: this.productForm.value.stock,
       subcategoryId: this.productForm.value.subcategoryId,
       categoryId: this.productForm.value.categoryId,
-      adminId: 1,
+      adminId: adminId,
       updateProductStatus: 0,
       productImage: this.selectedFile?.name ? this.selectedFile.name : '',
       imageName: this.selectedFile?.name ? this.selectedFile.name : '',
