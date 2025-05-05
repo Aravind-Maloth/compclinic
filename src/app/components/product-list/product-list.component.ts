@@ -166,7 +166,7 @@ isMobileView = false;
   getSubCategoriesByCategory(catId:number){
     this.loading = true;
     console.log("getSubCategoriesByCategory:"+catId)
-  this.subcategoryService.getActiveSubCategories(catId).subscribe((result) => {
+  this.subcategoryService.getUserActiveSubCategories(catId).subscribe((result) => {
     if (result && result.length > 0) {
       console.log("records are there..")
       this.subcategories = result.map(subcategory => ({
@@ -185,7 +185,7 @@ isMobileView = false;
   getAllProductsByCategory(catId: number) {
 console.log("getAllProductsByCategory...")
 this.loading = true;
-    this.productService.getProductsByCategoryId(catId).subscribe((result) => {
+    this.productService.getUserProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
         this.filteredProducts = [...this.products];
@@ -351,7 +351,7 @@ this.loading = true;
   filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
     console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
 
-    this.productService.getProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
+    this.productService.getUserProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
       if(result && result.length > 0){
         this.loading=false;
         console.log("if because products are there..");

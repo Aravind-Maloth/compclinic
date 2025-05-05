@@ -18,6 +18,7 @@ export interface Product {
   updateProductStatus: number;
   productImage:string;
   imageName:string;
+  reorderLevel: number;
 }
 @Injectable({
   providedIn: 'root'
@@ -140,5 +141,28 @@ export class ProductService {
 
   getOrdersByDateAndStatus(status: string, fromDate: string, toDate: string): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports/status-date-range?status=${status}&start=${fromDate}&end=${toDate}`);
+  }
+
+  /* User Services*/
+
+  getUserProductsByCategoryId(categoryid:number):Observable<Product[]>{
+    return this.http.get<Product[]>(`${this.apiUrl}/api/users/getProductsByCategory/${categoryid}`);
+  }
+
+  getUserProductById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/api/users/product/${id}`);
+  }
+
+  getUserSimilarProducts(productId: number ): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/api/users/similarProduct/${productId}`);
+  }
+
+  getUserTaxInfo(): Observable<any> {
+    const name = 'Tax';
+    return this.http.get<any>(`${this.apiUrl}/api/users/tax/${name}`);
+  }
+
+  getUserProductsByFilters(minPrice: number, maxPrice: number, brands: number[],brandSearch:string): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.apiUrl}/api/users/bySubcategoryAndPrice?subcategoryIds=${brands}&minPrice=${minPrice}&maxPrice=${maxPrice}&productName=${brandSearch}`);
   }
 }
