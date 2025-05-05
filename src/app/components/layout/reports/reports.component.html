@@ -1,62 +1,87 @@
 <div *ngIf="loading" class="loader-overlay">
   <mat-spinner></mat-spinner>
 </div>
-    <div class="filter-section">
-      <div class="search-section">
-        <div class="search-container">
-          <div class="search-bar">
-            <input type="text" [(ngModel)]="searchQuery"
-            (input)="applyFilter($event)" placeholder="Search..." />
-            <mat-icon class="search-icon">search</mat-icon>
-          </div>
-        </div>
-
-        <div class="date-filter">
-          <label for="fromDate">From Date</label>
-          <input type="date" id="fromDate" name="fromDate">
-        </div>
-
-        <div class="date-filter">
-          <label for="toDate">To Date</label>
-          <input type="date" id="toDate" name="toDate">
-        </div>
-
-        <div *ngIf="reportType?.toLowerCase() === 'all'" class="status-filter">
-          <!-- <label for="statusSelect">Filter by Status</label> -->
-          <select id="statusSelect" [(ngModel)]="selectedStatus" (change)="filterByStatus()">
-            <option value="">Filter by Status</option>
-            <option *ngFor="let status of statusOptions" [value]="status" [disabled]="status === 'ALL'">
-              {{ status }}
-            </option>
-          </select>
-        </div>
-
-
-          <div class="">
-                 <!-- Filter Button -->
-           <button  color="primary" class="filter-button">
-            Apply Filters
-          </button>
-
-          </div>
-
+<div class="filter-section">
+  <div class="search-section">
+    <div class="search-container">
+      <div class="search-bar">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="applyFilter($event)"
+          placeholder="Search..."
+        />
+        <mat-icon class="search-icon">search</mat-icon>
       </div>
-
-
     </div>
+
+    <div class="date-filter">
+      <label for="fromDate">From Date</label>
+      <input
+  type="date"
+  id="fromDate"
+  name="fromDate"
+  [(ngModel)]="fromDate"
+/>
+    </div>
+    
+    <div class="date-filter">
+      <label for="toDate">To Date</label>
+      <input
+      type="date"
+      id="toDate"
+      name="toDate"
+      [(ngModel)]="toDate"
+    />
+    </div>
+
+
+    <div *ngIf="reportType?.toLowerCase() === 'all'" class="status-filter">
+      <select
+        id="statusSelect"
+        [(ngModel)]="selectedStatus"
+        
+      >
+        <option value="">Select Status</option>
+        <option
+          *ngFor="let status of statusOptions"
+          [value]="status"
+        >
+          {{ status }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <button color="primary" class="filter-button" (click)="applyFilters()">
+        Apply Filters
+      </button>
+      <button color="primary" class="filter-button" (click)="clearFilters()">
+        Clear Filters
+      </button>
+     
+      <div
+        *ngIf="dateError"
+        class="text-danger mt-2"
+        style="font-size: 0.85rem;"
+      >
+        {{ dateError }}
+      </div>
+    </div>
+  </div>
+</div>
+
 <hr style="color: #A0A0A0; border:1px solid;width: 100%;">
 
 
 <div class="table-container">
   <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 custom-table">
 
-    <!-- Order Column -->
     <ng-container matColumnDef="order">
       <th mat-header-cell *matHeaderCellDef >Order ID</th>
       <td mat-cell *matCellDef="let element">{{ element.orderId }}</td>
     </ng-container>
 
-    <!-- Product Column -->
     <ng-container matColumnDef="product">
       <th mat-header-cell *matHeaderCellDef >Customer Name</th>
       <td mat-cell *matCellDef="let element">{{ element.firstName }}</td>
@@ -120,7 +145,7 @@
         <mat-icon>edit</mat-icon>
       </button>
       <button mat-icon-button color="primary" (click)="openProductDetails(element.orderId)" title="View More">
-        <mat-icon>info</mat-icon> <!-- Changed from 'visibility' to 'info' -->
+        <mat-icon>info</mat-icon>
       </button>
     </ng-container>
 
