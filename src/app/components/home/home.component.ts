@@ -61,6 +61,7 @@ export class HomeComponent implements OnInit {
   expandedCategories: { [categoryId: number]: boolean } = {};
   categoryProductMap: { category: Category, products: Product[] }[] = [];
   taxValue:any;
+  quantityMap: { [productId: number]: number } = {};
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
@@ -72,6 +73,21 @@ export class HomeComponent implements OnInit {
 
   
   ngOnInit(): void {
+    const storedProductIds = this.storageService.get('productids');
+    if (storedProductIds) {
+      const productIds: number[] = JSON.parse(storedProductIds);
+      if (productIds.length > 0) {
+        productIds.forEach((id) => {
+          console.log("productId:"+id);
+          this.productService.getProductById(id).subscribe((result) => {
+            if (result) {
+              console.log("quantity Map Value..."+this.quantityMap[id]);
+              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;        
+      }
+    })
+    })
+  }
+}
     this.viewportScroller.scrollToPosition([0, 0]);
     this.getAllProductDetails();
     this.getAllCategories();
@@ -295,31 +311,46 @@ setActiveCategory(categoryId: number) {
   }
 
 
-  addToCart(productId: number) {
+  addToCart(stock: number, productId: number) {
     console.log("Adding to cart:", productId);
-
+  
+    const currentQty = this.quantityMap[productId] || 0;
+  
+    if (currentQty >= stock) {
+      console.log("Quantity limit reached.");
+      this.snackBar.open('Cannot add quantity to cart because it exceeds the stock count.', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
+      return; // ⛔ Prevent adding to cart
+    }
+  
     // Get existing product IDs from storage
     let storedProductIds = this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-
-    // Add the product if not already present (optional: avoid duplicates)
+  
+    // ✅ Increment quantity safely
+    this.quantityMap[productId] = currentQty + 1;
+  
+    // Add product ID to storage list (optional: prevent duplicate IDs if needed)
     productIds.push(productId);
-
+  
     // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
-
-    // ✅ Update the cart count immediately
+  
+    // Update cart count
     this.storageService.updateCartCount();
-
+  
     // Show snackBar with "View Cart" action
-    const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
       duration: 5000,
       horizontalPosition: 'center',
       verticalPosition: 'top',
       panelClass: ['snackbar-success']
     });
-
-    // Handle "View Cart" click
+  
     snackBarRef.onAction().subscribe(() => {
       this.router.navigate(['cartlist']);
     });
