@@ -141,7 +141,7 @@ export class NavbarComponent {
   }
 
   loadCategories() {
-    this.service.getAllActiveCategories().subscribe(
+    this.service.getUserActiveCategories().subscribe(
       (data) => {
         this.categories = data;
       },
