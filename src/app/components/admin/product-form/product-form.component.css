@@ -395,3 +395,20 @@ button[color=warn] {
   border: 1px solid #6c757d !important; 
   border-radius: 6px;
 }
+
+.stock-links {
+  margin: 10px 0;
+}
+
+.stock-links a {
+  cursor: pointer;
+  text-decoration: underline;
+  margin-right: 10px;
+}
+
+.adjust-stock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}

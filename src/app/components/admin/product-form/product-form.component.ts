@@ -86,6 +86,10 @@ export class ProductFormComponent implements OnInit {
   cleanEditorContentLength: number = 0;
   charExceeded: boolean = false;
   charLimitError: string = '';
+  showAddStock = false;
+  showRemoveStock = false;
+  adjustQuantity: number = 0;
+
   private charLimitErrorTimer: any = null;
   parsedKeyValuePairs: { key: string, value: string }[] = [];
 
@@ -122,7 +126,7 @@ export class ProductFormComponent implements OnInit {
         ],
       ],
       stock: [
-        data?.stock || '',
+        { value: data?.stock || '', disabled: !!data },
         [
           Validators.required,
           Validators.pattern(/^\d+$/),
@@ -367,10 +371,12 @@ export class ProductFormComponent implements OnInit {
   saveProduct() {
     this.imageErrorMessage = "";
     this.errorMessage = "";
-
+    const rawValues = this.productForm.getRawValue();
+    this.productForm.value.stock = rawValues.stock;
     const productName = this.productForm.value.productName.trim();
     const description = this.productForm.value.description.trim();
     const shortDescription = this.productForm.value.shortDescription.trim();
+    const stock = this.productForm.value.stock;
 
     if (this.productForm.value.subcategoryId === null) {
       this.errorMessage = 'Select Product Brand';
@@ -471,6 +477,7 @@ export class ProductFormComponent implements OnInit {
 
     this.loading = true;
     this.errorMessage = '';
+    const adminId = parseInt(localStorage.getItem('adminId') ?? '0');
     const product: Product = {
       productId: 0,
       productName: this.productForm.value.productName,
@@ -480,7 +487,7 @@ export class ProductFormComponent implements OnInit {
       stock: this.productForm.value.stock,
       subcategoryId: this.productForm.value.subcategoryId,
       categoryId: this.productForm.value.categoryId,
-      adminId: 1,
+      adminId: adminId,
       updateProductStatus: 0,
       productImage: this.selectedFile?.name ? this.selectedFile.name : '',
       imageName: this.selectedFile?.name ? this.selectedFile.name : '',
@@ -690,4 +697,37 @@ export class ProductFormComponent implements OnInit {
       });
     }
   };
+
+  toggleAddStock() {
+    this.showAddStock = !this.showAddStock;
+    this.showRemoveStock = false;
+    this.adjustQuantity = 0;
+  }
+  
+  toggleRemoveStock() {
+    this.showRemoveStock = !this.showRemoveStock;
+    this.showAddStock = false;
+    this.adjustQuantity = 0;
+  }
+  
+  adjustStock(action: 'add' | 'remove') {
+    let currentStock = parseInt(this.productForm.get('stock')?.value || '0', 10);
+    let qty = this.adjustQuantity;
+  
+    console.log("qty:"+qty)
+        console.log("currentStock:"+currentStock)
+    if (isNaN(qty) || qty <= 0) return;
+  
+    if (action === 'add') {
+      currentStock += qty;
+    } else {
+      currentStock = Math.max(currentStock - qty, 0); // prevent negative stock
+    }
+  
+    this.productForm.patchValue({ stock: currentStock });
+  
+    this.adjustQuantity = 0;
+    this.showAddStock = false;
+    this.showRemoveStock = false;
+  }
 }
