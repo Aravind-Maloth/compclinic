@@ -97,6 +97,45 @@
       </mat-error>
     </mat-form-field>
 
+    <div *ngIf = "data">
+      <div class="stock-links">
+        <a  (click)="toggleAddStock()">Add Stock</a> |
+        <a  (click)="toggleRemoveStock()">Remove Stock</a>
+      </div>
+  
+      <div *ngIf="showAddStock" class="adjust-stock">
+        <mat-form-field appearance="outline">
+          <mat-label>Add Quantity</mat-label>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="adjustQuantity"
+            [ngModelOptions]="{standalone: true}"
+            min="1"
+          />
+        </mat-form-field>
+        <button
+          type="button"
+          mat-stroked-button
+          color="primary"
+          (click)="adjustStock('add')"
+          
+        >
+          Add
+        </button>
+      </div>
+      
+  
+  <!-- Remove Stock Section -->
+  <div *ngIf="showRemoveStock" class="adjust-stock">
+    <mat-form-field appearance="outline">
+      <mat-label>Remove Quantity</mat-label>
+      <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}" min="1" />
+    </mat-form-field>
+    <button type="button" mat-stroked-button color="warn" (click)="adjustStock('remove')">Remove</button>
+  </div>
+  </div>
+  
     <mat-form-field appearance="outline">
       <mat-label>Stock</mat-label>
       <input
@@ -119,44 +158,7 @@
       </mat-error>
     </mat-form-field>
 
-     <div *ngIf = "data">
-    <div class="stock-links">
-      <a  (click)="toggleAddStock()">Add Stock</a> |
-      <a  (click)="toggleRemoveStock()">Remove Stock</a>
-    </div>
-
-    <div *ngIf="showAddStock" class="adjust-stock">
-      <mat-form-field appearance="outline">
-        <mat-label>Add Quantity</mat-label>
-        <input
-          matInput
-          type="number"
-          [(ngModel)]="adjustQuantity"
-          [ngModelOptions]="{standalone: true}"
-          min="1"
-        />
-      </mat-form-field>
-      <button
-        type="button"
-        mat-stroked-button
-        color="primary"
-        (click)="adjustStock('add')"
-        
-      >
-        Add
-      </button>
-    </div>
-    
-
-<!-- Remove Stock Section -->
-<div *ngIf="showRemoveStock" class="adjust-stock">
-  <mat-form-field appearance="outline">
-    <mat-label>Remove Quantity</mat-label>
-    <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}" min="1" />
-  </mat-form-field>
-  <button type="button" mat-stroked-button color="warn" (click)="adjustStock('remove')">Remove</button>
-</div>
-</div>
+     
 
 <mat-form-field appearance="outline">
   <mat-label>ReOrder Level</mat-label>

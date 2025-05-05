@@ -26,11 +26,13 @@ export class WishlistComponent implements OnInit {
   products: Product[] = [];
   loading: boolean = true;
   product: any;
+  taxValue:any;
 
   ngOnInit() {
     this.loading = true;
     this.loadWishlist();
     this.updateWishlist();
+    this.fetchTaxRate();
     window.addEventListener('storage', () => this.loadWishlist());
   }
 
@@ -49,7 +51,7 @@ export class WishlistComponent implements OnInit {
       } else {
         let loaded = 0;
         wishlist.forEach((productId) => {
-          this.productService.getProductById(productId).subscribe((result) => {
+          this.productService.getUserProductById(productId).subscribe((result) => {
             if (result) {
               this.products.push(result);
             } else {
@@ -78,7 +80,7 @@ export class WishlistComponent implements OnInit {
 
 
   loadProductById(prodId: number) {
-    this.productService.getProductById(prodId).subscribe((result) => {
+    this.productService.getUserProductById(prodId).subscribe((result) => {
       if (result) {
         this.products.push(result);
       }
@@ -216,13 +218,13 @@ export class WishlistComponent implements OnInit {
   // }
 
   goToCheckout(productId: number): void {
-    this.productService.getProductById(productId).subscribe((result) => {
+    this.productService.getUserProductById(productId).subscribe((result) => {
       
       this.product = result;  
      
-      const taxRate = 0.06625;
+      const taxRate = this.taxValue/100;
       const taxValue = this.product.price * taxRate;
-      const totalPriceValue =this.product.price * (1.06625);
+      const totalPriceValue =this.product.price * (1 + taxRate);
       
       const cartItem = {
         name: this.product.productName,
@@ -247,5 +249,18 @@ export class WishlistComponent implements OnInit {
         queryParams: { productId: productid }
       });
     }
+  }
+
+  fetchTaxRate() {
+    this.productService.getUserTaxInfo().subscribe(
+      (data) => {
+        const taxData = data?.[0]; // Get the first object from the array
+          this.taxValue = taxData.value;
+        }
+      ,
+      (err) => {
+        console.log('error:', err);
+      }
+    );
   }
 }

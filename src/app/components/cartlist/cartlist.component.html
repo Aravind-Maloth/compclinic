@@ -40,7 +40,10 @@
                 <input type="checkbox"/>
               </td> -->
               <td class="cart-details-cont">
-                <img [src]="getImageSrc(product)" alt="{{ product.productName }}" (error)="setDefaultImage($event)" />
+                <img [src]="getImageSrc(product)"
+                alt="{{ product.productName }}"
+                (error)="setDefaultImage($event)"
+                (click)="goToProductDetails(product.productId)" />
                 <div class="product-details">
                   <p>{{product.productName }}</p>
                   <p class="description" [innerHTML]="product.shortDescription"></p>
