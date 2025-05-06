@@ -572,8 +572,6 @@ export class ProductFormComponent implements OnInit {
             horizontalPosition: 'center',
             verticalPosition: 'top',
             panelClass: ['snackbar-success']
-          }).afterDismissed().subscribe(() => {
-            window.location.reload();
           });
           this.dialogRef.close(true);
         },
@@ -592,8 +590,6 @@ export class ProductFormComponent implements OnInit {
               horizontalPosition: 'center',
               verticalPosition: 'top',
               panelClass: ['snackbar-success']
-            }).afterDismissed().subscribe(() => {
-              window.location.reload();
             });
             this.dialogRef.close(true);
           }

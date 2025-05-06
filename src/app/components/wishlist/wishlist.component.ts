@@ -129,7 +129,7 @@ export class WishlistComponent implements OnInit {
 
     // Save the updated array back to local storage
     this.storageService.set('productids', JSON.stringify(productIds));
-    location.reload(); // Immediately reload the page
+   // location.reload(); // Immediately reload the page
 
       // Show snackBar with "View Cart" action
   const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
