@@ -58,7 +58,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   fromDate: string = '';
   toDate: string = '';
   dateError: string = '';
-  reportAll: string = 'all';
+  reportAll: string = 'ALL';
   filteredOrders: any;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -231,7 +231,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         return;
       }
       
-    } else if(reportType ==='All' && this.selectedStatus ==='ALL'){
+    } else if(reportType ==='ALL' && this.selectedStatus ==='ALL'){
       console.log("else if.......s")
     if ((this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
       this.dateError = 'Please select both From Date and To Date.';
@@ -265,7 +265,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
 
   filterDataByDateRange(): void {
     const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
-    if(reportType !=='All'){
+    if(reportType !=='ALL'){
       this.selectedStatus = reportType;
     } 
     const formattedFromDate = this.fromDate ? this.fromDate + 'T00:00:00' : '';

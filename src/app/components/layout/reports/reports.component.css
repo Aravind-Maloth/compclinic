@@ -10,11 +10,13 @@
 }
 
 
-.search-section{
+.search-section {
   display: flex;
   flex-wrap: wrap;
-  gap:30px;
-  margin-top: 50px;
+  gap: 15px;
+  margin-top: 30px;
+  align-items: center;
+  justify-content: start;
 }
 .search-container {
   display: flex;
@@ -23,16 +25,15 @@
 }
 
 .search-bar {
-  min-width: 312px;
-  width: 100%;
+  min-width: 350px;
+  max-width: 350px;
   height: 45px;
-  border: 1px solid #000; /* Border color */
-  border-radius: 15px; /* Fully rounded corners */
+  border: 1px solid #000;
+  border-radius: 15px;
   display: flex;
   align-items: center;
   padding: 0 10px;
   background-color: white;
-  position: relative;
 }
 
 input {
@@ -184,21 +185,31 @@ input {
   display: flex;
     justify-content: space-between;
 }
-.date-filter{
-  border:1px solid #000;
-  height: 45px;
-  border-radius: 15px; /* Fully rounded corners */
-  padding: 0 10px;
+.date-filter {
+  width: 180px;
+  height: auto;
+  border: 1px solid #000;
+  border-radius: 15px;
+  padding: 5px 10px;
   background-color: white;
-  position: relative;
-
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.date-filter input {
+  width: 100%;
+  border: none;
+  font-size: 14px;
+  padding: 6px 0;
+  background: transparent;
 }
 .filter-button {
- background-color: #000;
- color: white;
- padding: 11px 25px;
- border-radius: 15px;
- font-size: 14px;
+  height: 45px;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-size: 14px;
+  background-color: #000;
+  color: white;
 }
 
 input{
@@ -207,16 +218,41 @@ input{
 }
 .status-filter label {
   margin-right: 8px;
+  width: 500px;
   font-weight: bold;
 }
 
 .status-filter select {
-  padding: 12px 13px;
+  padding: 10px 12px;
+  width: 180px;
   border-radius: 15px;
   border: 1px solid #000;
   font-size: 14px;
 }
 
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
+.button-group .filter-button {
+  height: 45px;
+  padding: 10px 15px;
+  font-size: 14px;
+  border-radius: 15px;
+}
 
+.button-group-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 250px;
+}
 
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  padding-left: 2px;
+}
