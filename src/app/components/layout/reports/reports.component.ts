@@ -220,7 +220,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     
     const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
 
-    if(reportType ==='All' && this.selectedStatus !=='ALL'){
+    if(reportType ==='ALL' && this.selectedStatus !=='ALL'){
    
       if(this.selectedStatus === ''){
         this.dateError = 'Please Select Status';
