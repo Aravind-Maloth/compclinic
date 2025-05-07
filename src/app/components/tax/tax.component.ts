@@ -103,6 +103,7 @@ export class TaxComponent {
     const taxRateValue = this.taxForm.get('taxRate')?.value;
 
     if (this.taxForm.invalid) {
+      this.loading =false;
       this.snackBar.open('Enter a valid tax rate between 0 and 100 with up to 4 decimal places.', 'Close', {
         horizontalPosition: 'center',
         verticalPosition: 'top',
@@ -114,6 +115,7 @@ export class TaxComponent {
     const newTaxRate = parseFloat(taxRateValue);
 
     if (isNaN(newTaxRate) || newTaxRate < 0 || newTaxRate >= 100) {
+      this.loading =false;
       this.snackBar.open('Tax rate must be a positive number less than 100.', 'Close', {
         horizontalPosition: 'center',
         verticalPosition: 'top',
@@ -124,6 +126,7 @@ export class TaxComponent {
 
     const decimalPart = taxRateValue.toString().split('.')[1];
     if (decimalPart && decimalPart.length > 4) {
+      this.loading =false;
       this.snackBar.open('Tax rate can have a maximum of 4 decimal places.', 'Close', {
         horizontalPosition: 'center',
         verticalPosition: 'top',

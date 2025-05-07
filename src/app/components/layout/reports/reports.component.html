@@ -143,7 +143,7 @@
       <button mat-icon-button *ngIf="element.orderStatus !== 'DELIVERED'" (click)="enableEdit(element)" title="Edit Status">
         <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button color="primary" (click)="openOrderHistory(element.orderId)" title="View More">
+      <button mat-icon-button color="primary" (click)="openOrderHistory(element.paymentRecordId)" title="View More">
         <mat-icon>info</mat-icon>
       </button>
     </ng-container>

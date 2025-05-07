@@ -116,11 +116,15 @@ export class CheckoutNewComponent implements OnInit {
             }
           },
           error: (error) => {
-            // alert('Something went wrong while creating the PayPal order.');
-            this.snackBar.open('Please fill in all the required fields.Something went wrong while creating the PayPal order.', 'Dismiss', {
+            const errorMessage = error.error?.message+'Click ok to redirect to home page' || 'Something went wrong while creating the PayPal order.';
+            this.snackBar.open(errorMessage, 'Dismiss', {
               horizontalPosition: 'center',
               verticalPosition: 'top',
             });
+     
+            if (error.error?.redirectUrl) {
+              window.location.href = error.error.redirectUrl;
+            }
           }
         });
     } else {
