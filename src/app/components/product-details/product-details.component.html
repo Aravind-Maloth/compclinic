@@ -45,7 +45,7 @@
                     </mat-icon>
                  </div>
 
-                <div class="actions"  *ngIf="product">
+                <div class="product-buttons"  *ngIf="product">
 
                   <button class="add-to-cart" (click)="addToCart(product.stock, product.productId)" [disabled]="product.stock <= 0">Add to Cart 🛒</button>
                   <button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy now →</button>

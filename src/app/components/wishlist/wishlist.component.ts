@@ -27,6 +27,7 @@ export class WishlistComponent implements OnInit {
   loading: boolean = true;
   product: any;
   quantityMap: { [productId: number]: number } = {};
+  taxValue:any;
 
   ngOnInit() {
 
@@ -49,6 +50,7 @@ export class WishlistComponent implements OnInit {
     this.loading = true;
     this.loadWishlist();
     this.updateWishlist();
+    this.fetchTaxRate();
     window.addEventListener('storage', () => this.loadWishlist());
   }
 
@@ -67,7 +69,7 @@ export class WishlistComponent implements OnInit {
       } else {
         let loaded = 0;
         wishlist.forEach((productId) => {
-          this.productService.getProductById(productId).subscribe((result) => {
+          this.productService.getUserProductById(productId).subscribe((result) => {
             if (result) {
               this.products.push(result);
             } else {
@@ -96,7 +98,7 @@ export class WishlistComponent implements OnInit {
 
 
   loadProductById(prodId: number) {
-    this.productService.getProductById(prodId).subscribe((result) => {
+    this.productService.getUserProductById(prodId).subscribe((result) => {
       if (result) {
         this.products.push(result);
       }
@@ -159,21 +161,20 @@ export class WishlistComponent implements OnInit {
   
     // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
-  
-    // Update cart count
-    this.storageService.updateCartCount();
-  
-    // Show snackBar with "View Cart" action
-    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
-      duration: 5000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-      panelClass: ['snackbar-success']
-    });
-  
-    snackBarRef.onAction().subscribe(() => {
-      this.router.navigate(['cartlist']);
-    });
+    location.reload(); // Immediately reload the page
+
+      // Show snackBar with "View Cart" action
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+
+  // Handle "View Cart" click
+  snackBarRef.onAction().subscribe(() => {
+    this.router.navigate(['cartlist']);
+  });
   }
 
   isHovered = false;
@@ -249,13 +250,13 @@ export class WishlistComponent implements OnInit {
   // }
 
   goToCheckout(productId: number): void {
-    this.productService.getProductById(productId).subscribe((result) => {
+    this.productService.getUserProductById(productId).subscribe((result) => {
       
       this.product = result;  
      
-      const taxRate = 0.06625;
+      const taxRate = this.taxValue/100;
       const taxValue = this.product.price * taxRate;
-      const totalPriceValue =this.product.price * (1.06625);
+      const totalPriceValue =this.product.price * (1 + taxRate);
       
       const cartItem = {
         name: this.product.productName,
@@ -280,5 +281,18 @@ export class WishlistComponent implements OnInit {
         queryParams: { productId: productid }
       });
     }
+  }
+
+  fetchTaxRate() {
+    this.productService.getUserTaxInfo().subscribe(
+      (data) => {
+        const taxData = data?.[0]; // Get the first object from the array
+          this.taxValue = taxData.value;
+        }
+      ,
+      (err) => {
+        console.log('error:', err);
+      }
+    );
   }
 }

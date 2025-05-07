@@ -1111,5 +1111,18 @@ line-height: 54px;
   .category-heading-row h2{
     border: none;
   }
+}
 
+.product-buttons button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+ 
+.product-buttons .cart-button[disabled] {
+  background-color: #cccccc !important;
+}
+ 
+.product-buttons .buy-now[disabled] {
+  background-color: #cccccc !important;
 }

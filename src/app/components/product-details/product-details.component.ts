@@ -111,7 +111,7 @@ export class ProductDetailsComponent implements OnInit {
   getProductDetailsById(productsId: number) {
     this.isLoading = true;
     console.log(productsId);
-    this.productService.getProductById(productsId).subscribe((result) => {
+    this.productService.getUserProductById(productsId).subscribe((result) => {
       if (result) {
         this.product = result;
         console.log(result);
@@ -120,7 +120,7 @@ export class ProductDetailsComponent implements OnInit {
       }
 
       if (this.product?.productId) {
-          this.productService.getSimilarProducts(this.product.productId).subscribe(
+          this.productService.getUserSimilarProducts(this.product.productId).subscribe(
             (data) => {
               this.products = data;
               this.isLoading = false;

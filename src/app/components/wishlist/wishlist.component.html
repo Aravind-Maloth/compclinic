@@ -45,7 +45,7 @@
       <p [innerHTML]="product.shortDescription"></p>
       <h4 class="price">${{ product.price }}</h4>
     </div>
-    <!-- Buttons -->
+    
     <div class="product-buttons">
       <button mat-button class="buy-now" (click)="goToCheckout(product.productId)">Buy now</button>
       <button mat-icon-button class="cart-button" (click)="addToCart(product.stock,product.productId)" [disabled]="product.stock <= 0">

@@ -48,7 +48,7 @@ export class CartlistComponent implements OnInit {
       if (productIds.length > 0) {
         let loadedCount = 0;
         productIds.forEach((id) => {
-          this.productService.getProductById(id).subscribe((result) => {
+          this.productService.getUserProductById(id).subscribe((result) => {
             if (result) {
               let existingProduct = this.products.find(p => p.productId === id);
               if (!existingProduct) {
@@ -208,7 +208,7 @@ export class CartlistComponent implements OnInit {
   }
 
   fetchTaxRate() {
-    this.productService.getTaxInfo().subscribe(
+    this.productService.getUserTaxInfo().subscribe(
       (data) => {
         console.log("Data:", data);
         const taxData = data?.[0]; // Get the first object from the array        
@@ -218,5 +218,13 @@ export class CartlistComponent implements OnInit {
         console.log('error:', err);
       }
     );
+  }
+
+  goToProductDetails(productid:number){
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
+    }
   }
 }

@@ -27,7 +27,7 @@ export class FooterComponent {
   }
 
   loadCategories() {
-    this.service.getAllActiveCategories().subscribe(
+    this.service.getUserActiveCategories().subscribe(
       (data) => {
         console.log("response")
         this.categories = data.slice(0,5);

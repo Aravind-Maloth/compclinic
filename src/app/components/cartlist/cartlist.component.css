@@ -496,3 +496,17 @@ color: #9D9D9D;
       gap: 5px;
   }
 } */
+
+.product-buttons button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+ 
+.product-buttons .cart-button[disabled] {
+  background-color: #cccccc !important;
+}
+ 
+.product-buttons .buy-now[disabled] {
+  background-color: #cccccc !important;
+}
