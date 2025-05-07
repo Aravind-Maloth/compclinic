@@ -99,7 +99,7 @@ closeReportsDropdown(): void {
       case 'DELIVERED':
         return 'Delivered Orders';
       case 'ALL':
-        return 'All Orders';
+        return 'All Reports';
       default:
         return 'Reports';
     }
