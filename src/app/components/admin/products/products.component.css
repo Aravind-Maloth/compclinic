@@ -211,8 +211,13 @@
   button{
     width: 48%;
   }
-
-
 }
 
-
+.low-stock {
+  color: red;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: help; /* Optional: cursor hint */
+}

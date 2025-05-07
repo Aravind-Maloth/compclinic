@@ -17,6 +17,7 @@ import { MatSort } from '@angular/material/sort';
 import { StorageService } from '../../../services/StorageService.service';
 import { MatOptionModule } from '@angular/material/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-products',
@@ -34,7 +35,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
         MatSlideToggleModule,
         MatPaginatorModule,
         MatOptionModule,
-        MatProgressSpinnerModule
+        MatProgressSpinnerModule,
+        MatTooltipModule
   ],
   templateUrl: './products.component.html',
   styleUrl: './products.component.css'
