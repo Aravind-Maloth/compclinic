@@ -51,7 +51,7 @@ export class SessionService {
 
   private refreshAccessToken() {
     this.http.post<{ accessToken: string }>(
-      'http://localhost:8080/api/admins/refresh-token',
+      'http://34.233.136.131:8080/api/admins/refresh-token',
       {},
       { withCredentials: true }
     ).subscribe({
