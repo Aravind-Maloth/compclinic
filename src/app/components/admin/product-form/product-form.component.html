@@ -97,6 +97,45 @@
       </mat-error>
     </mat-form-field>
 
+    <div *ngIf = "data">
+      <div class="stock-links">
+        <label class="custom-file-label" (click)="toggleRemoveStock()" style="margin-right: 10px;" >Add Stock</label>
+        <label class="custom-file-label" (click)="toggleRemoveStock()" >Remove Stock</label>
+      </div>
+  
+      <div *ngIf="showAddStock" class="adjust-stock">
+        <mat-form-field appearance="outline">
+          <mat-label>Add Quantity</mat-label>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="adjustQuantity"
+            [ngModelOptions]="{standalone: true}"
+            min="1"
+          />
+        </mat-form-field>
+        <button
+          type="button"
+          mat-stroked-button
+          color="primary"
+          (click)="adjustStock('add')"
+          
+        >
+          Add
+        </button>
+      </div>
+      
+  
+  <!-- Remove Stock Section -->
+  <div *ngIf="showRemoveStock" class="adjust-stock">
+    <mat-form-field appearance="outline">
+      <mat-label>Remove Quantity</mat-label>
+      <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}" min="1" />
+    </mat-form-field>
+    <button type="button" mat-stroked-button color="warn" (click)="adjustStock('remove')">Remove</button>
+  </div>
+  </div>
+  
     <mat-form-field appearance="outline">
       <mat-label>Stock</mat-label>
       <input
@@ -118,6 +157,30 @@
         Stock should be greater than 0
       </mat-error>
     </mat-form-field>
+
+     
+
+<mat-form-field appearance="outline">
+  <mat-label>ReOrder Level</mat-label>
+  <input
+    matInput
+    type="text"
+    inputmode="numeric"
+    formControlName="reorderLevel"
+    (keypress)="restrictStockInput($event)"
+    (input)="sanitizeInput('reorderLevel')"
+    required
+  />
+  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('required')">
+    Reorder level is required
+  </mat-error>
+  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('pattern')">
+    Reorder level must be a whole number
+  </mat-error>
+  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('min')">
+    Reorder level should be greater than 0
+  </mat-error>
+</mat-form-field>
 
     <p style="color: red;">{{ imageErrorMessage }}</p>
 

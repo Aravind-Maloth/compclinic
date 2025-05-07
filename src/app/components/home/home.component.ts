@@ -73,8 +73,8 @@ export class HomeComponent implements OnInit {
   
   ngOnInit(): void {
     this.viewportScroller.scrollToPosition([0, 0]);
-    this.getAllProductDetails();
-    this.getAllCategories();
+   // this.getAllProductDetails();
+    //this.getAllCategories();
     this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
     this.fetchCategoriesAndProducts();
@@ -83,10 +83,10 @@ export class HomeComponent implements OnInit {
 
   fetchCategoriesAndProducts() {
     this.isLoading = true;
-    this.categoryService.getActiveCategories().subscribe((categories) => {
+    this.categoryService.getUserActiveCategories().subscribe((categories) => {
       if (categories) {
         const requests = categories.map(category =>
-          this.productService.getProductsByCategoryId(category.categoryId!).toPromise().then(products => ({
+          this.productService.getUserProductsByCategoryId(category.categoryId!).toPromise().then(products => ({
             category,
             products: products || []
           }))
@@ -382,7 +382,7 @@ scrollToCategory(categoryId?: number): void {
 }
 
 goToCheckout(productId: number): void {
-  this.productService.getProductById(productId).subscribe((result) => {
+  this.productService.getUserProductById(productId).subscribe((result) => {
     
     this.product = result;  
    
@@ -408,7 +408,7 @@ goToCheckout(productId: number): void {
 }
 
  fetchTaxRate() {
-    this.productService.getTaxInfo().subscribe(
+    this.productService.getUserTaxInfo().subscribe(
       (data) => {
         const taxData = data?.[0]; // Get the first object from the array
           this.taxValue = taxData.value;

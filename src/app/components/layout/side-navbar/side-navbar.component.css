@@ -1,42 +1,39 @@
 .sidenav-container {
-    display: flex;
-font-weight: 400;
-font-size: 16px;
-
-  }
-
-  .side-navbar {
-    width: 223px;
-    height: 100vh;
-    background-color: black;
-    color: white;
-    padding: 10px;
-    position: fixed; /* Keeps it fixed */
-    top: 50px;
-    left: 0;
-    bottom: 10; /* Add this to restrict height */
-  overflow: hidden; /* Hide overflow at sidenav level */
   display: flex;
-  flex-direction: column;
-    scrollbar-width: thin;
-  }
-
-
-.admin-sidebar-navitems{
-  display: flex;
+  font-weight: 400;
+  font-size: 16px;
 }
 
+.side-navbar {
+  width: 223px;
+  height: 100vh;
+  background-color: black;
+  color: white;
+  padding: 10px;
+  position: fixed;
+  top: 50px;
+  left: 0;
+  bottom: 10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+}
+
+.admin-sidebar-navitems {
+  display: flex;
+}
 
 .nav-list {
   height: 89vh;
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Adds spacing between nav items */
-  overflow-y: auto; /* Make only this part scrollable */
-  padding-right: 8px; /* Optional: spacing for scrollbar */
-  max-height: calc(100vh - 50px); /* Adjust this if top offset changes */
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 8px;
+  max-height: calc(100vh - 50px);
 }
-/* Optional: scrollbar style for webkit */
+
 .nav-list::-webkit-scrollbar {
   width: 6px;
 }
@@ -45,19 +42,21 @@ font-size: 16px;
   background-color: rgba(255, 255, 255, 0.3);
   border-radius: 4px;
 }
-.admin-sidenav{
-  display: flex;
-  gap:15px;
-}
-.nav-list a {
 
+.admin-sidenav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-list a {
   text-decoration: none;
-  color:white;
+  color: white;
   padding: 10px 15px;
   border-radius: 4px;
   transition: background 0.3s ease;
 }
-.nav-list a span{
+
+.nav-list a span {
   color: white;
   font-family: Roboto;
   font-weight: 500;
@@ -68,126 +67,126 @@ font-size: 16px;
   background: #FDB941;
   color: #000000;
 }
+
 .nav-list a:hover .nav-icon {
   color: black !important;
 }
+
 .nav-icon {
-  font-size: 24px; /* Adjust icon size */
-
-  color: white; /* Custom color */
+  font-size: 24px;
+  color: white;
 }
-
-
 
 .active-link {
-  background: #FDB941; /* Highlight active link */
-   border-radius: 7px;
+  background: #FDB941;
+  border-radius: 7px;
   font-weight: bold;
-  /* border-left: 4px solid #3f51b5; */
-
-
-  .active-link {
-    background-color: #000000;
-  }
-  .nav-icon{
-    color: black !important;
-
-  }
 }
 
-/* Dropdown Wrapper */
-.dropdown {
-  cursor: pointer;
-}
-
-/* Toggler Appearance */
-.dropdown-toggle {
-  display: flex;
-  align-items: center;
-  padding: 10px 15px;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-.dropdown-toggle:hover {
-  background-color: #FDB941;
-}
-
-.dropdown-toggle:hover .nav-icon,
-.dropdown-toggle:hover .dropdown-arrow {
+.active-link .nav-icon {
   color: black !important;
-  background: transparent;
 }
 
-/* Wrapper dropdown */
+/* Dropdown Styles */
 .custom-dropdown {
   position: relative;
   cursor: pointer;
 }
 
-/* Toggle button style */
 .custom-dropdown-toggle {
   display: flex;
   align-items: center;
   padding: 9px 17px;
   font-weight: 500;
   font-size: 16px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
 }
-.custom-dropdown-toggle span{
+
+.custom-dropdown-toggle span {
   padding-left: 16px;
 }
-/* Dropdown container */
+
+.custom-dropdown-toggle:hover,
+.custom-dropdown-toggle.active-link {
+  background: #FDB941;
+}
+
+.custom-dropdown-toggle:hover .nav-icon,
+.custom-dropdown-toggle:hover .dropdown-arrow,
+.custom-dropdown-toggle.active-link .nav-icon,
+.custom-dropdown-toggle.active-link .dropdown-arrow {
+  color: black !important;
+}
+
 .custom-dropdown-menu {
   position: absolute;
   top: 100%;
   left: 0;
   min-width: 180px;
-  color: black;
-  background-color: white;
+  background-color: black;
+  border: 1px solid #FDB941;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   z-index: 10;
   margin-top: 8px;
-  padding: 0 6px;
+  padding: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
-/* Links inside the dropdown */
 .custom-dropdown-menu a {
-  color: black !important;  /* Force black color */
+  color: white !important;
   text-decoration: none;
-  padding:15px 49px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 10px 20px;
+  transition: background-color 0.3s ease;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
 }
-/* Ensure spans inside a are styled */
+
 .custom-dropdown-menu a span {
-  color: black !important;
+  color: white !important;
   font-size: 15px;
   font-weight: 500;
-}
-/* Hover styles */
-.custom-dropdown-menu a:hover span {
-  color: #FDB941;
+  display: block;
 }
 
 .custom-dropdown-menu a:hover {
-  background-color: #f5f5f5;
+  background-color: #FDB941 !important;
 }
 
-/* Active link */
+.custom-dropdown-menu a:hover span {
+  color: black !important;
+}
+
+.custom-dropdown-menu a.custom-active-link {
+  background-color: #FDB941 !important;
+  margin: 0;
+}
+
 .custom-dropdown-menu a.custom-active-link span {
-  color: #FDB941;
+  color: black !important;
   font-weight: 600;
 }
-custom-active-link{
-  color: #FDB941;
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+  font-size: 25px;
+  margin-left: 20px;
 }
+
+.dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
 .sidenav-toggle-button {
   position: fixed;
   top: 59px;
   left: 12px;
-  z-index: 1001; /* Make sure it's above the sidenav */
+  z-index: 1001;
   background-color: #FDB941;
   color: black;
   border: none;
@@ -203,30 +202,16 @@ custom-active-link{
   background-color: #e6a500;
   transform: scale(1.05);
 }
-/* Dropdown arrow */
-.dropdown-arrow {
-  transition: transform 0.3s ease;
-  font-size: 25px;
-  margin-left: 20px;
+
+@media (max-width: 834px) {
+  .sidenav-toggle-button {
+    top: 4px;
+    left: 4px;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .sidenav-toggle-button:hover {
+    background-color: transparent;
+    transform: scale(1.05);
+  }
 }
-
-/* Rotate the arrow when open */
-.dropdown-arrow.rotate {
-  transform: rotate(180deg);
-}
-
-@media (max-width:834px){
-    .sidenav-toggle-button{
-      top:4px;
-      left:4px;
-      background-color: transparent;
-      box-shadow: none;
-    }
-    .sidenav-toggle-button:hover {
-      background-color:transparent;
-      transform: scale(1.05);
-    }
-}
-
-
-

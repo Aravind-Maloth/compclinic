@@ -21,6 +21,20 @@
   color: black;
 }
 
+.module-title-wrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 240px; /* push module title right, after the 220px logo area */
+}
+
+.module-title {
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+}
+
+
 /* Search Bar Container */
 .search-container {
   position: relative;
@@ -145,4 +159,5 @@
     font-size: 21px;
     padding-left: 60px;
 }
+
 }

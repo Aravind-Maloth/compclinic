@@ -52,22 +52,22 @@
       </select>
     </div>
 
-    <div>
-      <button color="primary" class="filter-button" (click)="applyFilters()">
+    <div class="button-group-wrapper">
+    <div class="button-group">
+      <button color="primary" class="filter-button" (click)="applyFilters()" style="margin-right: 10px;">
         Apply Filters
       </button>
       <button color="primary" class="filter-button" (click)="clearFilters()">
         Clear Filters
       </button>
-     
-      <div
+    </div>
+    <div
         *ngIf="dateError"
-        class="text-danger mt-2"
-        style="font-size: 0.85rem;"
+        class="error-message"
       >
         {{ dateError }}
       </div>
-    </div>
+  </div>
   </div>
 </div>
 
