@@ -1,12 +1,15 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { SessionService } from './session.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor(private router: Router) {}
+  private apiUrl = 'http://34.233.136.131:8080/api/admins';
+  constructor(private router: Router,private http: HttpClient,private sessionService: SessionService) {}
   private userNameSubject = new BehaviorSubject<string | null>(null);
   private reportTypeSubject = new BehaviorSubject<string>(''); 
   userName$ = this.userNameSubject.asObservable();
@@ -36,12 +39,27 @@ export class AuthService {
     return this.reportTypeSubject.value;
   }
 
-logout(): void {
-  localStorage.removeItem('adminToken');
-  localStorage.removeItem('adminName');
-  localStorage.removeItem('adminId');
-  localStorage.removeItem('username');
-  sessionStorage.clear();
-  this.router.navigate(['/login']);
-}
+  logout(): void {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminName');
+    localStorage.removeItem('adminId');
+    localStorage.removeItem('username');
+    sessionStorage.clear();
+    
+
+    // 2. Stop idle watcher
+    this.sessionService.stopWatching();
+    
+    this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).subscribe({
+      next: () => {
+        console.log(' Backend logout successful. Cookie cleared.');
+        this.router.navigate(['/login']); //  move inside here
+      },
+      error: (err: HttpErrorResponse) => {
+        console.warn(' Backend logout failed.', err.message);
+        this.router.navigate(['/login']); // still redirect on failure
+      }
+    });
+  }
+  
 }
