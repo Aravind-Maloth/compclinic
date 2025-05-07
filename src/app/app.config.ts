@@ -39,7 +39,7 @@ import { SimilarProductsComponent } from './components/admin/similar-products/si
 import { TaxComponent } from './components/tax/tax.component';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { authGuard } from './guards/auth.guard';
-
+import { NgIdleKeepaliveModule } from '@ng-idle/keepalive';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'product-list', component: ProductListComponent },
@@ -90,7 +90,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
-    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule)
+    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule),importProvidersFrom(NgIdleKeepaliveModule.forRoot())
 
   ],
 };
