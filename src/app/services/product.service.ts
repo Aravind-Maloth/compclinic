@@ -143,6 +143,10 @@ export class ProductService {
     return this.http.get<any>(`${this.apiUrl}/api/payment-records/reports/status-date-range?status=${status}&start=${fromDate}&end=${toDate}`);
   }
 
+  getOrderHistoryById(orderId:number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/status-history/${orderId}`);
+  }
+
   /* User Services*/
 
   getUserProductsByCategoryId(categoryid:number):Observable<Product[]>{

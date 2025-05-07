@@ -1,0 +1,40 @@
+<div *ngIf="loading" class="loader-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
+  
+  <h2 mat-dialog-title class="title">Order History</h2>
+  
+  <mat-dialog-content class="dialog-content">
+  
+    <table mat-table [dataSource]="orderHistoryInfo" class="mat-elevation-z8 full-width-table">
+  
+      <ng-container matColumnDef="orderId">
+        <th mat-header-cell *matHeaderCellDef>OrderId</th>
+        <td mat-cell *matCellDef="let element">
+          {{element.orderId}}
+        </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Order Status</th>
+        <td mat-cell *matCellDef="let element">{{ element.updatedStatus }}</td>
+      </ng-container>
+  
+  
+      <!-- Price Column -->
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Updated On</th>
+        <td mat-cell *matCellDef="let element">{{ element.updatedAt | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
+      </ng-container>
+  
+      <!-- Render table rows -->
+      <tr mat-header-row *matHeaderRowDef="productColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: productColumns;"></tr>
+    </table>
+  
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Close</button>
+  </mat-dialog-actions>
+  

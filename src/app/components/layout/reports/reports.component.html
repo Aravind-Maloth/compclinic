@@ -52,18 +52,17 @@
       </select>
     </div>
 
-    <div class="button-group-wrapper">
-    <div class="button-group">
-      <button color="primary" class="filter-button" (click)="applyFilters()" style="margin-right: 10px;">
+    <div>
+      <button color="primary" class="filter-button" (click)="applyFilters()">
         Apply Filters
       </button>
       <button color="primary" class="filter-button" (click)="clearFilters()">
         Clear Filters
       </button>
-    </div>
     <div
         *ngIf="dateError"
-        class="error-message"
+        class="text-danger mt-2"
+        style="font-size: 0.85rem;"
       >
         {{ dateError }}
       </div>
@@ -144,7 +143,7 @@
       <button mat-icon-button *ngIf="element.orderStatus !== 'DELIVERED'" (click)="enableEdit(element)" title="Edit Status">
         <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button color="primary" (click)="openProductDetails(element.orderId)" title="View More">
+      <button mat-icon-button color="primary" (click)="openOrderHistory(element.orderId)" title="View More">
         <mat-icon>info</mat-icon>
       </button>
     </ng-container>
