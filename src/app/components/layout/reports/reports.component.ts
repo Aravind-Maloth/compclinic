@@ -20,6 +20,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../../../services/auth.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { OrderhistoryComponent } from '../orderhistory/orderhistory.component';
 @Component({
   selector: 'app-reports',
   standalone: true,
@@ -238,7 +239,9 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       return;
     }
     if(!this.fromDate && !this.toDate){
+      this.loading = true;
     this.dataSource.data  = this.originalOrders;
+    this.loading = false;
     return;
     }
   }
@@ -264,6 +267,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   }
 
   filterDataByDateRange(): void {
+    this.loading = true;
     const reportType = this.authService.getReportType() != '' ? this.authService.getReportType() : localStorage.getItem('reportType') ?? '';
     if(reportType !=='ALL'){
       this.selectedStatus = reportType;
@@ -275,8 +279,10 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         this.filteredOrders = data;
         this.dataSource.data = data;
         this.applyFilterWithQuery();
+        this.loading = false;
       },
       (error)=>{
+        this.loading = false;
         console.log("error:"+error);
       }
     )
@@ -291,5 +297,12 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.loadOrders(reportType);
   }
 
+  openOrderHistory(element: any): void {
+    this.dialog.open(OrderhistoryComponent, {
+      width: '750px',
+      height: '360px',
+      data: element
+    });
+  }
 }
 
