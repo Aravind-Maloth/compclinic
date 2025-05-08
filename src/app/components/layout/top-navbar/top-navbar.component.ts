@@ -62,6 +62,8 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
         return 'New Orders';
       case 'pending':
         return 'Pending Reports';
+      case 'cancelled':
+          return 'Cancelled Orders';
       case 'delivered':
         return 'Delivered Reports';
       case 'all':
