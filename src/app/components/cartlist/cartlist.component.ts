@@ -7,8 +7,6 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSnackBar } from '@angular/material/snack-bar';
-
 
 
 @Component({
@@ -35,7 +33,7 @@ export class CartlistComponent implements OnInit {
     private productService: ProductService,
     // private router: Router,
     public router: Router,
-    private snackBar: MatSnackBar,
+
     private storageService: StorageService
   ) {}
 
@@ -79,35 +77,27 @@ export class CartlistComponent implements OnInit {
     this.fetchTaxRate();
   }
 
-  productIncrement(stock: number, productId: number) {
-    
+  productIncrement(stock:number, productId: number) {
+
     if (this.quantityMap[productId] === stock) {
-      
-      this.snackBar.open('Cannot add quantity to cart because it exceeds the stock count.', 'Dismiss', {
-        duration: 4000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-        panelClass: ['snackbar-warning']
-      });
-      return; 
+      alert("Cannot add quantity to cart because it exceeds the stock count.");
+      return;
     }
-  
-   
     let storedProductIds = this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-  
+
     productIds.push(productId);
+
     this.storageService.set('productids', JSON.stringify(productIds));
+
     this.storageService.updateCartCount();
-  
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
     this.type = 'add';
-  
+
     this.calculateTotalPrice(this.type);
-  
-   
+    this.storageService.updateCartCount();
   }
-  
+
   calculateTotalPrice(type:String) {
     console.log("type:"+this.type);
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);

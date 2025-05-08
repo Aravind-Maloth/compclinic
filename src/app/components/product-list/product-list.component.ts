@@ -82,7 +82,7 @@ export class ProductListComponent implements OnInit {
   highestValue: any;
   productId:any;
   product: any;
-  quantityMap: { [productId: number]: number } = {};
+
 
   showSections: { [key: string]: boolean } = {
     price: true,
@@ -107,22 +107,6 @@ isMobileView = false;
 
   ngOnInit(): void {
     console.log('ProductListComponent');
-    
-    const storedProductIds = this.storageService.get('productids');
-    if (storedProductIds) {
-      const productIds: number[] = JSON.parse(storedProductIds);
-      if (productIds.length > 0) {
-        productIds.forEach((id) => {
-          console.log("productId:"+id);
-          this.productService.getProductById(id).subscribe((result) => {
-            if (result) {
-              console.log("quantity Map Value..."+this.quantityMap[id]);
-              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;        
-      }
-    })
-    })
-  }
-}
     const selectedProductName = this.storageService.get('productName');
     if (selectedProductName) {
       console.log(selectedProductName);
@@ -450,30 +434,16 @@ applyFilter(event: Event) {
   }
 }
 
-addToCart(stock : number, productId : number) {
+addToCart(productId: number) {
   console.log("Adding to cart:", productId);
-  console.log("stock:", stock);
-  console.log("qMAP:", this.quantityMap[productId]);
-  if (this.quantityMap[productId] === stock) {
-    console.log("If...")
-   this.snackBar.open('Cannot add quantity to cart because it exceeds the stock count.', 'Dismiss', {
-      duration: 4000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-      panelClass: ['snackbar-warning']
-    });
-    return;
-  }
 
   let storedProductIds = this.storageService.get('productids');
   let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-  this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
 
 
   productIds.push(productId);
 
   this.storageService.set('productids', JSON.stringify(productIds));
-  
 
   this.storageService.updateCartCount();
 
