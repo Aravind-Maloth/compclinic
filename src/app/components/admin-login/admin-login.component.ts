@@ -46,6 +46,11 @@ export class AdminLoginComponent {
     });
   }
 
+  ngOnInit(){
+    this.authService.setUserName('');
+    localStorage.setItem('username','');
+  }
+
   togglePasswordVisibility() {
     this.hidePassword = !this.hidePassword;
   }
