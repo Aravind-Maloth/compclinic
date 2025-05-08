@@ -6,7 +6,7 @@
 
 
   <!-- Right Side: User Profile Icon -->
-  <div class="user-profile">
+  <div class="user-profile" *ngIf="username">
     <span (click)="$event.stopPropagation()" [matMenuTriggerFor]="userMenu">{{ username }}</span>
     <i class="fas fa-user-circle" [matMenuTriggerFor]="userMenu"></i>
   </div>
