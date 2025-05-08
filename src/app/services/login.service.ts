@@ -25,7 +25,7 @@ export class LoginService {
     );
   }
 
-  // Optional: login + setup
+ 
   loginAndInitialize(credentials: { email: string; password: string }): void {
     this.login(credentials, true).subscribe({
       next: (res) => {
@@ -44,7 +44,6 @@ export class LoginService {
     });
   }
 
-  // Refresh access token using cookie-based refresh token
   refreshAccessToken(): Observable<{ token: string }> {
     return this.http.post<{ token: string }>(
       `${this.apiUrl}/api/admins/refresh-token`,
@@ -53,7 +52,6 @@ export class LoginService {
     );
   }
 
-  // Store token
   storeTokens(token: string): void {
     localStorage.setItem('adminToken', token);
   }
@@ -71,7 +69,6 @@ export class LoginService {
     return !!this.getAccessToken();
   }
 
-  // Optional: Change password
   changePassword(currentPassword: string, newPassword: string, createdBy: number): Observable<{ message: string }> {
     const body = { currentPassword, newPassword, createdBy };
     return this.http.post<{ message: string }>(`${this.apiUrl}/api/admins/changePassword`, body);
