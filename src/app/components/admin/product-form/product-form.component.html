@@ -86,9 +86,9 @@
         (input)="sanitizeInput('price')"
         required
       />
-      <mat-error *ngIf="productForm.controls['price'].hasError('required')">
+      <!-- <mat-error *ngIf="productForm.controls['price'].hasError('required')">
         Price is required
-      </mat-error>
+      </mat-error> -->
       <mat-error *ngIf="productForm.controls['price'].hasError('pattern')">
         Price must be a valid number (up to 2 decimal places)
       </mat-error>
@@ -147,9 +147,9 @@
         (input)="sanitizeInput('stock')"
         required
       />
-      <mat-error *ngIf="productForm.controls['stock'].hasError('required')">
+      <!-- <mat-error *ngIf="productForm.controls['stock'].hasError('required')">
         Stock is required
-      </mat-error>
+      </mat-error> -->
       <mat-error *ngIf="productForm.controls['stock'].hasError('pattern')">
         Stock must be a whole number
       </mat-error>
@@ -171,9 +171,9 @@
     (input)="sanitizeInput('reorderLevel')"
     required
   />
-  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('required')">
+  <!-- <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('required')">
     Reorder level is required
-  </mat-error>
+  </mat-error> -->
   <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('pattern')">
     Reorder level must be a whole number
   </mat-error>

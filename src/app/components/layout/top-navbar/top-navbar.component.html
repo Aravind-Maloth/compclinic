@@ -1,12 +1,14 @@
 <nav class="navbar">
-    <div class="left-section">
-        <div class="logo">Comp<span style="color: orange;">clinic</span></div>
-      </div>
+  <div class="navbar-brand" >
+    <!-- <a routerLink="/" class="comp-name">  Comp<span>clinic</span></a> -->
+    <img src="assets/imges/Logo.png" alt="Compclinic Logo" class="logo-img" />
+
+  </div>
       <div class="module-title">{{ moduleName }}</div>
 
 
   <!-- Right Side: User Profile Icon -->
-  <div class="user-profile">
+  <div class="user-profile" *ngIf="username">
     <span (click)="$event.stopPropagation()" [matMenuTriggerFor]="userMenu">{{ username }}</span>
     <i class="fas fa-user-circle" [matMenuTriggerFor]="userMenu"></i>
   </div>
