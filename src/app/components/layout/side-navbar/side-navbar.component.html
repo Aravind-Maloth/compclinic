@@ -86,6 +86,15 @@
             [class.custom-active-link]="isReportActive('PENDING')">
             <span>Pending</span>
           </a>
+
+          <a 
+          mat-list-item 
+          routerLink="/admin/reports" 
+          [queryParams]="{ type: 'CANCELLED' }" 
+          (click)="selectReportType('CANCELLED')"
+          [class.custom-active-link]="isReportActive('Cancelled')">
+          <span>Cancelled</span>
+        </a>
       
           <a 
             mat-list-item 
