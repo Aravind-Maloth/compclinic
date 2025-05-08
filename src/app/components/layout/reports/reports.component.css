@@ -76,12 +76,12 @@ input {
 
 .custom-table th, .custom-table td {
 
-  text-align: start; /* Align content center */
+  text-align: center; /* Align content center */
   padding: 10px; /* Adjust padding for better spacing */
   border-bottom: none; /* Remove individual cell borders */
 }
 .custom-table td{
-  text-align: start;
+  text-align: center;
   padding-left: 15px;
 }
 /* Reduce inner row border effect */
