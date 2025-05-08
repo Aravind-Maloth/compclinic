@@ -42,7 +42,6 @@
         [(ngModel)]="selectedStatus"
         
       >
-        <option value="">Select Status</option>
         <option
           *ngFor="let status of statusOptions"
           [value]="status"
@@ -115,7 +114,7 @@
       <ng-container *ngIf="editRow?.orderId === element.orderId; else showStatus">
         <mat-form-field appearance="outline" class="status-edit-box small-edit-field">
           <mat-select [(ngModel)]="editStatusValue" (selectionChange)="save(element)">
-            <mat-option *ngFor="let option of statusOptions" [value]="option">
+            <mat-option *ngFor="let option of updateOptions" [value]="option">
               {{ option }}
             </mat-option>
           </mat-select>
