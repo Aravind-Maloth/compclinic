@@ -7,11 +7,6 @@ header {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional shadow */
 }
 
-.logo-img{
-  height: 49px;
-  width: 134px;
-  margin-top: -18px;
-}
 .navbar {
   padding: 10px 10px;
   background-color:white;

@@ -76,20 +76,29 @@ export class SessionService {
   private logoutWithSnackbar(message: string) {
     localStorage.clear();
     sessionStorage.clear();
-  
+
+    // 🔒 Block all interaction
     this.addBlockerOverlay();
-      this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
-  
-    const snackRef = this.snackBar.open(message, 'Login', {
+
+    // 📤 Notify backend logout
+    this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+
+    // 🧾 Show snackbar
+    const snackRef = this.snackBar.open(message, 'OK', {
+      duration: 10000,
       horizontalPosition: 'center',
       verticalPosition: 'top',
       panelClass: 'idle-snackbar'
     });
-  
+
     // 🚪 On dismiss or click, redirect to login
     snackRef.onAction().subscribe(() => {
       this.removeBlockerOverlay();
-      snackRef.dismiss(); // Manually dismiss
+      this.router.navigate(['/login']);
+    });
+
+    snackRef.afterDismissed().subscribe(() => {
+      this.removeBlockerOverlay();
       this.router.navigate(['/login']);
     });
   }
@@ -103,14 +112,18 @@ export class SessionService {
     blocker.style.width = '100vw';
     blocker.style.height = '100vh';
     blocker.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
-    blocker.style.zIndex = '10000';
-    blocker.style.pointerEvents = 'auto';
+    blocker.style.zIndex = '9999';
+    blocker.style.pointerEvents = 'all';
     blocker.style.cursor = 'not-allowed';
     document.body.appendChild(blocker);
   }
-  
+
   private removeBlockerOverlay() {
     const blocker = document.getElementById('ui-blocker');
-    if (blocker) document.body.removeChild(blocker);
+    if (blocker) {
+      document.body.removeChild(blocker);
+    }
   }
+  
+  
 }
