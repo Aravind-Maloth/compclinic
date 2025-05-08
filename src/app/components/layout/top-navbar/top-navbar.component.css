@@ -8,7 +8,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
+  padding: 4px 20px;
   background: linear-gradient(to right, white 220px, #FDB941 220px);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   flex-wrap: wrap;
@@ -19,6 +19,12 @@
   font-size: 24px;
   font-weight: bold;
   color: black;
+}
+
+.logo-img{
+  height: 44px;
+  width: 133px;
+  margin-top: -8px;
 }
 
 .module-title-wrapper {
