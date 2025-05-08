@@ -26,9 +26,27 @@ export class WishlistComponent implements OnInit {
   products: Product[] = [];
   loading: boolean = true;
   product: any;
+  quantityMap: { [productId: number]: number } = {};
   taxValue:any;
 
   ngOnInit() {
+
+    const storedProductIds = this.storageService.get('productids');
+    if (storedProductIds) {
+      const productIds: number[] = JSON.parse(storedProductIds);
+      if (productIds.length > 0) {
+        productIds.forEach((id) => {
+          console.log("productId:"+id);
+          this.productService.getProductById(id).subscribe((result) => {
+            if (result) {
+              console.log("quantity Map Value..."+this.quantityMap[id]);
+              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;        
+      }
+    })
+    })
+  }
+}
+
     this.loading = true;
     this.loadWishlist();
     this.updateWishlist();
@@ -115,21 +133,35 @@ export class WishlistComponent implements OnInit {
     window.dispatchEvent(new Event('storage'));
   }
 
-  addToCart(productid: number) {
-    console.log('Adding to cart: ' + productid);
-
-    // Retrieve existing cart data
-    let cartProducts = this.storageService.get('productids');
-
-    // Parse it or create a new array if null
-    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
-
-    // Add the new product to the array
-    productIds.push(productid);
-
-    // Save the updated array back to local storage
+  addToCart(stock: number, productId: number) {
+    console.log("Adding to cart:", productId);
+  
+    const currentQty = this.quantityMap[productId] || 0;
+  
+    if (currentQty >= stock) {
+      console.log("Quantity limit reached.");
+      this.snackBar.open('Cannot add quantity to cart because it exceeds the stock count.', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
+      return; // Prevent adding to cart
+    }
+  
+    // Get existing product IDs from storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+  
+    // ✅ Increment quantity safely
+    this.quantityMap[productId] = currentQty + 1;
+  
+    // Add product ID to storage list (optional: prevent duplicate IDs if needed)
+    productIds.push(productId);
+  
+    // Save back to storage
     this.storageService.set('productids', JSON.stringify(productIds));
-   // location.reload(); // Immediately reload the page
+    location.reload(); // Immediately reload the page
 
       // Show snackBar with "View Cart" action
   const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
