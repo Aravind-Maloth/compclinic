@@ -49,6 +49,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
   dataSource = new MatTableDataSource<any>();
   editRow: any = null;
   statusOptions: string[] = ['NEW', 'PENDING', 'CANCELLED','DELIVERED','ALL'];
+  updateOptions: string[] = ['NEW', 'PENDING', 'CANCELLED','DELIVERED'];
   reportType: string = '';
   isDropdownOpen: boolean = false;
   editStatusValue: string = '';
@@ -162,7 +163,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
      console.log("os:"+row.purchaseOrderId)
       this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
         next: (res) => {
-
+          this.loading=false;
           console.log('Order status updated successfully');
           this.snackBar.open('Order status updated successfully', 'Dismiss', {
             duration: 4000,
@@ -177,6 +178,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
 
         },
         error: (err) => {
+          this.loading=false;
           console.error('Error updating status:', err);
         }
       });
