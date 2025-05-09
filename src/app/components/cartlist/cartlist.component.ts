@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import * as localForage from 'localforage';
 
 
 @Component({
@@ -18,180 +19,131 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 })
 export class CartlistComponent implements OnInit {
   products: Product[] = [];
-  productId: number = 0;
-  qantityCount: number = 0;
   quantityMap: { [productId: number]: number } = {};
   totalPrice: number = 1;
-  productPrice: number = 1;
-  type:string ='';
   tax: number = 0;
-  
-  incPrice: number = 1;
-  isLoading: boolean = true; // Added loader flag
+  type: string = '';
+  isLoading: boolean = true;
 
   constructor(
     private productService: ProductService,
-    // private router: Router,
     public router: Router,
-
     private storageService: StorageService
   ) {}
 
-  ngOnInit(): void {
-    const storedProductIds = this.storageService.get('productids');
+  async ngOnInit(): Promise<void> {
+    const storedProductIds = await this.storageService.get('productids');
 
     if (storedProductIds) {
       const productIds: number[] = JSON.parse(storedProductIds);
 
       if (productIds.length > 0) {
         let loadedCount = 0;
-        productIds.forEach((id) => {
-          this.productService.getUserProductById(id).subscribe((result) => {
-            if (result) {
-              let existingProduct = this.products.find(p => p.productId === id);
-              if (!existingProduct) {
-                this.products.push(result);
+        for (const id of productIds) {
+          this.productService.getUserProductById(id).subscribe(
+            (result) => {
+              if (result) {
+                const exists = this.products.find(p => p.productId === id);
+                if (!exists) {
+                  this.products.push(result);
+                }
+                this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
+                this.type = 'add';
+                this.calculateTotalPrice(this.type);
               }
-              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
-              this.type = 'add';
-              this.calculateTotalPrice(this.type);
+              loadedCount++;
+              if (loadedCount === productIds.length) this.isLoading = false;
+            },
+            () => {
+              loadedCount++;
+              if (loadedCount === productIds.length) this.isLoading = false;
             }
-            loadedCount++;
-            if (loadedCount === productIds.length) {
-              this.isLoading = false; // Stop loader once all products loaded
-            }
-          }, () => {
-            loadedCount++;
-            if (loadedCount === productIds.length) {
-              this.isLoading = false;
-            }
-          });
-        });
+          );
+        }
       } else {
         this.isLoading = false;
       }
     } else {
       this.isLoading = false;
     }
-    
+
     this.fetchTaxRate();
   }
 
-  productIncrement(stock:number, productId: number) {
-
+  async productIncrement(stock: number, productId: number) {
     if (this.quantityMap[productId] === stock) {
       alert("Cannot add quantity to cart because it exceeds the stock count.");
       return;
     }
-    let storedProductIds = this.storageService.get('productids');
-    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    const stored = await this.storageService.get('productids');
+    const productIds: number[] = stored ? JSON.parse(stored) : [];
 
     productIds.push(productId);
+    await this.storageService.set('productids', JSON.stringify(productIds));
 
-    this.storageService.set('productids', JSON.stringify(productIds));
-
-    this.storageService.updateCartCount();
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
     this.type = 'add';
-
     this.calculateTotalPrice(this.type);
     this.storageService.updateCartCount();
   }
 
-  calculateTotalPrice(type:String) {
-    console.log("type:"+this.type);
-    this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
-    if(type !== '' && type==='add'){
-      console.log("if");
-    console.log("this.tax:"+this.tax);
-    } else if(type !== '' && type==='sub'){
-      console.log("else");
-      console.log("this.tax:"+this.tax);
-      }
-  }
-
-  productDecrement(productId: number) {
+  async productDecrement(productId: number) {
     if (this.quantityMap[productId] && this.quantityMap[productId] > 1) {
       this.quantityMap[productId]--;
 
-      let storedProductIds = this.storageService.get('productids');
-      let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-
+      const stored = await this.storageService.get('productids');
+      const productIds: number[] = stored ? JSON.parse(stored) : [];
       const index = productIds.indexOf(productId);
-      if (index !== -1) {
-        productIds.splice(index, 1); // Remove one occurrence
-      }
+      if (index !== -1) productIds.splice(index, 1);
 
-      this.storageService.set('productids', JSON.stringify(productIds));
+      await this.storageService.set('productids', JSON.stringify(productIds));
       this.storageService.updateCartCount();
     } else {
-      this.deleteFromCart(productId); // If quantity is 1, remove entirely
+      await this.deleteFromCart(productId);
     }
+
     this.type = 'sub';
     this.calculateTotalPrice(this.type);
   }
 
-  deleteFromCart(productId: number) {
+  async deleteFromCart(productId: number) {
     this.products = this.products.filter(p => p.productId !== productId);
     delete this.quantityMap[productId];
 
-    let storedProductIds = this.storageService.get('productids');
-    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+    const stored = await this.storageService.get('productids');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
+
     productIds = productIds.filter(id => id !== productId);
-    this.storageService.set('productids', JSON.stringify(productIds));
+    await this.storageService.set('productids', JSON.stringify(productIds));
 
     this.calculateTotalPrice("deleteFromCart");
   }
 
-  getImageSrc(product: Product | string | null): string {
-    if (typeof product === 'string') {
-      return product || 'assets/default-image.png';
-    }
-
-    // If product.imageUrls exists and has at least one item, return the first
-    if (product?.imageUrls?.length) {
-      return product.imageUrls[0];
-    }
-
-    // If productImage is available and not a URL, assume it's base64
-    if (product?.productImage) {
-      return product.productImage.startsWith('http')
-        ? product.productImage
-        : `data:image/png;base64,${product.productImage}`;
-    }
-
-    return 'assets/default-image.png';
+  calculateTotalPrice(type: String) {
+    this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
   }
 
-  setDefaultImage(event: Event) {
-    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
-  }
+  async goToCheckout(event: Event): Promise<void> {
+    event.preventDefault();
 
+    const cartItems = this.products.map(p => ({
+      name: p.productName,
+      sku: p.productId,
+      price: p.price,
+      quantity: this.quantityMap[p.productId] || 1
+    }));
 
-  goToCheckout(event: Event): void {
-    event.preventDefault();  // Prevent any default action like a form submission
+    const cartData = {
+      items: cartItems,
+      total: this.totalPrice,
+      tax: this.tax,
+      currency: 'USD'
+    };
 
-     // Prepare full cart data
-  const cartItems = this.products.map(p => ({
-    name: p.productName,
-    sku: p.productId,
-    price: p.price,
-    quantity: this.quantityMap[p.productId] || 1
-  }));
+    localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+    await localForage.setItem('checkoutCart', JSON.stringify(cartData));
 
-  const total = this.totalPrice;
-
-  const cartData = {
-    items: cartItems,
-    total: total,
-    tax: this.tax,
-    currency: 'USD'
-  };
-
-  // Save full cart for later use in checkout
-  localStorage.setItem('checkoutCart', JSON.stringify(cartData));
-
-    // Using navigateByUrl to directly navigate to the checkout page
     this.router.navigate(['checkout-new'], {
       queryParams: { navigate: 'cartList' }
     });
@@ -200,21 +152,38 @@ export class CartlistComponent implements OnInit {
   fetchTaxRate() {
     this.productService.getUserTaxInfo().subscribe(
       (data) => {
-        console.log("Data:", data);
-        const taxData = data?.[0]; // Get the first object from the array        
-          this.tax = taxData.value;
-        },
+        const taxData = data?.[0];
+        this.tax = taxData.value;
+      },
       (err) => {
-        console.log('error:', err);
+        console.error('Tax fetch error:', err);
       }
     );
   }
 
-  goToProductDetails(productid:number){
+  goToProductDetails(productid: number) {
     if (productid !== undefined) {
       this.router.navigate(['product-details'], {
         queryParams: { productId: productid }
       });
     }
+  }
+
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src = "./assets/imges/defaultimg.jpg";
+  }
+
+  getImageSrc(product: Product | string | null): string {
+    if (typeof product === 'string') return product || 'assets/default-image.png';
+
+    if (product?.imageUrls?.length) return product.imageUrls[0];
+
+    if (product?.productImage) {
+      return product.productImage.startsWith('http')
+        ? product.productImage
+        : `data:image/png;base64,${product.productImage}`;
+    }
+
+    return 'assets/default-image.png';
   }
 }

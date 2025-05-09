@@ -16,11 +16,12 @@ export class SessionService {
     private idle: Idle,
     private router: Router,
     private snackBar: MatSnackBar,
-    private http: HttpClient
+    private http: HttpClient,
+    private authService: AuthService
   ) {
-    // ⏱ Idle starts after 10 min of no activity
-    this.idle.setIdle(120);     // User is considered idle after 2 minutes of inactivity
-    this.idle.setTimeout(10); 
+    
+    this.idle.setIdle(120);     
+    this.idle.setTimeout(10);   
     this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES);
 
     this.idle.onTimeout.subscribe(() => {
@@ -30,18 +31,16 @@ export class SessionService {
 
     this.idle.onInterrupt.subscribe(() => {
       console.log(' User activity detected.');
-      this.refreshAccessToken(); // Refresh token on activity
+      this.refreshAccessToken();
     });
   }
 
   startWatching() {
     this.idle.watch();
-
-    // Optional: you may still keep this if you want proactive refresh
     this.refreshInterval = setInterval(() => {
-      console.log('⏳ Scheduled token refresh...');
+      console.log(' Scheduled token refresh');
       this.refreshAccessToken();
-    }, 10 * 60 * 1000); // Every 10 min
+    }, 10 * 60 * 1000);
   }
 
   stopWatching() {
@@ -59,26 +58,56 @@ export class SessionService {
         console.log(' Access token refreshed:', res.accessToken);
         localStorage.setItem('adminToken', res.accessToken);
       },
-      error: (err) => {
-        console.error('Refresh token invalid or expired. Logging out silently.');
+      error: () => {
+        console.warn(' Refresh token expired. Silent logout.');
         this.logoutSilently();
       }
     });
   }
 
   private logoutSilently() {
+    //  Preserve cart-related keys
+    const preservedKeys = ['productids', 'checkoutCart', 'wishlist'];
+    const preservedData: { [key: string]: string | null } = {};
+    preservedKeys.forEach(key => {
+      preservedData[key] = localStorage.getItem(key);
+    });
+  
     localStorage.clear();
     sessionStorage.clear();
+    Object.entries(preservedData).forEach(([key, value]) => {
+      if (value !== null) {
+        localStorage.setItem(key, value);
+      }
+    });
+  
+    this.authService.clearUser();
+  
     this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
     this.router.navigate(['/login']);
   }
+  
 
   private logoutWithSnackbar(message: string) {
+    const preservedKeys = ['productids', 'checkoutCart'];
+    const preservedData: { [key: string]: string | null } = {};
+    preservedKeys.forEach(key => {
+      preservedData[key] = localStorage.getItem(key);
+    });
+  
     localStorage.clear();
     sessionStorage.clear();
+    Object.entries(preservedData).forEach(([key, value]) => {
+      if (value !== null) {
+        localStorage.setItem(key, value);
+      }
+    });
+  
+    this.authService.clearUser(); //  Clear username from BehaviorSubject
   
     this.addBlockerOverlay();
-      this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+  
+    this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
   
     const snackRef = this.snackBar.open(message, 'Login', {
       horizontalPosition: 'center',
@@ -86,10 +115,9 @@ export class SessionService {
       panelClass: 'idle-snackbar'
     });
   
-    // 🚪 On dismiss or click, redirect to login
     snackRef.onAction().subscribe(() => {
       this.removeBlockerOverlay();
-      snackRef.dismiss(); // Manually dismiss
+      snackRef.dismiss();
       this.router.navigate(['/login']);
     });
   }
@@ -108,7 +136,7 @@ export class SessionService {
     blocker.style.cursor = 'not-allowed';
     document.body.appendChild(blocker);
   }
-  
+
   private removeBlockerOverlay() {
     const blocker = document.getElementById('ui-blocker');
     if (blocker) document.body.removeChild(blocker);

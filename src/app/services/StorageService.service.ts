@@ -1,58 +1,75 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
- 
+import * as localForage from "localforage";
 @Injectable({
   providedIn: 'root'
 })
 export class StorageService {
   private cartCountSubject: BehaviorSubject<number>;
-  cartCount$; // Will be assigned in the constructor
- 
+  cartCount$;
+
   constructor() {
-    const initialCount = this.getCartCount();
-    this.cartCountSubject = new BehaviorSubject<number>(initialCount);
+    this.cartCountSubject = new BehaviorSubject<number>(0);
     this.cartCount$ = this.cartCountSubject.asObservable();
- 
-    //Listen to changes from other Pages
+
+    this.initCartCount(); 
+
     window.addEventListener('storage', (event) => {
       if (event.key === 'productids') {
         this.updateCartCount();
       }
     });
   }
- 
-  get(key: string): string | null {
-    return localStorage.getItem(key);
+
+  async get(key: string): Promise<string | null> {
+    const fromLocal = localStorage.getItem(key);
+    if (fromLocal !== null) return fromLocal;
+
+    const fromForage = await localForage.getItem<string>(key);
+    if (fromForage !== null) {
+      localStorage.setItem(key, fromForage); 
+    }
+    return fromForage ?? null;
   }
- 
-  set(key: string, value: string): void {
+
+  async set(key: string, value: string): Promise<void> {
     localStorage.setItem(key, value);
- 
+    await localForage.setItem(key, value);
+
     if (key === 'productids') {
       const parsed = JSON.parse(value);
       const count = Array.isArray(parsed) ? parsed.length : 0;
       this.cartCountSubject.next(count);
     }
   }
- 
-  remove(key: string): void {
+
+  async remove(key: string): Promise<void> {
     localStorage.removeItem(key);
- 
+    await localForage.removeItem(key);
+
     if (key === 'productids') {
       this.cartCountSubject.next(0);
     }
   }
- 
-  private getCartCount(): number {
-    const productIds = this.get('productids');
+
+  private async initCartCount(): Promise<void> {
+    const productIdsStr = localStorage.getItem('productids') ??
+                          await localForage.getItem<string>('productids');
+    if (productIdsStr) {
+      const parsed = JSON.parse(productIdsStr);
+      const count = Array.isArray(parsed) ? parsed.length : 0;
+      this.cartCountSubject.next(count);
+    }
+  }
+
+  updateCartCount(): void {
+    const productIds = localStorage.getItem('productids');
     if (productIds) {
       const parsed = JSON.parse(productIds);
-      return Array.isArray(parsed) ? parsed.length : 0;
+      const count = Array.isArray(parsed) ? parsed.length : 0;
+      this.cartCountSubject.next(count);
+    } else {
+      this.cartCountSubject.next(0);
     }
-    return 0;
-  }
- 
-  updateCartCount(): void {
-    this.cartCountSubject.next(this.getCartCount());
   }
 }

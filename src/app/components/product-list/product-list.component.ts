@@ -58,41 +58,25 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
   activeCategoryId: number = 0;
-  moreItem: boolean = false;
   isLoading: boolean = false;
   dataSource = new MatTableDataSource<Product>();
-  isHovered = false;
   brandSearch: string = '';
-  ramSearch: string = '';
-  price: number = 0; // Initialize with default value
   subcategories: Subcategory[] = [];
   selectedSubcategories: number[] = [];
-  errorMessage: string = '';
-  priceOptions: number[] = [];
-  minPrice: number = 0;
-  maxPrice: number = 0;
-  noResponse: string = "";
-  minValue: number = 0;
-  maxValue: number = 0;
   priceRanges: { start: number, end: number | null; count: number }[] = [];
   selectedPriceRange: { start: number, end: number | null } | null = null;
   filteredProducts: Product[] = [];
-  subcategoryIds:number[] = [];
+  subcategoryIds: number[] = [];
   loading: boolean = false;
-  highestValue: any;
-  productId:any;
+  highestValue: number = 0;
+  minValue: number = 0;
+  maxValue: number = 0;
   product: any;
-
-
-  showSections: { [key: string]: boolean } = {
-    price: true,
-    brand: true
-  };
-isMobileView = false;
-
   wishlist: number[] = [];
   hoveredProductId: number | null | undefined;
-
+  noResponse: string = '';
+  showSections: { [key: string]: boolean } = { price: true, brand: true };
+  isMobileView = false;
   sidebarVisible = true;
   lastScrollTop = 0;
 
@@ -106,33 +90,19 @@ isMobileView = false;
   ) {}
 
   ngOnInit(): void {
-    console.log('ProductListComponent');
-    const selectedProductName = this.storageService.get('productName');
+    const selectedProductName = localStorage.getItem('productName');
     if (selectedProductName) {
-      console.log(selectedProductName);
       this.searchProductsByName(selectedProductName);
-    }
-    else {
+    } else {
       this.route.queryParams.subscribe(params => {
         this.activeCategoryId = +params['categoryId'];
-        console.log('Active Category IDss:',+this.activeCategoryId);
         if (this.activeCategoryId === 0) {
-          console.log("if");
           this.getAllActiveProducts();
         } else {
-          console.log("else");
           this.getSubCategoriesByCategory(this.activeCategoryId);
           this.getAllProductsByCategory(this.activeCategoryId);
         }
       });
-      // if (this.activeCategoryId === 0) {
-      //   console.log("if");
-      //   this.getAllActiveProducts();
-      // } else {
-      //   console.log("else");
-      //   this.getSubCategoriesByCategory(this.activeCategoryId);
-      //   this.getAllProductsByCategory(this.activeCategoryId);
-      // }
     }
     this.updateWishlist();
     this.checkScreenSize();
@@ -151,419 +121,170 @@ isMobileView = false;
         this.products = [];
         this.noResponse = "No Products Available";
       }
-    }, error => {
-      this.isLoading = false;
     });
   }
-
-
-
-  toggleHeart(productId: number, isHovered: boolean) {
-    this.hoveredProductId = isHovered ? productId : 0;
-  }
-
-
-  getSubCategoriesByCategory(catId:number){
-    this.loading = true;
-    console.log("getSubCategoriesByCategory:"+catId)
-  this.subcategoryService.getUserActiveSubCategories(catId).subscribe((result) => {
-    if (result && result.length > 0) {
-      console.log("records are there..")
-      this.subcategories = result.map(subcategory => ({
-        ...subcategory,
-        selected: false  // Add a selected property for checkboxes
-      }));
-      console.log("Updated Subcategories:", this.subcategories);
-    } else {
-      this.subcategories = [];
-      this.noResponse ="No Products Available";
-    }
-    this.loading = false;
-    });
-  }
-
-  getAllProductsByCategory(catId: number) {
-console.log("getAllProductsByCategory...")
-this.loading = true;
-    this.productService.getUserProductsByCategoryId(catId).subscribe((result) => {
-      if (result) {
-        this.products = result;
-        this.filteredProducts = [...this.products];
-        this.dataSource.data = this.filteredProducts;
-        console.log(this.products);
-        this.updatePriceOptions();
-      } else {
-        this.products = [];
-        this.noResponse ="No Products Available";
-      }
-      this.loading = false;
-    });
-    this.storageService.remove('activeCategoryId');
-  }
-
-  //getProductsBySubcategory() {}
 
   searchProductsByName(prodName: string) {
     this.productService.getActiveProductByName(prodName).subscribe((result) => {
       if (result) {
         this.products = result;
-        console.log(result);
+        this.dataSource.data = result;
       } else {
         this.products = [];
-        this.noResponse ="No Products Available";
+        this.noResponse = "No Products Available";
       }
     });
-    this.storageService.remove('productName');
   }
 
-  getImageSrc(product: Product | string): string {
-    console.log("getImageSrc");
-    if (typeof product === 'string') {
-      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
-    }
-    if (product.imageUrls && product.imageUrls.length > 0) {
-      return product.imageUrls[0]; // Return the first image from the product
-    }
-    return 'assets/default-image.png'; // Return default image if no images available
-  }
-
-  goToProductDetails(productid: number) {
-
-    this.router.navigate(['product-details'], {
-      queryParams: { productId: productid }
+  getSubCategoriesByCategory(catId: number) {
+    this.subcategoryService.getUserActiveSubCategories(catId).subscribe((result) => {
+      this.subcategories = result.map(sc => ({ ...sc, selected: false }));
     });
   }
 
-  buyNowCart(productid:number){
-    console.log("Ffrom home "+productid);
-
-    // Retrieve existing cart data
-  let cartProducts = this.storageService.get('productids');
-
-  // Parse it or create a new array if null
-  let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
-
-  // Add the new product to the array
-  productIds.push(productid);
-
-  // Save the updated array back to local storage
-  this.storageService.set('productids', JSON.stringify(productIds));
-
-  // Navigate to cart page
-  this.router.navigate(['cartlist']);
+  getAllProductsByCategory(catId: number) {
+    this.productService.getUserProductsByCategoryId(catId).subscribe((result) => {
+      this.products = result;
+      this.filteredProducts = [...this.products];
+      this.dataSource.data = this.filteredProducts;
+      this.updatePriceOptions();
+    });
   }
 
+  updatePriceOptions() {
+    const prices = this.products.map(p => p.price);
+    if (prices.length === 0) return;
+    const min = Math.floor(Math.min(...prices));
+    const max = Math.ceil(Math.max(...prices));
+    this.highestValue = max;
+    const step = Math.ceil((max - min) / 6);
+    this.priceRanges = Array.from({ length: 6 }, (_, i) => {
+      const start = i === 0 ? 0 : min + i * step;
+      const end = i === 5 ? null : min + (i + 1) * step - 1;
+      const count = this.products.filter(p => end ? p.price >= start && p.price <= end : p.price >= start).length;
+      return { start, end, count };
+    });
+  }
+
+  onPriceRangeSelect(range: { start: number, end: number | null }) {
+    this.selectedPriceRange = range;
+    this.minValue = range.start;
+    this.maxValue = range.end ?? this.highestValue;
+    this.onPriceChange();
+  }
+
+  onPriceChange() {
+    const ids = this.selectedSubcategories.length ? this.selectedSubcategories : this.subcategories.map(sc => sc.subcategoryId);
+    this.filterProductsByPrice(this.minValue, this.maxValue, ids, this.brandSearch);
+  }
+
+  filterProductsByPrice(min: number, max: number, ids: number[], search: string) {
+    this.productService.getUserProductsByFilters(min, max, ids, search).subscribe(result => {
+      this.products = result;
+      this.dataSource.data = result;
+    });
+  }
+
+  applyFilter(event: Event) {
+    this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.filteredProducts = this.products.filter(p => p.productName?.toLowerCase().includes(this.brandSearch));
+    this.dataSource.data = this.filteredProducts;
+  }
+
+  onSubcategoryChange(subId: number, event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) this.selectedSubcategories.push(subId);
+    else this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subId);
+    this.onPriceChange();
+  }
+
+  clearFilters() {
+    this.selectedSubcategories = [];
+    this.brandSearch = '';
+    this.getSubCategoriesByCategory(this.activeCategoryId);
+    this.getAllProductsByCategory(this.activeCategoryId);
+  }
 
   toggleSection(section: string) {
     this.showSections[section] = !this.showSections[section];
   }
 
-  updatePriceOptions() {
-    this.loading = true;
-    const prices = this.dataSource.data.map(p => p.price);
-    if (prices.length === 0) {
-      this.priceRanges = [];
-      return;
-    }
-
-    const min = Math.floor(Math.min(...prices));
-    const max = Math.ceil(Math.max(...prices));
-
-    this.minPrice = min;
-    this.maxPrice = max;
-    this.highestValue = max;
-
-    const uniquePrices = Array.from(new Set(prices)).sort((a, b) => a - b);
-
-    // If all prices are same or range is too small, show a single range
-    if (uniquePrices.length === 1 || max - min < 1000) {
-      this.priceRanges = [{
-        start: 0,
-        end: null,
-        count: prices.length
-      }];
-      return;
-    }
-
-    // Dynamically decide how many ranges we want (max 4–6 ranges)
-    let rangeCount = Math.min(6, uniquePrices.length);
-    const step = Math.ceil((max - min) / rangeCount);
-
-    this.priceRanges = [];
-    let usedRanges = new Set<string>();
-
-    for (let i = 0; i < rangeCount; i++) {
-      const start = i === 0 ? 0 : this.roundToNearest(min + step * i, 1000);
-      const end = i < rangeCount - 1
-        ? this.roundToNearest(min + step * (i + 1) - 1, 1000)
-        : null;
-
-      const rangeKey = `${start}-${end ?? 'above'}`;
-      if (usedRanges.has(rangeKey)) continue; // skip duplicate ranges
-      usedRanges.add(rangeKey);
-
-      const count = this.products.filter(p => {
-        if (end !== null) return p.price >= start && p.price <= end;
-        return p.price >= start;
-      }).length;
-
-      if (count > 0) {
-        this.priceRanges.push({ start, end, count });
-      }
-    }
-    this.loading = false;
+  goToProductDetails(id: number) {
+    this.router.navigate(['product-details'], { queryParams: { productId: id } });
   }
 
-  roundToNearest(value: number, base: number): number {
-    return Math.ceil(value / base) * base;
-  }
-
-  onPriceChange() {
-    console.log("onPriceChange...");
-    this.loading=true;
-
-    if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
-      console.log("No subcategories selected");
-      const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
-      this.subcategoryIds = allSubcategoryIds;
-     // this.maxValue = this.highestValue;
-    }
-
-
-    console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
-    console.log("this.selectedSubcategories:"+this.selectedSubcategories);
-        this.errorMessage = '';
-        // this.minValue = this.minPrice;
-        // this.maxValue = this.maxPrice;
-        if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
-          this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
-        } else {
-          this.filterProductsByPrice(this.minValue, this.maxValue, this.selectedSubcategories, this.brandSearch);
-        }
-
-}
-
-  resetPrices() {
-    this.minPrice = this.priceOptions[0] || 0;
-    this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
-  }
-
-  filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
-    console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
-
-    this.productService.getUserProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
-      if(result && result.length > 0){
-        this.loading=false;
-        console.log("if because products are there..");
-      this.products = result;
-      this.dataSource.data = this.products;
-      console.log(`Filtered Products:`, result);
-      } else {
-        this.loading=false;
-        console.log("else because no products");
-        this.products=[];
-        this.noResponse ="No Products Available";
-
-        console.log("msg:"+this.noResponse);
-      }
+  goToCheckout(productId: number): void {
+    this.productService.getProductById(productId).subscribe(result => {
+      this.product = result;
+      const tax = this.product.price * 0.06625;
+      const total = this.product.price + tax;
+      const cartItem = { name: this.product.productName, sku: productId, price: this.product.price, tax: tax.toFixed(2), totalPrice: total.toFixed(2), quantity: 1 };
+      localStorage.setItem('checkoutId', JSON.stringify(cartItem));
+      this.router.navigate(['checkout-new'], { queryParams: { navigate: 'Home' } });
     });
   }
 
+  async addToCart(productId: number) {
+    const stored = await this.storageService.get('productids');
+    const ids: number[] = stored ? JSON.parse(stored) : [];
+    ids.push(productId);
+    await this.storageService.set('productids', JSON.stringify(ids));
+    this.storageService.updateCartCount();
+    const ref = this.snackBar.open('Product added to cart Successfully!', 'View Cart', { duration: 5000, panelClass: ['snackbar-success'] });
+    ref.onAction().subscribe(() => this.router.navigate(['cartlist']));
+  }
 
-  onSubcategoryChange(subcategoryId: number, event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
-
-    if (isChecked) {
-      this.selectedSubcategories.push(subcategoryId); // Add if checked
-    } else {
-      this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subcategoryId); // Remove if unchecked
+  toggleWishlist(productId: number) {
+    let stored = localStorage.getItem('wishlist');
+    let ids: number[] = stored ? JSON.parse(stored) : [];
+  
+    ids = ids.filter((id: number) => id !== productId);
+  
+    if (!ids.includes(productId)) {
+      ids.push(productId);
     }
+  
+    localStorage.setItem('wishlist', JSON.stringify(ids));
+    this.updateWishlist();
+    window.dispatchEvent(new Event('storage'));
+  }
+  
 
-    console.log("Selected Subcategories:", this.selectedSubcategories);
-
-    this.onPriceChange();
+  updateWishlist() {
+    const stored = localStorage.getItem('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
   }
 
-onSearchChange(searchValue: string) {
-  console.log('Search Value:', searchValue);
-  this.onPriceChange();
-
-}
-
-clearFilters() {
-  // this.minPrice = this.priceOptions[0] || 0;
-  // this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
-  // this.minValue = this.minPrice;
-  // this.maxValue = this.maxPrice;
-  // this.errorMessage = '';
-  this.selectedSubcategories = []; // Clear selected subcategories
-  this.brandSearch = '';
-  this.errorMessage = '';
-
-  this.getSubCategoriesByCategory(this.activeCategoryId);
-  this.getAllProductsByCategory(this.activeCategoryId);
-}
-
-onPriceRangeSelect(range: { start: number, end: number | null }) {
-  this.selectedPriceRange = range;
-
-  const selectedMin = range.start;
-  const selectedMax = range.end ?? 0;
-
-  console.log("Selected Price Range:", selectedMin, selectedMax);
-  // this.minPrice = selectedMin;
-  // this.maxPrice = selectedMax;
-
-  this.minValue = selectedMin;
-  this.maxValue = selectedMax;
-
-  this.onPriceChange();
-}
-
-applyFilter(event: Event) {
-  console.log("input:"+(event.target as HTMLInputElement).value.trim().toLowerCase());
-  this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
-  console.log("search:"+this.brandSearch);
-
-  this.filteredProducts = this.products.filter(product =>
-    product.productName && product.productName.toLowerCase().includes(this.brandSearch)
-  );
-  this.dataSource.data = this.filteredProducts;
-  if(this.brandSearch==''){
-
+  isInWishlist(productId: number): boolean {
+    let stored = localStorage.getItem('wishlist');
+    let ids: number[] = stored ? JSON.parse(stored) : [];
+    return ids.includes(productId);
   }
-}
 
-addToCart(productId: number) {
-  console.log("Adding to cart:", productId);
+  checkScreenSize() {
+    this.isMobileView = window.innerWidth <= 518;
+  }
 
-  let storedProductIds = this.storageService.get('productids');
-  let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+  getImageSrc(product: any): string {
+    return product.imageUrls?.[0] || 'assets/default-image.png';
+  }
 
-
-  productIds.push(productId);
-
-  this.storageService.set('productids', JSON.stringify(productIds));
-
-  this.storageService.updateCartCount();
-
-  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
-    duration: 5000,
-    horizontalPosition: 'center',
-    verticalPosition: 'top',
-    panelClass: ['snackbar-success']
-  });
-}
-
-toggleWishlist(productId: number) {
-  console.log("wishlist id:", productId)
-  let stored = this.storageService.get('wishlist');
-  let productIds: number[] = stored ? JSON.parse(stored) : [];
-
-  const isAlreadyInWishlist = productIds.includes(productId);
-
-  if (isAlreadyInWishlist) {
-    productIds = productIds.filter(id => id !== productId);
-    this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
-      duration: 4000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-      panelClass: ['snackbar-warning']
-    });
-
-    // 👉 Reset hover on removal
-    if (this.hoveredProductId === productId) {
-      this.hoveredProductId = 0;
+  @HostListener('window:scroll', [])
+  onScroll(): void {
+    const current = window.pageYOffset || document.documentElement.scrollTop;
+    if (current > this.lastScrollTop && this.isMobileView) {
+      this.sidebarVisible = false;
+    } else if (current < this.lastScrollTop && this.isMobileView) {
+      this.sidebarVisible = false;
     }
-
-  } else {
-    productIds.push(productId);
-    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
-      duration: 5000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-      panelClass: ['snackbar-success']
-    });
-
-    snackBarRef.onAction().subscribe(() => {
-      this.router.navigate(['/wishlist']);
-    });
-
-    //  Add hover when added to wishlist
-    this.hoveredProductId = productId;
+    this.lastScrollTop = current <= 0 ? 0 : current;
   }
 
-  this.storageService.set('wishlist', JSON.stringify(productIds));
-  this.updateWishlist();
-  window.dispatchEvent(new Event('storage'));
-}
-
-
-updateWishlist() {
-  let stored = this.storageService.get('wishlist');
-  this.wishlist = stored ? JSON.parse(stored) : [];
-}
-
-isInWishlist(productId: number): boolean {
-  return this.wishlist.includes(productId);
-}
-
-goToCheckout(productId: number): void {
-  this.productService.getProductById(productId).subscribe((result) => {
-    
-    this.product = result;  
-   
-    const taxRate = 0.06625;
-    const taxValue = this.product.price * taxRate;
-    const totalPriceValue =this.product.price * (1.06625);
-    
-    const cartItem = {
-      name: this.product.productName,
-      sku: this.product.productId,
-      price: this.product.price,
-      tax: taxValue.toFixed(2),
-      totalPrice: totalPriceValue.toFixed(2),
-      quantity:1
-    };
-   
-    localStorage.setItem('checkoutId', JSON.stringify(cartItem));
-
-    this.router.navigate(['checkout-new'], {
-      queryParams: { navigate: 'Home' }
-    });
-  });
-}
-
-
-
-
-checkScreenSize() {
-  this.isMobileView = window.innerWidth <= 518;
-}
-
-// Sample dialog logic
-openFilterDialog(section: string) {
-  // You can use MatDialog to open a modal with that filter section
-  console.log(`Open filter dialog for ${section}`);
-}
-
-@HostListener('window:scroll', [])
-onScroll(): void {
-  const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-  if (currentScroll > this.lastScrollTop && window.innerWidth <= 518) {
-    // scrolling down
-    this.sidebarVisible = false;
-  } else if (currentScroll < this.lastScrollTop && window.innerWidth <= 518) {
-    // scrolling up
-    this.sidebarVisible = false;
+  toggleHeart(productId: number, isHovered: boolean): void {
+    this.hoveredProductId = isHovered ? productId : null;
   }
 
-  this.lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-}
-
-toggleSidebar() {
-  this.sidebarVisible = true;
-}
-
+  toggleSidebar() {
+    this.sidebarVisible = true;
+  }
 }
