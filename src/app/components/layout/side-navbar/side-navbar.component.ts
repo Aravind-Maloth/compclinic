@@ -87,7 +87,7 @@ closeReportsDropdown(): void {
   }
 
   isAnyReportActive(): boolean {
-    return ['NEW', 'PENDING', 'DELIVERED', 'ALL'].includes(this.activeReportType);
+    return ['NEW', 'PENDING', 'DELIVERED', 'CANCELLED','ALL'].includes(this.activeReportType);
   }
 
   getReportLabel(type: string): string {
@@ -96,10 +96,12 @@ closeReportsDropdown(): void {
         return 'New Orders';
       case 'PENDING':
         return 'Pending Orders';
+      case 'CANCELLED':
+      return 'Cancelled Orders';
       case 'DELIVERED':
         return 'Delivered Orders';
       case 'ALL':
-        return 'All Orders';
+        return 'All Reports';
       default:
         return 'Reports';
     }

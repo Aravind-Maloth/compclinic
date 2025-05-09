@@ -186,18 +186,16 @@
           </ng-template>
         </div>
 
-        <div class="product-buttons">
-          <button mat-button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy Now
-          </button>
-         
-          <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)" [disabled]="product.stock <= 0">
-            <mat-icon>shopping_cart</mat-icon>
-          </button>
-        </div>
-        </div>
-
-    </div>
-
+<div class="product-buttons">
+  <button mat-button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy Now
+  </button>
+  
+  <button mat-icon-button class="cart-button" (click)="addToCart(product.stock, product.productId)" [disabled]="product.stock <= 0">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</div>
+</div>
+</div>
     <!-- More Button -->
     <!-- <div class="more-button" *ngIf="shouldShowMore(item)">
       <button mat-raised-button color="primary" (click)="expandCategory(item.category.categoryId)">
@@ -219,8 +217,7 @@
 
 
 </div>
-
-
+</div>
 
 
 <!-- static products end -->

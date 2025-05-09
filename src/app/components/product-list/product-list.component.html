@@ -106,7 +106,7 @@
 
             <div class="product-buttons">
               <button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy Now</button>
-              <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)" [disabled]="product.stock <= 0">
+              <button mat-icon-button class="cart-button" (click)="addToCart(product.stock,product.productId)" [disabled]="product.stock <= 0">
                 <mat-icon>shopping_cart</mat-icon>
               </button>
           </div>
