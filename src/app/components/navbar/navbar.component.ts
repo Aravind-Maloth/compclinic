@@ -73,6 +73,7 @@ export class NavbarComponent {
   constructor(private router: Router, private storageService: StorageService,
               private service: CategoryService
   ) {}
+  
   isMenuOpen = false;
   isOnWishlistPage = false;
   isOnCartPage = false;
@@ -97,6 +98,7 @@ export class NavbarComponent {
   //     this.cartCount = 0;
   //   }
   // }
+  
 
   @ViewChild('navLinks') navLinks!: ElementRef;
 
@@ -160,7 +162,11 @@ export class NavbarComponent {
     }
   }
 
+  onLogoClick(event: MouseEvent): void {
+    if (this.router.url === '/') {
+      event.preventDefault(); // prevent default anchor navigation
+      window.location.reload(); // force full page reload
+    }
 
-
-
+  }
 }
