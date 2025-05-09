@@ -33,14 +33,15 @@ export class ProductDetailsComponent implements OnInit {
   similarProducts: Product[] = [];
   isLoading: boolean = false;
   activeCategoryId: any;
-  products: Product[] = [];
-  moreItem: boolean = false;
-  visibleCards = 4;
-  startIndex = 0;
-  selectedImageUrl: string | null = null;
-  isHovered = false;
-  hoveredProductId: number | null = null;
-  wishlist: any = [];
+   products: Product[] = [];
+    moreItem: boolean = false;
+    visibleCards = 4;
+    startIndex = 0;
+    selectedImageUrl: string | null = null;
+    isHovered = false;
+    hoveredProductId: number = 0;
+    wishlist: any;
+
 
   constructor(
     private productService: ProductService,
@@ -50,22 +51,148 @@ export class ProductDetailsComponent implements OnInit {
     private route: ActivatedRoute,
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.productid = +params['productId'];
+      console.log('Active Product ID:',+params['productId']);
       this.getProductDetailsById(this.productid);
     });
 
-    await this.updateWishlist();
+    this.updateWishlist();
     window.addEventListener('storage', () => this.updateWishlist());
+    
+    // this.fetchSimilarProducts();
+    // setTimeout(() => {
+    //   console.log("Products after fetching:", this.products);
+    // }, 3000); // Wait for API response
+
+  }
+  
+  goToProductDetails(productid:number){
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
+  }
+}
+
+  setActiveCategory(categoryid: number) {
+    this.activeCategoryId = categoryid;
+    this.productService
+      .getProductsByCategoryId(categoryid)
+      .subscribe((result) => {
+        if (result) {
+          result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
+          this.products = result;
+          console.log(this.products);
+        } else {
+          this.products = [];
+          this.moreItem = false;
+        }
+      });
   }
 
-  async toggleWishlist(productId: number) {
-    const stored = await this.storageService.get('wishlist');
+  getProductDetailsById(productsId: number) {
+    this.isLoading = true;
+    console.log(productsId);
+    this.productService.getUserProductById(productsId).subscribe((result) => {
+      if (result) {
+        this.product = result;
+        console.log(result);
+      } else {
+        this.product = null;
+      }
+
+      if (this.product?.productId) {
+          this.productService.getUserSimilarProducts(this.product.productId).subscribe(
+            (data) => {
+              this.products = data;
+              this.isLoading = false;
+            },
+            (error) => {
+              console.error('Error fetching products', error);
+            }
+          );
+        }
+
+      this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
+    });
+
+    this.storageService.remove('productid');
+  }
+
+  getProductBySubcategoryId(subcategoryId: number | undefined) {
+    console.log("SC"+subcategoryId+" productId:"+this.product?.productId);
+    this.productService.getActiveProductBySubCategoryId(subcategoryId).subscribe((result) => {
+      console.log(" dddd:"+JSON.stringify(result));
+      if (result) {
+        this.products = result.filter(p => p.productId !== this.product?.productId);
+        console.log(" dddd:"+JSON.stringify(this.products));
+      } else {
+        this.products = [];
+      }
+
+      this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
+    });
+    this.storageService.remove('productid');
+  }
+
+  getImageSrc(image: string | null | undefined): string {
+    if (!image) {
+      return 'assets/default-image.png';
+    }
+    if (image.startsWith('http')) {
+      return image;
+    }
+    return `data:image/png;base64,${image}`;
+  }
+  setDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
+  }
+  displayedColumns: string[] = ['property', 'value'];
+
+
+
+  goToProductPage() {
+    // Navigate to a new page, passing the product data or category ID to the next page
+    this.storageService.set(
+      'activeCategoryId',
+      this.activeCategoryId.toString()
+    );
+    this.router.navigate(['product-list']);
+  }
+
+  buyNowCart(productid: number) {
+    console.log('Ffrom home ' + productid);
+
+    // Retrieve existing cart data
+    let cartProducts = this.storageService.get('productids');
+
+    // Parse it or create a new array if null
+    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
+
+    // Add the new product to the array
+    productIds.push(productid);
+
+    // Save the updated array back to local storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    // Navigate to cart page
+    this.router.navigate(['cartlist']);
+  }
+
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
+
+
+  toggleWishlist(productId: number) {
+    console.log("whislit id:",productId)
+    let stored = this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
     if (productIds.includes(productId)) {
-      productIds = productIds.filter(id => id !== productId);
+      productIds = productIds.filter(id => id !== productId); // remove if exists
       this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
         duration: 4000,
         horizontalPosition: 'center',
@@ -73,51 +200,8 @@ export class ProductDetailsComponent implements OnInit {
         panelClass: ['snackbar-warning']
       });
     } else {
-      productIds.push(productId);
-      const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
-        duration: 5000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-        panelClass: ['snackbar-success']
-      });
-
-      snackBarRef.onAction().subscribe(() => {
-        this.router.navigate(['/wishlist']);
-      });
-    }
-
-    await this.storageService.set('wishlist', JSON.stringify(productIds));
-    await this.updateWishlist();
-    window.dispatchEvent(new Event('storage'));
-  }
-
-  async updateWishlist() {
-    const stored = await this.storageService.get('wishlist');
-    this.wishlist = stored ? JSON.parse(stored) : [];
-  }
-
-  isInWishlist(productId: number | undefined): boolean {
-    if (typeof productId !== 'number') return false;
-    return this.wishlist.includes(productId);
-  }
-
-  async buyNowCart(productid: number) {
-    const cartProducts = await this.storageService.get('productids');
-    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
-
-    productIds.push(productid);
-    await this.storageService.set('productids', JSON.stringify(productIds));
-    this.router.navigate(['cartlist']);
-  }
-
-  async addToCart(productId: number) {
-    const storedProductIds = await this.storageService.get('productids');
-    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-
-    productIds.push(productId);
-    await this.storageService.set('productids', JSON.stringify(productIds));
-
-    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
+      productIds.push(productId); // add if not exists
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
       duration: 5000,
       horizontalPosition: 'center',
       verticalPosition: 'top',
@@ -125,114 +209,118 @@ export class ProductDetailsComponent implements OnInit {
     });
 
     snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']); // Navigate to wishlist on action click
+    });
+    }
+
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
+  }
+
+
+  updateWishlist() {
+    let stored = this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+isInWishlist(productId: number | undefined): boolean {
+  if (typeof productId !== 'number') return false;
+  return this.wishlist.includes(productId);
+}
+
+
+  addToCart(productId : number) {
+    console.log("Adding to cart:", productId);
+
+    // Get existing product IDs from storage
+    let storedProductIds = this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    // Add the product (optional: you can check for duplicates if needed)
+    productIds.push(productId);
+
+    // Save back to storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+
+    // Show snackBar with "View Cart" action
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    // Handle "View Cart" click
+    snackBarRef.onAction().subscribe(() => {
       this.router.navigate(['cartlist']);
     });
   }
 
-  getProductDetailsById(productsId: number) {
-    this.isLoading = true;
-    this.productService.getUserProductById(productsId).subscribe((result) => {
-      this.product = result ?? null;
-      if (this.product?.productId) {
-        this.productService.getUserSimilarProducts(this.product.productId).subscribe(
-          (data) => {
-            this.products = data;
-            this.isLoading = false;
-          },
-          (error) => {
-            console.error('Error fetching products', error);
-            this.isLoading = false;
-          }
-        );
-        this.selectedImageUrl = this.product.imageUrls?.[0] ?? null;
-      }
-    });
 
-    this.storageService.remove('productid');
-  }
 
-  setActiveCategory(categoryid: number) {
-    this.activeCategoryId = categoryid;
-    this.productService.getProductsByCategoryId(categoryid).subscribe((result) => {
-      this.products = result || [];
-      this.moreItem = this.products.length > 8;
-    });
-  }
+// fetchSimilarProducts() {
+//   this.isLoading = true;
 
-  getProductBySubcategoryId(subcategoryId: number | undefined) {
-    this.productService.getActiveProductBySubCategoryId(subcategoryId).subscribe((result) => {
-      this.products = result
-        ? result.filter(p => p.productId !== this.product?.productId)
-        : [];
-      this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
-    });
-    this.storageService.remove('productid');
-  }
+//   this.productService.getProducts().subscribe(
+//     (products) => {
+//       console.log("Fetched products:", products);
+//       this.products = products.length ? products : [];
+//       this.isLoading = false;
+//     },
+//     (error) => {
+//       console.error("Error fetching products:", error);
+//       this.isLoading = false;
+//     }
+//   );
 
-  goToProductDetails(productid: number) {
-    if (productid !== undefined) {
-      this.router.navigate(['product-details'], {
-        queryParams: { productId: productid }
-      });
-    }
-  }
+//   }
 
-  goToProductPage() {
-    if (this.activeCategoryId) {
-      this.storageService.set('activeCategoryId', this.activeCategoryId.toString());
-      this.router.navigate(['product-list']);
-    }
-  }
-
-  setDefaultImage(event: Event) {
-    (event.target as HTMLImageElement).src = "./assets/imges/defaultimg.jpg";
-  }
-
-  getImageSrc(image: string | null | undefined): string {
-    if (!image) return 'assets/default-image.png';
-    return image.startsWith('http') ? image : `data:image/png;base64,${image}`;
-  }
-
-  onThumbnailClick(url: string) {
-    this.selectedImageUrl = url;
-  }
 
   get translateX() {
     return -this.startIndex * (100 / this.visibleCards);
   }
 
   prevSlide() {
-    if (this.startIndex > 0) this.startIndex--;
+    if (this.startIndex > 0) {
+      this.startIndex--;
+    }
   }
 
   nextSlide() {
-    if (this.startIndex + this.visibleCards < this.products.length) this.startIndex++;
+    if (this.startIndex + this.visibleCards < this.products.length) {
+      this.startIndex++;
+    }
   }
+
+  onThumbnailClick(url: string) {
+    this.selectedImageUrl = url;
+  }
+
 
   goToCheckout(productId: number): void {
     this.productService.getProductById(productId).subscribe((result) => {
-      this.product = result;
+      
+      this.product = result;  
+     
       const taxRate = 0.06625;
       const taxValue = this.product.price * taxRate;
-      const totalPriceValue = this.product.price * (1.06625);
-
+      const totalPriceValue =this.product.price * (1.06625);
+      
       const cartItem = {
         name: this.product.productName,
         sku: this.product.productId,
         price: this.product.price,
         tax: taxValue.toFixed(2),
         totalPrice: totalPriceValue.toFixed(2),
-        quantity: 1
+        quantity:1
       };
-
+     
       localStorage.setItem('checkoutId', JSON.stringify(cartItem));
+  
       this.router.navigate(['checkout-new'], {
         queryParams: { navigate: 'Home' }
       });
     });
-  }
-
-  toggleHeart(productId: number, isHovered: boolean): void {
-    this.hoveredProductId = isHovered ? productId : null;
   }
 }

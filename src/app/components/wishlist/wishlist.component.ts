@@ -16,114 +16,159 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrl: './wishlist.component.css',
 })
 export class WishlistComponent implements OnInit {
-  products: Product[] = [];
-  wishlist: number[] = [];
-  loading: boolean = true;
-  product: any;
-  taxValue: any;
-  isHovered = false;
-  hoveredProductId: number = 0;
-
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
     private storageService: StorageService,
-    private snackBar: MatSnackBar,
-    protected router: Router
+       private snackBar: MatSnackBar,
+       protected router: Router
   ) {}
+  products: Product[] = [];
+  loading: boolean = true;
+  product: any;
+  taxValue:any;
 
-  async ngOnInit() {
+  ngOnInit() {
     this.loading = true;
-    await this.loadWishlist();
-    await this.updateWishlist();
+    this.loadWishlist();
+    this.updateWishlist();
     this.fetchTaxRate();
     window.addEventListener('storage', () => this.loadWishlist());
   }
 
-  async loadWishlist() {
+  loadWishlist() {
     this.loading = true;
     this.products = [];
 
-    const stored = await this.storageService.get('wishlist');
-    const wishlist: number[] = stored ? JSON.parse(stored) : [];
+    const stored = this.storageService.get('wishlist');
+    if (stored) {
+      const wishlist: number[] = JSON.parse(stored); // Expecting [8, 9, 10]
+      console.log("Stored Wishlist IDs:", wishlist);
 
-    if (wishlist.length === 0) {
+      if (wishlist.length === 0) {
+        console.log("Wishlist is empty.");
+        this.loading = false;
+      } else {
+        let loaded = 0;
+        wishlist.forEach((productId) => {
+          this.productService.getUserProductById(productId).subscribe((result) => {
+            if (result) {
+              this.products.push(result);
+            } else {
+              console.warn(`Product with ID ${productId} not found.`);
+            }
+            loaded++;
+            if (loaded === wishlist.length) {
+              this.loading = false;
+            }
+          }, error => {
+            console.error(`Error fetching product ID ${productId}:`, error);
+            loaded++;
+            if (loaded === wishlist.length) {
+              this.loading = false;
+            }
+          });
+        });
+      }
+    } else {
+      console.log("No wishlist data found in localStorage.");
       this.loading = false;
-      return;
     }
+  }
 
-    let loaded = 0;
-    for (const productId of wishlist) {
-      this.productService.getUserProductById(productId).subscribe({
-        next: (result) => {
-          if (result) this.products.push(result);
-          loaded++;
-          if (loaded === wishlist.length) this.loading = false;
-        },
-        error: () => {
-          loaded++;
-          if (loaded === wishlist.length) this.loading = false;
-        }
-      });
-    }
+
+
+
+  loadProductById(prodId: number) {
+    this.productService.getUserProductById(prodId).subscribe((result) => {
+      if (result) {
+        this.products.push(result);
+      }
+    });
   }
 
   getImageSrc(product: Product | string): string {
-    if (typeof product === 'string') return product || 'assets/default-image.png';
-    if (product.imageUrls?.length) return product.imageUrls[0];
-    return 'assets/default-image.png';
+    if (typeof product === 'string') {
+      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
+    }
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      return product.imageUrls[0]; // Return the first image from the product
+    }
+    return 'assets/default-image.png'; // Return default image if no images available
   }
 
   setDefaultImage(event: Event) {
-    (event.target as HTMLImageElement).src = './assets/imges/defaultimg.jpg';
+    (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
-
-  async removeFromWishList(productId: number) {
+  removeFromWishList(productId: number) {
     this.products = this.products.filter((p) => p.productId !== productId);
 
-    const stored = await this.storageService.get('wishlist');
-    let productIds: number[] = stored ? JSON.parse(stored) : [];
-
+    // Update local storage
+    let storedProductIds = this.storageService.get('wishlist');
+    let productIds: number[] = storedProductIds
+      ? JSON.parse(storedProductIds)
+      : [];
     productIds = productIds.filter((id) => id !== productId);
-    await this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.storageService.set('wishlist', JSON.stringify(productIds));
 
+    // Dispatch event to update wishlist icon color in home page
     window.dispatchEvent(new Event('storage'));
-    await this.updateWishlist();
   }
 
-  async addToCart(productId: number) {
-    const stored = await this.storageService.get('productids');
-    let productIds: number[] = stored ? JSON.parse(stored) : [];
+  addToCart(productid: number) {
+    console.log('Adding to cart: ' + productid);
 
-    productIds.push(productId);
-    await this.storageService.set('productids', JSON.stringify(productIds));
+    // Retrieve existing cart data
+    let cartProducts = this.storageService.get('productids');
 
-    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
-      duration: 5000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-      panelClass: ['snackbar-success']
-    });
+    // Parse it or create a new array if null
+    let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-    snackBarRef.onAction().subscribe(() => {
-      this.router.navigate(['cartlist']);
-    });
+    // Add the new product to the array
+    productIds.push(productid);
+
+    // Save the updated array back to local storage
+    this.storageService.set('productids', JSON.stringify(productIds));
+   // location.reload(); // Immediately reload the page
+
+      // Show snackBar with "View Cart" action
+  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
+    duration: 5000,
+    horizontalPosition: 'center',
+    verticalPosition: 'top',
+    panelClass: ['snackbar-success']
+  });
+
+  // Handle "View Cart" click
+  snackBarRef.onAction().subscribe(() => {
+    this.router.navigate(['cartlist']);
+  });
   }
+
+  isHovered = false;
+  hoveredProductId: number = 0;
 
   toggleHeart(productId: number, isHovered: boolean) {
     this.hoveredProductId = isHovered ? productId : 0;
+  }
+
+  wishlist: number[] = [];
+
+  updateWishlist() {
+    let wishList = this.storageService.get('wishlist');
+    this.wishlist = wishList ? JSON.parse(wishList) : [];
   }
 
   isInWishlist(productId: number): boolean {
     return this.wishlist.includes(productId);
   }
 
-  async toggleWishlist(productId: number) {
-    const stored = await this.storageService.get('wishlist');
+  toggleWishlist(productId: number) {
+    let stored = this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
     if (productIds.includes(productId)) {
-      productIds = productIds.filter(id => id !== productId);
+      productIds = productIds.filter(id => id !== productId); // remove if exists
       this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
         duration: 4000,
         horizontalPosition: 'center',
@@ -131,8 +176,8 @@ export class WishlistComponent implements OnInit {
         panelClass: ['snackbar-warning']
       });
     } else {
-      productIds.push(productId);
-      this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      productIds.push(productId); // add if not exists
+      const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
         duration: 5000,
         horizontalPosition: 'center',
         verticalPosition: 'top',
@@ -140,52 +185,79 @@ export class WishlistComponent implements OnInit {
       });
     }
 
-    await this.storageService.set('wishlist', JSON.stringify(productIds));
-    await this.updateWishlist();
-    window.dispatchEvent(new Event('storage'));
+    this.storageService.set('wishlist', JSON.stringify(productIds));
+    this.updateWishlist(); // Refresh list in view
+    window.dispatchEvent(new Event('storage')); // Notify other components
   }
 
-  async updateWishlist() {
-    const wishList = await this.storageService.get('wishlist');
-    this.wishlist = wishList ? JSON.parse(wishList) : [];
-  }
+  // goToCheckout(event: Event): void {
+  //   event.preventDefault();  // Prevent default action
+
+  //   // Calculate total price
+  //   const total = this.products.reduce((acc, p) => acc + p.price, 0);
+
+  //   // Prepare cart items
+  //   const cartItems = this.products.map(p => ({
+  //     name: p.productName,
+  //     sku: p.productId,
+  //     price: p.price,
+  //   }));
+
+  //   const cartData = {
+  //     items: cartItems,
+  //     total: total,
+  //     tax: 10,
+  //     currency: 'USD'
+  //   };
+
+  //   // Save full cart for later use in checkout
+  //   localStorage.setItem('checkoutCart', JSON.stringify(cartData));
+
+  //   // Navigate to checkout page
+  //   this.router.navigateByUrl('/checkout-new');
+  // }
 
   goToCheckout(productId: number): void {
     this.productService.getUserProductById(productId).subscribe((result) => {
-      this.product = result;
-
-      const taxRate = this.taxValue / 100;
+      
+      this.product = result;  
+     
+      const taxRate = this.taxValue/100;
       const taxValue = this.product.price * taxRate;
-      const totalPriceValue = this.product.price * (1 + taxRate);
-
+      const totalPriceValue =this.product.price * (1 + taxRate);
+      
       const cartItem = {
         name: this.product.productName,
         sku: this.product.productId,
         price: this.product.price,
         tax: taxValue.toFixed(2),
         totalPrice: totalPriceValue.toFixed(2),
-        quantity: 1
+        quantity:1
       };
-
+     
       localStorage.setItem('checkoutId', JSON.stringify(cartItem));
+  
       this.router.navigate(['checkout-new'], {
         queryParams: { navigate: 'Home' }
       });
     });
   }
 
-  goToProductDetails(productId: number) {
-    this.router.navigate(['product-details'], {
-      queryParams: { productId }
-    });
+  goToProductDetails(productid:number){
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
+    }
   }
 
   fetchTaxRate() {
     this.productService.getUserTaxInfo().subscribe(
       (data) => {
-        const taxData = data?.[0];
-        this.taxValue = taxData.value;
-      },
+        const taxData = data?.[0]; // Get the first object from the array
+          this.taxValue = taxData.value;
+        }
+      ,
       (err) => {
         console.log('error:', err);
       }
