@@ -1,16 +1,14 @@
 <header>
   <nav class="navbar">
 
-      <div class="navbar-brand" >
-        <!-- <a routerLink="/" class="comp-name">  Comp<span>clinic</span></a> -->
+    <div class="navbar-brand">
+      <a href="/" (click)="onLogoClick($event)" class="comp-name">
         <img src="assets/imges/Logo.png" alt="Compclinic Logo" class="logo-img" />
-
-      </div>
-      <!-- <input type="text" class="search-bar" (change)="goToSearch($event)" placeholder="Search "> -->
-      <!-- Menu Icon for Mobile -->
-
-
-
+      </a>
+    </div>
+    
+    
+    
   <!-- Navigation Links -->
   <div class="nav-links" #navLinks [ngClass]="{ 'show': isMenuOpen }"   @navItemAnimation >
 

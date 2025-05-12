@@ -89,6 +89,8 @@ export class ProductFormComponent implements OnInit {
   showAddStock = false;
   showRemoveStock = false;
   adjustQuantity: number = 0;
+  decimalError: boolean = false;
+
 
   private charLimitErrorTimer: any = null;
   parsedKeyValuePairs: { key: string, value: string }[] = [];
@@ -731,17 +733,23 @@ export class ProductFormComponent implements OnInit {
   }
   
   adjustStock(action: 'add' | 'remove') {
-    let currentStock = parseInt(this.productForm.get('stock')?.value || '0', 10);
-    let qty = this.adjustQuantity;
+    this.decimalError = false; // reset error
   
-    console.log("qty:"+qty)
-        console.log("currentStock:"+currentStock)
+    const qty = this.adjustQuantity;
+    let currentStock = parseInt(this.productForm.get('stock')?.value || '0', 10);
+  
     if (isNaN(qty) || qty <= 0) return;
+  
+    // Check for decimal
+    if (!Number.isInteger(qty)) {
+      this.decimalError = true;
+      return;
+    }
   
     if (action === 'add') {
       currentStock += qty;
     } else {
-      currentStock = Math.max(currentStock - qty, 0); // prevent negative stock
+      currentStock = Math.max(currentStock - qty, 0);
     }
   
     this.productForm.patchValue({ stock: currentStock });
@@ -750,4 +758,4 @@ export class ProductFormComponent implements OnInit {
     this.showAddStock = false;
     this.showRemoveStock = false;
   }
-}
+}  
