@@ -19,7 +19,7 @@ export class SessionService {
     private http: HttpClient
   ) {
     // ⏱ Idle starts after 10 min of no activity
-    this.idle.setIdle(120);     // User is considered idle after 2 minutes of inactivity
+    this.idle.setIdle(600);     // User is considered idle after 10 minutes of inactivity
     this.idle.setTimeout(10); 
     this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES);
 
