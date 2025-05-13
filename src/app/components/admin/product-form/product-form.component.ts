@@ -533,7 +533,7 @@ export class ProductFormComponent implements OnInit {
       }
       formData.append('imageFile', file);
     });
-
+  
     if (this.isAddMode) {
       this.productService.addProduct(formData).subscribe(
         (data) => {
@@ -551,12 +551,14 @@ export class ProductFormComponent implements OnInit {
           const errorMessage = error?.error?.text;
           if (errorMessage === 'Product already exists') {
             this.snackBar.open('Product already exists!', 'Close', {
+              duration: 3000,
               horizontalPosition: 'center',
               verticalPosition: 'top',
               panelClass: ['snackbar-success']
             });
           } else {
             this.snackBar.open(errorMessage, 'Close', {
+              duration: 3000,
               horizontalPosition: 'center',
               verticalPosition: 'top',
               panelClass: ['snackbar-success']
@@ -565,7 +567,8 @@ export class ProductFormComponent implements OnInit {
           }
         }
       );
-    } else {
+    }
+    else {
       this.productService.updateProduct(this.productId, this.removedImages, formData).subscribe(
         () => {
           this.loading = false;
