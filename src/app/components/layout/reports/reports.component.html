@@ -136,13 +136,13 @@
   <th mat-header-cell *matHeaderCellDef>View More Details</th>
   <td mat-cell *matCellDef="let element" class="action-column">
     <ng-container>
-      <button mat-icon-button color="accent" (click)="openProductDetails(element.orderId)" title="View More">
+      <button mat-icon-button color="accent" (click)="openProductDetails(element.orderId)" title="View Order Items">
         <mat-icon>visibility</mat-icon>
       </button>
       <button mat-icon-button *ngIf="element.orderStatus !== 'DELIVERED'" (click)="enableEdit(element)" title="Edit Status">
         <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button color="primary" (click)="openOrderHistory(element.paymentRecordId)" title="View More">
+      <button mat-icon-button color="primary" (click)="openOrderHistory(element.paymentRecordId)" title="View Order History">
         <mat-icon>info</mat-icon>
       </button>
     </ng-container>
