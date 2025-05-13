@@ -1,5 +1,5 @@
 <header>
-  <nav class="navbar">
+  <nav class="navbar noselect">
 
     <div class="navbar-brand">
       <a href="/" (click)="onLogoClick($event)" class="comp-name">
@@ -33,9 +33,7 @@
   <button mat-menu-item *ngFor="let category of categories" (click)="goToCategory(category.categoryId)">
     {{ category.categoryName }}
   </button>
-</mat-menu>
 
-      <mat-menu #prodcutMenu="matMenu" class="custom-menu">
         <button mat-menu-item [routerLink]="'/datarecovery'" routerLinkActive="active-link">Laptops</button>
         <button mat-menu-item [routerLink]="'/desktoprep'" routerLinkActive="active-link">Desktop</button>
         <button mat-menu-item [routerLink]="'/ipadrep'" routerLinkActive="active-link">CPU</button>

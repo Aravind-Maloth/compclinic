@@ -364,12 +364,14 @@ this.loading = true;
         this.loading=false;
         console.log("if because products are there..");
       this.products = result;
+      this.filteredProducts = this.products;
       this.dataSource.data = this.products;
       console.log(`Filtered Products:`, result);
       } else {
         this.loading=false;
         console.log("else because no products");
         this.products=[];
+        this.filteredProducts = [];
         this.noResponse ="No Products Available";
 
         console.log("msg:"+this.noResponse);
@@ -389,13 +391,12 @@ this.loading = true;
 
     console.log("Selected Subcategories:", this.selectedSubcategories);
 
-    this.onPriceChange();
+    //this.onPriceChange();
   }
 
 onSearchChange(searchValue: string) {
   console.log('Search Value:', searchValue);
   this.onPriceChange();
-
 }
 
 clearFilters() {
@@ -412,6 +413,10 @@ clearFilters() {
   this.getAllProductsByCategory(this.activeCategoryId);
 }
 
+applyFilters(){
+  this.onPriceChange();
+}
+
 onPriceRangeSelect(range: { start: number, end: number | null }) {
   this.selectedPriceRange = range;
 
@@ -425,7 +430,7 @@ onPriceRangeSelect(range: { start: number, end: number | null }) {
   this.minValue = selectedMin;
   this.maxValue = selectedMax;
 
-  this.onPriceChange();
+  //this.onPriceChange();
 }
 
 applyFilter(event: Event) {
@@ -436,6 +441,9 @@ applyFilter(event: Event) {
   this.filteredProducts = this.products.filter(product =>
     product.productName && product.productName.toLowerCase().includes(this.brandSearch)
   );
+  if(this.filteredProducts.length ===0){
+    this.noResponse = "No Products Available";
+  }
   this.dataSource.data = this.filteredProducts;
   if(this.brandSearch==''){
 
@@ -606,9 +614,6 @@ goToCheckout(productId: number): void {
     });
   });
 }
-
-
-
 
 checkScreenSize() {
   this.isMobileView = window.innerWidth <= 518;
