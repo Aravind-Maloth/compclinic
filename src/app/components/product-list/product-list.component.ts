@@ -539,7 +539,7 @@ isInWishlist(productId: number): boolean {
 }
 
 goToCheckout(productId: number): void {
-  this.productService.getProductById(productId).subscribe((result) => {
+  this.productService.getUserProductById(productId).subscribe((result) => {
     
     this.product = result;  
    
