@@ -109,12 +109,11 @@
           <input
             matInput
             type="number"
+            (keypress)="restrictStockInput($event)"
             [(ngModel)]="adjustQuantity"
             [ngModelOptions]="{standalone: true}"
             min="1"
           />
-
-          <mat-error *ngIf="decimalError">add quantity should not allow decimals.</mat-error>
 
         </mat-form-field>
         <button
@@ -132,9 +131,7 @@
   <div *ngIf="showRemoveStock" class="adjust-stock">
     <mat-form-field appearance="outline">
       <mat-label>Remove Quantity</mat-label>
-      <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}" min="1" />
-
-      <mat-error *ngIf="decimalError">remove quantity should not allow decimals.</mat-error>
+      <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}"  (keypress)="restrictStockInput($event)" min="1" />
       
     </mat-form-field>
     <button type="button" mat-stroked-button color="warn" (click)="adjustStock('remove')">Remove</button>
