@@ -8,6 +8,7 @@ import { CategoryService } from '../../services/category.service';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-wishlist',
@@ -25,74 +26,94 @@ export class WishlistComponent implements OnInit {
   ) {}
   products: Product[] = [];
   loading: boolean = true;
+  
   product: any;
   quantityMap: { [productId: number]: number } = {};
   taxValue:any;
 
-  ngOnInit() {
+ async ngOnInit(): Promise<void> {
+  this.loading = true;
 
-    const storedProductIds = this.storageService.get('productids');
+  try {
+    // Await async fetch from localForage
+    const storedProductIds = await this.storageService.get('productids');
+
     if (storedProductIds) {
       const productIds: number[] = JSON.parse(storedProductIds);
-      if (productIds.length > 0) {
-        productIds.forEach((id) => {
-          console.log("productId:"+id);
-          this.productService.getProductById(id).subscribe((result) => {
-            if (result) {
-              console.log("quantity Map Value..."+this.quantityMap[id]);
-              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;        
-      }
-    })
-    })
-  }
-}
 
-    this.loading = true;
+      if (productIds.length > 0) {
+        for (const id of productIds) {
+          console.log("productId:", id);
+
+          try {
+            const result = await firstValueFrom(this.productService.getProductById(id));
+            if (result) {
+              console.log("quantity Map Value...", this.quantityMap[id]);
+              this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
+            }
+          } catch (productError) {
+            console.error(`Error fetching product ${id}:`, productError);
+          }
+        }
+      }
+    }
+
+    // Other methods (assumed to be synchronous or already handling async internally)
     this.loadWishlist();
     this.updateWishlist();
     this.fetchTaxRate();
+
+    // Listen for changes across tabs
     window.addEventListener('storage', () => this.loadWishlist());
+
+  } catch (error) {
+    console.error('Error during ngOnInit:', error);
+  } finally {
+    this.loading = false;
   }
+}
+async loadWishlist(): Promise<void> {
+  this.loading = true;
+  this.products = [];
 
-  loadWishlist() {
-    this.loading = true;
-    this.products = [];
+  try {
+    //  Await wishlist data from localForage
+    const stored = await this.storageService.get('wishlist');
 
-    const stored = this.storageService.get('wishlist');
     if (stored) {
-      const wishlist: number[] = JSON.parse(stored); // Expecting [8, 9, 10]
+      const wishlist: number[] = JSON.parse(stored);
       console.log("Stored Wishlist IDs:", wishlist);
 
       if (wishlist.length === 0) {
         console.log("Wishlist is empty.");
         this.loading = false;
-      } else {
-        let loaded = 0;
-        wishlist.forEach((productId) => {
-          this.productService.getUserProductById(productId).subscribe((result) => {
-            if (result) {
-              this.products.push(result);
-            } else {
-              console.warn(`Product with ID ${productId} not found.`);
-            }
-            loaded++;
-            if (loaded === wishlist.length) {
-              this.loading = false;
-            }
-          }, error => {
-            console.error(`Error fetching product ID ${productId}:`, error);
-            loaded++;
-            if (loaded === wishlist.length) {
-              this.loading = false;
-            }
-          });
-        });
+        return;
       }
+
+      //  Load all products in parallel using Promise.all
+      const productPromises = wishlist.map(async (productId) => {
+        try {
+          const result = await firstValueFrom(this.productService.getUserProductById(productId));
+          if (result) {
+            this.products.push(result);
+          } else {
+            console.warn(`Product with ID ${productId} not found.`);
+          }
+        } catch (error) {
+          console.error(`Error fetching product ID ${productId}:`, error);
+        }
+      });
+
+      await Promise.all(productPromises); // Wait for all product fetches to complete
     } else {
       console.log("No wishlist data found in localStorage.");
-      this.loading = false;
     }
+  } catch (error) {
+    console.error("Error loading wishlist:", error);
+  } finally {
+    this.loading = false;
   }
+}
 
 
 
@@ -118,64 +139,87 @@ export class WishlistComponent implements OnInit {
   setDefaultImage(event: Event) {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
-  removeFromWishList(productId: number) {
-    this.products = this.products.filter((p) => p.productId !== productId);
+ async removeFromWishList(productId: number): Promise<void> {
+  //  1. Remove the product from in-memory list
+  this.products = this.products.filter((p) => p.productId !== productId);
 
-    // Update local storage
-    let storedProductIds = this.storageService.get('wishlist');
-    let productIds: number[] = storedProductIds
-      ? JSON.parse(storedProductIds)
-      : [];
-    productIds = productIds.filter((id) => id !== productId);
-    this.storageService.set('wishlist', JSON.stringify(productIds));
+  //  2. Await reading from async storage
+  const storedProductIds = await this.storageService.get('wishlist');
+  let productIds: number[] = storedProductIds
+    ? JSON.parse(storedProductIds)
+    : [];
 
-    // Dispatch event to update wishlist icon color in home page
-    window.dispatchEvent(new Event('storage'));
-  }
+  //  3. Filter out the removed ID
+  productIds = productIds.filter((id) => id !== productId);
 
-  addToCart(stock: number, productId: number) {
-    console.log("Adding to cart:", productId);
-  
-    const currentQty = this.quantityMap[productId] || 0;
-  
-    if (currentQty >= stock) {
-      console.log("Quantity limit reached.");
-      this.snackBar.open('Cannot add quantity to cart because it exceeds the stock count.', 'Dismiss', {
+  //  4. Save back to storage
+  await this.storageService.set('wishlist', JSON.stringify(productIds));
+
+  //  5. Notify other components (e.g., update icon)
+  window.dispatchEvent(new Event('storage'));
+}
+
+
+  async addToCart(stock: number, productId: number): Promise<void> {
+  console.log("Adding to cart:", productId);
+
+  const currentQty = this.quantityMap[productId] || 0;
+
+  if (currentQty >= stock) {
+    console.log("Quantity limit reached.");
+    this.snackBar.open(
+      'Cannot add quantity to cart because it exceeds the stock count.',
+      'Dismiss',
+      {
         duration: 4000,
         horizontalPosition: 'center',
         verticalPosition: 'top',
         panelClass: ['snackbar-warning']
-      });
-      return; // Prevent adding to cart
-    }
-  
-    // Get existing product IDs from storage
-    let storedProductIds = this.storageService.get('productids');
-    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
-  
-    // ✅ Increment quantity safely
-    this.quantityMap[productId] = currentQty + 1;
-  
-    // Add product ID to storage list (optional: prevent duplicate IDs if needed)
-    productIds.push(productId);
-  
-    // Save back to storage
-    this.storageService.set('productids', JSON.stringify(productIds));
-    location.reload(); // Immediately reload the page
-
-      // Show snackBar with "View Cart" action
-  const snackBarRef = this.snackBar.open('Product added to cart Successfully !', 'View Cart', {
-    duration: 5000,
-    horizontalPosition: 'center',
-    verticalPosition: 'top',
-    panelClass: ['snackbar-success']
-  });
-
-  // Handle "View Cart" click
-  snackBarRef.onAction().subscribe(() => {
-    this.router.navigate(['cartlist']);
-  });
+      }
+    );
+    return; // Prevent adding to cart
   }
+
+  try {
+    //  Await product ID list from async storage
+    const storedProductIds = await this.storageService.get('productids');
+    let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
+
+    //  Increment quantity map
+    this.quantityMap[productId] = currentQty + 1;
+
+    //  Add to cart (you can prevent duplicates if needed)
+    productIds.push(productId);
+
+    //  Save updated cart to storage
+    await this.storageService.set('productids', JSON.stringify(productIds));
+
+    //  Optional reload (use with caution, avoid if possible in SPAs)
+    location.reload();
+
+    //  Show snackbar with action
+    const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
+
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['cartlist']);
+    });
+
+  } catch (error) {
+    console.error("Error adding to cart:", error);
+    this.snackBar.open('Something went wrong while adding to cart.', 'Dismiss', {
+      duration: 4000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-error']
+    });
+  }
+}
+
 
   isHovered = false;
   hoveredProductId: number = 0;
@@ -186,8 +230,8 @@ export class WishlistComponent implements OnInit {
 
   wishlist: number[] = [];
 
-  updateWishlist() {
-    let wishList = this.storageService.get('wishlist');
+  async updateWishlist() {
+    const wishList = await this.storageService.get('wishlist');
     this.wishlist = wishList ? JSON.parse(wishList) : [];
   }
 
@@ -195,8 +239,8 @@ export class WishlistComponent implements OnInit {
     return this.wishlist.includes(productId);
   }
 
-  toggleWishlist(productId: number) {
-    let stored = this.storageService.get('wishlist');
+    async toggleWishlist(productId: number) {
+    const stored = await this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
     if (productIds.includes(productId)) {
@@ -217,9 +261,9 @@ export class WishlistComponent implements OnInit {
       });
     }
 
-    this.storageService.set('wishlist', JSON.stringify(productIds));
-    this.updateWishlist(); // Refresh list in view
-    window.dispatchEvent(new Event('storage')); // Notify other components
+    await this.storageService.set('wishlist', JSON.stringify(productIds));
+    await this.updateWishlist();
+    window.dispatchEvent(new Event('storage'));
   }
 
   // goToCheckout(event: Event): void {
