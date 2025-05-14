@@ -171,6 +171,7 @@ export class SubCategoryFormComponent implements OnInit {
             try {
               response = JSON.parse(response);
             } catch (error) {
+              this.loading = false;
               this.errorMessage = "Invalid response format.";
               this.snackBar.open(this.errorMessage, 'Close', {
                 // Auto close after 3 sec
@@ -230,6 +231,7 @@ export class SubCategoryFormComponent implements OnInit {
         this.subcategoryName.toLowerCase() === this.data?.subcategoryName.toLowerCase() &&
         this.categoryId === this.data?.categoryId
       ) {
+        this.loading = false;
         this.errorMessage = "No changes detected. Please modify the Product Brand before updating.";
         return;
       }
@@ -254,6 +256,7 @@ export class SubCategoryFormComponent implements OnInit {
             try {
               response = JSON.parse(response);
             } catch (error) {
+              this.loading = false;
               this.errorMessage = "Invalid response format.";
               this.snackBar.open(this.errorMessage, 'Close', {
                // Auto close after 3 sec
@@ -266,6 +269,7 @@ export class SubCategoryFormComponent implements OnInit {
 
           // Check if the response structure is correct
           if (response?.body?.status !== "success") {
+            this.loading = false;
             this.errorMessage = response?.body?.message || "An error occurred.";
             this.snackBar.open(this.errorMessage, 'Close', {
               duration: 3000, // Auto close after 3 sec
@@ -287,6 +291,7 @@ export class SubCategoryFormComponent implements OnInit {
           console.error("Error updating subcategory:", error);
 
           // Extract error message properly
+          this.loading = false;
           this.errorMessage =
             error?.error?.message ||
             error?.message ||

@@ -138,13 +138,20 @@
           <div class="product-description">
             <h3 class="productNameText" >{{ product.productName }}</h3>
             <p class="description">{{ product.shortDescription}}</p>
-            <h4 class="priceText">${{ product.price }}</h4>
+
+             <ng-container *ngIf="product.stock > 0; else outOfStock">
+               <h4 class="priceText">${{ product.price }}</h4>
+            </ng-container>
+            <ng-template #outOfStock>
+              <h4 class="text-danger">Currently Unavailable</h4>
+             </ng-template>
+
           </div>
 
           <!-- Buttons -->
           <div class="product-buttons">
-            <button mat-button class="buynow" (click)="goToCheckout(product.productId)">Buy Now</button>
-            <button mat-icon-button class="cartbutton" (click)="addToCart(product.stock, product.productId)">
+            <button mat-button class="buynow" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy Now</button>
+            <button mat-icon-button class="cartbutton" (click)="addToCart(product.stock, product.productId)"[disabled]="product.stock <= 0">
               <mat-icon>shopping_cart</mat-icon>
             </button>
           </div>
