@@ -25,7 +25,7 @@ export interface Product {
 })
 export class ProductService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://23.20.140.103:8080';
 
   constructor(private http: HttpClient) {}
 

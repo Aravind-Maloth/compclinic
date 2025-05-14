@@ -51,7 +51,7 @@ export class SessionService {
 
   private refreshAccessToken() {
     this.http.post<{ accessToken: string }>(
-      'http://34.233.136.131:8080/api/admins/refresh-token',
+      'http://23.20.140.103:8080/api/admins/refresh-token',
       {},
       { withCredentials: true }
     ).subscribe({
@@ -69,7 +69,7 @@ export class SessionService {
   private logoutSilently() {
     localStorage.clear();
     sessionStorage.clear();
-    this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+    this.http.post('http://23.20.140.103:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
     this.router.navigate(['/login']);
   }
 
@@ -78,7 +78,7 @@ export class SessionService {
     sessionStorage.clear();
   
     this.addBlockerOverlay();
-      this.http.post('http://34.233.136.131:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+      this.http.post('http://23.20.140.103:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
   
     const snackRef = this.snackBar.open(message, 'Login', {
       horizontalPosition: 'center',

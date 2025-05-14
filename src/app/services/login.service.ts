@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   providedIn: 'root'
 })
 export class LoginService {
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'http://23.20.140.103:8080';
 
   constructor(
     private http: HttpClient,
