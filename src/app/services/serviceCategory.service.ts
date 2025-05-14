@@ -31,7 +31,7 @@ export interface ApiResponse {
   providedIn: 'root'
 })
 export class ServiceCategoryService {
-    private baseUrl = 'http://34.233.136.131:8080';
+    private baseUrl = 'http://23.20.140.103:8080';
 
     constructor(private http: HttpClient) {}
 
