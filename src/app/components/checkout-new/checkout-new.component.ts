@@ -101,7 +101,7 @@ export class CheckoutNewComponent implements OnInit {
       localStorage.setItem('checkoutForm', JSON.stringify(orderPayload));
       localStorage.setItem('checkoutCart', JSON.stringify(this.cart));
 
-      this.http.post<any>('http://34.233.136.131:8080/api/paypal/create', orderPayload)
+      this.http.post<any>('http://23.20.140.103:8080/api/paypal/create', orderPayload)
         .subscribe({
           next: (res) => {
             const approvalLink = res.approvalUrl;
