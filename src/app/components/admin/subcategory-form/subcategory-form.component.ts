@@ -271,12 +271,13 @@ export class SubCategoryFormComponent implements OnInit {
           if (response?.body?.status !== "success") {
             this.loading = false;
             this.errorMessage = response?.body?.message || "An error occurred.";
-            this.snackBar.open(this.errorMessage, 'Close', {
-              duration: 3000, // Auto close after 3 sec
-              horizontalPosition: 'center', // Center horizontally
-              verticalPosition: 'top', // Center vertically
-              panelClass: ['snackbar-success'] // Custom styling (Optional)
-            });            return;
+            // this.snackBar.open(this.errorMessage, 'Close', {
+            //   duration: 3000, // Auto close after 3 sec
+            //   horizontalPosition: 'center', // Center horizontally
+            //   verticalPosition: 'top', // Center vertically
+            //   panelClass: ['snackbar-success'] // Custom styling (Optional)
+            // });            
+            return;
           }
 
           this.snackBar.open('Product Brand Updated Successfully!', 'Close', {
