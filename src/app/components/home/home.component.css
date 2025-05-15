@@ -119,12 +119,15 @@ line-height: 54px;
 /* carouseltext css end */
 
 /* Style previous and next buttons */
-.carousel-control-prev, .carousel-control-next {
+.carousel-control-prev{
   filter: brightness(80%);
   transition: all 0.3s ease-in-out;
-  padding-right: 100px;
+  padding-right: 35px;
 }
-
+.carousel-control-next {
+  filter: brightness(80%);
+  transition: all 0.3s ease-in-out;
+}
 .carousel-control-prev:hover, .carousel-control-next:hover {
   filter: brightness(100%);
 }
@@ -266,7 +269,7 @@ line-height: 54px;
 }
 
 .category-group {
-  padding-left: 30px;
+  margin: 15px;
 }
 .grid-wrapper {
   display: flex;

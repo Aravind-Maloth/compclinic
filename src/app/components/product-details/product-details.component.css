@@ -487,6 +487,7 @@ h6 {
 }
 .product-description h4 {
   font-size: 18px;
+  font-weight: bold;
   margin: 10px 0;
 }
 /* Product Buttons */
@@ -518,9 +519,9 @@ h6 {
 }
 
 /* Change the color of the Cart icon */
-.cart-button mat-icon {
-  color: rgb(1, 1, 1); /* Change to your desired color */
-}
+/* .cart-button mat-icon {
+  color: rgb(1, 1, 1); /* Change to your desired color 
+} */
 
 /* Cart Icon Button */
 .cart-button {
