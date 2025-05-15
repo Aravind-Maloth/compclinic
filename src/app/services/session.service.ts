@@ -30,7 +30,7 @@ export class SessionService {
 
     this.idle.onInterrupt.subscribe(() => {
       console.log(' User activity detected.');
-      this.refreshAccessToken(); // Refresh token on activity
+     // this.refreshAccessToken(); // Refresh token on activity
     });
   }
 
@@ -40,7 +40,7 @@ export class SessionService {
     // Optional: you may still keep this if you want proactive refresh
     this.refreshInterval = setInterval(() => {
       console.log('⏳ Scheduled token refresh...');
-      this.refreshAccessToken();
+   //   this.refreshAccessToken();
     }, 10 * 60 * 1000); // Every 10 min
   }
 
@@ -49,22 +49,22 @@ export class SessionService {
     clearInterval(this.refreshInterval);
   }
 
-  private refreshAccessToken() {
-    this.http.post<{ accessToken: string }>(
-      'http://23.20.140.103:8080/api/admins/refresh-token',
-      {},
-      { withCredentials: true }
-    ).subscribe({
-      next: (res) => {
-        console.log(' Access token refreshed:', res.accessToken);
-        localStorage.setItem('adminToken', res.accessToken);
-      },
-      error: (err) => {
-        console.error('Refresh token invalid or expired. Logging out silently.');
-        this.logoutSilently();
-      }
-    });
-  }
+  // private refreshAccessToken() {
+  //   this.http.post<{ accessToken: string }>(
+  //     'http://localhost:8080/api/admins/refresh-token',
+  //     {},
+  //     { withCredentials: true }
+  //   ).subscribe({
+  //     next: (res) => {
+  //       console.log(' Access token refreshed:', res.accessToken);
+  //       localStorage.setItem('adminToken', res.accessToken);
+  //     },
+  //     error: (err) => {
+  //       console.error('Refresh token invalid or expired. Logging out silently.');
+  //       this.logoutSilently();
+  //     }
+  //   });
+  // }
 
   private logoutSilently() {
     localStorage.clear();
