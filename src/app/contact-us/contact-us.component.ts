@@ -18,7 +18,6 @@ export class ContactUsComponent {
   ){}
   onSubmit() {
     if (this.agreed) {
-      // handle submission
     } else {
      
       const snackBarRef = this.snackBar.open('Please accept the terms.', 'Ok', {

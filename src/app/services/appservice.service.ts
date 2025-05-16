@@ -14,7 +14,7 @@ export interface ServiceCategory{
     providedIn: 'root'
 })
 export class AppService{
-    private baseUrl =  'http://localhost:8080';
+    private baseUrl =  'http://23.20.140.103:8080';
     
       constructor(private http: HttpClient) {}
 

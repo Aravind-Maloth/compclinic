@@ -62,16 +62,14 @@ export class TaxComponent {
     this.loading = true;
     this.service.getTaxInfo().subscribe(
       (data) => {
-        console.log("Data:", data);
 
-        const taxData = data?.[0]; // Get the first object from the array
+        const taxData = data?.[0]; 
 
         if (!taxData) {
-          //this.previousValue = 0;
         } else {
           this.taxId = taxData.id;
 
-          const taxValue = parseFloat(taxData.value); // Convert string to number
+          const taxValue = parseFloat(taxData.value);
           this.previousValue = taxValue;
 
           this.taxForm.patchValue({ taxRate: taxData.value });
@@ -80,7 +78,6 @@ export class TaxComponent {
         this.loading = false;
       },
       (err) => {
-        console.log("error...")
         this.snackBar.open('Failed to load tax rate.', 'Close', {
           horizontalPosition: 'center',
           verticalPosition: 'top',
@@ -139,7 +136,6 @@ export class TaxComponent {
     const adminId = adminIdString ? parseInt(adminIdString, 10) : 0;
     if ( this.previousValue === undefined) {
 
-  console.log("If.."+this.previousValue)
 
   const taxData = {
     name: 'Tax',
@@ -160,7 +156,6 @@ export class TaxComponent {
       this.previousValue = newTaxRate
       this.taxId = response.id;
       setTimeout(() => {
-        //window.location.reload();
       }, 3000);
     },
     error => {
@@ -192,11 +187,9 @@ export class TaxComponent {
           this.taxForm.get('taxRate')?.disable();
 
           setTimeout(() => {
-           // window.location.reload();
           }, 3000);
         },
         error => {
-          console.log("error:"+JSON.stringify(error));
           this.loading =false;
           console.error('Error updating tax rate', error);
              this.snackBar.open(error.error.text, 'Close', {
@@ -212,7 +205,6 @@ export class TaxComponent {
         }
       );
 
-     // this.fetchTaxRate();
     }
   }
 

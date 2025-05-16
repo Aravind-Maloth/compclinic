@@ -29,11 +29,10 @@ export class CartlistComponent implements OnInit {
   tax: number = 0;
   
   incPrice: number = 1;
-  isLoading: boolean = true; // Added loader flag
+  isLoading: boolean = true;
 
   constructor(
     private productService: ProductService,
-    // private router: Router,
     public router: Router,
     private snackBar: MatSnackBar,
     private storageService: StorageService
@@ -64,7 +63,7 @@ export class CartlistComponent implements OnInit {
             loadedCount++;
             if (loadedCount === productIds.length) {
               this.isLoading = false;
-              await this.saveFullCart(); // ✅ Save only after all products are loaded
+              await this.saveFullCart();
             }
           },
           () => {
@@ -116,14 +115,9 @@ export class CartlistComponent implements OnInit {
   }
   
   calculateTotalPrice(type:String) {
-    console.log("type:"+this.type);
     this.totalPrice = this.products.reduce((sum, p) => sum + (p.price * (this.quantityMap[p.productId] || 1)), 0);
     if(type !== '' && type==='add'){
-      console.log("if");
-    console.log("this.tax:"+this.tax);
     } else if(type !== '' && type==='sub'){
-      console.log("else");
-      console.log("this.tax:"+this.tax);
       }
   }
 
@@ -136,13 +130,13 @@ export class CartlistComponent implements OnInit {
 
       const index = productIds.indexOf(productId);
       if (index !== -1) {
-        productIds.splice(index, 1); // Remove one occurrence
+        productIds.splice(index, 1);
       }
 
       await this.storageService.set('productids', JSON.stringify(productIds));
       this.storageService.updateCartCount();
     } else {
-      await this.deleteFromCart(productId); // If quantity is 1, remove entirely
+      await this.deleteFromCart(productId);
     }
     this.type = 'sub';
     this.calculateTotalPrice(this.type);
@@ -167,12 +161,10 @@ export class CartlistComponent implements OnInit {
       return product || 'assets/default-image.png';
     }
 
-    // If product.imageUrls exists and has at least one item, return the first
     if (product?.imageUrls?.length) {
       return product.imageUrls[0];
     }
 
-    // If productImage is available and not a URL, assume it's base64
     if (product?.productImage) {
       return product.productImage.startsWith('http')
         ? product.productImage
@@ -185,7 +177,6 @@ export class CartlistComponent implements OnInit {
   setDefaultImage(event: Event) {
     (event.target as HTMLImageElement).src="./assets/imges/defaultimg.jpg";
   }
-
 
 
   async saveFullCart(): Promise<void> {
@@ -208,9 +199,8 @@ export class CartlistComponent implements OnInit {
   }
 
  async goToCheckout(event: Event): Promise<void> {
-    event.preventDefault();  // Prevent any default action like a form submission
+    event.preventDefault(); 
  await this.saveFullCart();
-     // Prepare full cart data
   const cartItems = this.products.map(p => ({
     name: p.productName,
     sku: p.productId,
@@ -218,7 +208,6 @@ export class CartlistComponent implements OnInit {
     quantity: this.quantityMap[p.productId] || 1
   }));
 
-  // const total = this.totalPrice;
 
   const cartData = {
     items: cartItems,
@@ -227,11 +216,9 @@ export class CartlistComponent implements OnInit {
     currency: 'USD'
   };
 
-  // Save full cart for later use in checkout
   localStorage.setItem('checkoutCart', JSON.stringify(cartData));
   await localForage.setItem('checkoutCart', JSON.stringify(cartData));
 
-    // Using navigateByUrl to directly navigate to the checkout page
     this.router.navigate(['checkout-new'], {
       queryParams: { navigate: 'cartList' }
     });
@@ -240,12 +227,10 @@ export class CartlistComponent implements OnInit {
   fetchTaxRate() {
     this.productService.getUserTaxInfo().subscribe(
       (data) => {
-        console.log("Data:", data);
-        const taxData = data?.[0]; // Get the first object from the array        
+        const taxData = data?.[0];    
           this.tax = taxData.value;
         },
       (err) => {
-        console.log('error:', err);
       }
     );
   }

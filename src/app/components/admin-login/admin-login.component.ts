@@ -50,8 +50,6 @@ export class AdminLoginComponent {
   ngOnInit(){
     this.authService.setHideNavDetails(true);
 
-  //  this.authService.setUserName('');
-  //  localStorage.setItem('username','');
   }
 
   togglePasswordVisibility() {
@@ -81,7 +79,6 @@ export class AdminLoginComponent {
               localStorage.setItem('adminId', response.adminId);
               localStorage.setItem('adminName', response.name);
 
-              // Slight delay ensures token is available before routing
               setTimeout(() => {
                 this.router.navigate(['/admin']);
               }, 100);

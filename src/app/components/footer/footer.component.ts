@@ -29,9 +29,7 @@ export class FooterComponent {
   loadCategories() {
     this.service.getUserActiveCategories().subscribe(
       (data) => {
-        console.log("response")
         this.categories = data.slice(0,5);
-                console.log("categories: "+JSON.stringify(this.categories));
       },
       (error) => {
         console.error('Error fetching products', error);
@@ -40,7 +38,6 @@ export class FooterComponent {
   }
 
   goToCategory(categoryId: number | undefined) {
-    console.log("categoryId:"+categoryId)
     if (categoryId !== undefined) {
     this.router.navigate(['product-list'], {
       queryParams: { categoryId: categoryId }

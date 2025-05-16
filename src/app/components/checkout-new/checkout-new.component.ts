@@ -108,7 +108,6 @@ export class CheckoutNewComponent implements OnInit {
             if (approvalLink) {
               window.location.href = approvalLink;
             } else {
-              // alert('Failed to generate PayPal approval URL.');
               this.snackBar.open('Failed to generate PayPal approval URL.', 'Dismiss', {
                 horizontalPosition: 'center',
                 verticalPosition: 'top',
@@ -128,7 +127,6 @@ export class CheckoutNewComponent implements OnInit {
           }
         });
     } else {
-      // alert('Please fill in all the required fields.');
       this.snackBar.open('Please fill in all the required fields.', 'Dismiss', {
         horizontalPosition: 'center',
         verticalPosition: 'top',
@@ -142,19 +140,17 @@ export class CheckoutNewComponent implements OnInit {
   }
 
   validatePhone() {
-    console.log("validatePhone");
     if (!this.phone) {
       this.phoneError = 'Phone number is required.';
       this.paypalEnabled = false;
       return;
     }
  
-    const cleanPhone = this.phone.replace(/\D/g, '');  // Remove everything except digits
-    console.log("countrycode:"+this.countryCode);
+    const cleanPhone = this.phone.replace(/\D/g, '');
     if (this.countryCode === '+91') {
       if (/^[6-9]\d{9}$/.test(cleanPhone)) {
         this.phoneError = '';
-        this.paypalEnabled = true;   // Correct Indian number
+        this.paypalEnabled = true;
       } else {
         this.phoneError = 'Enter a valid 10-digit Indian mobile number starting with 6-9.';
         this.paypalEnabled = false;
@@ -162,7 +158,7 @@ export class CheckoutNewComponent implements OnInit {
     } else if (this.countryCode === '+1') {
       if (/^[2-9]\d{2}[2-9]\d{6}$/.test(cleanPhone)) {
         this.phoneError = '';
-        this.paypalEnabled = true;   // Correct US number
+        this.paypalEnabled = true;
       } else {
         this.phoneError = 'Enter a valid 10-digit US phone number.';
         this.paypalEnabled = false;

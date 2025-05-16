@@ -191,7 +191,6 @@ export class ProductFormComponent implements OnInit {
     this.loadSubcategories(categoryId);
     this.productForm.get('subcategoryId')?.enable();
 
-    // In edit mode, reset subcategory if it doesn't belong to new category
     if (!this.isAddMode && this.productForm.value.subcategoryId) {
       const currentSubInNewCategory = this.subcategories.some(
         sub => sub.subcategoryId === this.productForm.value.subcategoryId
@@ -279,43 +278,11 @@ export class ProductFormComponent implements OnInit {
     );
   }
 
-  // loadSubcategories(categoryId?: number) {
-  //   if (categoryId) {
-  //     this.subcategoryService.getActiveSubCategories(categoryId).subscribe(
-  //       (data) => {
-  //         this.subcategories = data;
-          
-  //         // In edit mode, ensure current subcategory is included even if inactive
-  //         if (!this.isAddMode && this.data?.subcategoryId) {
-  //           const currentSubcategory = this.subcategories.find(
-  //             sub => sub.subcategoryId === this.data.subcategoryId
-  //           );
-            
-  //           if (!currentSubcategory) {
-  //             this.subcategoryService.getSubcategory(this.data.subcategoryId).subscribe(
-  //               sub => {
-  //                 if (sub) {
-  //                   this.subcategories.push(sub);
-  //                 }
-  //               }
-  //             );
-  //           }
-  //         }
-  //       },
-  //       (error) => {
-  //         console.error('Error fetching subcategories', error);
-  //       }
-  //     );
-  //   }
-  // }
-
   loadSubcategories(categoryId?: number) {
     if (categoryId) {
       this.subcategoryService.getActiveSubCategories(categoryId).subscribe(
         (data) => {
           this.subcategories = data;
-  
-          // If category is changed (not initialization), ensure subcategory is valid
           const selectedSubId = this.productForm.get('subcategoryId')?.value;
           const isValid = this.subcategories.some(sub => sub.subcategoryId === selectedSubId);
           if (!isValid) {

@@ -63,7 +63,6 @@ getActiveCategoryCount(): Observable<number> {
   );
 }
 
-/*user Services*/
 
 getUserActiveCategories(): Observable<Category[]> {
   return this.http.get<Category[]>(`${this.baseUrl}/api/users/activeCategory/active`);

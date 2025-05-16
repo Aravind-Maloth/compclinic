@@ -107,13 +107,11 @@ export class CategoriesComponent implements OnInit {
       },
       (error) => {
         this.loading=false;
-        console.error('Error fetching categories', error);
       }
     );
   }
 
   openAddCategoryForm() {
-    console.log('Opening add category form');
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '350px',
       height: 'auto',
@@ -128,8 +126,7 @@ export class CategoriesComponent implements OnInit {
   }
 
   openEditCategoryForm(category: Category) {
-    console.log('Opening edit category form:', category);
-
+    
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '350px',
       height: 'auto',
@@ -147,19 +144,14 @@ export class CategoriesComponent implements OnInit {
     this.loading=true;
     const newStatus = category.status === 1 ? 0 : 1;
     category.status= newStatus;
-    console.log(`Updating category ${category.categoryId} status to: ${newStatus}`);
-    // window.location.reload();
     this.categoryService.deleteCategory(category)
       .subscribe(
         () => {
           this.loading=false;
           category.status = newStatus;  //  Update UI after successful API call
-
-          console.log(`Category ${category.categoryId} status updated successfully!`);
         },
         (error) => {
           this.loading=false;
-        console.error('Error updating category status', error)
       }
       );
   }
