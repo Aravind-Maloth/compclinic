@@ -393,79 +393,95 @@ export class ProductFormComponent implements OnInit {
     const reorderLevel = this.productForm.value.reorderLevel;
 
     if (this.productForm.value.subcategoryId === null) {
+      this.loading = false;
       this.errorMessage = 'Select Product Brand';
       return;
     }
 
     if (!productName) {
+      this.loading = false;
       this.errorMessage = 'Product Name should not be empty';
       return;
     }
 
     if (/^[^a-zA-Z0-9]/.test(productName)) {
+      this.loading = false;
       this.errorMessage = 'Product Name should not start with a special character';
       return;
     }
 
     if (/^\d/.test(productName)) {
+      this.loading = false;
       this.errorMessage = 'Product Name should not start with a number';
       return;
     }
 
     if (/^\d+$/.test(productName)) {
+      this.loading = false;
       this.errorMessage = 'Product Name should not contain only numbers';
       return;
     }
 
     if (!/^[a-zA-Z0-9 ]+$/.test(productName)) {
+      this.loading = false;
       this.errorMessage = 'Product Name should not contain special characters';
       return;
     }
 
     if (shortDescription === '') {
+      this.loading = false;
       this.errorMessage = 'Short Description should not be empty.';
       return;
     }
 
     if (shortDescription.length > 500) {
+      this.loading = false;
       this.errorMessage = 'allowed only 500 characters';
       return;
     }
 
     if (description === '' || description == null) {
+      this.loading = false;
       this.errorMessage = 'Specifications should not be empty';
       return;
     }
 
     if (description.length > 401) {
+      this.loading = false;
       this.errorMessage = 'Specifications allows only 400 characters..';
     }
 
     if (this.productForm.value.price === '' || this.productForm.value.price == null) {
+      this.loading = false;
       this.errorMessage = 'Price should not be empty';
       return;
     }
 
     if (!/^\d+(\.\d+)?$/.test(this.productForm.value.price) || this.productForm.value.price <= 0) {
+      this.loading = false;
       this.errorMessage = 'Price should be a positive number';
       return;
     }
 
     if (this.productForm.value.price < 0) {
+      this.loading = false;
       this.errorMessage = 'Price should not be less than 0';
       return;
     }
 
     if (this.priceValidation) {
+      this.loading = false;
       return;
     }
 
     if (this.productForm.value.stock === '' || this.productForm.value.stock == null) {
+      this.loading = false;
       this.errorMessage = 'Stock should not be empty';
       return;
     }
 
     if (this.productForm.value.stock < 0) {
+      this.loading = false;
       this.errorMessage = 'stock should not be less than 0';
       return;
     }
@@ -473,16 +489,19 @@ export class ProductFormComponent implements OnInit {
     const stockValue = parseInt(this.productForm.value.stock, 10);
 
     if (!/^\d+$/.test(this.productForm.value.stock) || stockValue < 0) {
+      this.loading = false;
       this.errorMessage = 'Stock should be zero or a positive integer';
       return;
     }
 
     const reorderLevelValue = parseInt(this.productForm.value.reorderLevel, 10);
     if (!reorderLevelValue || isNaN(reorderLevelValue)) {
+      this.loading = false;
       this.errorMessage = 'ReOrder Level should not be empty, zero, or invalid.';
       return;
     }
     if (!/^\d+$/.test(this.productForm.value.reorderLevel) || reorderLevel < 0) {
+      this.loading = false;
       this.errorMessage = 'ReOrder Level should be zero or a positive integer';
       return;
     }
@@ -490,11 +509,13 @@ export class ProductFormComponent implements OnInit {
    
     if (this.isAddMode) {
       if (this.selectedFiles.length === 0) {
+        this.loading = false;
         this.imageErrorMessage = "You must upload at least one file to proceed."
         return;
       }
     } else {
       if (this.imageUrls.length === 0 && this.selectedFiles.length === 0) {
+        this.loading = false;
         this.imageErrorMessage = "You must upload at least one file to proceed."
         return;
       }

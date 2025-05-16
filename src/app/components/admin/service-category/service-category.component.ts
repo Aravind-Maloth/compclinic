@@ -80,6 +80,7 @@ export class ServiceCategoryComponent implements OnInit {
 
     if (file) {
       if (file.size > maxSize) {
+        this.isLoading = false;
         this.errorMessage = 'File size exceeds 1 MB. Please select a smaller file.';
         event.target.value = '';
         this.selectedFileName = '';
@@ -90,6 +91,7 @@ export class ServiceCategoryComponent implements OnInit {
       // Check file type
       const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
       if (!allowedTypes.includes(file.type)) {
+        this.isLoading =false;
         this.errorMessage = 'Only PNG, JPG, and JPEG files are allowed.';
         event.target.value = '';
         this.selectedFileName = '';
@@ -116,38 +118,45 @@ export class ServiceCategoryComponent implements OnInit {
      const serviceNmae = this.serviceCatName.trim();
 
      if (!serviceNmae) {
+      this.isLoading =false;
       this.errorMessage = 'Product Name should not be empty';
       return;
     }
 
     if (/^[^a-zA-Z0-9]/.test(serviceNmae)) {
+      this.isLoading =false;
       this.errorMessage =
         'Product Name should not start with a special character';
       return;
     }
 
     if (/^\d/.test(serviceNmae)) {
+      this.isLoading =false;
       this.errorMessage = 'Product Name should not start with a number';
       return;
     }
 
     if (/^\d+$/.test(serviceNmae)) {
+      this.isLoading =false;
       this.errorMessage = 'Product Name should not contain only numbers';
       return;
     }
 
     if (!/^[a-zA-Z0-9 ]+$/.test(serviceNmae)) {
+      this.isLoading =false;
       this.errorMessage = 'Product Name should not contain special characters';
       return;
     }
 
     if (!this.serviceCatName || this.serviceCatName.trim().length < 3) {
+      this.isLoading =false;
       this.errorMessage = 'Service Category Name is required and must be at least 3 characters long.';
       return;
     }
 
     // Validate description length
     if (this.description && this.description.length > 500) {
+      this.isLoading =false;
       this.errorMessage = 'Description must not exceed 500 characters.';
       return;
     }
@@ -156,10 +165,12 @@ export class ServiceCategoryComponent implements OnInit {
     if (this.selectedFile) {
       const allowedExtensions = ['image/png', 'image/jpeg', 'image/jpg'];
       if (!allowedExtensions.includes(this.selectedFile.type)) {
+        this.isLoading =false;
         this.errorMessage = 'Invalid file format. Only PNG, JPG, and JPEG are allowed.';
         return;
       }
       if (this.selectedFile.size > 1 * 1024 * 1024) { // 1MB limit
+        this.isLoading =false;
         this.errorMessage = 'File size exceeds 1MB limit.';
         return;
       }
@@ -167,6 +178,7 @@ export class ServiceCategoryComponent implements OnInit {
 
 
     if (this.isAddMode && !this.selectedFile) {
+      this.isLoading =false;
       this.errorMessage = 'Please select an image file to add a new service category.';
       return;
     }
@@ -219,6 +231,7 @@ export class ServiceCategoryComponent implements OnInit {
             const errorMessage = error?.error?.text;
             console.log(errorMessage);
             if(errorMessage === 'Product already exists'){
+              this.isLoading =false;
               console.log("if");
               this.snackBar.open('Product already exists!', 'Close', {
                // Auto close after 3 sec
