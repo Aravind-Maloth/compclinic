@@ -38,9 +38,7 @@ import {
     MatIconModule,
     MatSidenavModule,
     RouterModule,
-    // AdminLoginComponent,
     MatButtonModule,
-
     MatMenuModule
   ],
   templateUrl: './navbar.component.html',
@@ -86,19 +84,7 @@ export class NavbarComponent {
     this.storageService.cartCount$.subscribe(count => {
       this.cartCount = count;
     });
-    // this.updateCartCount();
   }
-
-  // updateCartCount(): void {
-  //   const storedProductIds = this.storageService.get('productids');
-  //   if (storedProductIds) {
-  //     const productIds: number[] = JSON.parse(storedProductIds);
-  //     this.cartCount = productIds.length;
-  //   } else {
-  //     this.cartCount = 0;
-  //   }
-  // }
-  
 
   @ViewChild('navLinks') navLinks!: ElementRef;
 
@@ -122,7 +108,6 @@ export class NavbarComponent {
     });
   }
 
-
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
     this.filteredProducts = this.products.filter(product =>
@@ -135,8 +120,6 @@ export class NavbarComponent {
 
   goToSearch(event: Event){
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    console.log(filterValue);
-
     this.storageService.set('productName', filterValue.toString());
     this.router.navigate(['product-list']);
 
@@ -164,8 +147,8 @@ export class NavbarComponent {
 
   onLogoClick(event: MouseEvent): void {
     if (this.router.url === '/') {
-      event.preventDefault(); // prevent default anchor navigation
-      window.location.reload(); // force full page reload
+      event.preventDefault();
+      window.location.reload(); 
     }
 
   }

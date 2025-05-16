@@ -61,13 +61,11 @@ export class ProductDetailsComponent implements OnInit {
 
     if (productIds.length > 0) {
       for (const id of productIds) {
-        console.log("productId:", id);
 
         try {
           const result = await firstValueFrom(this.productService.getProductById(id));
 
           if (result) {
-            console.log("quantity Map Value...", this.quantityMap[id]);
             this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
           }
         } catch (error) {
@@ -80,7 +78,6 @@ export class ProductDetailsComponent implements OnInit {
   
   this.route.queryParams.subscribe(params => {
     this.productid = +params['productId'];
-    console.log('Active Product ID:', this.productid);
     this.getProductDetailsById(this.productid);
   });
 
@@ -105,7 +102,6 @@ export class ProductDetailsComponent implements OnInit {
         if (result) {
           result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
           this.products = result;
-          console.log(this.products);
         } else {
           this.products = [];
           this.moreItem = false;
@@ -115,11 +111,9 @@ export class ProductDetailsComponent implements OnInit {
 
   getProductDetailsById(productsId: number) {
     this.isLoading = true;
-    console.log(productsId);
     this.productService.getUserProductById(productsId).subscribe((result) => {
       if (result) {
         this.product = result;
-        console.log(result);
       } else {
         this.product = null;
       }
@@ -143,12 +137,9 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   getProductBySubcategoryId(subcategoryId: number | undefined) {
-    console.log("SC"+subcategoryId+" productId:"+this.product?.productId);
     this.productService.getActiveProductBySubCategoryId(subcategoryId).subscribe((result) => {
-      console.log(" dddd:"+JSON.stringify(result));
       if (result) {
         this.products = result.filter(p => p.productId !== this.product?.productId);
-        console.log(" dddd:"+JSON.stringify(this.products));
       } else {
         this.products = [];
       }
@@ -173,9 +164,7 @@ export class ProductDetailsComponent implements OnInit {
   displayedColumns: string[] = ['property', 'value'];
 
 
-
   goToProductPage() {
-    // Navigate to a new page, passing the product data or category ID to the next page
     this.storageService.set(
       'activeCategoryId',
       this.activeCategoryId.toString()
@@ -187,13 +176,10 @@ export class ProductDetailsComponent implements OnInit {
     const cartProducts = await this.storageService.get('productids');
     let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-    // Add the new product to the array
     productIds.push(productid);
 
-    // Save the updated array back to local storage
     await this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Navigate to cart page
     this.router.navigate(['cartlist']);
   }
 
@@ -215,7 +201,7 @@ export class ProductDetailsComponent implements OnInit {
         panelClass: ['snackbar-warning']
       });
     } else {
-      productIds.push(productId); // add if not exists
+      productIds.push(productId);
     const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
       duration: 5000,
       horizontalPosition: 'center',
@@ -224,7 +210,7 @@ export class ProductDetailsComponent implements OnInit {
     });
 
     snackBarRef.onAction().subscribe(() => {
-      this.router.navigate(['/wishlist']); // Navigate to wishlist on action click
+      this.router.navigate(['/wishlist']);
     });
     }
 
@@ -246,12 +232,10 @@ isInWishlist(productId: number | undefined): boolean {
 
 
 async addToCart(stock: number, productId: number): Promise<void> {
-  console.log("Adding to cart:", productId);
 
   const currentQty = this.quantityMap[productId] || 0;
 
   if (currentQty >= stock) {
-    console.log("Quantity limit reached.");
     this.snackBar.open(
       'Cannot add quantity to cart because it exceeds the stock count.',
       'Dismiss',
@@ -266,23 +250,17 @@ async addToCart(stock: number, productId: number): Promise<void> {
   }
 
   try {
-    // Await fetching product IDs from storage
     const storedProductIds = await this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
 
-    //  Update quantity map
     this.quantityMap[productId] = currentQty + 1;
 
-    // Add product ID (optional: remove duplicates if necessary)
     productIds.push(productId);
 
-    // Save back updated IDs to storage
     await this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Update cart count (assumed to be synchronous)
     this.storageService.updateCartCount();
 
-    //  Snackbar with "View Cart" option
     const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
       duration: 5000,
       horizontalPosition: 'center',
@@ -304,28 +282,6 @@ async addToCart(stock: number, productId: number): Promise<void> {
     });
   }
 }
-
-
-
-
-
-// fetchSimilarProducts() {
-//   this.isLoading = true;
-
-//   this.productService.getProducts().subscribe(
-//     (products) => {
-//       console.log("Fetched products:", products);
-//       this.products = products.length ? products : [];
-//       this.isLoading = false;
-//     },
-//     (error) => {
-//       console.error("Error fetching products:", error);
-//       this.isLoading = false;
-//     }
-//   );
-
-//   }
-
 
   get translateX() {
     return -this.startIndex * (100 / this.visibleCards);

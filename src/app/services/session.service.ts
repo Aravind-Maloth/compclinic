@@ -18,8 +18,8 @@ export class SessionService {
     private snackBar: MatSnackBar,
     private http: HttpClient
   ) {
-    // ⏱ Idle starts after 10 min of no activity
-    this.idle.setIdle(600);     // User is considered idle after 10 minutes of inactivity
+    // ⏱ Idle starts after 24 hours of no activity
+    this.idle.setIdle(86400); 
     this.idle.setTimeout(10); 
     this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES);
 
@@ -30,41 +30,21 @@ export class SessionService {
 
     this.idle.onInterrupt.subscribe(() => {
       console.log(' User activity detected.');
-     // this.refreshAccessToken(); // Refresh token on activity
     });
   }
 
   startWatching() {
     this.idle.watch();
 
-    // Optional: you may still keep this if you want proactive refresh
     this.refreshInterval = setInterval(() => {
       console.log('⏳ Scheduled token refresh...');
-   //   this.refreshAccessToken();
-    }, 10 * 60 * 1000); // Every 10 min
+    }, 10 * 60 * 1000); 
   }
 
   stopWatching() {
     this.idle.stop();
     clearInterval(this.refreshInterval);
   }
-
-  // private refreshAccessToken() {
-  //   this.http.post<{ accessToken: string }>(
-  //     'http://localhost:8080/api/admins/refresh-token',
-  //     {},
-  //     { withCredentials: true }
-  //   ).subscribe({
-  //     next: (res) => {
-  //       console.log(' Access token refreshed:', res.accessToken);
-  //       localStorage.setItem('adminToken', res.accessToken);
-  //     },
-  //     error: (err) => {
-  //       console.error('Refresh token invalid or expired. Logging out silently.');
-  //       this.logoutSilently();
-  //     }
-  //   });
-  // }
 
   private logoutSilently() {
     localStorage.clear();
@@ -86,10 +66,9 @@ export class SessionService {
       panelClass: 'idle-snackbar'
     });
   
-    // 🚪 On dismiss or click, redirect to login
     snackRef.onAction().subscribe(() => {
       this.removeBlockerOverlay();
-      snackRef.dismiss(); // Manually dismiss
+      snackRef.dismiss(); 
       this.router.navigate(['/login']);
     });
   }

@@ -76,7 +76,6 @@ export class SimilarProductsComponent implements OnInit{
   }
 
   onCheckboxChange(event: MatCheckboxChange) {
-    console.log("value:"+event.source.value)
     const value = +event.source.value;
     if (event.checked) {
       if (!this.selectedCheckboxes.includes(value)) {
@@ -88,14 +87,12 @@ export class SimilarProductsComponent implements OnInit{
         this.selectedCheckboxes.splice(index, 1);
       }
     }
-    console.log("checkBoxes:"+this.selectedCheckboxes)
   }
 
   onSave() {
     this.loading = true;
     const controls: any = document.querySelectorAll('mat-select');
     controls.forEach((control: any) => control.focus());
-  
     this.fieldErrors = {
       productType: false,
       productBrand: false,
@@ -113,13 +110,9 @@ export class SimilarProductsComponent implements OnInit{
     if (!isValid) return;
   
     const adminId = parseInt(localStorage.getItem('adminId') ?? '0');
-  console.log("existingSimilarIds:"+this.existingSimilarIds);
-  console.log("selectedCheckboxes:"+this.selectedCheckboxes);
 
     const toAdd = this.selectedCheckboxes.filter(id => !this.existingSimilarIds.includes(id));
     const toDelete = this.existingSimilarIds.filter(id => !this.selectedCheckboxes.includes(id));
-    console.log("toAdd:"+toAdd);
-    console.log("toDelete:"+toDelete);
     const payload = {
       productId: this.selectedProductName,
       similarProductIds: toAdd,
@@ -178,13 +171,10 @@ export class SimilarProductsComponent implements OnInit{
 
   loadCategories() {
     this.loading = true;
-    console.log('Entered into load categories');
     this.service.getActiveCategories().subscribe(
       (data) => {
         this.loading = false;
-        console.log('Response:' + data);
         this.productTypes = data;
-        console.log('Categories Data:' + this.productTypes);
       },
       (error) => {
         this.loading = false;
@@ -220,7 +210,6 @@ export class SimilarProductsComponent implements OnInit{
         .getActiveProductBySubCategoryId(this.selectedBrand)
         .subscribe((data) => {
           this.loading = false;
-          console.log("data:"+data)
           this.productNames = data;
         });
 

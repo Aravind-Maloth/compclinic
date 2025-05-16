@@ -28,12 +28,11 @@ export class ChangepasswordComponent implements OnInit{
 
   errorMessage: string="";
   ngOnInit(): void {
-    console.log("called///");
   }
 
 
   changePasswordForm: FormGroup;
-  //apiUrl = 'http://localhost:8080/api/admins/passwordChange';
+  //apiUrl = 'http://23.20.140.103:8080/api/admins/passwordChange';
 
   constructor(private fb: FormBuilder, private http: HttpClient,
     private loginService: LoginService,
@@ -67,8 +66,6 @@ export class ChangepasswordComponent implements OnInit{
     const id = adminId ? parseInt(adminId, 10) : 0 ;
     this.loginService.changePassword(currentPassword, newPassword,id).subscribe(
       (data) => {
-        console.log("Success response:", data);
-        //alert(data.message);
         this.errorMessage= data.message;
         if(data.message=="Password Updated Successfully..."){
           this.router.navigate(['/login']);
@@ -76,7 +73,6 @@ export class ChangepasswordComponent implements OnInit{
 
       },
       (error) => {
-        console.log("Error response:", error);
         alert('Error occurred: ' + (error.error?.message || 'Unexpected error'));
       }
     );

@@ -114,7 +114,6 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.dateError = '';
     this.loading = true;
     this.reportType = reportType;
-    console.log("loadOrders..."+reportType);
 
     if (reportType === 'ALL') {
       this.service.getAllOrderReports().subscribe(  
@@ -160,11 +159,9 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     this.loading= true;
     const id = localStorage.getItem('adminId');
     const adminId = parseInt(id ?? '0');
-     console.log("os:"+row.purchaseOrderId)
       this.service.updateOrderStatus(row.paymentRecordId, this.editStatusValue,adminId).subscribe({
         next: (res) => {
           this.loading=false;
-          console.log('Order status updated successfully');
           this.snackBar.open('Order status updated successfully', 'Dismiss', {
             duration: 4000,
             horizontalPosition: 'center',
@@ -235,7 +232,6 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       }
       
     } else if(reportType ==='ALL' && this.selectedStatus ==='ALL'){
-      console.log("else if.......s")
     if ((this.fromDate && !this.toDate) || (!this.fromDate && this.toDate)) {
       this.dateError = 'Please select both From Date and To Date.';
       return;
@@ -285,7 +281,6 @@ export class ReportsComponent implements OnInit, AfterViewInit {
       },
       (error)=>{
         this.loading = false;
-        console.log("error:"+error);
       }
     )
   }

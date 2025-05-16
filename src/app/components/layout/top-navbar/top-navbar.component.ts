@@ -21,23 +21,18 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
   hideNavDetails: boolean = true;
   private hideNavSub!: Subscription;
 
-
-
   constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
 
   ngOnInit() {
-    // Get username
     this.sub = this.authService.userName$.subscribe(name => {
       this.username = name || localStorage.getItem('username');
     });
   
-    // Set default module name for Dashboard on login
     const currentUrl = this.router.url;
     if (currentUrl.includes('admin/admindashboard')) {
       this.moduleName = 'Dashboard';
     }
   
-    // Subscribe to reportType from AuthService
     this.authService.reportType.subscribe(type => {
       if (type) {
         this.moduleName = this.formatReportType(type);
@@ -109,6 +104,6 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
   }
 
 logout(): void {
-  this.authService.logout(); //  centralized logout
+  this.authService.logout();
 }
 }

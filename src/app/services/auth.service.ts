@@ -57,18 +57,16 @@ export class AuthService {
     localStorage.removeItem('username');
     sessionStorage.clear();
     
-
-    // 2. Stop idle watcher
     this.sessionService.stopWatching();
     
     this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).subscribe({
       next: () => {
         console.log(' Backend logout successful. Cookie cleared.');
-        this.router.navigate(['/login']); //  move inside here
+        this.router.navigate(['/login']); 
       },
       error: (err: HttpErrorResponse) => {
         console.warn(' Backend logout failed.', err.message);
-        this.router.navigate(['/login']); // still redirect on failure
+        this.router.navigate(['/login']); 
       }
     });
   }

@@ -27,7 +27,6 @@ export class ProductOrderDetailsComponent implements OnInit{
                private service: ProductService) {}
 
   ngOnInit(){
-     console.log("PDC:"+this.data);
      this.loadOrders();
   }
 
@@ -36,7 +35,6 @@ export class ProductOrderDetailsComponent implements OnInit{
     this.service.getOrdersById(this.data).subscribe(
       (data) => {
         this.loading = false;
-       console.log("data response:"+JSON.stringify(data));
        this.orderItemData = data;
       },
       (error) => {
