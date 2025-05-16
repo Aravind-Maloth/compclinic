@@ -14,6 +14,8 @@ export class AuthService {
   private reportTypeSubject = new BehaviorSubject<string>(''); 
   userName$ = this.userNameSubject.asObservable();
   reportType = this.reportTypeSubject.asObservable();
+  private hideNavDetailsSubject = new BehaviorSubject<boolean>(false);
+  hideNavDetails$ = this.hideNavDetailsSubject.asObservable();
 
   setUserName(name: string) {
     localStorage.setItem('username', name);
@@ -24,6 +26,7 @@ export class AuthService {
 
     return this.userNameSubject.value;
   }
+
 
   clearUser() {
     this.userNameSubject.next(null);
@@ -37,6 +40,14 @@ export class AuthService {
 
   getReportType(): string {
     return this.reportTypeSubject.value;
+  }
+
+  setHideNavDetails(value: boolean) {
+    this.hideNavDetailsSubject.next(value);
+  }
+  
+  getHideNavDetails(): boolean {
+    return this.hideNavDetailsSubject.value;
   }
 
   logout(): void {

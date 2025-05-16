@@ -32,6 +32,7 @@ export class AdminLoginComponent {
   loginForm: FormGroup;
   errorMessage: string = '';
   hidePassword: boolean = true;
+  hideNavDtails: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -47,8 +48,10 @@ export class AdminLoginComponent {
   }
 
   ngOnInit(){
-    this.authService.setUserName('');
-    localStorage.setItem('username','');
+    this.authService.setHideNavDetails(true);
+
+  //  this.authService.setUserName('');
+  //  localStorage.setItem('username','');
   }
 
   togglePasswordVisibility() {

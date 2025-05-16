@@ -11,6 +11,7 @@ import { TopNavbarComponent } from '../top-navbar/top-navbar.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-dashboard-reports',
@@ -46,7 +47,8 @@ export class DashboardReportsComponent implements OnInit {
     private categoryService: CategoryService,
     private subcategoryService: SubcategoryService,
     private productService: ProductService,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -75,6 +77,8 @@ onResize() {
 ngOnInit(): void {
   this.onResize();   // set initial chart size
   this.loadCounts(); // fetch counts & build the chart
+  this.authService.setHideNavDetails(false);
+
 }
 
   loadCounts(): void {
