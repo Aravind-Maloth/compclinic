@@ -108,6 +108,7 @@ export class SubCategoryFormComponent implements OnInit {
     );
   }
   clearErrorMessage() {
+    this.loading = false;
     this.errorMessage = '';
   }
 
@@ -120,6 +121,7 @@ export class SubCategoryFormComponent implements OnInit {
     this.errorMessage = ''; // Clear previous error messages
 
     if (this.categoryId === 0) {
+      this.loading = false;
       this.errorMessage = 'Select a Category';
       return;
     }
@@ -129,6 +131,7 @@ export class SubCategoryFormComponent implements OnInit {
 
     // Check if Subcategory Name is Empty
     if (!this.subcategoryName) {
+      this.loading = false;
       this.errorMessage = "Subcategory Name should not be empty";
       return;
     }
@@ -137,6 +140,7 @@ export class SubCategoryFormComponent implements OnInit {
     let trimmedName = this.subcategoryName.toLowerCase();
 
     if (!/^[a-zA-Z][a-zA-Z0-9 ]*$/.test(trimmedName) || /^[0-9]/.test(trimmedName)) {
+      this.loading = false;
       this.errorMessage = "Subcategory Name should only contain alphabets, numbers, and spaces, and cannot start with a space or number.";
       alert("Please enter a valid name");
       return;
@@ -146,6 +150,7 @@ export class SubCategoryFormComponent implements OnInit {
 
     // Check if doctorId exists
     if (!AdminId) {
+      this.loading = false;
       this.errorMessage = "AdminID not found in local storage.";
       return;
     }

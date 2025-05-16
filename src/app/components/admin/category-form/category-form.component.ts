@@ -67,8 +67,10 @@ export class CategoryFormComponent {
     this.hasChanges = this.categoryName.trim() !== this.originalCategoryName.trim();
 
     if (!this.hasChanges && !this.isAddMode) {
+      this.loading = false;
       this.errorMessage = "No changes detected. Modify the name to update.";
     } else {
+      this.loading = false;
       this.errorMessage = ""; // ✅ Clear error message when changes are made
     }
   }
@@ -81,37 +83,44 @@ export class CategoryFormComponent {
     this.categoryName = this.categoryName?.trim();
 
     if (!this.categoryName) {
+      this.loading = false;
       this.errorMessage = "Category Name should not be empty";
       return;
     }
 
     if (/^[^a-zA-Z0-9]/.test(this.categoryName)) {
+      this.loading = false;
       this.errorMessage = "Category Name should not start with a special character";
       return;
     }
 
     if (/^\d+$/.test(this.categoryName)) {
+      this.loading = false;
       this.errorMessage = "Category Name should not contain only numbers";
       return;
     }
 
     if (!/^[a-zA-Z0-9 ]+$/.test(this.categoryName)) {
+      this.loading = false;
       this.errorMessage = "Category Name should not contain special characters";
       return;
     }
 
     if (/^[^a-zA-Z0-9]+$/.test(this.categoryName)) {
+      this.loading = false;
       this.errorMessage = "Category Name should not contain only special characters";
       return;
     }
 
     if (!this.isAddMode && !this.hasChanges) {
+      this.loading = false;
       this.errorMessage = "No changes detected. Modify the name to update.";
       return;
     }
 
 
   if (!this.isAddMode && !this.hasChanges) {
+    this.loading = false;
     this.errorMessage = "No changes detected. Modify the name to update.";
     return;
   }
@@ -121,6 +130,7 @@ export class CategoryFormComponent {
 
   // Check if doctorId exists
   if (!AdminId) {
+    this.loading = false;
     this.errorMessage = "AdminID not found in local storage.";
     return;
   }
@@ -156,10 +166,12 @@ export class CategoryFormComponent {
                 this.dialogRef.close(true);
               }
             } else {
+              this.loading = false;
               this.errorMessage = "Unexpected response format.";
               this.messageStatus = "error";
             }
           } catch (error) {
+            this.loading = false;
             console.error("Error parsing response:", error);
             this.errorMessage = "An error occurred while processing the response.";
             this.messageStatus = "error";
@@ -167,16 +179,12 @@ export class CategoryFormComponent {
         },
         (error) => {
           this.loading = false;
+          this.loading = false;
           console.error("Error saving category:", error);
           this.errorMessage = "An error occurred while saving the category.";
           this.messageStatus = "error";
         }
       );
-
-
-
-
-
 
     } else {
       console.log("Updating category...");
@@ -224,10 +232,12 @@ export class CategoryFormComponent {
                 this.dialogRef.close(true); // Close dialog on success
               }
             } else {
+              this.loading = false;
               this.errorMessage = "Unexpected response format.";
               this.messageStatus = "error";
             }
           } catch (error) {
+            this.loading = false;
             console.error("Error parsing response:", error);
             this.errorMessage = "An error occurred while processing the response.";
             this.messageStatus = "error";
