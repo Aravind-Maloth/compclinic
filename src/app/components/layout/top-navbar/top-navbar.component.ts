@@ -18,6 +18,10 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
   username: string | null = null;
   moduleName: string = '';
   private sub!: Subscription;
+  hideNavDetails: boolean = true;
+  private hideNavSub!: Subscription;
+
+
 
   constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
 
@@ -54,7 +58,12 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
           this.moduleName = this.getModuleNameFromUrl(currentUrl);
         }
       });
+
+      this.hideNavSub = this.authService.hideNavDetails$.subscribe(hide => {
+        this.hideNavDetails = hide;
+      });
   }
+
 
   private formatReportType(type: string): string {
     switch(type.toLowerCase()) {
@@ -92,6 +101,7 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     if (this.sub) this.sub.unsubscribe();
+    if (this.hideNavSub) this.hideNavSub.unsubscribe();
   }
 
   changePassword() {
