@@ -53,12 +53,12 @@
         </div>
       </a>
 
-      <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
+      <!-- <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active-link" (click)="closeReportsDropdown()">
         <div class="admin-sidenav">
           <mat-icon class="nav-icon">miscellaneous_services</mat-icon>
           <span>Service Type</span>
         </div>
-      </a>
+      </a> -->
 
       <div class="custom-dropdown" [class.open]="isReportsOpen">
         <div class="custom-dropdown-toggle" (click)="toggleReportsDropdown($event)" [class.active-link]="isAnyReportActive()">

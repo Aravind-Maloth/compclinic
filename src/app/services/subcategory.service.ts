@@ -62,7 +62,6 @@ export class SubcategoryService {
     return this.http.get<number>(`${this.apiUrl}/api/admin/subcategories/count/active`);
  }
 
- /* User Services*/
 
  getUserActiveSubCategories(num:number): Observable<Subcategory[]> {
   return this.http.get<Subcategory[]>(`${this.apiUrl}/api/users/GetActiveSubcategoryByCategory/${num}`);

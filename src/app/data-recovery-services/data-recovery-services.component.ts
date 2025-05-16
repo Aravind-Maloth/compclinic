@@ -5,8 +5,8 @@ import { FooterComponent } from "../components/footer/footer.component";
 
 @Component({
   selector: 'app-data-recovery-services',
-  standalone: true,   // ✅ Required for standalone components
-  imports: [CommonModule, NavbarComponent, FooterComponent],   // ✅ Import Angular common module
+  standalone: true, 
+  imports: [CommonModule, NavbarComponent, FooterComponent],
   templateUrl: './data-recovery-services.component.html',
   styleUrls: ['./data-recovery-services.component.css']
 })

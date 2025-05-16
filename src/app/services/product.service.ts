@@ -34,20 +34,15 @@ export class ProductService {
     return this.http.post<Product>(`${this.apiUrl}/api/admin/products/create`, formData);
   }
 
-  /** Fetch all products */
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/api/admin/products`);
   }
 
-  /** Fetch a single product by ID */
   getProductById(id: number): Observable<Product> {
     return this.http.get<Product>(`${this.apiUrl}/api/admin/products/${id}`);
   }
 
-  /** Add a new product */
 
-
-  /** Update an existing product */
   updateProduct(id: number, imageUrls: string[], formData: FormData): Observable<Product> {
     console.log("imageUrls:"+imageUrls);
     const params = imageUrls.reduce((acc, url) => {
@@ -61,7 +56,6 @@ export class ProductService {
     );
   }
 
-  /** Delete a product */
   deleteProduct(id: number, status: number): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/api/admin/products/updateProduct/${id}?status=${status}`, {}); // ✅ Pass an empty body
   }
@@ -147,7 +141,6 @@ export class ProductService {
     return this.http.get<any>(`${this.apiUrl}/api/purchaseOrders/status-history/${orderId}`);
   }
 
-  /* User Services*/
 
   getUserProductsByCategoryId(categoryid:number):Observable<Product[]>{
     return this.http.get<Product[]>(`${this.apiUrl}/api/users/getProductsByCategory/${categoryid}`);

@@ -64,7 +64,7 @@ export class ProductListComponent implements OnInit {
   isHovered = false;
   brandSearch: string = '';
   ramSearch: string = '';
-  price: number = 0; // Initialize with default value
+  price: number = 0; 
   subcategories: Subcategory[] = [];
   selectedSubcategories: number[] = [];
   errorMessage: string = '';
@@ -112,10 +112,8 @@ async ngOnInit(): Promise<void> {
     const productIds: number[] = JSON.parse(storedProductIds);
     if (productIds.length > 0) {
       for (const id of productIds) {
-        console.log("productId:", id);
         this.productService.getProductById(id).subscribe((result) => {
           if (result) {
-            console.log("quantity Map Value...", this.quantityMap[id]);
             this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
           }
         });
@@ -123,29 +121,22 @@ async ngOnInit(): Promise<void> {
     }
   }
 
-  // Handle selected product name (must await)
   const selectedProductName = await this.storageService.get('productName');
   if (selectedProductName) {
-    console.log("Selected product name:", selectedProductName);
     this.searchProductsByName(selectedProductName);
   } else {
-    //  Fallback: Load category & products based on query params
     this.route.queryParams.subscribe(params => {
       this.activeCategoryId = +params['categoryId'];
-      console.log('Active Category ID:', this.activeCategoryId);
 
       if (this.activeCategoryId === 0) {
-        console.log("Category is 0 - show all");
         this.getAllActiveProducts();
       } else {
-        console.log("Valid category - fetch category/subcategory products");
         this.getSubCategoriesByCategory(this.activeCategoryId);
         this.getAllProductsByCategory(this.activeCategoryId);
       }
     });
   }
 
-  //  Misc
   this.updateWishlist();
   this.checkScreenSize();
   window.addEventListener('resize', this.checkScreenSize.bind(this));
@@ -178,15 +169,12 @@ async ngOnInit(): Promise<void> {
 
   getSubCategoriesByCategory(catId:number){
     this.loading = true;
-    console.log("getSubCategoriesByCategory:"+catId)
   this.subcategoryService.getUserActiveSubCategories(catId).subscribe((result) => {
     if (result && result.length > 0) {
-      console.log("records are there..")
       this.subcategories = result.map(subcategory => ({
         ...subcategory,
-        selected: false  // Add a selected property for checkboxes
+        selected: false 
       }));
-      console.log("Updated Subcategories:", this.subcategories);
     } else {
       this.subcategories = [];
       this.noResponse ="No Products Available";
@@ -196,14 +184,12 @@ async ngOnInit(): Promise<void> {
   }
 
   getAllProductsByCategory(catId: number) {
-console.log("getAllProductsByCategory...")
 this.loading = true;
     this.productService.getUserProductsByCategoryId(catId).subscribe((result) => {
       if (result) {
         this.products = result;
         this.filteredProducts = [...this.products];
         this.dataSource.data = this.filteredProducts;
-        console.log(this.products);
         this.updatePriceOptions();
       } else {
         this.products = [];
@@ -214,13 +200,11 @@ this.loading = true;
     this.storageService.remove('activeCategoryId');
   }
 
-  //getProductsBySubcategory() {}
 
   searchProductsByName(prodName: string) {
     this.productService.getActiveProductByName(prodName).subscribe((result) => {
       if (result) {
         this.products = result;
-        console.log(result);
       } else {
         this.products = [];
         this.noResponse ="No Products Available";
@@ -230,14 +214,13 @@ this.loading = true;
   }
 
   getImageSrc(product: Product | string): string {
-    console.log("getImageSrc");
     if (typeof product === 'string') {
-      return product || 'assets/default-image.png'; // Return the string URL or default image if empty
+      return product || 'assets/default-image.png'; 
     }
     if (product.imageUrls && product.imageUrls.length > 0) {
-      return product.imageUrls[0]; // Return the first image from the product
+      return product.imageUrls[0];
     }
-    return 'assets/default-image.png'; // Return default image if no images available
+    return 'assets/default-image.png'; 
   }
 
   goToProductDetails(productid: number) {
@@ -251,13 +234,10 @@ this.loading = true;
     const cartProducts = await this.storageService.get('productids');
     let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-    // Add the new product to the array
     productIds.push(productid);
 
-    // Save the updated array back to local storage
     await this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Navigate to cart page
     this.router.navigate(['cartlist']);
   }
 
@@ -283,7 +263,6 @@ this.loading = true;
 
     const uniquePrices = Array.from(new Set(prices)).sort((a, b) => a - b);
 
-    // If all prices are same or range is too small, show a single range
     if (uniquePrices.length === 1 || max - min < 1000) {
       this.priceRanges = [{
         start: 0,
@@ -293,7 +272,6 @@ this.loading = true;
       return;
     }
 
-    // Dynamically decide how many ranges we want (max 4–6 ranges)
     let rangeCount = Math.min(6, uniquePrices.length);
     const step = Math.ceil((max - min) / rangeCount);
 
@@ -307,7 +285,7 @@ this.loading = true;
         : null;
 
       const rangeKey = `${start}-${end ?? 'above'}`;
-      if (usedRanges.has(rangeKey)) continue; // skip duplicate ranges
+      if (usedRanges.has(rangeKey)) continue; 
       usedRanges.add(rangeKey);
 
       const count = this.products.filter(p => {
@@ -327,22 +305,14 @@ this.loading = true;
   }
 
   onPriceChange() {
-    console.log("onPriceChange...");
     this.loading=true;
 
     if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
-      console.log("No subcategories selected");
       const allSubcategoryIds: number[] = this.subcategories.map(sc => sc.subcategoryId);
       this.subcategoryIds = allSubcategoryIds;
-     // this.maxValue = this.highestValue;
     }
 
-
-    console.log("minP:"+this.minPrice+" maxP:"+this.maxPrice);
-    console.log("this.selectedSubcategories:"+this.selectedSubcategories);
         this.errorMessage = '';
-        // this.minValue = this.minPrice;
-        // this.maxValue = this.maxPrice;
         if (!this.selectedSubcategories || this.selectedSubcategories.length === 0) {
           this.filterProductsByPrice(this.minValue, this.maxValue, this.subcategoryIds, this.brandSearch);
         } else {
@@ -357,24 +327,19 @@ this.loading = true;
   }
 
   filterProductsByPrice(minPrice: number, maxPrice: number, brands: number[],brandSearch:string) {
-    console.log("minPrice: " + minPrice + " maxPrice: " + maxPrice);
 
     this.productService.getUserProductsByFilters(minPrice, maxPrice, brands,brandSearch).subscribe((result) => {
       if(result && result.length > 0){
         this.loading=false;
-        console.log("if because products are there..");
       this.products = result;
       this.filteredProducts = this.products;
       this.dataSource.data = this.products;
-      console.log(`Filtered Products:`, result);
       } else {
         this.loading=false;
-        console.log("else because no products");
         this.products=[];
         this.filteredProducts = [];
         this.noResponse ="No Products Available";
 
-        console.log("msg:"+this.noResponse);
       }
     });
   }
@@ -389,23 +354,15 @@ this.loading = true;
       this.selectedSubcategories = this.selectedSubcategories.filter(id => id !== subcategoryId); // Remove if unchecked
     }
 
-    console.log("Selected Subcategories:", this.selectedSubcategories);
-
-    //this.onPriceChange();
   }
 
 onSearchChange(searchValue: string) {
-  console.log('Search Value:', searchValue);
   this.onPriceChange();
 }
 
 clearFilters() {
-  // this.minPrice = this.priceOptions[0] || 0;
-  // this.maxPrice = this.priceOptions[this.priceOptions.length - 1] || 0;
-  // this.minValue = this.minPrice;
-  // this.maxValue = this.maxPrice;
-  // this.errorMessage = '';
-  this.selectedSubcategories = []; // Clear selected subcategories
+ 
+  this.selectedSubcategories = [];
   this.brandSearch = '';
   this.errorMessage = '';
 
@@ -424,19 +381,14 @@ onPriceRangeSelect(range: { start: number, end: number | null }) {
   const selectedMax = range.end ?? 0;
 
   console.log("Selected Price Range:", selectedMin, selectedMax);
-  // this.minPrice = selectedMin;
-  // this.maxPrice = selectedMax;
 
   this.minValue = selectedMin;
   this.maxValue = selectedMax;
 
-  //this.onPriceChange();
 }
 
 applyFilter(event: Event) {
-  console.log("input:"+(event.target as HTMLInputElement).value.trim().toLowerCase());
   this.brandSearch = (event.target as HTMLInputElement).value.trim().toLowerCase();
-  console.log("search:"+this.brandSearch);
 
   this.filteredProducts = this.products.filter(product =>
     product.productName && product.productName.toLowerCase().includes(this.brandSearch)
@@ -451,13 +403,8 @@ applyFilter(event: Event) {
 }
 
 async addToCart(stock: number, productId: number): Promise<void> {
-  console.log("Adding to cart:", productId);
-  console.log("stock:", stock);
-  console.log("qMAP:", this.quantityMap[productId]);
-
-  //  Check if quantity exceeds stock
+  
   if (this.quantityMap[productId] === stock) {
-    console.log("If...");
     this.snackBar.open(
       'Cannot add quantity to cart because it exceeds the stock count.',
       'Dismiss',
@@ -472,23 +419,17 @@ async addToCart(stock: number, productId: number): Promise<void> {
   }
 
   try {
-    //  Await getting from async storage
     const storedProductIds = await this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
 
-    //  Increment quantity safely
     this.quantityMap[productId] = (this.quantityMap[productId] || 0) + 1;
 
-    //  Add product to cart
     productIds.push(productId);
 
-    //  Save back to storage with await
     await this.storageService.set('productids', JSON.stringify(productIds));
 
-    //  Update cart count (assuming it's synchronous)
     this.storageService.updateCartCount();
 
-    //  Show success snackbar
     const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
       duration: 5000,
       horizontalPosition: 'center',
@@ -513,17 +454,14 @@ async addToCart(stock: number, productId: number): Promise<void> {
 
 
 async toggleWishlist(productId: number): Promise<void> {
-  console.log("wishlist id:", productId);
 
   try {
-    //  Await retrieval of wishlist from async storage
     const stored = await this.storageService.get('wishlist');
     let productIds: number[] = stored ? JSON.parse(stored) : [];
 
     const isAlreadyInWishlist = productIds.includes(productId);
 
     if (isAlreadyInWishlist) {
-      //  Remove product from wishlist
       productIds = productIds.filter(id => id !== productId);
 
       this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
@@ -533,13 +471,11 @@ async toggleWishlist(productId: number): Promise<void> {
         panelClass: ['snackbar-warning']
       });
 
-      // Reset hover on removal
       if (this.hoveredProductId === productId) {
         this.hoveredProductId = 0;
       }
 
     } else {
-      //  Add product to wishlist
       productIds.push(productId);
 
       const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
@@ -553,17 +489,13 @@ async toggleWishlist(productId: number): Promise<void> {
         this.router.navigate(['/wishlist']);
       });
 
-      // Add hover when added
       this.hoveredProductId = productId;
     }
 
-    //  Save updated wishlist
     await this.storageService.set('wishlist', JSON.stringify(productIds));
 
-    //  Update UI state
     this.updateWishlist();
 
-    //  Notify other tabs
     window.dispatchEvent(new Event('storage'));
 
   } catch (error) {
@@ -619,10 +551,7 @@ checkScreenSize() {
   this.isMobileView = window.innerWidth <= 518;
 }
 
-// Sample dialog logic
 openFilterDialog(section: string) {
-  // You can use MatDialog to open a modal with that filter section
-  console.log(`Open filter dialog for ${section}`);
 }
 
 @HostListener('window:scroll', [])
@@ -630,10 +559,8 @@ onScroll(): void {
   const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
 
   if (currentScroll > this.lastScrollTop && window.innerWidth <= 518) {
-    // scrolling down
     this.sidebarVisible = false;
   } else if (currentScroll < this.lastScrollTop && window.innerWidth <= 518) {
-    // scrolling up
     this.sidebarVisible = false;
   }
 

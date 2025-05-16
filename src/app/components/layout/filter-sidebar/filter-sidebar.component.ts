@@ -24,7 +24,6 @@ export class FilterSidebarComponent implements OnInit {
     this.subcategoryService.getAllActiveSubcategory().subscribe((result)=>{
       if(result){
         this.subCategories = result;
-        console.log(result);
       }else{
         this.subCategories=[];
       }

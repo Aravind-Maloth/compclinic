@@ -78,7 +78,6 @@ export class SuccessComponent  implements OnInit{
         this.http.post<any>('http://23.20.140.103:8080/api/paypal/capture', capturePayload)
           .subscribe({
             next: (res) => {
-              console.log('PayPal Capture Response:', res);
               this.orderId = res.orderId;
               this.paymentStatus = res.status;
               this.payerEmail = res.payerEmail;
@@ -91,9 +90,7 @@ export class SuccessComponent  implements OnInit{
               .get<any>(`http://23.20.140.103:8080/api/paypal/order/${res.orderId}`)
               .subscribe({
                 next: (data) => {
-                  console.log("✅ Ordered items loaded:", data);
                   this.paymentTime = data?.updatedAt;
-                  console.log("✅ Time:", data?.updatedAt);
                   this.amount=data?.amount;
                   this.cartItems = data?.items || [];
                 },
@@ -101,7 +98,6 @@ export class SuccessComponent  implements OnInit{
                   console.error('❌ Failed to load cart items:', err);
                 },
               });
-              // Clean up stored form
               localStorage.removeItem('checkoutForm');
               localStorage.removeItem('checkoutCart');
             },

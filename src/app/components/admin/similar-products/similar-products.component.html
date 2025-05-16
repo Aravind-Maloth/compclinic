@@ -4,7 +4,6 @@
 <div class="container p-4">
   <h3 class="text-center mb-4">Add Similar Product</h3>
  <!-- Product Type -->
-
  <mat-form-field appearance="outline" class="w-100 mb-3">
   <mat-label>Product Type</mat-label>
 
@@ -14,7 +13,7 @@
     required
     #productTypeField="ngModel"
     (selectionChange)="loadSubcategories()">
-    <mat-option value="">-- Select Type --</mat-option>
+    <!-- <mat-option value="">-- Select Type --</mat-option> -->
     <mat-option *ngFor="let type of productTypes" [value]="type.categoryId">{{ type.categoryName }}</mat-option>
   </mat-select>
   <mat-error *ngIf="fieldErrors.productType || (productTypeField.invalid && productTypeField.touched)">
@@ -31,7 +30,7 @@
     required
     #productBrandRef="ngModel"
     (selectionChange)="loadProducts()">
-    <mat-option value="">-- Select Brand --</mat-option>
+    <!-- <mat-option value="">-- Select Brand --</mat-option> -->
     <mat-option *ngFor="let brand of productBrands" [value]="brand.subcategoryId">{{ brand.subcategoryName }}</mat-option>
   </mat-select>
   <mat-error *ngIf="fieldErrors.productBrand || (productBrandRef.invalid && productBrandRef.touched)">
@@ -48,7 +47,7 @@
     [disabled]="!selectedBrand"
     required
     #productNameRef="ngModel" (selectionChange)="loadSimilarProducts()">
-    <mat-option value="">-- Select Product --</mat-option>
+    <!-- <mat-option value="">-- Select Product --</mat-option> -->
     <mat-option *ngFor="let name of productNames" [value]="name.productId">{{ name.productName }}</mat-option>
   </mat-select>
   <mat-error *ngIf="fieldErrors.productName || (productNameRef.invalid && productNameRef.touched)">

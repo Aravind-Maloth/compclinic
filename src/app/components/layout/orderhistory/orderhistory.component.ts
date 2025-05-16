@@ -32,7 +32,6 @@ constructor(@Inject(MAT_DIALOG_DATA) public data: any,
                private service: ProductService) {}
 
     ngOnInit(){
-      console.log("PDC:"+this.data);
       this.loadOrders();
   }
 
@@ -41,7 +40,6 @@ constructor(@Inject(MAT_DIALOG_DATA) public data: any,
     this.service.getOrderHistoryById(this.data).subscribe(
       (data) => {
         this.loading = false;
-        console.log("data response:"+JSON.stringify(data));
         this.orderHistoryInfo = data;
       },
       (error) => {

@@ -3,8 +3,6 @@ import { inject } from '@angular/core';
 import { LoginService } from '../services/login.service';
 import { catchError, switchMap, throwError } from 'rxjs';
 
-
-// Prevent multiple refresh calls
 let isRefreshing = false;
 
 function isTokenExpiringSoon(token: string): boolean {
@@ -78,7 +76,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
             return handleRequest(newToken);
           } else {
             isRefreshing = false;
-            return handleRequest(token); // use old token as fallback
+            return handleRequest(token); 
           }
         }),
         catchError((err) => {
@@ -88,7 +86,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         })
       );
     } else {
-      // If already refreshing, skip making another refresh call
       return handleRequest(token);
     }
   }

@@ -16,7 +16,6 @@ export class LoginService {
     private router: Router
   ) {}
 
-  // Basic login method
   login(credentials: { email: string; password: string }, withCookie: boolean = true): Observable<any> {
     return this.http.post<any>(
       `${this.apiUrl}/api/admins/login`,

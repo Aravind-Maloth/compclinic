@@ -75,8 +75,8 @@ onResize() {
   }
 }
 ngOnInit(): void {
-  this.onResize();   // set initial chart size
-  this.loadCounts(); // fetch counts & build the chart
+  this.onResize(); 
+  this.loadCounts();
   this.authService.setHideNavDetails(false);
 
 }
@@ -104,7 +104,6 @@ ngOnInit(): void {
         this.newOrderCount = data?.newOrders;
         this.pendingOrderCount = data?.pendingOrders;
         this.deliveredOrderCount = data?.deliveredOrders;
-        console.log("newOrderCount:"+this.newOrderCount);
         this.loading = false;
       },
       (error) => {
@@ -139,7 +138,7 @@ ngOnInit(): void {
       Products: '#9166a0'
     };
 
-    return colorMap[category] || '#000';  // Default to black if not found
+    return colorMap[category] || '#000';
   }
 
 
