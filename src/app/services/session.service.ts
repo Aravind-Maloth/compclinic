@@ -49,7 +49,7 @@ export class SessionService {
   private logoutSilently() {
     localStorage.clear();
     sessionStorage.clear();
-    this.http.post('https://3.93.178.127:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+    this.http.post('http://3.93.178.127:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
     this.router.navigate(['/login']);
   }
 
@@ -58,7 +58,7 @@ export class SessionService {
     sessionStorage.clear();
   
     this.addBlockerOverlay();
-      this.http.post('https://3.93.178.127:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
+      this.http.post('http://3.93.178.127:8080/api/admins/logout', {}, { withCredentials: true }).subscribe();
   
     const snackRef = this.snackBar.open(message, 'Login', {
       horizontalPosition: 'center',
