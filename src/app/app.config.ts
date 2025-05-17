@@ -6,7 +6,7 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HomeComponent } from './components/home/home.component';
 import { AboutusComponent } from './components/aboutus/aboutus.component';
 import { ServicesComponent } from './components/services/services.component';
@@ -34,6 +34,12 @@ import { AddServiceComponent } from './components/admin/add-service/add-service.
 import { ServiceCategoriesComponent } from './components/admin/service-categories/service-categories.component';
 import { SuccessComponent } from './components/success/success.component';
 import { CheckoutNewComponent } from './components/checkout-new/checkout-new.component';
+import { ReportsComponent } from './components/layout/reports/reports.component';
+import { SimilarProductsComponent } from './components/admin/similar-products/similar-products.component';
+import { TaxComponent } from './components/tax/tax.component';
+import { authInterceptor } from './interceptors/auth.interceptor';
+import { authGuard } from './guards/auth.guard';
+import { NgIdleKeepaliveModule } from '@ng-idle/keepalive';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'product-list', component: ProductListComponent },
@@ -53,7 +59,7 @@ const routes: Routes = [
     { path: 'success', component: SuccessComponent },
     { path: 'checkout-new', component:CheckoutNewComponent},
   {
-    path: 'admin',
+    path: 'admin',canActivate: [authGuard],
     component: AdminDashboardComponent,
     children: [
 
@@ -67,10 +73,12 @@ const routes: Routes = [
       { path: 'service-category', component: ServiceCategoryComponent },
      { path: 'service-categories', component: ServiceCategoriesComponent },
       { path: 'add-service', component: AddServiceComponent },
-
-
-
-    ],
+      {path:'reports',component:ReportsComponent},
+      {path:'similarProducts',component:SimilarProductsComponent},
+      {path:'tax',component:TaxComponent},
+      // {path:'pending',component:ReportsComponent},
+      // {path:'delivered',component:ReportsComponent}
+      ],
   },
   { path: '**', redirectTo: '', pathMatch: 'full' }, // Redirect unknown routes to home
 ];
@@ -79,11 +87,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withHashLocation()),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
-    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule),
-    provideRouter(routes)
+    provideAnimationsAsync(),importProvidersFrom(NgxChartsModule),importProvidersFrom(NgIdleKeepaliveModule.forRoot())
 
   ],
 };

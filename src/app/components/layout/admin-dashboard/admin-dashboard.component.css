@@ -4,14 +4,20 @@
 }
 
 app-side-navbar {
-  width: 250px; /* Adjust as needed */
   flex-shrink: 0; /* Prevent sidebar from shrinking */
 }
 
 .dashboard-content {
   flex-grow: 1; /* Ensures the content takes the remaining space */
-  padding: 20px; /* Adjust for spacing */
   display: flex;
   flex-direction: column;
   padding-top: 60px;
+  width: 100%;
+  /* max-width: 1000px; */
+}
+
+@media (min-width: 1400px) {
+ .dashboard-container{
+  max-width: 100%;
+  }
 }

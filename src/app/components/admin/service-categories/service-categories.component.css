@@ -14,7 +14,7 @@ custom-dialog-container .mat-dialog-container {
   .search-section{
     display: flex;
     justify-content: space-between;
-    margin-top: 50px;
+    margin-top: 30px;
   }
   .search-container {
     display: flex;
@@ -56,8 +56,13 @@ custom-dialog-container .mat-dialog-container {
   }
 
   .addCat {
-    background-color: rgb(120, 213, 120) !important;
+    background-color: black !important;
     margin-bottom: 20px;
+    color: rgb(255, 239, 239);
+  }
+  .mat-mdc-raised-button:not(:disabled) {
+    color: white;
+    z-index: 0;
   }
 
 
@@ -154,4 +159,29 @@ custom-dialog-container .mat-dialog-container {
         width: 95vw !important;
         height: 90vh !important;
       }
+    }
+
+    @media (max-width: 530px) {
+      .search-section{
+        display: flex;
+        flex-direction: column;
+      }
+      .search-bar {
+        min-width: 250px;
+        height: 35px;
+      }
+      hr{
+        margin: 0;
+      }
+      .addCat{
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+      button{
+        width: 48%;
+      }
+      .mat-mdc-dialog-surface {
+        background-color: transparent;
+      }
+
     }

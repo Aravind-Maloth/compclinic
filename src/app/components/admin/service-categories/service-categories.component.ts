@@ -79,7 +79,6 @@ export class ServiceCategoriesComponent implements OnInit{
   loadServiceCategories() {
     this.serviceCategoryService.getServiceCategories().subscribe(
       (data) => {
-        console.log('loadservicescategoris --->'+JSON.stringify(data))
         this.serviceCategories = data;
         this.filterServiceCategories =[...this.serviceCategories];
         this.dataSource.data = this.filterServiceCategories;
@@ -93,11 +92,8 @@ export class ServiceCategoriesComponent implements OnInit{
   }
 
     openAddServiceCategoryForm() {
-      console.log('Opening add category form');
       const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-        width: '400px',
-        // height: 'auto',
-        // panelClass: 'custom-dialog-container',
+        width: '450px',
         disableClose: true,
        });
 
@@ -119,20 +115,19 @@ export class ServiceCategoriesComponent implements OnInit{
     }
 
     openEditServiceCategoryForm(serviceCategory: ServiceCategory) {
-        console.log('Opening edit serviceCategory form:', serviceCategory);
         this.storage.set('serviceCategoryId', JSON.stringify({ id: serviceCategory.id }));
         const dialogRef = this.dialog.open(ServiceCategoryComponent, {
-          width: '400px',
-          height: '550px', // Set a fixed height
-          panelClass: 'custom-dialog-container', // Apply custom styling
+          width: '450px',
+          height: '550px',
+          panelClass: 'custom-dialog-container',
           disableClose: true,
-          data: serviceCategory  // Pass the category object as data
+          data: serviceCategory
 
         });
 
         dialogRef.afterClosed().subscribe(result => {
           if (result) {
-            this.loadServiceCategories(); // Refresh category list
+            this.loadServiceCategories(); 
           }
         });
     }
@@ -140,14 +135,11 @@ export class ServiceCategoriesComponent implements OnInit{
    onToggleStatus(serviceCategory: ServiceCategory) {
         const newStatus = serviceCategory.status === 1 ? 0 : 1;
         serviceCategory.status= newStatus;
-        console.log(`Updating serviceCategory ${serviceCategory.id} status to: ${newStatus}`);
-
         this.serviceCategoryService.deleteCategory(serviceCategory)
       .subscribe(
         (response) => {
           serviceCategory.status = newStatus;
-          alert(response);  // ✅ Display JSON response message
-          console.log(`Category ${serviceCategory.id} status updated successfully!`);
+          alert(response);
         },
         (error) => console.error('Error updating serviceCategory status', error)
       );

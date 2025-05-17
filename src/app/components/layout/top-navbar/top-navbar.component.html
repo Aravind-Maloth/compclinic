@@ -1,23 +1,25 @@
 <nav class="navbar">
-    <!-- Left Side: Brand Name -->
-    <div class="logo">Comp<span style="color: orange;">clinic</span></div>
+  <div class="navbar-brand" >
+    <!-- <a routerLink="/" class="comp-name">  Comp<span>clinic</span></a> -->
+    <img src="assets/imges/Logo.png" alt="Compclinic Logo" class="logo-img" />
 
-    <!-- Center: Search Bar -->
-    <div class="search-container"></div>
+  </div>
+      <div class="module-title">{{ moduleName }}</div>
 
-    <!-- Right Side: User Profile Icon -->
-    <div class="user-profile">
-        <span (click)="$event.stopPropagation()" [matMenuTriggerFor]="userMenu">{{ username }}</span>
-        <i class="fas fa-user-circle" [matMenuTriggerFor]="userMenu"></i>
-    </div>
 
-    <!-- Dropdown Menu -->
-    <mat-menu #userMenu="matMenu">
-        <button mat-menu-item (click)="changePassword()">
-            <mat-icon>vpn_key</mat-icon> Change Password
-        </button>
-        <button mat-menu-item (click)="logout()">
-            <mat-icon>exit_to_app</mat-icon> Logout
-        </button>
-    </mat-menu>
+  <!-- Right Side: User Profile Icon -->
+  <div class="user-profile" *ngIf="!hideNavDetails">
+    <span (click)="$event.stopPropagation()" [matMenuTriggerFor]="userMenu">{{ username }}</span>
+    <i class="fas fa-user-circle" [matMenuTriggerFor]="userMenu"></i>
+  </div>
 </nav>
+
+<!-- Dropdown Menu -->
+<mat-menu #userMenu="matMenu">
+  <button mat-menu-item (click)="changePassword()">
+    <mat-icon>vpn_key</mat-icon> Change Password
+  </button>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>exit_to_app</mat-icon> Logout
+  </button>
+</mat-menu>

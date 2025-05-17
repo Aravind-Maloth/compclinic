@@ -1,11 +1,11 @@
 /* Main Content */
-.main-contents {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  overflow-y: auto;
+.main-contents{
+  flex:1 1 100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  overflow-y:auto;
 }
 
 /* Category Count */
@@ -19,45 +19,61 @@
 /* Grid Container */
 .dashboard-grid-container {
   display: flex;
-  justify-content: center;
-  gap: 40px;
   flex-wrap: wrap;
-  margin-top: 30px;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-inline: clamp(0.5rem, 4vw, 2rem);
+  max-width: 1200px;
+  margin: auto;
 }
+
 
 /* Individual Dashboard Items */
-.dashboard-grid-item {
-  max-width: 200px;
-  width: 100%;
-  height: 145px;
-  max-height: 100%;
-  padding-top: 17px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  font-weight: bold;
-  color: white;
-  cursor: pointer;
+/* Individual Dashboard Items */
+.dashboard-grid-item{
+  /* mobile‑first: one card per row, min 140 px, expand to 100% */
+  flex: 0 0 calc(33.333% - 1.25rem); /* 3 items per row with gap compensation */
+  max-width: calc(33.333% - 1.25rem);
+  height:150px;
+
+  padding-top:17px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  border-radius:12px;
+  box-shadow:0 4px 12px rgb(0 0 0 / .15);
+  border:1px solid rgb(255 255 255 / .3);
+  transition:transform .3s,box-shadow .3s;
+  font-weight:bold;
+  color:#000;
+  cursor:pointer;
 }
+.dashboard-grid-item:hover{
+  transform:scale(1.06);
+  box-shadow:0 6px 16px rgb(0 0 0 / .2);
+}
+/* headline & count */
 .dashboard-grid-item h2{
-  font-size: 15px;
-  max-width: 300px;
-  font-weight: 600;
-  width: 100%;
+  font-size:clamp(.9rem,4vw,1rem);
+  font-weight:600;
+  margin:0;
+  line-height:1.25;
+}
+.category-count{
+  font-size:clamp(1.25rem,5vw,1.4rem);
+  font-weight:700;
+  margin:4px 0 0;
+}
+/* icons */
+.dash-icon{
+  font-size:clamp(1.7rem,7vw,2rem);
+  margin-bottom:8px;
+  color:#141414;
 }
 
-/* Dashboard Icons */
-.dash-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
-  color: rgb(14, 14, 14);
-}
 
 /* Unique Colors for Each Card */
 .category {
@@ -81,20 +97,13 @@
 }
 
 /* Graph Section */
-.chart-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* padding: 2rem;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  max-width: 900px; */
-  margin-top: 150px;
-  margin-bottom: 100px;
-  padding-left: 50px;
+.chart-wrapper{
+  width:100%;
+  margin:2.5rem 0 6rem;
+  padding-inline:clamp(0.5rem,4vw,2rem);
+  display:flex;
+  justify-content:center;
 }
-
 .chart-title {
   font-size: 24px;
   font-weight: bold;
@@ -102,22 +111,20 @@
   margin-bottom: 20px;
 }
 
-.chart-box {
-  width: 100%;
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 10px;
-
-  border: 1px solid #ddd;
+.chart-box{
+  /* width:100%; */
+  max-width:900px;
+  background:#fff;
+  padding:clamp(1rem,4vw,2rem);
+  border-radius:10px;
+  border:1px solid #ddd;
 }
 
-ngx-charts-bar-vertical {
-  width: 100%;
-  height: 400px;
-}
-.text.y.axis-label {
-  transform: translate(-20px, 0); /* Moves Y-axis label left */
-}
+/* ngx‑charts itself takes the size from the view[] input */
+ngx-charts-bar-vertical{width:100%;height:auto}
+
+/* Y‑axis label nudge */
+.text.y.axis-label{transform:translate(-20px,0)}
 
 .custom-legend {
   display: flex;
@@ -145,39 +152,45 @@ ngx-charts-bar-vertical {
   display: inline-block;
   margin-right: 5px;
 }
+.dashboard-grid-item h2{
+  font-size:clamp(0.85rem,2vw,1rem);
+  font-weight:600;
+}
+.category,.subcategory,.product{background:#FDB941;color:#000}
+.dashboard-grid-item.orders-new,.dashboard-grid-item.orders-pending ,.dashboard-grid-item.orders-delivered {background:#FDB941;color:#000}
 
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
 
-
-
-/* Responsive Grid Layout */
-@media (max-width: 768px) {
-  .dashboard-grid-container {
-    flex-direction: column;
-    align-items: center;
-  }
-  .dashboard-grid-item {
-    width: 90%;
-  }
-  .chart-container {
-    width: 95%;
+/* ≥ 480 px — two cards per row */
+@media (min-width:480px){
+  .dashboard-grid-item{
+    flex:1 1 clamp(160px,48%,240px);
   }
 }
 
-@media (min-width: 768px) and (max-width: 1024px) {
-  .dashboard-grid-container {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+/* ≥ 768 px — three cards per row */
+@media (min-width:768px){
   .dashboard-grid-item {
-    width: 45%;
+    flex: 0 0 100%;
+    max-width: 100%;
   }
 }
 
-@media (min-width: 1024px) {
-  .dashboard-grid-container {
-    justify-content: space-evenly;
-  }
+
+@media (min-width:768px){
   .dashboard-grid-item {
-    width: 320px;
+    flex: 0 0 calc(33.333% - 1.25rem);
+    max-width: calc(33.333% - 1.25rem);
   }
 }

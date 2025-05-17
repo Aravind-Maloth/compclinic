@@ -1,49 +1,62 @@
 .sidenav-container {
-    height: 100vh;
-    display: flex;
-    font-family: Roboto;
-font-weight: 400;
-font-size: 16px;
-
-  }
-
-  .side-navbar {
-    width: 220px;
-    background-color: black;
-    color: white;
-    padding: 10px;
-    height: 100vh; /* Ensures full height */
-    position: fixed; /* Keeps it fixed */
-    top: 50px;
-    left: 0;
-  }
-
-
-.admin-sidebar-navitems{
   display: flex;
+  font-weight: 400;
+  font-size: 16px;
 }
 
-
-.nav-list {
+.side-navbar {
+  width: 223px;
+  height: 100vh;
+  background-color: black;
+  color: white;
+  padding: 10px;
+  position: fixed;
+  top: 50px;
+  left: 0;
+  bottom: 10;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 25px; /* Adds spacing between nav items */
+  scrollbar-width: thin;
 }
 
-.admin-sidenav{
+.admin-sidebar-navitems {
   display: flex;
-  gap:15px;
 }
+
+.nav-list {
+  height: 89vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 8px;
+  max-height: calc(100vh - 50px);
+}
+
+.nav-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.admin-sidenav {
+  display: flex;
+  gap: 15px;
+}
+
 .nav-list a {
-
   text-decoration: none;
-  color:white;
-
+  color: white;
   padding: 10px 15px;
   border-radius: 4px;
   transition: background 0.3s ease;
 }
-.nav-list a span{
+
+.nav-list a span {
   color: white;
   font-family: Roboto;
   font-weight: 500;
@@ -54,29 +67,151 @@ font-size: 16px;
   background: #FDB941;
   color: #000000;
 }
+
 .nav-list a:hover .nav-icon {
   color: black !important;
 }
-.nav-icon {
-  font-size: 24px; /* Adjust icon size */
 
-  color: white; /* Custom color */
+.nav-icon {
+  font-size: 24px;
+  color: white;
 }
 
-
-
 .active-link {
-  background: #FDB941; /* Highlight active link */
-
+  background: #FDB941;
+  border-radius: 7px;
   font-weight: bold;
-  /* border-left: 4px solid #3f51b5; */
+}
 
+.active-link .nav-icon {
+  color: black !important;
+}
 
-  .active-link {
-    background-color: #000000;
+/* Dropdown Styles */
+.custom-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.custom-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  padding: 9px 17px;
+  font-weight: 500;
+  font-size: 16px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.custom-dropdown-toggle span {
+  padding-left: 16px;
+}
+
+.custom-dropdown-toggle:hover,
+.custom-dropdown-toggle.active-link {
+  background: #FDB941;
+}
+
+.custom-dropdown-toggle:hover .nav-icon,
+.custom-dropdown-toggle:hover .dropdown-arrow,
+.custom-dropdown-toggle.active-link .nav-icon,
+.custom-dropdown-toggle.active-link .dropdown-arrow {
+  color: black !important;
+}
+
+.custom-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: black;
+  border: 1px solid #FDB941;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  margin-top: 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.custom-dropdown-menu a {
+  color: white !important;
+  text-decoration: none;
+  padding: 10px 20px;
+  transition: background-color 0.3s ease;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.custom-dropdown-menu a span {
+  color: white !important;
+  font-size: 15px;
+  font-weight: 500;
+  display: block;
+}
+
+.custom-dropdown-menu a:hover {
+  background-color: #FDB941 !important;
+}
+
+.custom-dropdown-menu a:hover span {
+  color: black !important;
+}
+
+.custom-dropdown-menu a.custom-active-link {
+  background-color: #FDB941 !important;
+  margin: 0;
+}
+
+.custom-dropdown-menu a.custom-active-link span {
+  color: black !important;
+  font-weight: 600;
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+  font-size: 25px;
+  margin-left: 20px;
+}
+
+.dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+.sidenav-toggle-button {
+  position: fixed;
+  top: 59px;
+  left: 12px;
+  z-index: 1001;
+  background-color: #FDB941;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sidenav-toggle-button:hover {
+  background-color: #e6a500;
+  transform: scale(1.05);
+}
+
+@media (max-width: 834px) {
+  .sidenav-toggle-button {
+    top: 4px;
+    left: 4px;
+    background-color: transparent;
+    box-shadow: none;
   }
-  .nav-icon{
-    color: black !important;
-
+  .sidenav-toggle-button:hover {
+    background-color: transparent;
+    transform: scale(1.05);
   }
 }

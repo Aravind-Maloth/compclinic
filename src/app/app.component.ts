@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './components/navbar/navbar.component';
+import { TopNavbarComponent } from './components/layout/top-navbar/top-navbar.component'; // Adjust path as necessary
 import { Router, NavigationEnd } from '@angular/router';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,
-
-  ],
+  standalone: true,
+  imports: [RouterOutlet,TopNavbarComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

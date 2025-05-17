@@ -29,12 +29,16 @@ export interface ApiResponse {
 })
 export class CategoryService {
 
-  private baseUrl =  'http://34.233.136.131:8080';
+  private baseUrl =  'https://3.93.178.127:8080';
 
   constructor(private http: HttpClient) {}
 
   getCategories(): Observable<Category[]> {
     return this.http.get<Category[]>(`${this.baseUrl}/api/categories`);
+  }
+
+  getAllActiveCategories(): Observable<Category[]> {
+    return this.http.get<Category[]>(`${this.baseUrl}/api/categories/activeCategoriesWithProducts`);
   }
 
   getActiveCategories(): Observable<Category[]> {
@@ -59,5 +63,9 @@ getActiveCategoryCount(): Observable<number> {
   );
 }
 
+
+getUserActiveCategories(): Observable<Category[]> {
+  return this.http.get<Category[]>(`${this.baseUrl}/api/users/activeCategory/active`);
+}
 
 }

@@ -10,6 +10,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AuthService } from '../../services/auth.service';
 import { StorageService } from '../../services/StorageService.service';
+import { jwtDecode } from 'jwt-decode';
+import { SessionService } from '../../services/session.service';
 
 @Component({
   selector: 'app-admin-login',
@@ -29,18 +31,25 @@ import { StorageService } from '../../services/StorageService.service';
 export class AdminLoginComponent {
   loginForm: FormGroup;
   errorMessage: string = '';
-  hidePassword: boolean = true;  // Toggle for password visibility
+  hidePassword: boolean = true;
+  hideNavDtails: boolean = false;
 
-  constructor(private fb: FormBuilder,
-              private loginService: LoginService,
-              private router: Router,
-              private authService: AuthService,
-              private storageService: StorageService) {
-
+  constructor(
+    private fb: FormBuilder,
+    private loginService: LoginService,
+    private router: Router,
+    private authService: AuthService,
+    private sessionService: SessionService
+  ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
+  }
+
+  ngOnInit(){
+    this.authService.setHideNavDetails(true);
+
   }
 
   togglePasswordVisibility() {
@@ -49,18 +58,46 @@ export class AdminLoginComponent {
 
   login() {
     if (this.loginForm.valid) {
-      this.loginService.login(this.loginForm.value).subscribe(
-        (response) => {
-          localStorage.setItem('adminId', response.adminId);
-          localStorage.setItem('adminName', response.name);
-          this.router.navigate(['/admin']);
-          console.log('Login Success:', response.name);
-          this.authService.setUserName(response.name);
+      this.loginService.login(this.loginForm.value, true).subscribe({
+        next: (response) => {
+          const token = response.token;
+
+          if (!token) {
+            this.errorMessage = 'No token returned from server.';
+            return;
+          }
+
+          this.loginService.storeTokens(token);
+          this.sessionService.startWatching();
+
+          try {
+            const decoded: any = jwtDecode(token);
+            const role = decoded.role;
+
+            if (role === 'ROLE_ADMIN') {
+              this.authService.setUserName(response.name);
+              localStorage.setItem('adminId', response.adminId);
+              localStorage.setItem('adminName', response.name);
+
+              setTimeout(() => {
+                this.router.navigate(['/admin']);
+              }, 100);
+            } else {
+              this.errorMessage = 'Access denied. Admins only.';
+              this.loginService.clearTokens();
+            }
+          } catch (error) {
+            console.error('❌ Token decode failed:', error);
+            this.errorMessage = 'Invalid token received.';
+            this.loginService.clearTokens();
+          }
         },
-        (error) => {
+        error: (error) => {
+          console.error('❌ Login failed:', error);
           this.errorMessage = 'Invalid credentials. Please try again.';
         }
-      );
+      });
     }
   }
+  
 }

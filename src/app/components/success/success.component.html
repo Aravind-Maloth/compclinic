@@ -1,37 +1,85 @@
 <app-navbar></app-navbar>
 
+
+
 <div class="container text-center mt-5">
   <ng-container *ngIf="!isLoading && paymentStatus === 'COMPLETED'; else loadingOrError">
     <div class="success-container">
       <div class="check-icon">
         <i class="fas fa-check-circle"></i>
       </div>
+      <div class="cracker left-cracker"></div>
+   <div class="cracker right-cracker"></div>
       <h2 class="text-success">🎉 Payment Successful</h2>
       <div class="order-details">
         <span>Order ID:</span>
         <div class="order-value">{{ orderId }}</div>
+
         <span>Payer Name:</span>
-        <div class="order-value">{{ payerName}}</div>
-       
-  
+        <div class="order-value">{{ payerName }}</div>
+
         <span>Status:</span>
         <div class="order-value">{{ paymentStatus }}</div>
+
         <span>Payment Date:</span>
-        <div class="order-value">{{paymentTime | date: 'medium' }}</div>
-        
-  
+        <div class="order-value">{{ paymentTime | date: 'dd-MM-yyyy HH:mm:ss' }}</div>
+
         <span>Payer Email:</span>
         <div class="order-value">{{ payerEmail }}</div>
-  
+
         <span>Amount:</span>
         <div class="order-value">${{ amount }}</div>
       </div>
-      <a routerLink="/" class="btn btn-primary mt-3">Back to Home</a>
+<div class="mt-4">
+  <button class="btn btn-outline-primary view-items-btn" (click)="toggleItems()">
+    <i class="fas" [ngClass]="{ 'fa-eye': !showItems, 'fa-eye-slash': showItems }"></i>
+    {{ showItems ? 'Hide Purchased Items' : 'View Purchased Items' }}
+  </button>
+</div>
+
+<div class="purchased-items-section mt-4" *ngIf="showItems">
+  <h5 class="text-start purchased-title">🛍️ Purchased Items</h5>
+  <div class="purchased-grid">
+    <ng-container *ngFor="let item of cartItems; let last = last">
+      <div class="purchased-row">
+        <div class="purchased-cell name">{{ item.productName }}</div>
+        <div class="purchased-cell qty">Qty: {{ item.quantity }}</div>
+        <div class="purchased-cell price">Unit Price: ${{ item.price }}</div>
+        <div class="purchased-cell total fw-bold">Total: ${{ item.price * item.quantity }}</div>
+      </div>
+      <hr *ngIf="!last" />
+    </ng-container>
+  </div>
+</div>
+
+
+
+      <a routerLink="/" class="btn btn-primary mt-3">Continue Shopping</a>
+
+      <div class="mt-3">
+        <button class="btn btn-outline-secondary share-btn" (click)="toggleShare()">
+          <i class="fas fa-share-alt"></i> Share Receipt
+        </button>
+      </div>
+
+<!-- Share Options Panel -->
+<div class="share-panel mt-3" [class.open]="isShareOpen" *ngIf="isShareOpen">
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+  <button class="btn whatsapp-btn" (click)="shareOnWhatsApp()">
+  <i class="fab fa-whatsapp me-2"></i> Share via WhatsApp
+  </button>
+  <button class="btn email-btn" (click)="shareViaGmail()">
+  <i class="fas fa-envelope me-2"></i> Send via Gmail
+  </button>
+   
+            
+  </div>
+  </div>
+
     </div>
   </ng-container>
 
-  <!-- Handle the cancelled payment scenario -->
-  <ng-container *ngIf="isCancelled">
+  <ng-container *ngIf="isCancelled" class="failure-section">
     <div class="cancelled-container">
       <div class="error-icon">
         <i class="fas fa-times-circle"></i>
@@ -42,7 +90,8 @@
     </div>
   </ng-container>
 
-  <ng-template #loadingOrError>
+
+  <ng-template #loadingOrError class="failure-section">
     <div *ngIf="isLoading">
       <h4>⏳ Confirming your payment...</h4>
     </div>
@@ -52,4 +101,7 @@
   </ng-template>
 </div>
 
+<footer>
 <app-footer></app-footer>
+
+</footer>

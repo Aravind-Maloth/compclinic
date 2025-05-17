@@ -5,15 +5,14 @@
   <h2>Fill details for Payment</h2>
 
   <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
-    <!-- First Name -->
     <div class="form-group">
       <label for="firstName">
         <i class="fas fa-user"></i> Your Name
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="firstName" 
-        name="firstName" 
+      <input
+        type="text"
+        [(ngModel)]="firstName"
+        name="firstName"
         id="firstName"
         required
         minlength="2"
@@ -26,15 +25,14 @@
       </div>
     </div>
 
-    <!-- Email -->
     <div class="form-group">
       <label for="email">
         <i class="fas fa-envelope"></i> Email ID
       </label>
-      <input 
-        type="email" 
-        [(ngModel)]="email" 
-        name="email" 
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
         id="email"
         required
         email
@@ -47,24 +45,61 @@
       </div>
     </div>
 
-    <!-- Phone -->
-    <div class="form-group">
-      <label for="phone">
-        <i class="fas fa-phone-alt"></i> Phone Number
+    <div class="form-group mb-3">
+      <label for="phone" class="form-label">
+        <i class="fas fa-phone-alt text-warning me-1"></i> Phone Number
       </label>
-      <input 
-        type="text" 
-        [(ngModel)]="phone" 
-        name="phone" 
-        id="phone"
-        required
-        pattern="^[0-9]{10}$"
+   
+      <div class="d-flex phone-container">
+        <select
+          class="form-select country-select"
+          [(ngModel)]="countryCode"
+          name="countryCode"
+          (change)="validatePhone()"
+          required
+        >
+          <option value="+91">India (+91)</option>
+          <option value="+1">United States (+1)</option>
+        </select>
+   
+        <input
+          type="tel"
+          [(ngModel)]="phone"
+          name="phone"
+          id="phone"
+          required
+          #phoneField="ngModel"
+          (input)="validatePhone()"
+          class="form-control phone-input"
+          maxlength="20"
+          pattern="[0-9 ()-]*"
+          inputmode="numeric"
+          placeholder="Enter phone number"
+        />
+      </div>
+   
+      <div *ngIf="phoneError" class="text-danger mt-1" style="font-size: 0.85rem;">
+        <small>{{ phoneError }}</small>
+      </div>
+    </div>
+   
+   <div class="form-group">
+      <label for="address">
+        <i class="fas fa-map-marker-alt"></i> Delivery Address
+      </label>
+      <textarea
+        id="address"
+        name="address"
+        [(ngModel)]="address"
         class="form-control"
-        #phoneField="ngModel"
-      />
-      <div *ngIf="phoneField.invalid && phoneField.touched" class="error-message">
-        <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
-        <small *ngIf="phoneField.errors?.['pattern']">Please enter a valid 10-digit phone number.</small>
+        required
+        minlength="10"
+        rows="3"
+        #addressField="ngModel"
+      ></textarea>
+      <div *ngIf="addressField.invalid && addressField.touched" class="error-message">
+        <small *ngIf="addressField.errors?.['required']">Address is required.</small>
+        <small *ngIf="addressField.errors?.['minlength']">Address must be at least 40 characters long.</small>
       </div>
     </div>
 
@@ -76,24 +111,27 @@
       </div>
       <div class="cart-details">
         <div class="cart-name">{{ item.name }}</div>
-        <div class="cart-meta">${{ item.price }} x {{ item.quantity }}</div>
+        <div class="cart-meta">
+          Price: {{ navigate === 'cartList' ? item.price + ' x ' + item.quantity : item.price }}
+        </div>
+        <div class="cart-meta">
+          Tax: {{ navigate === 'cartList' ? getTax(item.price,item.quantity)  : item.tax }}
+        </div>
       </div>
       <hr />
     </div>
-    
-    <div class="cart-total">
-      <strong>Total:</strong> ${{ getTotalAmount() }}
-    </div>
-    
 
-    <!-- Submit Button -->
-    <button 
-      type="submit" 
-      class="btn btn-paypal" 
-      [disabled]="checkoutForm.invalid"
-    >
-      <i class="fab fa-paypal"></i> Pay with PayPal
-    </button>
+    <div class="cart-total">
+      <strong>Total Amount:</strong> ${{ getTotalAmount(navigate === 'cartList' ? 'cartList' : 'Home') }}
+    </div>
+
+    <button
+    type="submit"
+    class="btn btn-paypal"
+    [disabled]="checkoutForm.invalid || !paypalEnabled"
+  >
+    <i class="fab fa-paypal"></i> Pay with PayPal
+  </button>
   </form>
 </div>
 <app-footer></app-footer>

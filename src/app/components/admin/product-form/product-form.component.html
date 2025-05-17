@@ -4,7 +4,7 @@
 
 <mat-card class="product-card">
   <div class="close-form">
-    <button  (click)="closeDialog()">
+    <button (click)="closeDialog()">
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -23,12 +23,10 @@
         (ngModelChange)="onCategoryChange($event)"
         required
       >
-
         <mat-option
           *ngFor="let category of categories"
           [value]="category.categoryId"
-          >{{ category.categoryName }}</mat-option
-        >
+        >{{ category.categoryName }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -37,6 +35,7 @@
       <mat-select
         formControlName="subcategoryId"
         [disabled]="!categoryId || subcategories.length === 0"
+        required
       >
         <mat-option *ngIf="subcategories.length === 0" disabled
           >No Product Brands available</mat-option
@@ -64,24 +63,20 @@
              required />
     </mat-form-field>
 
-    <div>
-      <!-- <label for="">Specifications</label> -->
-
-    <p class="specifications">Specifications</p>
-      <editor class="editor" [init]="{
-        height:300,
-        menubar:false,
-        branding: false,
-        plugins:'list link image table code',
-        toolbar:'undo redo | formatselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent',
-        statusbar: false,
-       }" formControlName="description" required>
+    <div [formGroup]="productForm">
+      <p class="specifications">Specifications</p>
+      <editor
+        formControlName="description"
+        class="editor"
+        [init]="tinymceConfig">
       </editor>
-
+      <div *ngIf="charExceeded">
+        <p class="restricted-char">Restricted to 400 characters.</p>
+      </div>
     </div>
 
     <mat-form-field appearance="outline">
-      <mat-label>Price</mat-label>
+      <mat-label>Price in Dollars($)</mat-label>
       <input
         matInput
         type="text"
@@ -91,9 +86,9 @@
         (input)="sanitizeInput('price')"
         required
       />
-      <mat-error *ngIf="productForm.controls['price'].hasError('required')">
+      <!-- <mat-error *ngIf="productForm.controls['price'].hasError('required')">
         Price is required
-      </mat-error>
+      </mat-error> -->
       <mat-error *ngIf="productForm.controls['price'].hasError('pattern')">
         Price must be a valid number (up to 2 decimal places)
       </mat-error>
@@ -101,7 +96,48 @@
         Price should be greater than 0
       </mat-error>
     </mat-form-field>
-    
+
+    <div *ngIf = "data">
+      <div class="stock-links">
+        <label class="custom-file-label" (click)="toggleAddStock()" style="margin-right: 10px;" >Add Stock</label>
+        <label class="custom-file-label" (click)="toggleRemoveStock()" >Remove Stock</label>
+      </div>
+  
+      <div *ngIf="showAddStock" class="adjust-stock">
+        <mat-form-field appearance="outline">
+          <mat-label>Add Quantity</mat-label>
+          <input
+            matInput
+            type="number"
+            (keypress)="restrictStockInput($event)"
+            [(ngModel)]="adjustQuantity"
+            [ngModelOptions]="{standalone: true}"
+            min="1"
+          />
+
+        </mat-form-field>
+        <button
+          type="button"
+          mat-stroked-button
+          color="primary"
+          (click)="adjustStock('add')"
+        >
+          Add
+        </button> 
+      </div>
+      
+  
+  <!-- Remove Stock Section -->
+  <div *ngIf="showRemoveStock" class="adjust-stock">
+    <mat-form-field appearance="outline">
+      <mat-label>Remove Quantity</mat-label>
+      <input matInput type="number" [(ngModel)]="adjustQuantity" [ngModelOptions]="{standalone: true}"  (keypress)="restrictStockInput($event)" min="1" />
+      
+    </mat-form-field>
+    <button type="button" mat-stroked-button color="warn" (click)="adjustStock('remove')">Remove</button>
+  </div>
+  </div>
+  
     <mat-form-field appearance="outline">
       <mat-label>Stock</mat-label>
       <input
@@ -113,16 +149,39 @@
         (input)="sanitizeInput('stock')"
         required
       />
-      <mat-error *ngIf="productForm.controls['stock'].hasError('required')">
-        Stock is required
-      </mat-error>
+
+
       <mat-error *ngIf="productForm.controls['stock'].hasError('pattern')">
         Stock must be a whole number
       </mat-error>
       <mat-error *ngIf="productForm.controls['stock'].hasError('min')">
         Stock should be greater than 0
       </mat-error>
-    </mat-form-field> 
+    </mat-form-field>
+
+     
+
+<mat-form-field appearance="outline">
+  <mat-label>ReOrder Level</mat-label>
+  <input
+    matInput
+    type="text"
+    inputmode="numeric"
+    formControlName="reorderLevel"
+    (keypress)="restrictStockInput($event)"
+    (input)="sanitizeInput('reorderLevel')"
+    required
+  />
+  <!-- <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('required')">
+    Reorder level is required
+  </mat-error> -->
+  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('pattern')">
+    Reorder level must be a whole number
+  </mat-error>
+  <mat-error *ngIf="productForm.controls['reorderLevel'].hasError('min')">
+    Reorder level should be greater than 0
+  </mat-error>
+</mat-form-field>
 
     <p style="color: red;">{{ imageErrorMessage }}</p>
 
@@ -132,22 +191,21 @@
         <button type="button" class="remove-btn" (click)="onRemoveImage(i)">X</button>
       </div>
     </div>
-    
+
     <div class="image-preview-grid" *ngIf="previewUrls.length > 0">
       <div *ngFor="let preview of previewUrls; let i = index" class="image-box">
         <img [src]="preview" alt="Preview Image" class="preview-img" />
         <button type="button" class="remove-btn" (click)="removeFile(i)">X</button>
       </div>
     </div>
-    
+
     <div class="upload-container">
       <mat-icon class="upload-icon">cloud_upload</mat-icon>
       <p class="upload-instruction">Upload only JPEG or PNG images (Max size: 2MB)</p>
-
       <label for="file-upload" class="custom-file-label">Choose File</label>
       <input type="file" id="file-upload" (change)="onFilesSelected($event)" multiple />
     </div>
-    
+
     <div class="button-group">
       <button mat-raised-button color="primary" type="submit">
         {{ isAddMode ? "Save Product" : "Update Product" }}

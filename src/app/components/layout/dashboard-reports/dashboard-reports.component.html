@@ -1,7 +1,8 @@
 <div class="main-contents">
-  <!-- Grid Section -->
+  <div *ngIf="loading" class="loader-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
   <div *ngIf="isDashboardView" class="dashboard-grid-container">
-
     <div class="dashboard-grid-item category" (click)="navigateTo($event, 'categories')">
       <i class="fas fa-layer-group dash-icon"></i>
       <h2>Active <br>Product Types</h2>
@@ -20,7 +21,25 @@
       <p class="category-count">{{ activeProductCount }}</p>
     </div>
 
+    <div class="dashboard-grid-item orders-new" (click)="navigateTo($event, 'reports','NEW')">
+      <i class="fas fa-receipt dash-icon"></i>
+      <h2>New Orders</h2>
+      <p class="category-count">{{ newOrderCount }}</p>
+    </div>
+
+    <div class="dashboard-grid-item orders-pending" (click)="navigateTo($event, 'reports','PENDING')">
+      <i class="fas fa-hourglass-half dash-icon"></i>
+      <h2>Pending <br>Orders</h2>
+      <p class="category-count">{{ pendingOrderCount }}</p>
+    </div>
+
+    <div class="dashboard-grid-item orders-delivered" (click)="navigateTo($event, 'reports','DELIVERED')">
+      <i class="fas fa-truck dash-icon"></i>
+      <h2>Delivered <br>Orders</h2>
+      <p class="category-count">{{ deliveredOrderCount }}</p>
+    </div>
   </div>
+
 
   <!-- Graph Section -->
   <div *ngIf="isDashboardView" class="chart-wrapper">
@@ -34,9 +53,10 @@
         [showXAxisLabel]="true"
         [showYAxisLabel]="true"
         [yAxisLabel]="'Count'"
-        [barPadding]="150"
+        [barPadding]="barPadding"
         [animations]="true"
-        [view]="[760, 450]"
+        [view]="chartView"
+
       >
       </ngx-charts-bar-vertical>
     </div>

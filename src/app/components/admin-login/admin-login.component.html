@@ -1,13 +1,17 @@
+
 <div class="top-bar"></div> <!-- Orange bar on top -->
+
 <div class="login-container">
+
   <div class="login-card">
 
-    <h1 class="brand-title">
+    <!-- <h1 class="brand-title">
       <strong>Comp</strong><span class="highlight">clinic</span>
-    </h1>
-    <h2>Login</h2>
+    </h1> -->
+    <h3><strong>Login</strong></h3>
 
     <form [formGroup]="loginForm"   class="admin-login-input" (ngSubmit)="login()">
+
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email">
@@ -32,11 +36,12 @@
         <!-- <a routerLink="/change-password">Forgot password?</a> -->
       </div>
 
-      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
       <button mat-raised-button class="login-btn" color="primary" type="submit" [disabled]="loginForm.invalid">
         Login
       </button>
+      <p class="error-message" *ngIf="errorMessage">* {{ errorMessage }}</p>
+
     </form>
   </div>
 </div>

@@ -21,6 +21,8 @@
   font-weight: 500;
   font-size: 50px;
   line-height: 70px;
+  width: 100%;
+  max-width: fit-content;
 }
 .hero-text span {
   color: orange;
@@ -38,7 +40,7 @@
 
 .our-service {
   text-align: center;
-    padding-top: 70px;
+    padding-top: 40px;
     font-family: sans-serif;
     font-weight: bold;
     font-size: 40px;
@@ -50,7 +52,7 @@
 .services {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 70px;
   justify-content: center;
   padding: 40px 0 80px ;
 }
@@ -131,40 +133,86 @@
     font-size: 1.8rem;
     padding: 8px 16px;
     white-space: normal;
+    line-height: 50px;
   }
 }
 
 @media (max-width: 768px) {
   .hero-text {
-    font-size: 1.5rem;
-    padding: 6px 12px;
-    width: 80%;
+    font-size: 30px;
+    line-height: 40px;
   }
 
   .services {
     flex-direction: column;
     align-items: center;
-    padding: 40px;
+    gap: 30px;
+    padding: 10px;
+  }
+ .our-service{
+  font-size: 37px;
+  padding-top: 15px;
+ }
+  .services-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-card img {
+    max-width: 100%;
+    height: 270px;
+  }
+
+  .services-card div {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .services-card div p {
+    padding: 10px;
+    text-align: center;
+  }
+  .data-recvory-text{
+    padding-top: 20px;
+    font-size: 20px;
   }
 }
 
 @media (max-width: 576px) {
   .hero-text {
-    font-size: 0.6rem;
-    padding: 4px 8px;
-    width: 90%;
+    font-size: 18px;
+    line-height: 27px;
+    position: absolute;
+    left: 50%;
   }
-
-  .data-recovery-text {
-    font-size: 1.2rem;
-    padding: 30px 15px;
+  .data-recvory-text {
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    padding-top: 20px;
   }
 
   .our-service {
-    font-size: 1.7rem;
+    font-size: 18px;
+    padding-top: 20px;
+    font-size: 22px;
+    padding-bottom: 0px;
   }
 
   .services {
-    padding: 30px;
+    padding: 1vw;
+  }
+  .services-card img{
+    height: 200px;
+  }
+}
+
+@media (max-width:467px){
+  .services-card{
+    max-width: 290px;
+  }
+  .hero-section img{
+    height: 150px;
   }
 }

@@ -1,6 +1,8 @@
-<!-- <p>product-details works!</p> -->
-<app-navbar></app-navbar>
 
+<app-navbar></app-navbar>
+<div *ngIf="isLoading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
 <div class="container product-container">
 
          <!-- Left Side: Product Images -->
@@ -22,20 +24,31 @@
                 </div> -->
                 <div class="product-img-add-buy">
                   <div class="main-image">
-                    <img
-        [src]="selectedImageUrl || (product?.imageUrls?.[0] || 'assets/default-image.png')"
-        alt="Product Image"
-        (error)="setDefaultImage($event)"
-      />
-                    <div class="love-icon">
-                      <mat-icon>favorite_border</mat-icon>
-                    </div>
-                </div>
+                      <img
+                        [src]="selectedImageUrl || (product?.imageUrls?.[0] || 'assets/default-image.png')"
+                        alt="Product Image"
+                        (error)="setDefaultImage($event)"
+                      />
 
-                <div class="actions">
+                      <mat-icon
+                      class="wishlist-icon"
+                      *ngIf="product?.productId as pid"
+                      [ngClass]="{
+                        'in-wishlist': isInWishlist(pid),
+                        'hovered': hoveredProductId === pid,
+                        'filled-heart': isInWishlist(pid) || hoveredProductId === pid
+                      }"
+                      (mouseenter)="hoveredProductId = pid"
+                      (mouseleave)="hoveredProductId = 0"
+                      (click)="toggleWishlist(pid)">
+                      {{ isInWishlist(pid) || hoveredProductId === pid ? 'favorite' : 'favorite_border' }}
+                    </mat-icon>
+                 </div>
 
-                  <button class="add-to-cart" (click)="addToCart(productid)">Add to Cart 🛒</button>
-                  <button class="buy-now" (click)="buyNowCart(productid)">Buy now →</button>
+                <div class="product-buttons"  *ngIf="product">
+
+                  <button class="add-to-cart" (click)="addToCart(product.stock, product.productId)" [disabled]="product.stock <= 0">Add to Cart 🛒</button>
+                  <button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy now →</button>
 
 
 
@@ -48,7 +61,12 @@
   <!-- Right Side: Product Details -->
   <div class="product-info">
     <h1 class="productNameText">{{ product?.productName }}</h1>
-    <h2 class="price"><span class="priceText">Price : </span>${{ product?.price }}</h2>
+    <div *ngIf="product && product.stock > 0; else unavailableBlock">
+    <h2 class="price"><span class="priceText">Price : </span>${{ product.price }}</h2>
+  </div>
+  <ng-template #unavailableBlock>
+    <h3 class="text-danger">Currently Unavailable</h3>
+  </ng-template>
     <!-- <p class="description">{{ product?.description }}</p> -->
     <p [innerHTML]="product?.shortDescription"></p>
 
@@ -64,32 +82,12 @@
     </div>
 
 
-    <mat-card class="mt-4 specifications">
-      <h6 class="fw-bold mt-3">Specifications</h6>
+    <mat-card class="mt-4 specifications p-3 shadow-sm rounded">
+      <h5 class="fw-bold mb-3 border-bottom pb-2 text-uppercase">Specifications</h5>
 
-      <!-- General Section -->
-      <div [innerHTML]="product?.description"></div>
-
-
-
-
-
-      <!-- Processor Section -->
-      <!-- <h6 class="fw-bold mt-3">Processor And Memory Features</h6>
-      <table mat-table [dataSource]="processorinfo" class="mat-elevation-z8 ">
-        <ng-container matColumnDef="property">
-          <th mat-header-cell *matHeaderCellDef> </th>
-          <td mat-cell *matCellDef="let element"> {{element.property}} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="value">
-          <th mat-header-cell *matHeaderCellDef> </th>
-          <td mat-cell *matCellDef="let element"> {{element.value}} </td>
-        </ng-container>
-
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-      </table> -->
+      <div class="spec-list" [innerHTML]="product?.description"></div>
     </mat-card>
+
 
   </div>
 
@@ -100,29 +98,36 @@
 
 
 <hr class="product-details-hr">
-
+<div *ngIf="products.length > 0">
 <div class="view-similar-products">
-  <h2>View Similar Products</h2>
-  <p>Computer Clinic is Your local one-stop computer repair shop</p>
-
-  <!-- Loader -->
-
-
+  <h2>Similar Products</h2>
   <div class="carousel-container">
-    <button mat-icon-button class="nav-button prev-btn" (click)="prevSlide()">
+    <button *ngIf="products.length > 4" mat-icon-button class="nav-button prev-btn" (click)="prevSlide()">
       <mat-icon>chevron_left</mat-icon>
     </button>
 
     <div class="carousel-wrapper">
-      <div class="loader-container" *ngIf="isLoading">
-        <div class="loader"></div>
-      </div>
-      <div class="carousel" [style.transform]="'translateX(' + translateX + '%)'">
-        <div class="product-card" *ngFor="let product of products">
-          <!-- Love Icon -->
-          <div class="love-icon" (mouseenter)="toggleHeart(true)" (mouseleave)="toggleHeart(false)">
-            <mat-icon>{{ isHovered ? 'favorite' : 'favorite_border' }}</mat-icon>
-          </div>
+
+
+      <div   class="carousel"  [style.transform]="'translateX(' + translateX + '%)'">
+
+        <div class="product-card" *ngFor="let product of products" >
+          <!-- Wishlist Icon -->
+          <div
+          class="love-icon"
+          (mouseenter)="toggleHeart(product.productId, true)"
+          (mouseleave)="toggleHeart(product.productId, false)"
+          (click)="toggleWishlist(product.productId)">
+          <mat-icon
+            class="wishlist-icon"
+            [ngClass]="{
+              'in-wishlist': isInWishlist(product.productId),
+              'hovered': hoveredProductId === product.productId
+            }">
+            {{ isInWishlist(product.productId) || hoveredProductId === product.productId ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </div>
+
 
           <!-- Product Image -->
           <div class="product-image" (click)="goToProductDetails(product.productId)">
@@ -131,31 +136,35 @@
 
           <!-- Description -->
           <div class="product-description">
-            <h3 class="productNameText" (click)="goToProductDetails(product.productId)">{{ product.productName }}</h3>
-            <p class="description">{{ product.shortDescription}}</p>
-            <h4 class="priceText">${{ product.price }}</h4>
-          </div>
-
-          <!-- Buttons -->
-          <div class="product-buttons">
-            <button mat-button class="buy-now" (click)="buyNowCart(product.productId)">Buy Now</button>
-            <button mat-icon-button class="cart-button" (click)="addToCart(product.productId)">
-              <mat-icon>shopping_cart</mat-icon>
-            </button>
-          </div>
+          <h4 (click)="goToProductDetails(product.productId)">
+            {{ product.productName }}
+          </h4>
+          <p [innerHTML]="product.shortDescription"></p>
+          <div *ngIf="product && product.stock > 0; else unavailableBlock">
+          <h4>${{ product.price }}</h4>
+        </div>
+          <ng-template #unavailableBlock>
+            <h3 class="text-danger">Currently Unavailable</h3>
+          </ng-template>
+        </div>
+    
+    <div class="product-buttons">
+      <button mat-button class="buy-now" (click)="goToCheckout(product.productId)" [disabled]="product.stock <= 0">Buy now</button>
+      <button mat-icon-button class="cart-button" (click)="addToCart(product.stock,product.productId)" [disabled]="product.stock <= 0">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+    </div>
         </div>
       </div>
     </div>
 
-    <button mat-icon-button class="nav-button next-btn" (click)="nextSlide()">
+    <button *ngIf="products.length > 4" mat-icon-button class="nav-button next-btn" (click)="nextSlide()">
       <mat-icon>chevron_right</mat-icon>
     </button>
-  </div>
-
 
 
 
 </div>
-
+</div>
 
 <app-footer></app-footer>

@@ -225,22 +225,15 @@ button {
   border: none;
 }
 
-/* Primary Button (Add/Update) */
-button[color="primary"] {
-  background-color: #4CAF50;
+
+
+button[color=primary] {
+  background-color: #FDB941;
+  color: black;
+}
+
+button[color=warn] {
+  background-color: #4d4a4a;
   color: white;
 }
 
-button[color="primary"]:hover {
-  background-color: #45a049;
-}
-
-/* Cancel Button */
-button[color="warn"] {
-  background-color:gray;
-  color: white;
-}
-
-button[color="warn"]:hover {
-  background-color: #cc9c9c;
-}

@@ -1,9 +1,12 @@
+<div *ngIf="loading" class="loader-overlay">
+  <mat-spinner></mat-spinner>
+</div>
 <mat-card class="category-card">
   <div class="form-container">
     <div class="form-card">
       <h2 *ngIf="isAddMode; else editMode">Add Product Type</h2>
       <ng-template #editMode>
-        <h2>Edit Product Tpye</h2>
+        <h2>Edit Product Type</h2>
       </ng-template>
 
       <p *ngIf="errorMessage" [ngStyle]="{'color': messageStatus === 'success' ? 'green' : 'red'}">

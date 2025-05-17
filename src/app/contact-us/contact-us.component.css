@@ -22,15 +22,23 @@
   font-size: 50px;
   font-weight: bold;
   text-align: center;
-  width: 90%;
-  max-width: 600px;
+  width: fit-content;
 }
 
 .hero-text span {
   color: orange;
   padding-left: 14px;
 }
-
+.check-box-terms{
+  display: flex;
+  gap: 10px;
+  padding-top: 5px;
+}
+.custom-size-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
 
 .container {
   display: flex;
@@ -39,14 +47,17 @@
   flex-wrap: nowrap; /* Prevent wrapping */
   gap: 40px; /* Space between elements */
   font-family: sans-serif;
-
-
 }
+
 .contact-us-data h4{
   padding-bottom: 20px;
+  width: 100%;
 }
 .contact-us-data p span{
   color: white;
+}
+.contact-us-data{
+  font-weight: 600;
 }
 .contact-us-data p a{
   text-decoration: none;
@@ -59,7 +70,7 @@
   margin-bottom: 20px;
   margin-top:  53px;
   width: 100%;
-  max-width: 450px;
+  max-width: 500px;
   height: auto; /* Auto height based on content */
 }
 .section-1{
@@ -127,20 +138,42 @@
 }
 
 
-.map {
-  max-width: 1150px; /* Fixed max-width unit */
+.map-container {
   width: 100%;
-  height: 390px;
-  padding: 0; /* Remove padding to ensure the map fits well */
-  margin: 50px;
-
+  height: auto;
+ display: flex;
+ justify-content: center;
+ padding-bottom: 60px;
+ padding-top: 30px;
 }
-
+iframe{
+  width: 89%;
+  height: 370px;
+}
 
 /* Responsive Design */
 
+@media (min-width:993px) and (max-width:1200px){
+  .info-container {
+    margin: 10px auto;
+  }
+  .container{
+    display: flex;
+    flex-direction: column;
+
+  }
+}
 
 @media (max-width: 992px) {
+  .info-container{
+    margin: 0 auto;
+  }
+  .container{
+    display: flex;
+    flex-direction: column;
+
+  }
+
   .hero-text {
     font-size: 1.8rem;
   }
@@ -150,25 +183,50 @@
 }
 
 @media (max-width: 768px) {
+  .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+  }
   .hero-text {
     font-size: 1.5rem;
   }
   .map{
     max-width: 700px;
   }
-
+  .map-container{
+    width: 95%;
+  }
+  .iframe{
+    width: 70%;
+    height: 270px;
+  }
 
 }
 
 @media (max-width: 576px) {
   .hero-text {
-    font-size: 0.8rem;
+    font-size: 1rem;
+    width: fit-content;
+    padding: 0 10px;
   }
-  .container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+ .container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap:10px;
+ }
+  .info-container,
+  .form-container {
+    width: 100%;
   }
 
+  .btn-submit {
+    width: 100%;
+  }
 
+  iframe {
+    height: 300px;
+  }
 }

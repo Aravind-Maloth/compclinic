@@ -12,6 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSort } from '@angular/material/sort';
 import { FormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-categories',
@@ -25,7 +26,8 @@ import { MatSelectModule } from '@angular/material/select';
     MatSlideToggleModule,
     MatInputModule,
     FormsModule,
-    MatSelectModule
+    MatSelectModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './categories.component.html',
   styleUrl: './categories.component.css'
@@ -37,7 +39,7 @@ export class CategoriesComponent implements OnInit {
   filterCategories: Category[] = [];
   searchQuery: string = '';
   selectedCategory: string = 'All';
-
+  loading: boolean = false;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
@@ -93,8 +95,10 @@ export class CategoriesComponent implements OnInit {
 
 
   loadCategories() {
+    this.loading = true;
     this.categoryService.getCategories().subscribe(
       (data) => {
+        this.loading=false;
         this.categories = data;
         this.filterCategories =[...this.categories];
         this.dataSource.data = this.filterCategories;
@@ -102,13 +106,12 @@ export class CategoriesComponent implements OnInit {
         this.dataSource.sort = this.sort;
       },
       (error) => {
-        console.error('Error fetching categories', error);
+        this.loading=false;
       }
     );
   }
 
   openAddCategoryForm() {
-    console.log('Opening add category form');
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '350px',
       height: 'auto',
@@ -123,8 +126,7 @@ export class CategoriesComponent implements OnInit {
   }
 
   openEditCategoryForm(category: Category) {
-    console.log('Opening edit category form:', category);
-
+    
     const dialogRef = this.dialog.open(CategoryFormComponent, {
       width: '350px',
       height: 'auto',
@@ -139,18 +141,18 @@ export class CategoriesComponent implements OnInit {
   }
 
   onToggleStatus(category: Category) {
+    this.loading=true;
     const newStatus = category.status === 1 ? 0 : 1;
     category.status= newStatus;
-    console.log(`Updating category ${category.categoryId} status to: ${newStatus}`);
-    window.location.reload();
     this.categoryService.deleteCategory(category)
       .subscribe(
         () => {
+          this.loading=false;
           category.status = newStatus;  //  Update UI after successful API call
-
-          console.log(`Category ${category.categoryId} status updated successfully!`);
         },
-        (error) => console.error('Error updating category status', error)
+        (error) => {
+          this.loading=false;
+      }
       );
   }
 

@@ -16,15 +16,15 @@
       </div>
   </div>
   <div class="footer-column">
-      <h3>Products</h3>
-      <div class="footer-list">
-        <a routerLink="/product-list">Laptops</a>
-        <a routerLink="/product-list">Desktops</a>
-        <a routerLink="/product-list">IPAD</a>
-        <a routerLink="/product-list">Tabs</a>
-        <a routerLink="/product-list">Mobiles</a>
-      </div>
+    <h3>Products</h3>
+    <div class="footer-list">
+      <a *ngFor="let category of categories.slice(0, 5)" (click)="goToCategory(category.categoryId)">
+        {{ category.categoryName }}
+      </a>
+    </div>
   </div>
+
+
   <div class="footer-column">
       <h3>Services</h3>
       <div class="servic-footer-list">
@@ -55,8 +55,8 @@
       <h3>Address</h3>
       <div >
       <p>2 Austin Avenue,<br> Iselin, New Jersey 08830</p>
-      <img src="./assets/imges/map.png" alt="Data Recovery" />
-      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3031.060498089394!2d-74.30449562348772!3d40.562341246763424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c3b42d349be86f%3A0xc07b7f211c1c5a2d!2s2%20Austin%20Ave%2C%20Iselin%2C%20NJ%2008830%2C%20USA!5e0!3m2!1sen!2sin!4v1745413978206!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
     </div>
     </div>
  </div>

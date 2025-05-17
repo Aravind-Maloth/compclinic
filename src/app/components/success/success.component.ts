@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FooterComponent } from '../footer/footer.component';
 import { NavbarComponent } from '../navbar/navbar.component';
+import { StorageService } from '../../services/StorageService.service';
 
 @Component({
   selector: 'app-success',
@@ -12,14 +13,14 @@ import { NavbarComponent } from '../navbar/navbar.component';
   imports: [
     CommonModule,
     RouterModule,
-    FooterComponent, 
+    FooterComponent,
     NavbarComponent
-    
+
   ],
   templateUrl: './success.component.html',
   styleUrls: ['./success.component.css'],
 
-  
+
 })
 export class SuccessComponent  implements OnInit{
   orderId: string = '';
@@ -33,11 +34,17 @@ export class SuccessComponent  implements OnInit{
   phone: string = '';
   isLoading: boolean = true;
   isCancelled: boolean = false;
+  cartItems:any;
+  showItems = false;
+  isShareOpen = false;
 
-  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router) {}
+  constructor(private route: ActivatedRoute, private http: HttpClient, private router: Router,
+              private storageService: StorageService
+  ) {}
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
+
+    this.route.queryParams.subscribe((params) => {
       const token = params['token'];
       const status = params['status'];
 
@@ -56,16 +63,21 @@ export class SuccessComponent  implements OnInit{
         this.phone = formData.phone;
 
         const capturePayload = {
-          token: token,
+          orderId: token,
           firstName: formData.firstName,
           email: formData.email,
-          phone: formData.phone
+          phone: formData.phone,
+          address : formData.address,
+          cart: formData.cart || {
+            items: JSON.parse(localStorage.getItem('checkoutCart') || '[]'),
+            total: 0,
+            currency: 'USD'
+          }
         };
 
-        this.http.post<any>('http://34.233.136.131:8080/api/paypal/capture', capturePayload)
+        this.http.post<any>('https://3.93.178.127:8080/api/paypal/capture', capturePayload)
           .subscribe({
             next: (res) => {
-              console.log('✅ PayPal Capture Response:', res);
               this.orderId = res.orderId;
               this.paymentStatus = res.status;
               this.payerEmail = res.payerEmail;
@@ -74,7 +86,18 @@ export class SuccessComponent  implements OnInit{
               this.paymentTime = res.paymentTime;
               this.isLoading = false;
 
-              // Clean up stored form
+              this.http
+              .get<any>(`https://3.93.178.127:8080/api/paypal/order/${res.orderId}`)
+              .subscribe({
+                next: (data) => {
+                  this.paymentTime = data?.updatedAt;
+                  this.amount=data?.amount;
+                  this.cartItems = data?.items || [];
+                },
+                error: (err) => {
+                  console.error('❌ Failed to load cart items:', err);
+                },
+              });
               localStorage.removeItem('checkoutForm');
               localStorage.removeItem('checkoutCart');
             },
@@ -82,7 +105,7 @@ export class SuccessComponent  implements OnInit{
               console.error('❌ Capture Error:', err);
               this.paymentStatus = 'FAILED';
               this.isLoading = false;
-            }
+            },
           });
       } else {
         console.warn("❌ No token or checkoutForm in localStorage");
@@ -90,6 +113,78 @@ export class SuccessComponent  implements OnInit{
         this.isLoading = false;
       }
     });
+    this.storageService.set('productids', '0');
   }
-  
+
+  toggleItems() {
+    this.showItems = !this.showItems;
+  }
+
+  toggleShare() {
+
+    this.isShareOpen = !this.isShareOpen;
+
+  }
+ 
+buildMessage(): string {
+
+    let message = `🎉 Payment Successful!\n\n`;
+
+    message += `👤 Name: ${this.payerName}\n`;
+
+    message += `📧 Email: ${this.payerEmail}\n`;
+
+    message += `📅 Date: ${new Date(this.paymentTime).toLocaleString()}\n`;
+
+    message += `💵 Amount: $${this.amount}\n`;
+
+    message += `🧾 Order ID: ${this.orderId}\n\n`;
+
+    if (this.cartItems && this.cartItems.length > 0) {
+
+      this.cartItems.forEach((item: any) => {
+
+      });
+
+    }
+
+
+    return message;
+
+  }
+
+
+  shareOnWhatsApp() {
+
+    const message = this.buildMessage();
+
+    const encoded = encodeURIComponent(message.trim());
+
+    const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+    const shareUrl = isMobile
+
+      ? `https://wa.me/?text=${encoded}`
+
+      : `https://web.whatsapp.com/send?text=${encoded}`;
+
+    window.open(shareUrl, '_blank');
+
+  }
+
+  shareViaGmail() {
+
+    const recipient = this.payerEmail;
+
+    const subject = '🧾 Your Payment Receipt - Order Confirmation';
+
+    const body = this.buildMessage();
+
+    const mailtoUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.open(mailtoUrl, '_blank');
+
+  }
+
+ 
 }

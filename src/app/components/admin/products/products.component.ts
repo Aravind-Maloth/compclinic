@@ -16,6 +16,8 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { StorageService } from '../../../services/StorageService.service';
 import { MatOptionModule } from '@angular/material/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-products',
@@ -32,7 +34,9 @@ import { MatOptionModule } from '@angular/material/core';
         MatDialogModule,
         MatSlideToggleModule,
         MatPaginatorModule,
-        MatOptionModule
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatTooltipModule
   ],
   templateUrl: './products.component.html',
   styleUrl: './products.component.css'
@@ -44,6 +48,7 @@ export class ProductsComponent implements OnInit{
   filteredProducts: Product[] = [];
   searchQuery: string = '';
   selectedCategory: string = 'All';
+  loading: Boolean = false;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -54,18 +59,19 @@ export class ProductsComponent implements OnInit{
     this.loadProducts();
   }
 
-  /** Fetch all products */
   loadProducts() {
+    this.loading = true;
     this.productService.getProducts().subscribe(
       (data) => {
+        this.loading = false;
         this.products = data;
-        this.filteredProducts = [...this.products]; // Maintain a copy for filtering
+        this.filteredProducts = [...this.products]; 
         this.dataSource.data = this.filteredProducts;
         this.dataSource.paginator = this.paginator;
         this.dataSource.sort = this.sort;
-        console.log('data of products:'+this.products);
       },
       (error) => {
+        this.loading = false;
         console.error('Error fetching products', error);
       }
     );
@@ -86,8 +92,8 @@ export class ProductsComponent implements OnInit{
   }
 
   clearSearch() {
-    this.searchQuery = ''; // Reset the input field
-    this.filteredProducts = this.products; // Reset to original data
+    this.searchQuery = ''; 
+    this.filteredProducts = this.products; 
     this.dataSource.data = this.products;
 
     if (this.paginator) {
@@ -97,9 +103,9 @@ export class ProductsComponent implements OnInit{
 
   applyProductFilter() {
     if (this.selectedCategory === 'All') {
-      this.filteredProducts = [...this.products]; // Show all products
+      this.filteredProducts = [...this.products];
     } else {
-      const categoryIdNumber = Number(this.selectedCategory); // Convert to number
+      const categoryIdNumber = Number(this.selectedCategory);
       this.filteredProducts = this.products.filter(product =>
         product.categoryId === categoryIdNumber
       );
@@ -108,17 +114,14 @@ export class ProductsComponent implements OnInit{
   }
 
 
-
-
   openAddProductDialog(): void {
     const dialogRef = this.dialog.open(ProductFormComponent, {
 
-      // Add custom class for styling
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        this.loadProducts(); // Reload product list after adding
+        this.loadProducts();
       }
     });
   }
@@ -135,7 +138,6 @@ export class ProductsComponent implements OnInit{
 
 
   openEditProductForm(product: Product) {
-    console.log('Opening edit product form:', product);
     const clonedProduct = structuredClone(product);
     const dialogRef = this.dialog.open(ProductFormComponent, {
 
@@ -145,25 +147,25 @@ export class ProductsComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadProducts(); // Refresh product list
-
+        this.loadProducts();
       }
     });
   }
 
   onToggleStatus(product: Product) {
-
+    this.loading = true;
     const newStatus = product.updateProductStatus === 1 ? 0 : 1;
     product.updateProductStatus = newStatus;
-    console.log(`Updating product ${product.productId} status to: ${newStatus}`);
-    window.location.reload();
     this.productService.deleteProduct(product.productId, newStatus)
       .subscribe(
           () => {
+            this.loading = false;
               product.updateProductStatus = newStatus;
-              console.log(`Product ${product.productId} status updated successfully!`);
           },
-          (error) => console.error('Error updating product status', error)
+          (error) => {
+            this.loading = false;
+            console.error('Error updating product status', error)
+          }
       );
   }
 

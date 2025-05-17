@@ -19,7 +19,7 @@ export interface Subcategory {
 })
 export class SubcategoryService {
 
-  private apiUrl =  'http://34.233.136.131:8080';
+  private apiUrl =  'https://3.93.178.127:8080';
 
   constructor(private http: HttpClient) {}
 
@@ -62,4 +62,8 @@ export class SubcategoryService {
     return this.http.get<number>(`${this.apiUrl}/api/admin/subcategories/count/active`);
  }
 
+
+ getUserActiveSubCategories(num:number): Observable<Subcategory[]> {
+  return this.http.get<Subcategory[]>(`${this.apiUrl}/api/users/GetActiveSubcategoryByCategory/${num}`);
+}
 }

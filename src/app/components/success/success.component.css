@@ -1,82 +1,201 @@
+/* 🌟 Responsive Container */
 .container {
-    max-width: 600px;
-    margin: auto;
-    text-align: center;
-    padding-bottom: 150px;
-  }
-  
-  .success-container {
-    padding: 40px;
-    background-color: #f8f9fa;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  }
-  
-  .check-icon {
-    font-size: 50px;
-    color: #28a745;
-    animation: bounceIn 1s ease;
-  }
-  
-  .check-icon i {
-    font-size: 70px;
-  }
-  
-  h2.text-success {
-    color: #28a745;
-    font-size: 28px;
-    margin-top: 20px;
-  }
-  
-  p {
-    font-size: 16px;
-    color: #333;
-    margin: 10px 0;
-  }
-  
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+  padding: 30px 15px 100px;
+}
+
+/* ✅ Success Block */
+.success-container {
+  padding: 30px;
+  background-color: #f0fdf4;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  animation: fadeSlideIn 0.6s ease-in-out;
+}
+
+/* ✅ Icon Animation */
+.check-icon {
+  font-size: 60px;
+  color: #28a745;
+  animation: bounceIn 0.6s ease-out;
+}
+
+.check-icon i {
+  font-size: 70px;
+  color: #28a745;
+}
+
+/* ✅ Order Detail Grid */
+.order-details {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px 20px;
+  margin-top: 25px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.order-details span {
+  font-weight: 600;
+  color: #333;
+}
+
+.order-details .order-value {
+  color: #444;
+}
+
+/* ✅ Buttons */
+.btn-primary, .view-items-btn {
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+.view-items-btn:hover, .btn-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* ✅ Purchased Items */
+.purchased-items-section {
+  text-align: left;
+  animation: slideUp 0.5s ease;
+  border-top: 1px solid #ccc;
+  padding-top: 15px;
+}
+
+.purchased-title {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Responsive Flex Layout for Items */
+.purchased-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.purchased-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.purchased-cell {
+  font-size: 15px;
+  flex: 1 1 40%;
+}
+
+.purchased-cell.total {
+  font-weight: bold;
+}
+
+/* ✅ Animation Keyframes */
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeSlideIn {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ✅ Media Queries for Phones/Tablets */
+@media (max-width: 768px) {
   .order-details {
-    display: grid;
-    grid-template-columns: 1fr 2fr; /* Two columns with unequal width */
-    gap: 15px;
-    align-items: center;
-    margin-top: 20px;
+    grid-template-columns: 1fr;
   }
-  
-  .order-details span {
-    font-weight: bold;
-    color: #333;
+  .purchased-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  
+  .purchased-cell {
+    flex: 1 1 100%;
+  }
+  .btn-primary, .view-items-btn {
+    width: 100%;
+  }
+}
+
+@media(max-width:365px){
   .order-details .order-value {
-    text-align: left;
-    color: #555;
-  }
-  
-  .btn-primary {
-    background-color: #007bff;
-    border-color: #007bff;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
-    color: white;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-    margin-top: 20px;
-  }
-  
-  .btn-primary:hover {
-    background-color: #0056b3;
-  }
-  
-  @keyframes bounceIn {
-    0% {
-      transform: scale(0);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-  
+    color: #444;
+    font-size: 13px;
+}
+.btn-primary, .view-items-btn {
+  border-radius: 25px;
+  padding: 8px 13px;
+  font-size: 15px;
+}
+}
+
+
+@media(min-width:768px){
+.container{
+  margin: 581px auto ;
+}
+}
+
+.share-panel {
+  margin-top: 15px;
+  padding: 20px;
+  background: #f9f9f9;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+  display: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.share-panel.open {
+  display: block;
+}
+.d-flex {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.btn {
+  min-width: 180px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.whatsapp-btn {
+  background-color: #25D366;
+  color: white;
+}
+.email-btn {
+  background-color: #007BFF;
+  color: white;
+}
+.print-btn {
+  background-color: #495057; /* Premium dark gray */
+  color: white;
+}
+.btn i {
+  margin-right: 8px;
+}

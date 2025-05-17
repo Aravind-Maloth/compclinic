@@ -7,8 +7,10 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { firstValueFrom } from 'rxjs';
 
 
 @Component({
@@ -20,6 +22,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatIconModule,
     MatCardModule,
     MatTableModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
@@ -33,44 +36,63 @@ export class ProductDetailsComponent implements OnInit {
   activeCategoryId: any;
    products: Product[] = [];
     moreItem: boolean = false;
-    loading: boolean = true; // Show loader initially
     visibleCards = 4;
     startIndex = 0;
     selectedImageUrl: string | null = null;
+    isHovered = false;
+    hoveredProductId: number | null = null;
+    wishlist: any = [];
+    quantityMap: { [productId: number]: number } = {};
 
   constructor(
     private productService: ProductService,
     private storageService: StorageService,
     private router: Router,
     private snackBar: MatSnackBar,
+    private route: ActivatedRoute,
   ) {}
 
-  ngOnInit(): void {
-    const productidfromstorage = this.storageService.get('productid');
-    if (productidfromstorage) {
-      this.productid = Number(productidfromstorage);
+  async ngOnInit(): Promise<void> {
+  
+  const storedProductIds = await this.storageService.get('productids');
+  
+  if (storedProductIds) {
+    const productIds: number[] = JSON.parse(storedProductIds);
+
+    if (productIds.length > 0) {
+      for (const id of productIds) {
+
+        try {
+          const result = await firstValueFrom(this.productService.getProductById(id));
+
+          if (result) {
+            this.quantityMap[id] = (this.quantityMap[id] || 0) + 1;
+          }
+        } catch (error) {
+          console.error(`Error loading product with ID ${id}:`, error);
+        }
+      }
     }
+  }
 
+  
+  this.route.queryParams.subscribe(params => {
+    this.productid = +params['productId'];
     this.getProductDetailsById(this.productid);
+  });
 
-    // this.fetchSimilarProducts();
-    // setTimeout(() => {
-    //   console.log("Products after fetching:", this.products);
-    // }, 3000); // Wait for API response
-
-  }
-
-  isHovered = false;
-
-  toggleHeart(state: boolean) {
-    this.isHovered = state;
-  }
+  
+  this.updateWishlist();
+  window.addEventListener('storage', () => this.updateWishlist());
+}
+  
   goToProductDetails(productid:number){
-    this.storageService.set('productid',productid.toString());
-    this.router.navigate(['product-details']);
+    if (productid !== undefined) {
+      this.router.navigate(['product-details'], {
+        queryParams: { productId: productid }
+      });
   }
-
-
+}
 
   setActiveCategory(categoryid: number) {
     this.activeCategoryId = categoryid;
@@ -80,7 +102,6 @@ export class ProductDetailsComponent implements OnInit {
         if (result) {
           result.length > 8 ? (this.moreItem = true) : (this.moreItem = false);
           this.products = result;
-          console.log(this.products);
         } else {
           this.products = [];
           this.moreItem = false;
@@ -89,20 +110,26 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   getProductDetailsById(productsId: number) {
-    console.log(productsId);
-    this.productService.getProductById(productsId).subscribe((result) => {
+    this.isLoading = true;
+    this.productService.getUserProductById(productsId).subscribe((result) => {
       if (result) {
         this.product = result;
-        console.log(result);
       } else {
         this.product = null;
       }
 
-      if (this.product?.subcategoryId) {
-        this.getProductBySubcategoryId(this.product.subcategoryId);
-      } else {
-        console.warn('subcategoryId is null or undefined');
-      }
+      if (this.product?.productId) {
+          this.productService.getUserSimilarProducts(this.product.productId).subscribe(
+            (data) => {
+              this.products = data;
+              this.isLoading = false;
+            },
+            (error) => {
+              console.error('Error fetching products', error);
+            }
+          );
+        }
+
       this.selectedImageUrl = this.product?.imageUrls?.[0] ?? null;
     });
 
@@ -110,12 +137,9 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   getProductBySubcategoryId(subcategoryId: number | undefined) {
-    console.log("SC"+subcategoryId+" productId:"+this.product?.productId);
     this.productService.getActiveProductBySubCategoryId(subcategoryId).subscribe((result) => {
-      console.log(" dddd:"+JSON.stringify(result));
       if (result) {
         this.products = result.filter(p => p.productId !== this.product?.productId);
-        console.log(" dddd:"+JSON.stringify(this.products));
       } else {
         this.products = [];
       }
@@ -139,29 +163,8 @@ export class ProductDetailsComponent implements OnInit {
   }
   displayedColumns: string[] = ['property', 'value'];
 
-  generalData = [
-    {
-      property: 'Sales Package',
-      value: 'Laptop, Power Adaptor, User Guide, Warranty Documents',
-    },
-    { property: 'Model Number', value: '15-fa1351TX' },
-    { property: 'Part Number', value: 'A18QBPA' },
-    { property: 'Model Name', value: '15-fa1351TX' },
-    { property: 'Series', value: 'Victus' },
-    { property: 'Color', value: 'Performance Blue' },
-    { property: 'Battery Backup', value: 'Up to 2 Hours and 30 Minutes' },
-  ];
-
-  processorinfo = [
-    { property: 'Graphic Memory Capacity', value: '4GB' },
-    { property: 'Processor Brand', value: 'Intel' },
-    { property: 'Processor Name', value: 'Core i5' },
-    { property: 'SSD Capacity', value: '512 GB' },
-    { property: 'RAM', value: '16 GB' },
-  ];
 
   goToProductPage() {
-    // Navigate to a new page, passing the product data or category ID to the next page
     this.storageService.set(
       'activeCategoryId',
       this.activeCategoryId.toString()
@@ -169,54 +172,95 @@ export class ProductDetailsComponent implements OnInit {
     this.router.navigate(['product-list']);
   }
 
-  buyNowCart(productid: number) {
-    console.log('Ffrom home ' + productid);
-
-    // Retrieve existing cart data
-    let cartProducts = this.storageService.get('productids');
-
-    // Parse it or create a new array if null
+ async buyNowCart(productid: number) {
+    const cartProducts = await this.storageService.get('productids');
     let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-    // Add the new product to the array
     productIds.push(productid);
 
-    // Save the updated array back to local storage
-    this.storageService.set('productids', JSON.stringify(productIds));
+    await this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Navigate to cart page
     this.router.navigate(['cartlist']);
   }
 
-  // addToCart(productid: number) {
-  //   console.log('Adding to cart: ' + productid);
+  toggleHeart(productId: number, isHovered: boolean) {
+    this.hoveredProductId = isHovered ? productId : 0;
+  }
 
-  //   let cartProducts = this.storageService.get('productids');
-  //   let productIds: number[] = cartProducts ? JSON.parse(cartProducts) : [];
 
-  //   if (!productIds.includes(productid)) {
-  //     productIds.push(productid);
-  //     this.storageService.set('productids', JSON.stringify(productIds));
-  //     console.log('Product added.');
-  //   } else {
-  //     console.log('Product already in cart.');
-  //   }
-  // }
+  async toggleWishlist(productId: number) {
+    const stored = await this.storageService.get('wishlist');
+    let productIds: number[] = stored ? JSON.parse(stored) : [];
 
-  addToCart(productId: number) {
-    console.log("Adding to cart:", productId);
+    if (productIds.includes(productId)) {
+      productIds = productIds.filter(id => id !== productId); // remove if exists
+      this.snackBar.open('Product removed from wishlist!', 'Dismiss', {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      });
+    } else {
+      productIds.push(productId);
+    const snackBarRef = this.snackBar.open('Product added to wishlist!', 'View Wishlist', {
+      duration: 5000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-success']
+    });
 
-    // Get existing product IDs from storage
-    let storedProductIds = this.storageService.get('productids');
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/wishlist']);
+    });
+    }
+
+  await this.storageService.set('wishlist', JSON.stringify(productIds));
+  await this.updateWishlist();
+  window.dispatchEvent(new Event('storage'));
+  }
+
+
+  async updateWishlist() {
+    const stored = await this.storageService.get('wishlist');
+    this.wishlist = stored ? JSON.parse(stored) : [];
+  }
+
+isInWishlist(productId: number | undefined): boolean {
+  if (typeof productId !== 'number') return false;
+  return this.wishlist.includes(productId);
+}
+
+
+async addToCart(stock: number, productId: number): Promise<void> {
+
+  const currentQty = this.quantityMap[productId] || 0;
+
+  if (currentQty >= stock) {
+    this.snackBar.open(
+      'Cannot add quantity to cart because it exceeds the stock count.',
+      'Dismiss',
+      {
+        duration: 4000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-warning']
+      }
+    );
+    return;
+  }
+
+  try {
+    const storedProductIds = await this.storageService.get('productids');
     let productIds: number[] = storedProductIds ? JSON.parse(storedProductIds) : [];
 
-    // Add the product (optional: you can check for duplicates if needed)
+    this.quantityMap[productId] = currentQty + 1;
+
     productIds.push(productId);
 
-    // Save back to storage
-    this.storageService.set('productids', JSON.stringify(productIds));
+    await this.storageService.set('productids', JSON.stringify(productIds));
 
-    // Show snackBar with "View Cart" action
+    this.storageService.updateCartCount();
+
     const snackBarRef = this.snackBar.open('Product added to cart Successfully!', 'View Cart', {
       duration: 5000,
       horizontalPosition: 'center',
@@ -224,37 +268,20 @@ export class ProductDetailsComponent implements OnInit {
       panelClass: ['snackbar-success']
     });
 
-    // Handle "View Cart" click
     snackBarRef.onAction().subscribe(() => {
       this.router.navigate(['cartlist']);
     });
+
+  } catch (error) {
+    console.error('Error adding to cart:', error);
+    this.snackBar.open('Something went wrong while adding the product to cart.', 'Dismiss', {
+      duration: 4000,
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
+      panelClass: ['snackbar-error']
+    });
   }
-
-
-
-fetchSimilarProducts() {
-  this.isLoading = true;
-
-  this.productService.getProducts().subscribe(
-    (products) => {
-      console.log("Fetched products:", products);
-      this.products = products.length ? products : [];
-      this.isLoading = false;
-    },
-    (error) => {
-      console.error("Error fetching products:", error);
-      this.isLoading = false;
-    }
-  );
-
-
-
-
-
-
-
-  }
-
+}
 
   get translateX() {
     return -this.startIndex * (100 / this.visibleCards);
@@ -276,4 +303,30 @@ fetchSimilarProducts() {
     this.selectedImageUrl = url;
   }
 
+
+  goToCheckout(productId: number): void {
+    this.productService.getUserProductById(productId).subscribe((result) => {
+      
+      this.product = result;  
+     
+      const taxRate = 0.06625;
+      const taxValue = this.product.price * taxRate;
+      const totalPriceValue =this.product.price * (1.06625);
+      
+      const cartItem = {
+        name: this.product.productName,
+        sku: this.product.productId,
+        price: this.product.price,
+        tax: taxValue.toFixed(2),
+        totalPrice: totalPriceValue.toFixed(2),
+        quantity:1
+      };
+     
+      localStorage.setItem('checkoutId', JSON.stringify(cartItem));
+  
+      this.router.navigate(['checkout-new'], {
+        queryParams: { navigate: 'Home' }
+      });
+    });
+  }
 }
