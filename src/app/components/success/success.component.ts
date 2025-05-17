@@ -75,7 +75,7 @@ export class SuccessComponent  implements OnInit{
           }
         };
 
-        this.http.post<any>('http://23.20.140.103:8080/api/paypal/capture', capturePayload)
+        this.http.post<any>('https://3.93.178.127:8080/api/paypal/capture', capturePayload)
           .subscribe({
             next: (res) => {
               this.orderId = res.orderId;
@@ -87,7 +87,7 @@ export class SuccessComponent  implements OnInit{
               this.isLoading = false;
 
               this.http
-              .get<any>(`http://23.20.140.103:8080/api/paypal/order/${res.orderId}`)
+              .get<any>(`https://3.93.178.127:8080/api/paypal/order/${res.orderId}`)
               .subscribe({
                 next: (data) => {
                   this.paymentTime = data?.updatedAt;

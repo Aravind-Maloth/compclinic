@@ -29,7 +29,7 @@ export interface ApiResponse {
 })
 export class CategoryService {
 
-  private baseUrl =  'http://23.20.140.103:8080';
+  private baseUrl =  'https://3.93.178.127:8080';
 
   constructor(private http: HttpClient) {}
 
