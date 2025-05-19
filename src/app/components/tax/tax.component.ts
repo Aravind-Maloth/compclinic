@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { ProductService } from '../../services/product.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tax',
@@ -44,7 +45,8 @@ export class TaxComponent {
   constructor(
     private fb: FormBuilder,
     private service: ProductService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -78,11 +80,14 @@ export class TaxComponent {
         this.loading = false;
       },
       (err) => {
-        this.snackBar.open('Failed to load tax rate.', 'Close', {
+        this.snackBar.open('Session Expired.', 'Close', {
           horizontalPosition: 'center',
           verticalPosition: 'top',
+          duration:3000,
           panelClass: ['snackbar-success']
         });
+        this.router.navigate(['/login']);
+
         this.loading = false;
       }
     );
@@ -195,13 +200,14 @@ export class TaxComponent {
              this.snackBar.open(error.error.text, 'Close', {
             horizontalPosition: 'center',
             verticalPosition: 'top',
+            duration:3000,
             panelClass: ['snackbar-success']
           });
           this.loading = false;
 
-          setTimeout(() => {
-            window.location.reload();
-          }, 1000);
+          // setTimeout(() => {
+          //  window.location.reload();
+          // }, 1000);
         }
       );
 
