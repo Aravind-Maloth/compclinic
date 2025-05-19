@@ -18,8 +18,8 @@ export class SessionService {
     private snackBar: MatSnackBar,
     private http: HttpClient
   ) {
-    // ⏱ Idle starts after 1 min of no activity
-    this.idle.setIdle(60); 
+    // ⏱ Idle starts after 24 hours of no activity
+    this.idle.setIdle(86400); 
     this.idle.setTimeout(10); 
     this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES);
 
