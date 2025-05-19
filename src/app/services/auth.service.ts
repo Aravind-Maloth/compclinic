@@ -8,7 +8,7 @@ import { SessionService } from './session.service';
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'https://3.93.178.127:8080/api/admins';
+  private apiUrl = 'http://3.93.178.127:8080/api/admins';
   constructor(private router: Router,private http: HttpClient,private sessionService: SessionService) {}
   private userNameSubject = new BehaviorSubject<string | null>(null);
   private reportTypeSubject = new BehaviorSubject<string>(''); 
