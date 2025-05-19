@@ -9,17 +9,19 @@ import { MatInputModule } from '@angular/material/input';
 
 import { LoginService } from '../../../services/login.service';
 import { Router } from '@angular/router';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-changepassword',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule,  // ✅ Add this to fix formGroup error
+    ReactiveFormsModule,
     MatCardModule,
     MatInputModule,
     MatButtonModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    MatSnackBarModule  
   ],
   templateUrl: './changepassword.component.html',
   styleUrl: './changepassword.component.css'
@@ -34,10 +36,12 @@ export class ChangepasswordComponent implements OnInit{
   changePasswordForm: FormGroup;
   //apiUrl = 'http://23.20.140.103:8080/api/admins/passwordChange';
 
-  constructor(private fb: FormBuilder, private http: HttpClient,
+  constructor(
+    private fb: FormBuilder,
+     private http: HttpClient,
     private loginService: LoginService,
-    private router: Router
-  ) {
+    private router: Router,
+    private snackBar: MatSnackBar  ) {
     this.changePasswordForm = this.fb.group({
       currentPassword: ['', Validators.required],
       newPassword: ['', [Validators.required, Validators.minLength(6)]],
@@ -51,31 +55,44 @@ export class ChangepasswordComponent implements OnInit{
 
   changePassword() {
     if (this.changePasswordForm.invalid) {
-      alert('Please fill in all required fields.');
+      this.errorMessage = 'Please fill in all required fields.';
       return;
     }
-
-     const { currentPassword, newPassword, confirmNewPassword } = this.changePasswordForm.value;
-
+  
+    const { currentPassword, newPassword, confirmNewPassword } = this.changePasswordForm.value;
+  
     if (newPassword !== confirmNewPassword) {
       this.errorMessage = 'New password and confirm password do not match.';
       return;
     }
-
+  
+    this.errorMessage = ''; 
+  
     const adminId = localStorage.getItem('adminId');
-    const id = adminId ? parseInt(adminId, 10) : 0 ;
-    this.loginService.changePassword(currentPassword, newPassword,id).subscribe(
+    const id = adminId ? parseInt(adminId, 10) : 0;
+  
+    this.loginService.changePassword(currentPassword, newPassword, id).subscribe(
       (data) => {
-        this.errorMessage= data.message;
-        if(data.message=="Password Updated Successfully..."){
-          this.router.navigate(['/login']);
+        if (data.message === "Password Updated Successfully...") {
+          this.snackBar.open('Password changed successfully.Redirecting to login..', 'close', {
+            duration: 2000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-success']
+          });
+  
+          setTimeout(() => {
+            this.router.navigate(['/login']);
+          }, 3000);
+        } else {
+          this.errorMessage = data.message || 'Failed to change password.';
         }
-
       },
       (error) => {
-        alert('Error occurred: ' + (error.error?.message || 'Unexpected error'));
+        this.errorMessage = error.error?.message || 'Unexpected error occurred.';
       }
     );
-
   }
+  
+  
 }
